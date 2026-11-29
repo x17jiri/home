@@ -86,9 +86,9 @@ BATHROOM_TUV_STAIRWAY_CLEARANCE = 0.10
 BATHROOM_TUV_REFERENCE_DIAMETER = 0.70  # Retain the established fixture centre.
 DHW_TANK_SIZE = (0.710, 0.710, 1.670)  # QUANTUM Q7-400-WWM, including insulation.
 BATHROOM_HYDROBOX_WALL_GAP = 0.05
-BATHROOM_HYDROBOX_TANK_CLEARANCE = .22
-HYDROBOX_SIZE = (.315, .490, .850)  # LG HN091MR.NK5: depth along X, width along the stairway wall (Y).
-HYDROBOX_BOTTOM_ABOVE_FLOOR = 1.30  # LG minimum clear distance under the wall-mounted unit.
+BATHROOM_HYDROBOX_TANK_CLEARANCE = .20  # ERSF needs 150 mm; preserve the former along-wall centre.
+HYDROBOX_SIZE = (.360, .530, .800)  # Mitsubishi ERSF-YM9E: depth X, width along the wall Y, height.
+HYDROBOX_BOTTOM_ABOVE_FLOOR = 1.36  # At least 500 mm service clearance above the 850 mm basin.
 RECUPERATION_SIZE = (.796, .492, .759)  # HERU 100 T EC-y2: width, depth, overall height.
 RECUPERATION_WALL_CLEARANCE = .05
 RECUPERATION_OPENING_CLEARANCE = .20
@@ -115,8 +115,8 @@ SOFA_SIZE = (2.5, 1.1)
 ARMCHAIR_SIZE = (1.1, 1.1)
 SEATING_WALL_GAP = 0.10
 SEATING_GAP = 0.10
-HEAT_PUMP_SIZE = (.950, .330, .834)  # LG HU071MR.U44 (7 kW), width, depth, height.
-HEAT_PUMP_WALL_CLEARANCE = .30  # Minimum rear air inlet clearance in the LG installation manual.
+HEAT_PUMP_SIZE = (1.050, .480, 1.040)  # Mitsubishi PUZ-SWM80YAA, width, depth, height.
+HEAT_PUMP_WALL_CLEARANCE = .30  # Retain the rear air inlet clearance.
 HEAT_PUMP_GARAGE_GAP = 0.30  # Clear gap from the unit's west edge to the garage opening.
 HEAT_PUMP_HEIGHT_ABOVE_BASEMENT_FLOOR = 0.60
 ROZVADEC_SIZE = (0.7, 0.3, 0.50)  # Width along X, depth, height.
@@ -124,7 +124,8 @@ ROZVADEC_BOTTOM_ABOVE_FLOOR = 1.60
 ROZVADEC_WALL_GAP = 0.05
 FAN_COIL_FOOT_HEIGHT = .080
 FAN_COIL_SIZE = (1.135, .129, .579+FAN_COIL_FOOT_HEIGHT)  # IVAR SL 600 DC; overall height includes feet.
-BATHROOM_FAN_COIL_SIZE = (.935, .129, .579+FAN_COIL_FOOT_HEIGHT)  # SL 400 DC.
+BATHROOM_FAN_COIL_SIZE = (.565, .156, 1.100)  # Reverso BT400; 122 mm casing, 156 mm including towel rails.
+BATHROOM_FAN_COIL_BOTTOM_ABOVE_FLOOR = .20  # Wall-mounted; manufacturer's minimum floor clearance.
 LIVING_ROOM_FAN_COIL_SIZE = (1.535, .129, .579+FAN_COIL_FOOT_HEIGHT)  # Single SL 1000 DC unit.
 GARDEN_FAN_COIL_WALL_GAP = .05
 GARDEN_FAN_COIL_GARDEN_WALL_CLEARANCE = .75  # Inside wall face to nearest casing end.
@@ -137,7 +138,7 @@ HEATING_BUFFER_WALL_GAP = .020  # Mounting allowance; total projection reserved 
 HEATING_BUFFER_BOTTOM_ABOVE_FLOOR = .20
 LIVING_ROOM_FAN_COIL_WALL_GAP = .01
 # Bathroom placement references, independent of casing size.
-BATHROOM_FAN_COIL_CENTER_WALL_OFFSET = .160
+BATHROOM_FAN_COIL_CENTER_WALL_OFFSET = .020+BATHROOM_FAN_COIL_SIZE[1]/2
 BATHROOM_FAN_COIL_CENTER_DOOR_WALL_OFFSET = 1.700
 
 ZAKLADACI_MALTA = 0.02
@@ -1334,7 +1335,7 @@ heat_pump = basement.furniture(
             -EXTERIOR_XPS_INSULATION_THICKNESS-FACADE_THICKNESS-HEAT_PUMP_WALL_CLEARANCE-HEAT_PUMP_SIZE[1]/2),
     start_height=BASEMENT_FLOOR_THICKNESS+HEAT_PUMP_HEIGHT_ABOVE_BASEMENT_FLOOR+0.4,
 )
-heat_pump.Description = "LG THERMA V HU071MR.U44, 7 kW R32 split; hydrobox HN091MR.NK5"
+heat_pump.Description = "Mitsubishi Electric Ecodan PUZ-SWM80YAA, 8 kW R32 refrigerant split, 3-phase 400 V; hydrobox ERSF-YM9E"
 # Per-wall (width, height) overrides in metres; other strips keep the defaults.
 foundation_footing_dimensions = {
     wall_basement_east: (0.8, 0.60),
@@ -1678,14 +1679,19 @@ bathroom_hydrobox = ground.furniture(
     center=bathroom_hydrobox_center,
     start_height=GROUND_FLOOR_THICKNESS+HYDROBOX_BOTTOM_ABOVE_FLOOR,
 )
+bathroom_hydrobox.Description = "Mitsubishi Electric ERSF-YM9E; heating/cooling, 10 l expansion; 9 kW three-phase backup limited to 3 kW"
 bathroom_fan_coil_center = (
     BATHROOM_LEFT_X+BATHROOM_FAN_COIL_CENTER_WALL_OFFSET,
     BATHROOM_PARTITION_Y-BATHROOM_FAN_COIL_CENTER_DOOR_WALL_OFFSET,
 )
 bathroom_fan_coil = ground.fan_coil(
-    "Fan coil 0.05 console", center=bathroom_fan_coil_center, size=BATHROOM_FAN_COIL_SIZE,
-    start_height=GROUND_FLOOR_THICKNESS, rotation=90, form="console", label="FCU",
-    console_foot_height=FAN_COIL_FOOT_HEIGHT,
+    "Fan coil 0.05 bathroom", center=bathroom_fan_coil_center, size=BATHROOM_FAN_COIL_SIZE,
+    start_height=GROUND_FLOOR_THICKNESS+BATHROOM_FAN_COIL_BOTTOM_ABOVE_FLOOR,
+    rotation=90, form="wall", label="FCU",
+)
+bathroom_fan_coil.Description = (
+    "Reverso BT400, IPX4; casing 565 x 1100 x 122 mm, depth with towel rails 156 mm; "
+    "MIU.REBATH.015.22; wall-mounted 200 mm above finished floor"
 )
 # Hallway SL600 beneath the high end of the upper flight, facing into the
 # under-stairs space. Width runs along Y; the bathroom/stairway wall is behind.
@@ -4043,8 +4049,7 @@ def add_ground_heating_connections(drawing):
             width = ifcopenshell.util.element.get_pset(unit, "BBIM_FanCoil", "Width")
             end = placement[:2, 3]+np.array((0., -width/2-.12))
         elif unit == bathroom_fan_coil:
-            width = ifcopenshell.util.element.get_pset(unit, "BBIM_FanCoil", "Width")
-            end = placement[:2, 3]-placement[:2, 0]*(width/2) + (0.1, 0.4)
+            end = placement[:2, 3]-placement[:2, 1]*(depth/2)
         add_heating_connection_arrow(
             drawing, start, start+control_offset, end+approach_offset, end,
             name=f"Hydrobox connection to {unit.Name}",
@@ -4505,7 +4510,7 @@ def electrical_basement_s05_light_layout():
 
 
 def electrical_basement_three_phase_layout():
-    """Existing garage socket and route reused for the LG's single-phase supply."""
+    """Garage socket and separate three-phase fixed feed to the heat pump."""
     origin = electrical_trunk_layout()["down"]
     garage = (basement_rooms_by_id["S.03"].bounds[2]-ELECTRICAL_SOCKET_WALL_OFFSET, origin[1])
     pump = sewer_fixture_center(heat_pump)
@@ -4785,7 +4790,7 @@ def electrical_distribution_circuits():
         Circuit("entrance-light", "1.NP", "Vstupní podesta", "light", "venku"),
         Circuit("stairs-light", "1.NP", "Schodiště a mezipodesta", "light", "1.NP + podkroví"),
         Circuit("fan-coils", "1.NP", "Společný okruh", "fan_coil", "1.NP + podkroví"),
-        Circuit("hydrobox-backup", "1.NP", "Hydrobox, dohřev max. 3 kW", "appliance", "0.05"),
+        Circuit("hydrobox-backup", "1.NP", "Hydrobox, dohřev max. 3 kW", "three_phase_appliance", "0.05"),
         Circuit("dhw-booster", "1.NP", "Patrona TV 2,5 kW", "appliance", "0.05"),
     ))
     room_circuits("Podkroví", living_room, electrical_upper_living_light_layout())
@@ -4811,7 +4816,7 @@ def electrical_distribution_circuits():
     for name, _, _, _ in electrical_basement_three_phase_layout():
         description, room = {"Garage": ("Garáž", "S.03"), "Heat pump": ("Tepelné čerpadlo", "venku")}[name]
         circuits.append(Circuit(f"basement-{name}", "Suterén", description,
-                                "three_phase" if name == "Garage" else "appliance", room))
+                                "three_phase" if name == "Garage" else "three_phase_appliance", room))
     return tuple(circuits)
 
 
@@ -7731,8 +7736,8 @@ if "elektro" in sys.argv or "elektro_basement" in sys.argv:
     for name, route, socket, direction in electrical_basement_three_phase_layout():
         is_heat_pump = name == "Heat pump"
         elektro_basement.add_poly_line(
-            route, color="black" if is_heat_pump else "red", line_width=ELECTRICAL_LINE_WIDTH,
-            foreground=True, name=f"elektro_basement {name} {'230V fixed supply' if is_heat_pump else 'three-phase cable'}",
+            route, color="red", line_width=ELECTRICAL_LINE_WIDTH,
+            foreground=True, name=f"elektro_basement {name} {'400V fixed supply' if is_heat_pump else 'three-phase cable'}",
         )
         if is_heat_pump:
             elektro_basement.add_poly_line(
@@ -7742,8 +7747,8 @@ if "elektro" in sys.argv or "elektro_basement" in sys.argv:
                 name="elektro_basement Heat pump fixed connection",
             )
             elektro_basement.add_text(
-                (socket[0]+.16, socket[1]), "TČ 230 V", font_size=2, alignment="left",
-                name="elektro_basement Heat pump single-phase supply label",
+                (socket[0]+.16, socket[1]), "TČ 400 V 3~", font_size=2, alignment="left",
+                name="elektro_basement Heat pump three-phase fixed supply label",
             )
             continue
         elektro_basement.add_socket_symbol(

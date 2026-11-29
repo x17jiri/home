@@ -23,19 +23,21 @@ from roof_frame_3d import HouseInputs
 from ventilation_airflow import upper_ceiling_profile, volume_under_ceiling
 
 
-LG_SOURCE = "https://www.lg.com/content/dam/channel/wcms/hu/business/download/airsolution/2021_THERMA_V_%28AWHP%29_R32_Split_R410A_Split_leaflet_0302_FIN_20211102_223018918_.pdf"
+from heating_equipment import HP_SOURCE, HP_OUTDOOR, HP_INDOOR, HP_CAPACITY
 IVAR_SOURCE = "https://www.ivarcs.cz/storage/Folder_File/82001-84000/360054f7-d649-40dc-bfc5-9bfc64f13a35_file_cstl-ivar-sl-fancoil.pdf"
 METHOD_SOURCE = "https://handbook.ashrae.org/Handbooks/F21/SI/f21_ch17/F21_Ch17_si.aspx"
 SUPPLIES = {"0.01": 40, "0.02": 40, "0.03": 40, "1.01": 120}
 FCUS = {"0.01": ("SL 600 DC", 3020), "0.02": ("SL 600 DC", 3020),
         "0.03": ("SL 600 DC", 3020), "0.04": ("SL 600 DC", 3020),
-        "0.05": ("Thermann THE-BT400", None),
+        "0.05": ("Reverso BT400", None),
         "1.01": ("SL 1000 DC", 4320)}
 
 
 @dataclass(frozen=True)
 class Assumptions:
     indoor_c: float = 20
+    bathroom_c: float = 25
+    bathroom_extract_m3_h: float = 60
     outdoor_c: float = -15
     basement_c: float = -15
     recovery: float = .77
@@ -55,7 +57,9 @@ class Assumptions:
             raise ValueError("Negative airflow or thermal-bridge allowance")
         if min(self.window_u, self.door_u, self.timber_lambda, self.insulation_lambda_factor) <= 0:
             raise ValueError("U-values and conductivities must be positive")
-        if max(self.outdoor_c, self.basement_c) > self.indoor_c:
+        if self.bathroom_extract_m3_h < 0:
+            raise ValueError('Negative bathroom extraction')
+        if max(self.outdoor_c, self.basement_c) > min(self.indoor_c,self.bathroom_c):
             raise ValueError("This winter calculation requires nonnegative temperature differences")
 
 
@@ -222,8 +226,21 @@ def read_geometry(source, ifc, cell_size=.10):
                           ("floor_regular_m2", envelope.area-board.area)):
         if abs(sum(v[key] for v in rooms.values())-expected) > 1e-6:
             raise ValueError(f"Room allocations do not reconcile: {key}")
+    # Conservative internal U allowances, rather than undocumented product data:
+    # 300 mm AAC <=1.0, SDK/door <=2.5, upper floor <=1.2 W/(m2 K).
+    bath=rooms['0.05']['footprint']
+    clear_height=g('ground_floor_height')-ground_floor
+    side_area=g('BATHROOM_DEPTH')*clear_height
+    return_area=(g('BATHROOM_RIGHT_X')-g('BATHROOM_LEFT_X'))*clear_height
+    transfers={'0.03':side_area*1.0,'0.04':side_area*1.0+return_area*2.5}
+    upstairs={r:bath.intersection(v['zone']).area for r,v in rooms.items() if r.startswith('1.')}
+    for room,overlap in upstairs.items():
+        if overlap:
+            transfers[room]=1.2*overlap
     return dict(inputs=inputs, rooms=rooms, openings=openings, width_m=width, depth_m=depth,
-                profile=profile, cell_size_m=cell_size)
+                profile=profile, cell_size_m=cell_size,
+                bathroom_internal_conductances_w_k=transfers,
+                bathroom_internal_u_allowances_w_m2k=dict(aac=1.0,sdk_and_door=2.5,upper_floor=1.2))
 
 
 def u_values(inputs, assumptions):
@@ -249,9 +266,10 @@ def u_values(inputs, assumptions):
 def calculate(geometry, assumptions=Assumptions()):
     a = assumptions
     u = u_values(geometry["inputs"], a)
-    outdoor_delta, basement_delta = a.indoor_c-a.outdoor_c, a.indoor_c-a.basement_c
     results = {}
     for room, geom in geometry["rooms"].items():
+        indoor=a.bathroom_c if room=='0.05' else a.indoor_c
+        outdoor_delta,basement_delta=indoor-a.outdoor_c,indoor-a.basement_c
         components = {}
         for key in ("wall_net", "window", "door", "roof_sloped", "roof_flat"):
             components[key] = geom[f"{key}_m2"]*u["wall" if key == "wall_net" else key]*outdoor_delta
@@ -264,8 +282,23 @@ def calculate(geometry, assumptions=Assumptions()):
         components["infiltration"] = .34*a.infiltration_ach*geom["gross_volume_m3"]*outdoor_delta
         supply = SUPPLIES.get(room, 0)*a.ventilation_m3_h/sum(SUPPLIES.values())
         components["ventilation"] = .34*supply*(1-a.recovery)*outdoor_delta
+        # Transfer air enters the warmer bathroom from rooms at the base setpoint.
+        # Ignore the extra recovery of the warmer extract: conservative house load.
+        components['bathroom_air_reheat']=(.34*a.bathroom_extract_m3_h
+            *a.ventilation_m3_h/sum(SUPPLIES.values())*(a.bathroom_c-a.indoor_c)
+            if room=='0.05' else 0)
+        components['internal_transfer']=0
         results[room] = dict(name=geom["name"], components_w=components,
-                             total_w=sum(components.values()), supply_m3_h=supply)
+                             total_w=sum(components.values()), supply_m3_h=supply,indoor_c=indoor)
+    # Internal gains reduce the adjacent emitters' budgets: never count them as
+    # heat leaving the house a second time.
+    if '0.05' in results:
+        for other,conductance in geometry.get('bathroom_internal_conductances_w_k',{}).items():
+            if other not in results:continue
+            heat=conductance*(a.bathroom_c-a.indoor_c)
+            results['0.05']['components_w']['internal_transfer']+=heat
+            results[other]['components_w']['internal_transfer']-=heat
+        for row in results.values():row['total_w']=sum(row['components_w'].values())
     totals = {key: sum(room["components_w"][key] for room in results.values())
               for key in next(iter(results.values()))["components_w"]}
     return dict(assumptions=asdict(a), u_w_m2k=u, rooms=results, components_w=totals,
@@ -311,7 +344,7 @@ def markdown_report(geometry, base, cases, budgets):
     lines = [
         "# D.1.2.1-VYT-02. Zjednodušený výpočet tepelné ztráty",
         "", "**RD Lažánky – orientační ustálená zimní bilance**", "",
-        f"Výsledná ztráta při 20/−15 °C a suterénu −15 °C je **{base['total_w']/1000:.2f} kW**. "
+        f"Výsledná ztráta při 20 °C v místnostech, 25 °C v koupelně, venku a v suterénu −15 °C je **{base['total_w']/1000:.2f} kW**. "
         "Jde o konzervativní kontrolu velikosti zdroje a otopných těles, nikoli o výpočet podle ČSN EN 12831-1. "
         "Zvolená míra infiltrace, tepelné mosty, účinnost větrání a U dveří nejsou změřené ani konečně doložené; "
         "výsledek proto není zaručenou horní mezí skutečné ztráty.",
@@ -326,7 +359,7 @@ def markdown_report(geometry, base, cases, budgets):
         "podlažími není venkovním otvorem. Předpokladem je vzduchové oddělení nevytápěného suterénu; "
         "netěsný nebo otevřený průchod by vyžadoval další bilanci proudění.",
         "", "| Parametr | Hodnota |", "|---|---:|",
-        "| Vnitřní / venkovní teplota | +20 / −15 °C |",
+        "| Vnitřní / venkovní teplota | +20 °C, koupelna +25 °C / −15 °C |",
         "| Větrání, normální provoz | 240 m³/h |",
         "| Zpětné získávání tepla | 77 % – referenční hodnota HERU, předpoklad pro tuto bilanci |",
         "| Dodatečná provozní infiltrace | 0,10 h⁻¹; nejde o n50 |",
@@ -363,7 +396,8 @@ def markdown_report(geometry, base, cases, budgets):
         "Nad vodorovným podhledem se konzervativně předpokládá studená větraná dutina; "
         "izolace mezi krokvemi nad touto dutinou se proto nepřičítá. "
         "Tepelná přirážka ΔU se vztahuje na plochu včetně otvorů, nikoli pouze neprůsvitné konstrukce; "
-        "i u podlahy zůstává vztažena k rozdílu 35 K v citlivostních případech s teplejším suterénem.",
+        "i u podlahy zůstává vztažena k rozdílu místnost–venek "
+        "(35 K, v koupelně 40 K) v citlivostních případech s teplejším suterénem.",
         "", "## 3. Celková bilance", "",
         "Prostup Q = A·U·ΔT; větrání Q = 0,34·q·(1−η)·ΔT; infiltrace Q = 0,34·n·V·ΔT. "
         "Hodnota 0,34 má jednotku Wh/(m³·K). Odvodní průtoky nejsou k přívodním přičteny podruhé. "
@@ -375,7 +409,8 @@ def markdown_report(geometry, base, cases, budgets):
               ("floor_regular", "Běžná podlaha nad suterénem"), ("floor_stair", "Podlaha pod schody")]
     for key, label in labels:
         lines.append(f"| {label} | {area(key+'_m2'):.2f} | {base['components_w'][key]:.0f} |")
-    for key, label in (("bridges", "Tepelné mosty"), ("infiltration", "Infiltrace"), ("ventilation", "Řízené větrání po rekuperaci")):
+    for key, label in (("bridges", "Tepelné mosty"), ("infiltration", "Infiltrace"), ("ventilation", "Řízené větrání po rekuperaci"),
+                       ('bathroom_air_reheat','Dohřev přestupního vzduchu v koupelně')):
         lines.append(f"| {label} | — | {base['components_w'][key]:.0f} |")
     lines += [f"| **Celkem** | | **{base['total_w']:.0f}** |", "",
               "Zaokrouhlené řádky se mohou od celku lišit o jednotky wattů.",
@@ -385,7 +420,12 @@ def markdown_report(geometry, base, cases, budgets):
               "a u vnějších líců se přiřazují nejbližší místnosti na síti nejvýše 100 mm. Schodiště patří chodbám. "
               "Tím jsou zahrnuty i konstrukce mimo čisté podlahové polygony a součet odpovídá celé obálce. "
               "Síť ovlivňuje pouze rozdělení mezi místnosti, nikoli celkovou ztrátu. "
-              "Vnitřní přestupy při rozdílných teplotách místností se zde neřeší.", "",
+              "Koupelna má 25 °C, ostatní prostory 20 °C. Přestupy do sousedních místností "
+              "se přičtou koupelně a jako stejné zisky odečtou sousedním prostorům; součet domu "
+              "se jimi nezvyšuje. Pro vnitřní konstrukce se konzervativně uvažuje U ≤1,0 "
+              "u 300mm pórobetonu, 2,5 u SDK včetně dveří a 1,2 W/(m²·K) u horního stropu. "
+              "Dohřev 60 m³/h přestupního vzduchu z 20 na 25 °C je 102 W. Dodatečné zpětné "
+              "získání tepla z teplejšího odtahu se ve prospěch bilance nezapočítává.", "",
               "| Místnost | Čistá podlaha [m²] | Stěna bez otvorů [m²] | Okna [m²] | Ztráta [W] |",
               "|---|---:|---:|---:|---:|"]
     for room in sorted(rooms):
@@ -397,22 +437,22 @@ def markdown_report(geometry, base, cases, budgets):
               "Každá přízemní místnost včetně chodby 0.04 má vlastní FCU. Horní chodba 1.03 se "
               "bilančně přičítá přízemní chodbě, odkud se podle návrhové koncepce vytápí přirozeným prouděním "
               "otevřeným schodištěm. Vnitřní WC 1.02 se temperuje z okolních místností; jeho malá ztráta je připsána obývacímu pokoji. "
-              "Koupelna používá Thermann THE-BT400; jeho výkon při 40/35/20 °C není výrobcem doložen.", "",
+              "Koupelna používá Reverso BT400; přepočet jeho vlastních referenčních dat na 40/35/25 °C je ve VYT-03.", "",
               "| FCU | Vlastní místnost [W] | Podíl společných prostor [W] | Rozpočtový výkon [W] | Max. katalog 45/40/20 [W] | Voda při ΔT 5 K [l/h] |",
               "|---|---:|---:|---:|---:|---:|"]
     for room, b in budgets.items():
         capacity = "nedoložen" if b["catalogue_max_w"] is None else f"{b['catalogue_max_w']:.0f}"
         lines.append(f"| {room}, {b['model']} | {b['own_w']:.0f} | {b['common_w']:.0f} | {b['budget_w']:.0f} | {capacity} | {b['water_l_h']:.0f} |")
-    lines += ["", "Uvedené maximální výkony IVAR jsou referenční při 45/40/20 °C; Thermann se v této tabulce neodhaduje. "
+    lines += ["", "Uvedené maximální výkony IVAR jsou referenční při 45/40/20 °C; Reverso BT400 se v této tabulce neodhaduje. "
               "List IVAR však nedokládá tyto výkony při nejnižších otáčkách. "
               "Nelze je poměrově přepočítat podle průtoku vzduchu ani tím prohlásit splnění hlukového cíle. "
               "Uvedené průtoky vody jsou orientační potřeby místností při 5 K; obtok musí nadále zajistit "
               "minimální průtok zdrojem a při chlazení mohou být potřeby jiné.", "",
-              f"LG HU071MR.U44 + HN091MR.NK5 má podle výkonové tabulky při A−15/W40 **5,83 kW** "
-              f"včetně vlivu odmrazování. Proti odhadu {base['total_w']/1000:.2f} kW zbývá "
-              f"jen **{(5830-base['total_w'])/1000:.2f} kW**. "
+              f"Mitsubishi Electric {HP_OUTDOOR} + {HP_INDOOR} má podle výkonové tabulky při A−15/W40 **7,00 kW**. "
+              f"Proti odhadu {base['total_w']/1000:.2f} kW zbývá "
+              f"**{(dict(HP_CAPACITY[40])[-15]*1000-base['total_w'])/1000:.2f} kW**. "
               "Jde o tabulkový maximální provoz, nikoli doložený tichý režim; skutečné podmínky instalace "
-              "výkon ovlivňují. Jmenovitých 7,00 kW při A7/W35 není výkon pro návrhový mráz. "
+              "výkon ovlivňují. Výkonová třída 8 kW je vztažena k A2/W35; referenční A7/W35 je 6 kW. "
               "Tepelné čerpadlo pro základní zjednodušený případ vychází s rezervou; nezbývá tím automaticky "
               "rezerva na souběžný ohřev TV. Soustava využívá prioritu TV a vestavěný elektrický dohřev, "
               "jejich provozní podíl však tato ustálená bilance nestanovuje.",
@@ -430,7 +470,7 @@ def markdown_report(geometry, base, cases, budgets):
               "zimní čistou účinnost větrání včetně rozvodů v suterénu, výkon FCU při přijatelném hluku "
               "a dodržení zvolené koncepce přirozeného proudění do horní chodby a temperování vnitřního WC. Změny rozměrů a skladeb vyžadují přepočet.", "",
               f"- [ASHRAE – princip ustálené zimní bilance a nevytápěné sousední prostory]({METHOD_SOURCE}).",
-              f"- [LG – tabulka výkonů R32 Split, strana 2]({LG_SOURCE}).",
+              f"- [Mitsubishi Electric – Databook, maximální výkony A-94]({HP_SOURCE}).",
               f"- [IVAR – technický list SL DC, 03/2026]({IVAR_SOURCE}).",
               "- Stavební část dokumentace: půdorysy, řezy a skladby konstrukcí; část VZT: normální průtok 240 m³/h a referenční účinnost HERU 77 %.", ""]
     return "\n".join(lines)
@@ -451,6 +491,8 @@ def main():
                        for room, data in geometry["rooms"].items()}
     hashes = {path.name: hashlib.sha256(path.read_bytes()).hexdigest() for path in (args.source, args.ifc)}
     payload = dict(input_sha256=hashes, geometry=serial_geometry, openings=geometry["openings"],
+                   bathroom_internal_conductances_w_k=geometry['bathroom_internal_conductances_w_k'],
+                   bathroom_internal_u_allowances_w_m2k=geometry['bathroom_internal_u_allowances_w_m2k'],
                    base=base, scenarios=cases, emitter_budgets=budgets,
                    allocation_grid_m=geometry["cell_size_m"])
     args.output_dir.mkdir(parents=True, exist_ok=True)
@@ -460,7 +502,8 @@ def main():
     output_json.parent.mkdir(exist_ok=True)
     output_json.write_text(json.dumps(payload, ensure_ascii=False, indent=2)+"\n", encoding="utf-8")
     md = Path(str(stem)+".md")
-    md.write_text(markdown_report(geometry, base, cases, budgets), encoding="utf-8")
+    from report_sources import write_report
+    write_report(md,markdown_report(geometry, base, cases, budgets))
     if args.pdf:
         from pdf_utils import markdown_to_pdf
         markdown_to_pdf(md, Path(str(stem)+".pdf"))

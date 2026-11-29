@@ -37,7 +37,7 @@ REFERENCE_W = {"SL600": {"low": 1200, "medium": 2160},
                "SL800": {"low": 1470, "medium": 2590}}
 COMPARISON_SELECTION = dict(confirmed_date="2026-11-28", water_c=[45, 40],
                            living_pair="SL800", hall="SL600")
-SELECTED = dict(confirmed_date="2026-11-29", water_c=[40, 35], indoor_c=20, heat_pump="HU071MR.U44",
+SELECTED = dict(confirmed_date="2026-11-29", water_c=[40, 35], indoor_c=20, heat_pump="PUZ-SWM80YAA",
                 living_model="SL1000", living_count=1, hall="SL600",
                 cold_weather_operation="higher fan speed or supplementary wood stove")
 
@@ -124,7 +124,7 @@ def worksheet(result):
              "Screening worksheet: outdoors −15 °C, basement +5 °C, both hallways +20 °C; "
              "bedrooms, bathroom, living room and separate WC +25 °C. Existing design-conductivity "
              "corrections and conservative envelope assumptions are retained.", "",
-             "**Current selection, 2026-11-29:** 40/35 °C water and 20 °C throughout heated spaces; six FCUs, four SL600s, one BT400, and one SL1000 on the street face of the middle wall; "
+             "**Current selection, 2026-11-29:** 40/35 °C water and 20 °C throughout heated spaces; six FCUs, four SL600s, one Reverso BT400, and one SL1000 on the street face of the middle wall; "
              "the garden-wall unit is removed. Higher fan speed or the supplementary wood stove "
              "is accepted in the coldest weather. This single-unit choice is not one of the eight "
              "historical alternatives below.", "",
@@ -166,7 +166,7 @@ def worksheet(result):
               "- At 45/40, the pair of SL600s still falls short in the living room. The pair of SL800s "
               "and either hallway option passes this preliminary occupied-room screen. Partition "
               "losses and the unheated upper hallway/WC still need a heat-transfer check.",
-              "- Thermann publishes BT400 heating output at 50 °C inlet/20 °C room, not low-speed "
+              "- The historical Thermann candidate published BT400 heating output at 50 °C inlet/20 °C room, not low-speed "
               "output at the requested conditions. No value is invented, and the electric panel "
               "is excluded. Its required room output is listed above before partition transfer.",
               "- This is an emitter comparison. Heat-pump capacity, DHW downtime, room warm-up, "

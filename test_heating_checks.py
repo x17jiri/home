@@ -28,7 +28,7 @@ class HeatingSystemChecks(unittest.TestCase):
         with self.assertRaises(ValueError):
             temperature_derating(25, 20)
 
-    def test_lg_interpolation_does_not_extrapolate(self):
+    def test_capacity_interpolation_does_not_extrapolate(self):
         self.assertAlmostEqual(interpolate([(-15, 5), (-5, 6)], -10), 5.5)
         self.assertAlmostEqual(interpolate([(-15, 5), (-5, 6)], -5), 6)
         with self.assertRaises(ValueError):

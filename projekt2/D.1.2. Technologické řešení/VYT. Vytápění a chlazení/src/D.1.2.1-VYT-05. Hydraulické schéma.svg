@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="270mm" height="145mm" viewBox="0 0 1080 580">
+<defs><marker id="a" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0,0 L7,3.5 L0,7 Z" fill="context-stroke"/></marker></defs>
+<rect width="1080" height="580" fill="white"/>
+<style>text{font:14px DejaVu Sans,sans-serif;fill:#111} .pipe{fill:none;stroke-width:3;stroke-linejoin:round;marker-end:url(#a)}</style>
+<text x="20" y="23" style="font-weight:bold;font-size:21px">Hydraulické zapojení – jeden společný vodní okruh zdroje</text>
+<path class="pipe" stroke="#ba3030" d="M190 110 H260"/>
+<path class="pipe" stroke="#ba3030" d="M420 110 H470 V75 H520"/>
+<path class="pipe" stroke="#ba3030" d="M340 160 V265 H520"/>
+<path class="pipe" stroke="#ba3030" d="M830 265 H960 V300"/>
+<path class="pipe" stroke="#356aaf" d="M960 375 V425 H830"/>
+<path class="pipe" stroke="#356aaf" d="M520 425 H430"/>
+<path class="pipe" stroke="#356aaf" d="M270 425 H100 V185"/>
+<path class="pipe" stroke="#356aaf" d="M830 75 H1060 V510 H60 V220 H100 V185"/>
+<circle cx="100" cy="220" r="4" fill="#356aaf"/>
+<text x="485" y="210">32 × 3 mm</text>
+<text x="330" y="505">TV se vrací až za 51l nádobu; prostorová větev je odpojena.</text>
+<text x="20" y="548">Přes uzavřené FCU zůstává: zdroj → obtok → 51 l → zdroj.</text>
+<text x="20" y="575">Červená: přívod. Modrá: zpátečka. V chlazení je přívod studený. Bez prostorového měřítka.</text>
+<path class="pipe" stroke="#555" d="M550 300 V390"/>
+<rect x="537" y="330" width="26" height="35" fill="white" stroke="#555"/>
+<text x="550" y="353" text-anchor="middle">1</text>
+<path class="pipe" stroke="#555" d="M600 300 V390"/>
+<rect x="587" y="330" width="26" height="35" fill="white" stroke="#555"/>
+<text x="600" y="353" text-anchor="middle">2</text>
+<path class="pipe" stroke="#555" d="M650 300 V390"/>
+<rect x="637" y="330" width="26" height="35" fill="white" stroke="#555"/>
+<text x="650" y="353" text-anchor="middle">3</text>
+<path class="pipe" stroke="#555" d="M700 300 V390"/>
+<rect x="687" y="330" width="26" height="35" fill="white" stroke="#555"/>
+<text x="700" y="353" text-anchor="middle">4</text>
+<path class="pipe" stroke="#555" d="M750 300 V390"/>
+<rect x="737" y="330" width="26" height="35" fill="white" stroke="#555"/>
+<text x="750" y="353" text-anchor="middle">5</text>
+<path class="pipe" stroke="#555" d="M800 300 V390"/>
+<rect x="787" y="330" width="26" height="35" fill="white" stroke="#555"/>
+<text x="800" y="353" text-anchor="middle">6</text>
+<rect x="20" y="85" width="170" height="100" rx="5" fill="white" stroke="#222" stroke-width="2"/>
+<text x="105.0" y="110" text-anchor="middle">ERSF-YM9E</text>
+<text x="105.0" y="132" text-anchor="middle">čerpadlo, 10l expanze</text>
+<text x="105.0" y="154" text-anchor="middle">pojistný ventil 3 bar</text>
+<rect x="260" y="85" width="160" height="75" rx="5" fill="white" stroke="#222" stroke-width="2"/>
+<text x="340.0" y="110" text-anchor="middle">VZD162 / G1</text>
+<text x="340.0" y="132" text-anchor="middle">přepínání TV / prostor</text>
+<rect x="520" y="35" width="310" height="90" rx="5" fill="white" stroke="#222" stroke-width="2"/>
+<text x="675.0" y="60" text-anchor="middle">QUANTUM 400 l</text>
+<text x="675.0" y="82" text-anchor="middle">spirála TV, THW5B</text>
+<text x="675.0" y="104" text-anchor="middle">jediná dolní patrona 2,5 kW</text>
+<rect x="520" y="230" width="310" height="70" rx="5" fill="white" stroke="#222" stroke-width="2"/>
+<text x="675.0" y="255" text-anchor="middle">Šestivětvový rozdělovač</text>
+<text x="675.0" y="277" text-anchor="middle">5× IVAR + 1× Reverso</text>
+<rect x="520" y="390" width="310" height="65" rx="5" fill="white" stroke="#222" stroke-width="2"/>
+<text x="675.0" y="415" text-anchor="middle">Vratný sběrač</text>
+<text x="675.0" y="437" text-anchor="middle">vyvažování a uzávěry</text>
+<rect x="270" y="390" width="160" height="65" rx="5" fill="white" stroke="#222" stroke-width="2"/>
+<text x="350.0" y="415" text-anchor="middle">PS 50 ZC / 51 l</text>
+<text x="350.0" y="437" text-anchor="middle">sériově na zpátečce</text>
+<rect x="875" y="300" width="175" height="75" rx="5" fill="white" stroke="#222" stroke-width="2"/>
+<text x="962.5" y="325" text-anchor="middle">519500 – obtok</text>
+<text x="962.5" y="347" text-anchor="middle">před 51l nádobou</text>
+</svg>

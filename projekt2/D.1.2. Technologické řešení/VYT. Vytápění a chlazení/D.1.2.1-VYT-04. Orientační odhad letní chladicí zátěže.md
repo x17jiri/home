@@ -2,15 +2,15 @@
 
 **RD Lažánky – 29. 11. 2026**
 
-Jde o transparentní předběžný odhad z aktuální obálky domu, nikoli dynamický výpočet nebo potvrzení dosažení 25 °C. Hodnotí se současná zátěž zdroje a samostatná maxima místností. Nejisté vlastnosti oken a stínění jsou uvedeny jako předpoklady.
+Jde o transparentní předběžný odhad z aktuální obálky domu, nikoli dynamický výpočet nebo potvrzení dosažení 25 °C. Hodnotí se současná zátěž zdroje a samostatná maxima místností. VYT-01 a VYT-05 předepisují venkovní stínění všech oken, nikoli číselný solární faktor skla nebo stínění. Následující hodnoty jsou výpočtové předpoklady a citlivosti, nikoli požadavky objednávky.
 
 ## 1. Předpoklady
 
 - Venkovní vzduch +32 °C / 50 % relativní vlhkosti; interiér +25 °C / 50 %. Vlhkost je zvolená zkušební hodnota, nikoli ověřený klimatický návrhový údaj pro lokalitu. Vnitřní RH 50 % je výpočtová hypotéza, nikoli požadavek investora nebo příslib regulace vlhkosti.
 - Stejná geometrie a konzervativní U s návrhovými korekcemi izolací jako VYT-03. Podlaha nad chladnějším suterénem nemá připsaný chladicí zisk.
-- Okna: plocha skla 75 % konstrukčního otvoru; solární faktor skla g = 0,50. Tyto hodnoty nejsou potvrzeným výběrem oken.
-- Zvolené řešení: účinné venkovní stínění zahradních oken s činitelem 0,25. Uliční okna zůstávají bez venkovního stínění, činitel 1,00. Pro srovnání se zachovává varianta všech oken bez stínění i se stíněním. Stínění sousedními domy, stromy ani přesahy střechy není započteno. Varianta 0,25 představuje návrhový předpoklad účinku vybraného venkovního stínění.
-- Slunce: místní orientace průčelí a zeměpisná šířka z geodetického osazení; dny 21. 6., 21. 7., 21. 8. a 15. 9., krok 15 minut v místním slunečním čase. Zkušební přímé záření 750 W/m² kolmo k paprskům, difuzní 120 W/m², albedo 0,20; nejde o změřenou meteorologickou řadu.
+- Okna: výpočtově podíl skla 75 % otvoru a **g =0,60**, citlivost 0,50–0,65. Zasklení nemá předepsanou maximální hodnotu g. Uw celého okna ≤1,20 W/(m²·K) zůstává tepelnětechnickým požadavkem; nejde o solární faktor.
+- Zvolené řešení: venkovní stínění všech oken, výpočtový činitel **0,35**, včetně uliční a bočních fasád. Pro srovnání se zachovává varianta bez stínění a různé solární vlastnosti skla a účinnost stínění. Stínění sousedními domy, stromy ani přesahy střechy není započteno. Činitel 0,35 odpovídá při g =0,60 společnému gtot =0,21. Čísla nejsou přejímacími mezemi; značka, sklo ani typ boxu se nepředepisují. Bez účinného spuštění stínění se tyto výsledky neuplatní.
+- Slunce: místní orientace průčelí a zeměpisná šířka z geodetického osazení; dny 21. 6. 21. 7. 21. 8. a 15. 9. krok 15 minut v místním slunečním čase. Zkušební přímé záření 750 W/m² kolmo k paprskům, difuzní 120 W/m², albedo 0,20; nejde o změřenou meteorologickou řadu.
 - Ohřev neprůsvitných povrchů: ekvivalentní navýšení venkovní teploty o 10 K u stěn, 20 K u šikmé střechy a 15 K u vodorovného stropu do půdy. Konstantní ustálený odhad nezohledňuje příznivý časový posun a akumulaci těžkých konstrukcí; maxima se mohou lišit.
 - Čtyři osoby: denní profil všechny v obývacím pokoji, druhý profil 2/1/1 v pokojích 0.01/0.02/0.03; nikdy více než čtyři současně. Osoba 75 W citelně + 55 W latentně. Osvětlení 3 W/m²; další citelné zisky v pokojích 100/100/150 W, kuchyně a obývací pokoj 600 W, koupelna 50 W, chodby 30/50 W a WC 10 W. Jde o provozní předpoklady.
 - Normální větrání 240 m³/h, citelné zpětné získávání 77 % při teplejším venkovním vzduchu; by-pass nesmí tento chladicí účinek zrušit. Dodatečná infiltrace 0,10 h⁻¹. Letní zpětné získávání vlhkosti se nezapočítává. Tlak 96,5 kPa, hustota vzduchu 1,15 kg/m³.
@@ -20,48 +20,56 @@ Zahradní průčelí má azimut přibližně **147°**, uliční **327°** (od z
 
 ## 2. Metoda
 
-Citelný prostup Q = A·U·ΔT, pro osluněné neprůsvitné plochy s výše uvedenou ekvivalentní teplotou. Solární zisk oknem Q = Aotvoru·0,75·g·Fstínění·Iprůčelí. Na svislé průčelí dopadá přímá složka podle směru slunce a poloviny difuzní a odražené složky. Veškerý okamžitý solární zisk se konzervativně počítá do chladicí zátěže bez útlumu akumulací. Latentní zátěž vzduchu Q = ṁ·2501 kJ/kg·max(0, xvenku−xuvnitř); měrná vlhkost se počítá z teploty, relativní vlhkosti a tlaku. Součet větrání je pouze přívodní průtok, odtah se nepřičítá podruhé.
+Citelný prostup Q = A·U·ΔT, pro osluněné neprůsvitné plochy s výše uvedenou ekvivalentní teplotou. Solární zisk oknem Q = Aotvoru·0,75·g·Fstínění·Iprůčelí. Pro hlavní odhad g =0,60 a Fstínění =0,35. Na svislé průčelí dopadá přímá složka podle směru slunce a poloviny difuzní a odražené složky. Veškerý okamžitý solární zisk se konzervativně počítá do chladicí zátěže bez útlumu akumulací. Latentní zátěž vzduchu Q = ṁ·2501 kJ/kg·max(0, xvenku−xuvnitř); měrná vlhkost se počítá z teploty, relativní vlhkosti a tlaku. Součet větrání je pouze přívodní průtok, odtah se nepřičítá podruhé.
 
 ## 3. Současná zátěž celého domu
 
 | Varianta | Citelná [kW] | Latentní [kW] | Celkem [kW] |
 |---|---:|---:|---:|
-| Bez venkovního stínění, RH 50 % | 5.87 | 1.72 | 7.60 |
-| Všechna okna stíněná, srovnávací varianta RH 50 % | 3.85 | 1.72 | 5.57 |
-| Bez stínění, RH 40 % | 5.87 | 1.00 | 6.87 |
-| Bez stínění, RH 60 % | 5.87 | 2.46 | 8.33 |
-| Zvoleno: stínění zahradní strany, RH 50 % | 4.62 | 1.72 | 6.35 |
-| Stínění zahradní strany, RH 40 % | 4.62 | 1.00 | 5.62 |
-| Stínění zahradní strany, RH 60 % | 4.62 | 2.46 | 7.08 |
+| Srovnání: bez stínění, g 0,50, RH 50 % | 5.87 | 1.72 | 7.60 |
+| Srovnání: všechna okna, g 0,50 / F 0,25 / RH 50 % | 3.85 | 1.72 | 5.57 |
+| Hlavní odhad: g 0,60 / F 0,35 / RH 50 % | 4.31 | 1.72 | 6.03 |
+| g 0,60 / F 0,35 / RH 40 % | 4.31 | 1.00 | 5.31 |
+| g 0,60 / F 0,35 / RH 60 % | 4.31 | 2.46 | 6.76 |
+| g 0,55 / F 0,25 / RH 50 % | 3.91 | 1.72 | 5.64 |
+| g 0,60 / F 0,25 / RH 50 % | 3.98 | 1.72 | 5.71 |
+| g 0,65 / F 0,25 / RH 50 % | 4.05 | 1.72 | 5.77 |
+| g 0,65 / F 0,35 / RH 50 % | 4.40 | 1.72 | 6.12 |
+| g 0,60 / F 0,50 / RH 50 % | 4.79 | 1.72 | 6.52 |
+| g 0,65 / F 0,50 / RH 50 % | 4.93 | 1.72 | 6.65 |
 
 Latentní výkon odvlhčuje vzduch; nelze jej zaměňovat s citelným výkonem, který snižuje teplotu. Součty místních maxim nejsou maximem celého domu.
 
 ## 4. Místnosti a koncové jednotky
 
-| Místnost | Bez stínění, citelná [kW] | Zahradní stínění, citelná [kW] |
+| Místnost | Bez stínění, citelná [kW] | Všechna okna stíněná, citelná [kW] |
 |---|---:|---:|
-| 0.01 | 1.13 | 0.60 |
-| 0.02 | 1.05 | 0.53 |
-| 0.03 | 1.06 | 1.06 |
+| 0.01 | 1.13 | 0.72 |
+| 0.02 | 1.05 | 0.65 |
+| 0.03 | 1.06 | 0.70 |
 | 0.04 | 0.20 | 0.20 |
-| 0.05 | 0.26 | 0.26 |
-| 1.01 | 2.92 | 2.35 |
+| 0.05 | 0.26 | 0.17 |
+| 1.01 | 2.92 | 2.23 |
 | 1.02 | 0.02 | 0.02 |
 | 1.03 | 0.20 | 0.20 |
 
+### Nízká rychlost v pokojích 0.01–0.03
+
+Referenční INNOVA SL600 má na nízké rychlosti citelný chladicí výkon 0,83 kW při 7/12 °C a vzduchu 27 °C; poměr LMTD pro 25 °C dává asi **0.734 kW**. Jde o odhad z referenční jednotky, nikoli garantovaný výběr dodávky IVAR. Zimní kontrola nízké rychlosti nenahrazuje tuto letní kontrolu.
+
+| Pokoj | Hlavní citelná letní zátěž [W] | Odhad SL600 nízko při 25 °C [W] |
+|---|---:|---:|
+| 0.01 | 722 | 734 |
+| 0.02 | 647 | 734 |
+| 0.03 | 696 | 734 |
+
+Nízká rychlost je v hlavním odhadu těsně nad citelnou zátěží, ale bez dostatečné rezervy pro nejistotu skla, stínění, skutečného průtoku a přepočtu výkonu. Dodatečná 15% výkonová srážka by dala asi 624 W, méně než zátěž těchto pokojů. Trvale nejnižší rychlost proto není tímto odhadem pro letní špičky prokázána; vyšší otáčky mohou být potřebné. Cíl nízké rychlosti v ostatních místnostech se nestanovuje.
+
 IVAR publikuje maximální citelné výkony 2,11 kW pro SL600 a 2,90 kW pro SL1000 při 7/12 °C a vzduchu 27 °C. První přiblížení pouze poměrem LMTD při 25 °C dává **1.87 / 2.56 kW**. Nejde o garantované výkony při skutečném průtoku nebo nízkých otáčkách. Celkový a latentní výkon se tímto poměrem nepřepočítává; výběr musí zohlednit vlhkost a mokrý výměník.
-Thermann udává BT400 celkový chladicí výkon 1,20 kW při 7/12 °C a vzduchu 27 °C / 47 % RH. Rozdělení na citelný a latentní výkon a výkon při 25 °C není doložen. Horní chodba a WC nemají vlastní FCU, místní ochlazování závisí na skutečném přenosu vzduchu.
+Reverso BT400 má podle návodu MIU.REBATH.015.22 celkový/citelný chladicí výkon 0,60/0,45 kW nízko, 0,90/0,60 kW středně a 1,20/0,89 kW na standardním maximu při 7/12 °C a vzduchu 27 °C / 47 % RH. Citelný odhad při 25 °C je asi 0,40/0,53/0,79 kW; latentní výkon tímto přepočtem určen není. Horní chodba a WC nemají vlastní FCU, místní ochlazování závisí na skutečném přenosu vzduchu.
 
 ## 5. Zdroj a závěr
 
-LG HU071MR.U44 má při A35/W7 maximální celkový chladicí výkon 7,00 kW; interpolace mezi A30 a A35 pro A32/W7 dává **7.14 kW**. Nejde o tichý režim. Tepelný a chladicí výkon jsou odlišné provozní body. Příprava TV přerušuje chlazení; tabulka nezajišťuje její časovou rezervu.
-Bez stínění vychází při RH 50 % celkem **7.60 kW**, tedy nad maximem zdroje; se zahradním stíněním **6.35 kW**, s rezervou na straně zdroje. Obývací pokoj bez stínění vychází citelně **2.92 kW**, se zahradním stíněním **2.35 kW**; odhad maxima SL1000 je asi 2,56 kW. Zvolená sestava proto tímto odhadem nezaručuje 25 °C bez dalších podmínek. Při nedostatečné rezervě má smysl nejprve prověřit venkovní stínění, skutečné g oken, vlhkost a provozní zisky. Silnější tepelné čerpadlo samo nezvyšuje výkon jediného obývacího fan-coilu nebo neřeší rozvod vzduchu za příčkami.
-Zpřesnění vyžaduje vybrané zasklení a stínění, klimatické podmínky, skutečné vnitřní zisky a výběr jednotek při 25 °C včetně citelné a latentní složky. Zpráva nenahrazuje dynamické posouzení letní stability ani výpočet roční potřeby chladu.
-
-## Podklady
-
-- [method](https://handbook.ashrae.org/Handbooks/F21/SI/f21_ch17/F21_Ch17_si.aspx)
-- [solar](https://gml.noaa.gov/grad/solcalc/solareqns.PDF)
-- [lg](https://www.lg.com/content/dam/channel/wcms/hu/business/download/airsolution/2021_THERMA_V_%28AWHP%29_R32_Split_R410A_Split_leaflet_0302_FIN_20211102_223018918_.pdf)
-- [ivar](https://www.ivarcs.cz/storage/Folder_File/82001-84000/360054f7-d649-40dc-bfc5-9bfc64f13a35_file_cstl-ivar-sl-fancoil.pdf)
-- [thermann](https://www.thermannpro.cz/sortiment/fancoily/koupelnove-fancoily/)
+Mitsubishi Electric PUZ-SWM80YAA má při A35/W7 referenční celkový chladicí výkon 7.10 kW a maximum 8,00 kW. Interpolace maxim mezi A30 a A35 pro A32/W7 dává **8.30 kW**. Nejde o tichý režim ani záruku výkonu při libovolném průtoku. Proti referenčním 7,10 kW vychází se stíněním všech oken asi 1.07 kW rezervy. Maximum 8,30 kW vyžaduje při projektových 22.0 l/min spád asi 5.41 K; pro přesný spád 5 K by vyžadovalo 23,8 l/min, nad dovolenými 22,9 l/min. Tabulkové maximum se proto nezaměňuje za garantovaný výkon při přesných 7/12 °C. Tepelný a chladicí výkon jsou odlišné provozní body. Příprava TV přerušuje chlazení; tabulka nezajišťuje její časovou rezervu.
+Bez stínění vychází při RH 50 % celkem **7.60 kW**, tedy nad referenčním výkonem 7,10 kW a pod tabulkovým maximem; se stíněním všech oken **6.03 kW**, pod referenčním výkonem s rezervou na straně zdroje. Obývací pokoj bez stínění vychází citelně **2.92 kW**, se stíněním všech oken **2.23 kW**; odhad maxima SL1000 je asi 2,56 kW. Zvolená sestava proto tímto odhadem nezaručuje 25 °C bez dalších podmínek. Při nedostatečné rezervě má smysl nejprve prověřit venkovní stínění, skutečné g oken, vlhkost a provozní zisky. Silnější tepelné čerpadlo samo nezvyšuje výkon jediného obývacího fan-coilu nebo neřeší rozvod vzduchu za příčkami.
+V dokumentaci se předepisuje venkovní stínění všech oken bez závazného solárního faktoru zasklení či stínění. Volnější specifikace umožňuje uvedený odhad a citlivosti, nikoli neomezenou záruku 25 °C pro libovolnou kombinaci skla, rámu a polohy lamel. Další zpřesnění vyžaduje klimatické podmínky, skutečné vnitřní zisky a výběr jednotek při 25 °C včetně citelné a latentní složky. Zpráva nenahrazuje dynamické posouzení letní stability ani výpočet roční potřeby chladu.

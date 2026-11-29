@@ -652,18 +652,26 @@ previous centre in the bottom zone, leaving 95 mm to the inner stairway wall
 face. `BATHROOM_TUV_REFERENCE_DIAMETER` retains the former 700 mm placement
 reference. The 400 l DHW cylinder has a 4.7 m² coil and a declared standing
 heat loss of 66 W (class B); it is separate from any heating buffer. The
-LG HN091MR.NK5 hydrobox uses its 490 × 850 × 315 mm manufacturer dimensions:
-315 mm along X, 490 mm along Y, and 850 mm high. It sits 50 mm from the
-stairway wall, with 220 mm clearance from the DHW tank. The basin edge is
-1000 mm from the hallway wall; the WC stays in place. Its shared position also updates
-the heating arrows and its dashed projection on the upper heating plan.
-`HYDROBOX_BOTTOM_ABOVE_FLOOR = 1.30 m` sets its underside at LG's required
-mounting height; the top is 2.15 m above the finished floor, with 475 mm
-to the structural ceiling. Its along-wall position follows
-`BATHROOM_HYDROBOX_TANK_CLEARANCE`; the 220 mm tank gap exceeds LG's
-200 mm side clearance. The outdoor LG HU071MR.U44 now measures
-950 × 330 × 834 mm (X/Y/Z), with `HEAT_PUMP_WALL_CLEARANCE = .30 m`
-for its rear inlet. IVAR SL 600 / 400 / 1000 consoles use casing widths
+Mitsubishi Electric ERSF-YM9E hydrobox uses its 530 × 800 × 360 mm dimensions:
+360 mm along X, 530 mm along Y, and 800 mm high. It sits 50 mm from the
+stairway wall, with 200 mm clearance from the DHW tank (150 mm required).
+The basin edge is 1000 mm from the hallway wall; the WC stays in place.
+Its position updates the heating arrows and dashed upper-floor projection.
+`HYDROBOX_BOTTOM_ABOVE_FLOOR = 1.36 m` leaves 510 mm above the basin,
+against 500 mm required below the hydrobox. Its top is 2.16 m above the
+finished floor, with 465 mm to the structural ceiling (200 mm required).
+The outdoor PUZ-SWM80YAA measures 1050 × 480 × 1040 mm (X/Y/Z), retains
+300 mm rear and garage-opening gaps, and projects 245 mm past the east corner.
+It has a three-phase 400 V compressor. The ERSF-YM9E 9 kW backup heater
+is also three-phase and is limited to its balanced 3 kW BH1 bank with SW2-3.
+Both equipment feeds are fixed three-phase circuits in the distribution-board
+schematic; the DHW element remains a separate single-phase 2.5 kW circuit.
+The selected-source tables and manufacturer references live in
+`heating_equipment.py`; rated heating sound power is 54 dB(A). Manufacturer-supplied BWP record 3229
+now documents 60 dB(A) maximum normal operation and 54 dB(A) reduced mode;
+the detailed cold/cooling/defrost operating points are not specified. `heating_noise.py` recomputes distances from the
+current equipment and cadastral placement without rendering a drawing.
+IVAR SL 600 / 400 / 1000 consoles use casing widths
 1135 / 935 / 1535 mm, 129 mm depth and 579 mm casing height; the shared
 `FAN_COIL_FOOT_HEIGHT = .080 m` gives 659 mm overall height. The
 `Storey.fan_coil(console_foot_height=...)` parameter controls the supports
@@ -2322,37 +2330,34 @@ the room-0.03 label uses 90° so its top faces left on the drawing.
 These are generic dimensions and geometry.
 Run `python3 fan_coil_preview.py` to generate the isolated sample IFC, a Blender
 3D preview and a Bonsai plan PDF in `projekt2/fan_coil_preview/`.
-All five `house2.py` fan coils use the radiator-style console (`form="console"`),
-with their feet on the respective finished floors. Sizes use the helper's local
-**width, depth, height** order, in metres:
+The selected `house2.py` fan coils use local **width, depth, height** dimensions,
+in metres. Five IVAR units stand on 80 mm feet; the bathroom Reverso is wall mounted:
 
-- Rooms 0.01, 0.02 and 0.03: `FAN_COIL_SIZE=(1.030, .210, .690)`.
-- Bathroom: `BATHROOM_FAN_COIL_SIZE=(.830, .210, .690)`.
-- Living room: `LIVING_ROOM_FAN_COIL_SIZE=(1.430, .210, .690)`.
+- Rooms 0.01–0.03 and hallway 0.04: `FAN_COIL_SIZE=(1.135, .129, .659)` (IVAR SL600).
+- Living room: `LIVING_ROOM_FAN_COIL_SIZE=(1.535, .129, .659)` (one IVAR SL1000,
+  on the street face of the middle wall beside the large opening).
+- Bathroom: `BATHROOM_FAN_COIL_SIZE=(.565, .156, 1.100)` (Reverso BT400,
+  manual MIU.REBATH.015.22). The casing is 122 mm deep; the model reserves
+  the full 156 mm depth including towel rails.
 
-The room 0.01 and 0.02 consoles run along the wall dividing those rooms,
-with a 10 mm casing-to-wall gap (`GARDEN_FAN_COIL_WALL_GAP`). Their street ends
-are 750 mm from the inside face of the garden-room wall, controlled by
-`GARDEN_FAN_COIL_GARDEN_WALL_CLEARANCE`. Each faces into its own room, with
-rotations of 270° and 90° respectively. Their heating arrows meet the street
-ends with 120 mm clearance. Room 3 is centred under its street window and faces
-into the room, with a 10 mm wall gap (`ROOM3_FAN_COIL_WALL_GAP`). Its placement
-follows the window centre and the front wall's inside face; its heating arrow
-approaches from inside the room. The living-room unit is centred on the wall
-section between the garden windows, with a 10 mm wall gap
-(`LIVING_ROOM_FAN_COIL_WALL_GAP`) and its outlet facing into the room. The
-1430 mm casing extends 215 mm under each adjacent window, whose gap is
-1000 mm; the casing top stays below their sills.
-The bathroom console's centre is .160 m from the room-3 wall and 1.700 m
-from the door wall, controlled by `BATHROOM_FAN_COIL_CENTER_WALL_OFFSET`
-and `BATHROOM_FAN_COIL_CENTER_DOOR_WALL_OFFSET`. This leaves 165 mm between
-the unit and the shower, with the unit outside the door's swing. Its heating
-arrow ends directly on the casing's bottom edge.
-`ground_fan_coils`,
-`bathroom_fan_coil` and `upper_fan_coil` hold the instances. The consoles have
-feet, a top grille and the existing light-blue FCU plan styling; heating plans
-highlight them in orange. The plan grille stays near the casing edge to leave
-the central label clear.
+The garden-room units run along the dividing wall, 750 mm clear of the
+inside face of the garden-room wall. Room 3's unit is centred under its street
+window. The hallway unit ends at the end of the bathroom/stairway wall,
+with the 51 l buffer in the clear strip toward the landing post.
+
+The Reverso remains at the same Y centre, 1.700 m from the bathroom door wall.
+`BATHROOM_FAN_COIL_CENTER_WALL_OFFSET` derives its centre from its overall
+half-depth plus a 20 mm wall allowance. Its bottom is
+`BATHROOM_FAN_COIL_BOTTOM_ABOVE_FLOOR=.20` above the finished floor;
+it has no console feet. The manual requires 80 mm side clearances and
+200 mm above and below. The current shower-to-unit gap is 222.5 mm.
+Its heating arrow ends at the centre of the front edge.
+
+`ground_fan_coils`, `bathroom_fan_coil`, `hallway_fan_coil` and
+`upper_fan_coil` hold the instances. Plan geometry and labels retain the
+light-blue equipment styling; heating plans highlight them in orange.
+The shared fan-coil helper provides simplified geometry with the selected
+unit's envelope, rather than a detailed manufacturer model.
 
 For simple cylindrical objects, provide the centre of the circular footprint,
 its radius, and its vertical dimensions:
@@ -3106,14 +3111,20 @@ Markdown source remains beside its PDF. Regenerate both reports without Blender:
 ```python
 from pdf_utils import markdown_to_pdf
 from project_documents import PROJECT_DIR, VYT, VZT
-from shutil import copyfile
+from pathlib import Path
+from report_sources import write_report
 
 vyt = PROJECT_DIR / VYT / "D.1.2.1-VYT-01. Technická zpráva.md"
-copyfile("topeni.md", vyt)
+write_report(vyt, Path("topeni.md").read_text())
 markdown_to_pdf(vyt, vyt.with_suffix(".pdf"))
 vzt = PROJECT_DIR / VZT / "D.1.2.1-VZT-01. Technická zpráva.md"
 markdown_to_pdf(vzt, vzt.with_suffix(".pdf"))
 ```
+
+Heating report publishers archive non-ČSN web references in the internal root
+file `topeni_zdroje.md` and omit those links from the issued Markdown/PDF. ČSN
+references and local illustration links stay in the reports. The source archive
+is not a project deliverable; subsequent regeneration preserves this separation.
 
 Use `.venv-pdf/bin/python` for these exports. Recheck room volumes with
 `ventilation_airflow.py` before exporting VZT after room or ceiling changes.
@@ -3134,8 +3145,9 @@ uses a grid of at most 100 mm for the spaces between clear floor polygons; the
 whole-envelope totals are independent of that allocation and are checked exactly.
 The main report's summary in `topeni.md` must be updated when the calculation changes,
 then published with the export above. This is an approximate winter sizing check;
-cooling loads, quiet-speed FCU outputs, heat transfer to rooms without emitters,
-annual energy and the remaining equipment coordination are still open.
+cooling loads are screened in VYT-04 and hydraulic/control coordination is in VYT-05.
+Quiet-speed outputs and heat transfer to rooms without emitters remain stated
+selection assumptions; annual energy follows the PENB.
 
 The follow-up winter-system check uses the confirmed higher hot-water draw of
 300 litres/day mixed to 40 °C:
@@ -3152,6 +3164,33 @@ space-heating bivalence, necessary hall heat transfer, FCU limits, preliminary
 hydraulic routes, volumes and the actual hydrobox/tank clearance. Its report
 distinguishes manufacturer ratings, estimates and unresolved commissioning or
 supplier confirmations. It does not reposition equipment or regenerate plans.
+
+The coordinated six-branch design and editable hydraulic schematic are generated without Blender:
+
+```bash
+.venv-pdf/bin/python heating_checks.py --pdf
+.venv-pdf/bin/python cooling_estimate.py --pdf
+.venv-pdf/bin/python heating_design.py --pdf
+.venv-pdf/bin/python -m unittest test_heating_design test_heating_equipment
+```
+
+`heating_design.py` writes VYT-05 Markdown/PDF, its editable diagram under the VYT
+`src` directory, and `cache/heating_design.json`. It checks the six initial branch
+flows against the source range and pump head, including the selected ESBE valve.
+It also specifies control interfaces, reserved-current load priorities, DHW settings
+and product-independent window/shading requirements. Uw and street-window
+acoustics retain numerical limits; external shading is required on every window.
+Glass g and combined gtot have no acceptance limit. The cooling screen uses
+nonbinding assumptions g = 0.60, glass fraction 0.75 and shading factor 0.35,
+with sensitivity cases. Heating assumes 20 °C except the bathroom at 25 °C. Maximum normal-operation Mitsubishi noise is now documented by
+manufacturer-supplied BWP record 3229, preserved under `manufacturer_data/`;
+individual cold/cooling/defrost noise curves are not supplied. The issued report specifies Quantum delivery requirements rather than an open
+manufacturer-confirmation task. `TANK_DESIGN` in `heating_equipment.py` holds the
+pressure/volume/thermal limits shared by both checks; expansion uses the 30-litre
+coil-volume ceiling directly. Unpublished catalogue properties and analogous
+Hu.Ray data remain documented internally in `topeni_zdroje.md`, without being
+represented as manufacturer-certified measurements. Normal commissioning tests
+and the PENB handover remain in the issued specification. Regenerate VYT-03 and VYT-04 before VYT-05.
 
 Set `house.add_drawing(..., scale=200)` to render a drawing at 1:200;
 the default denominator is 100. Sheet composition preserves that scale and

@@ -127,8 +127,9 @@ def add_distribution_board(house, circuits):
     for index, circuit in enumerate(circuits, 1):
         x = first_x+(index-1)*pitch
         identifier, cable_id = f"FA{index:02}", f"WL{index:02}"
-        switch(x, identifier, poles=3 if circuit.kind == "three_phase" else 1, protective=True)
-        text(x+2, 163, f"{identifier}\n{circuit.protection}\n{'3P' if circuit.kind == 'three_phase' else '1P'}",
+        three_phase = circuit.kind in ("three_phase", "three_phase_appliance")
+        switch(x, identifier, poles=3 if three_phase else 1, protective=True)
+        text(x+2, 163, f"{identifier}\n{circuit.protection}\n{'3P' if three_phase else '1P'}",
              f"{identifier} Protection specification", size=1.9, align="left")
         for dx, y, conductor in ((-2.4, 112, "N"), (2.4, 104, "PE")):
             line(x, 98, x+dx, y, f"{identifier} {conductor} cable conductor", thickness=.13)
@@ -147,10 +148,11 @@ def add_distribution_board(house, circuits):
                 text(x, 15, "3~", f"{identifier} Three-phase load", size=1.8)
         else:
             rectangle(x-3.5, 18, x+3.5, 24, f"{identifier} Equipment load")
-            text(x, 21, "FCU" if circuit.kind == "fan_coil" else "230 V",
+            text(x, 21, "FCU" if circuit.kind == "fan_coil" else "400 V" if three_phase else "230 V",
                  f"{identifier} Equipment symbol label", size=1.8)
         purpose = {"light": "Světla", "socket": "Zásuvky", "three_phase": "3f přívod",
-                   "fan_coil": "Fancoily", "appliance": "Pevný přívod"}[circuit.kind]
+                   "fan_coil": "Fancoily", "appliance": "Pevný přívod",
+                   "three_phase_appliance": "3f pevný přívod"}[circuit.kind]
         description_lines = wrap(circuit.description, width=13)
         for row in range(1, len(description_lines)):
             # Bonsai treats leading '+' as a bullet; keep 'pokoj + KK' together.

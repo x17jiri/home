@@ -1,27 +1,30 @@
 """Physical limits and analytical checks for provisional equipment estimates."""
 import unittest
 from math import exp
-from heating_equipment import (LG_CAPACITY,LG_FLOW_L_H,LG_COOLING_A32_W7_KW,
+from heating_equipment import (HP_CAPACITY,HP_FLOW_L_H,HP_COOLING_A32_W7_KW,
     CP_WATER_WH_L_K,lmtd,bathroom_estimate,tank_conductance_kw_k,tank_charge_hours,tank_estimate,
     electrical_assessment)
 
 
 class EquipmentChecks(unittest.TestCase):
-    def test_resistive_heater_load_exceeds_25a_only_at_full_capacity(self):
+    def test_three_phase_backup_shares_power_and_coincident_load_still_matters(self):
         r=electrical_assessment()
-        self.assertGreater(r['full_backup_current_a'],25)
+        self.assertLess(r['full_backup_current_a'],25)
         self.assertLess(r['limited_backup_current_a'],25)
-        self.assertAlmostEqual(r['limited_backup_current_a']*230,3000)
+        self.assertAlmostEqual(r['limited_backup_current_a']*230*3,3000)
+        self.assertAlmostEqual(r['full_backup_current_a']*230*3,9000)
         self.assertAlmostEqual(r['dhw_booster_current_a']*230,2500)
         self.assertAlmostEqual(r['limited_backup_current_a']+r['backup_phase_remaining_a'],25)
+        self.assertGreater(8+r['full_backup_current_a']+r['dhw_booster_current_a'],25)
+        self.assertLess(r['outdoor_plus_limited_backup_plus_dhw_a_on_dhw_phase'],25)
         self.assertFalse(electrical_assessment(32)['full_backup_exceeds_main'])
         with self.assertRaises(ValueError):electrical_assessment(voltage_v=0)
 
     def test_selected_model_operating_points(self):
-        self.assertEqual(dict(LG_CAPACITY[40])[-15],5.83)
-        self.assertEqual(dict(LG_CAPACITY[55])[-15],5.32)
-        self.assertEqual(LG_FLOW_L_H,1206)
-        self.assertAlmostEqual(LG_COOLING_A32_W7_KW,7.138)
+        self.assertEqual(dict(HP_CAPACITY[40])[-15],7.0)
+        self.assertEqual(dict(HP_CAPACITY[55])[-15],5.7)
+        self.assertEqual(HP_FLOW_L_H,1320)
+        self.assertAlmostEqual(HP_COOLING_A32_W7_KW,8.3)
 
     def test_lmtd_equal_temperatures_and_invalid_approach(self):
         self.assertEqual(lmtd(20,20),20)
@@ -41,7 +44,7 @@ class EquipmentChecks(unittest.TestCase):
         self.assertAlmostEqual(matching['estimated_w_range'][1],1450)
 
     def test_coil_conductance_never_exceeds_water_heat_capacity(self):
-        cw=LG_FLOW_L_H*CP_WATER_WH_L_K/1000
+        cw=HP_FLOW_L_H*CP_WATER_WH_L_K/1000
         for ua in (.01,.5,1,10,100):
             g=tank_conductance_kw_k(ua)
             self.assertGreater(g,0)

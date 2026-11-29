@@ -1,6 +1,6 @@
 """Independent distance and logarithmic sound-level checks."""
 import unittest
-from math import log10
+from math import log10, pi
 from heating_noise import point_box_distance,outdoor_level,indoor_estimate,noise_addition
 from heating_equipment import buffer_assessment
 
@@ -11,12 +11,25 @@ class NoiseChecks(unittest.TestCase):
 
     def test_distance_doubling_reduces_level_six_db(self):
         self.assertAlmostEqual(outdoor_level(5)-outdoor_level(10),20*log10(2))
-        self.assertEqual(outdoor_level(5),41)
+        self.assertAlmostEqual(outdoor_level(5),54-10*log10(2*pi*25)+3)
+        self.assertAlmostEqual(outdoor_level(5,60)-outdoor_level(5,54),6)
 
     def test_installed_reduction_is_an_independent_input(self):
         self.assertEqual(indoor_estimate(47,25),22)
         self.assertEqual(indoor_estimate(47,30),17)
         with self.assertRaises(ValueError):indoor_estimate(47,-1)
+
+    def test_maximum_noise_matches_exact_manufacturer_model_record(self):
+        import json
+        from pathlib import Path
+        from heating_equipment import (HP_OUTDOOR,HP_INDOOR,HP_SOUND_POWER_DB,
+            HP_MAX_STANDARD_SOUND_POWER_DB,HP_REDUCED_SOUND_POWER_DB)
+        record=json.loads(Path('manufacturer_data/mitsubishi_puz_swm80yaa_ersf_ym9e_noise.json').read_text())['manufacturer_supplied_record']
+        self.assertEqual(record['title'],f'{HP_OUTDOOR} + {HP_INDOOR}')
+        self.assertEqual(record['erpSoundPowerLevel'],HP_SOUND_POWER_DB)
+        self.assertEqual(float(record['maximumSoundPowerLevelDefaultMode'].replace(',','.')),HP_MAX_STANDARD_SOUND_POWER_DB)
+        self.assertEqual(float(record['maximumSoundPowerLevelSilentMode'].replace(',','.')),HP_REDUCED_SOUND_POWER_DB)
+        self.assertGreater(HP_MAX_STANDARD_SOUND_POWER_DB,HP_SOUND_POWER_DB)
 
     def test_equal_sound_sources_add_three_db(self):
         self.assertAlmostEqual(noise_addition(30,30),10*log10(2))
@@ -24,7 +37,7 @@ class NoiseChecks(unittest.TestCase):
 
     def test_buffer_volume_and_energy_are_distinct_from_runtime_prediction(self):
         r=buffer_assessment()
-        self.assertGreater(r['volume_l'],r['lg_minimum_active_water_l'])
+        self.assertGreater(r['volume_l'],r['minimum_active_water_l'])
         self.assertAlmostEqual(r['usable_energy_at_5k_kwh'],.2965083333333334)
         self.assertAlmostEqual(r['illustrative_minutes_at_excess_kw']['2'],8.89525)
         self.assertGreater(r['larger_comparison_energy_at_5k_kwh'],r['usable_energy_at_5k_kwh'])

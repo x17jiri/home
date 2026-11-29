@@ -13,18 +13,20 @@ from pathlib import Path
 from pyproj import Transformer, Geod
 
 from heating_loss import Assumptions, u_values
-from heating_equipment import LG_COOLING_A32_W7_KW
-from heating_checks import DesignInputs, LG_SOURCE, IVAR_SOURCE
+from heating_equipment import (HP_COOLING_A32_W7_KW, HP_COOLING_NOMINAL_A35_W7_KW,
+                              HP_FLOW_L_H, CP_WATER_WH_L_K)
+from heating_checks import DesignInputs, HP_SOURCE, IVAR_SOURCE
 from roof_frame_3d import HouseInputs
 from project_documents import PROJECT_DIR, VYT
 from survey_points import HOUSE_PLACEMENT, SurveyAxes, named_survey_groups, read_survey_groups
 
-THERMANN = 'https://www.thermannpro.cz/sortiment/fancoily/koupelnove-fancoily/'
+BATHROOM_SOURCE = 'https://www.zymbo.eu/_files/ugd/660ecb_d6d39cb757d8438e97b718d7c6dbeb46.pdf'
 METHOD = 'https://handbook.ashrae.org/Handbooks/F21/SI/f21_ch17/F21_Ch17_si.aspx'
 SOLAR = 'https://gml.noaa.gov/grad/solcalc/solareqns.PDF'
 ROOMS = ('0.01', '0.02', '0.03', '0.04', '0.05', '1.01', '1.02', '1.03')
 EQUIPMENT_W = dict(zip(ROOMS, (100, 100, 150, 30, 50, 600, 10, 50)))
 OCCUPANCY = {'day': {'1.01': 4}, 'bedrooms': {'0.01': 2, '0.02': 1, '0.03': 1}}
+SELECTED_SHADING_SCENARIO = 'external_shading_design'
 
 
 @dataclass(frozen=True)
@@ -184,37 +186,52 @@ def run():
     inputs, orientation = HouseInputs(Path('house2.py')), site_orientation()
     scenarios = {name:scenario(cache, inputs, orientation, Summer(shade_factor=shade, outdoor_rh=rh))
                  for name,shade,rh in (('unshaded',1,.5),('external_shading',.25,.5),
+                     ('external_shading_dry',.25,.4),('external_shading_humid',.25,.6),
                      ('unshaded_dry',1,.4),('unshaded_humid',1,.6))}
     for name, rh in (('garden_shading', .5), ('garden_shading_dry', .4), ('garden_shading_humid', .6)):
         scenarios[name] = scenario(cache, inputs, orientation,
             Summer(shade_factor=.25, shaded_facades=('garden',), outdoor_rh=rh))
+    for name,rh in (('external_shading_design',.5),('external_shading_design_dry',.4),
+                    ('external_shading_design_humid',.6)):
+        scenarios[name]=scenario(cache,inputs,orientation,Summer(glass_g=.60,shade_factor=.35,outdoor_rh=rh))
+    for name,g,shade in (('glass_055_shade025',.55,.25),('glass_060_shade025',.60,.25),
+                         ('glass_065_shade025',.65,.25),('glass_065_shade035',.65,.35),
+                         ('glass_060_shade050',.60,.50),('glass_065_shade050',.65,.50)):
+        scenarios[name]=scenario(cache,inputs,orientation,Summer(glass_g=g,shade_factor=shade))
     return dict(input_sha256={**cache['input_sha256'], 'points.txt':hashlib.sha256(Path('points.txt').read_bytes()).hexdigest()},
-        orientation=orientation, scenarios=scenarios,
+        orientation=orientation, scenarios=scenarios, selected_scenario=SELECTED_SHADING_SCENARIO,
         fcu_sensible_estimate_25_max_w={'SL600':capacity_at25(2110), 'SL1000':capacity_at25(2900)},
-        lg_max_cooling_a32_w7_kw=LG_COOLING_A32_W7_KW,
-        references=dict(method=METHOD, solar=SOLAR, lg=LG_SOURCE, ivar=IVAR_SOURCE, thermann=THERMANN))
+        hp_max_cooling_a32_w7_kw=HP_COOLING_A32_W7_KW,
+        hp_reference_cooling_a35_w7_kw=HP_COOLING_NOMINAL_A35_W7_KW,
+        design_source_flow_l_h=HP_FLOW_L_H,
+        references=dict(method=METHOD, solar=SOLAR, heat_pump=HP_SOURCE, ivar=IVAR_SOURCE, bathroom=BATHROOM_SOURCE))
 
 
 def report(r):
-    un, sh = (r['scenarios'][n] for n in ('unshaded','garden_shading'))
+    un, sh = (r['scenarios'][n] for n in ('unshaded',r['selected_scenario']))
     lines = ['# D.1.2.1-VYT-04. Orientační odhad letní chladicí zátěže','',
         '**RD Lažánky – 29. 11. 2026**','',
         'Jde o transparentní předběžný odhad z aktuální obálky domu, nikoli dynamický výpočet nebo '
         'potvrzení dosažení 25 °C. Hodnotí se současná zátěž zdroje a samostatná maxima místností. '
-        'Nejisté vlastnosti oken a stínění jsou uvedeny jako předpoklady.','',
+        'VYT-01 a VYT-05 předepisují venkovní stínění všech oken, nikoli číselný '
+        'solární faktor skla nebo stínění. Následující hodnoty jsou výpočtové předpoklady '
+        'a citlivosti, nikoli požadavky objednávky.','',
         '## 1. Předpoklady','',
         '- Venkovní vzduch +32 °C / 50 % relativní vlhkosti; interiér +25 °C / 50 %. Vlhkost je '
         'zvolená zkušební hodnota, nikoli ověřený klimatický návrhový údaj pro lokalitu. Vnitřní RH 50 % '
         'je výpočtová hypotéza, nikoli požadavek investora nebo příslib regulace vlhkosti.',
         '- Stejná geometrie a konzervativní U s návrhovými korekcemi izolací jako VYT-03. '
         'Podlaha nad chladnějším suterénem nemá připsaný chladicí zisk.',
-        '- Okna: plocha skla 75 % konstrukčního otvoru; solární faktor skla g = 0,50. '
-        'Tyto hodnoty nejsou potvrzeným výběrem oken.',
-        '- Zvolené řešení: účinné venkovní stínění zahradních oken s činitelem 0,25. '
-        'Uliční okna zůstávají bez venkovního stínění, činitel 1,00. Pro srovnání se zachovává '
-        'varianta všech oken bez stínění i se stíněním. '
-        'Stínění sousedními domy, stromy ani přesahy střechy není započteno. Varianta 0,25 '
-        'představuje návrhový předpoklad účinku vybraného venkovního stínění.',
+        '- Okna: výpočtově podíl skla 75 % otvoru a **g =0,60**, citlivost 0,50–0,65. '
+        'Zasklení nemá předepsanou maximální hodnotu g. Uw celého okna ≤1,20 W/(m²·K) '
+        'zůstává tepelnětechnickým požadavkem; nejde o solární faktor.',
+        '- Zvolené řešení: venkovní stínění všech oken, výpočtový činitel **0,35**, '
+        'včetně uliční a bočních fasád. Pro srovnání se zachovává '
+        'varianta bez stínění a různé solární vlastnosti skla a účinnost stínění. '
+        'Stínění sousedními domy, stromy ani přesahy střechy není započteno. '
+        'Činitel 0,35 odpovídá při g =0,60 společnému gtot =0,21. Čísla nejsou '
+        'přejímacími mezemi; značka, sklo ani typ boxu se nepředepisují. '
+        'Bez účinného spuštění stínění se tyto výsledky neuplatní.',
         '- Slunce: místní orientace průčelí a zeměpisná šířka z geodetického osazení; dny '
         '21. 6., 21. 7., 21. 8. a 15. 9., krok 15 minut v místním slunečním čase. '
         'Zkušební přímé záření 750 W/m² kolmo k paprskům, difuzní 120 W/m², albedo 0,20; '
@@ -237,6 +254,7 @@ def report(r):
         '## 2. Metoda','',
         'Citelný prostup Q = A·U·ΔT, pro osluněné neprůsvitné plochy s výše uvedenou '
         'ekvivalentní teplotou. Solární zisk oknem Q = Aotvoru·0,75·g·Fstínění·Iprůčelí. '
+        'Pro hlavní odhad g =0,60 a Fstínění =0,35. '
         'Na svislé průčelí dopadá přímá složka podle směru slunce a poloviny difuzní a odražené '
         'složky. Veškerý okamžitý solární zisk se konzervativně počítá do chladicí zátěže bez útlumu akumulací. '
         'Latentní zátěž vzduchu Q = ṁ·2501 kJ/kg·max(0, xvenku−xuvnitř); měrná vlhkost '
@@ -244,42 +262,89 @@ def report(r):
         'průtok, odtah se nepřičítá podruhé.','',
         '## 3. Současná zátěž celého domu','',
         '| Varianta | Citelná [kW] | Latentní [kW] | Celkem [kW] |', '|---|---:|---:|---:|']
-    names={'unshaded':'Bez venkovního stínění, RH 50 %','external_shading':'Všechna okna stíněná, srovnávací varianta RH 50 %',
+    names={'unshaded':'Srovnání: bez stínění, g 0,50, RH 50 %','external_shading':'Srovnání: všechna okna, g 0,50 / F 0,25 / RH 50 %',
+           'external_shading_dry':'Všechna okna stíněná, RH 40 %',
+           'external_shading_humid':'Všechna okna stíněná, RH 60 %',
            'unshaded_dry':'Bez stínění, RH 40 %','unshaded_humid':'Bez stínění, RH 60 %',
-           'garden_shading':'Zvoleno: stínění zahradní strany, RH 50 %',
+           'garden_shading':'Srovnání: pouze zahradní strana, RH 50 %',
            'garden_shading_dry':'Stínění zahradní strany, RH 40 %',
-           'garden_shading_humid':'Stínění zahradní strany, RH 60 %'}
+           'garden_shading_humid':'Stínění zahradní strany, RH 60 %',
+           'external_shading_design':'Hlavní odhad: g 0,60 / F 0,35 / RH 50 %',
+           'external_shading_design_dry':'g 0,60 / F 0,35 / RH 40 %',
+           'external_shading_design_humid':'g 0,60 / F 0,35 / RH 60 %',
+           'glass_055_shade025':'g 0,55 / F 0,25 / RH 50 %',
+           'glass_060_shade025':'g 0,60 / F 0,25 / RH 50 %',
+           'glass_065_shade025':'g 0,65 / F 0,25 / RH 50 %',
+           'glass_065_shade035':'g 0,65 / F 0,35 / RH 50 %',
+           'glass_060_shade050':'g 0,60 / F 0,50 / RH 50 %',
+           'glass_065_shade050':'g 0,65 / F 0,50 / RH 50 %'}
     for name, s in r['scenarios'].items():
+        if name in {'external_shading_dry', 'external_shading_humid',
+                    'unshaded_dry', 'unshaded_humid',
+                    'garden_shading', 'garden_shading_dry', 'garden_shading_humid'}:
+            continue
         p=s['house_peak']
         lines.append(f"| {names[name]} | {p['sensible_w']/1000:.2f} | {p['latent_w']/1000:.2f} | {p['total_w']/1000:.2f} |")
     lines += ['', 'Latentní výkon odvlhčuje vzduch; nelze jej zaměňovat s citelným výkonem, '
         'který snižuje teplotu. Součty místních maxim nejsou maximem celého domu.','',
         '## 4. Místnosti a koncové jednotky','',
-        '| Místnost | Bez stínění, citelná [kW] | Zahradní stínění, citelná [kW] |', '|---|---:|---:|']
+        '| Místnost | Bez stínění, citelná [kW] | Všechna okna stíněná, citelná [kW] |', '|---|---:|---:|']
     for room in ROOMS:
         lines.append(f"| {room} | {un['room_sensible_peaks'][room]['sensible_w']/1000:.2f} | {sh['room_sensible_peaks'][room]['sensible_w']/1000:.2f} |")
+    low_cooling=capacity_at25(830)
+    lines += ['', '### Nízká rychlost v pokojích 0.01–0.03', '',
+        'Referenční INNOVA SL600 má na nízké rychlosti citelný chladicí výkon '
+        '0,83 kW při 7/12 °C a vzduchu 27 °C; poměr LMTD pro 25 °C dává '
+        f'asi **{low_cooling/1000:.3f} kW**. Jde o odhad z referenční jednotky, '
+        'nikoli garantovaný výběr dodávky IVAR. Zimní kontrola nízké rychlosti '
+        'nenahrazuje tuto letní kontrolu.', '',
+        '| Pokoj | Hlavní citelná letní zátěž [W] | Odhad SL600 nízko při 25 °C [W] |',
+        '|---|---:|---:|']
+    for room in ('0.01','0.02','0.03'):
+        lines.append(f"| {room} | {sh['room_sensible_peaks'][room]['sensible_w']:.0f} | {low_cooling:.0f} |")
+    lines += ['', 'Nízká rychlost je v hlavním odhadu těsně nad citelnou zátěží, '
+        'ale bez dostatečné rezervy pro nejistotu skla, stínění, skutečného '
+        'průtoku a přepočtu výkonu. Dodatečná 15% výkonová srážka by dala '
+        f'asi {low_cooling*.85:.0f} W, méně než zátěž těchto pokojů. '
+        'Trvale nejnižší rychlost proto není tímto odhadem pro letní špičky '
+        'prokázána; vyšší otáčky mohou být potřebné. Cíl nízké rychlosti '
+        'v ostatních místnostech se nestanovuje.']
     lines += ['',f"IVAR publikuje maximální citelné výkony 2,11 kW pro SL600 a 2,90 kW pro SL1000 "
         'při 7/12 °C a vzduchu 27 °C. První přiblížení pouze poměrem LMTD při 25 °C dává '
         f"**{r['fcu_sensible_estimate_25_max_w']['SL600']/1000:.2f} / {r['fcu_sensible_estimate_25_max_w']['SL1000']/1000:.2f} kW**. "
         'Nejde o garantované výkony při skutečném průtoku nebo nízkých otáčkách. Celkový a latentní výkon '
         'se tímto poměrem nepřepočítává; výběr musí zohlednit vlhkost a mokrý výměník.',
-        'Thermann udává BT400 celkový chladicí výkon 1,20 kW při 7/12 °C a vzduchu 27 °C / 47 % RH. '
-        'Rozdělení na citelný a latentní výkon a výkon při 25 °C není doložen. Horní chodba a WC '
+        'Reverso BT400 má podle návodu MIU.REBATH.015.22 celkový/citelný chladicí výkon '
+        '0,60/0,45 kW nízko, 0,90/0,60 kW středně a 1,20/0,89 kW na standardním maximu '
+        'při 7/12 °C a vzduchu 27 °C / 47 % RH. Citelný odhad při 25 °C je asi '
+        '0,40/0,53/0,79 kW; latentní výkon tímto přepočtem určen není. Horní chodba a WC '
         'nemají vlastní FCU, místní ochlazování závisí na skutečném přenosu vzduchu.','',
         '## 5. Zdroj a závěr','',
-        f"LG HU071MR.U44 má při A35/W7 maximální celkový chladicí výkon 7,00 kW; interpolace "
-        f"mezi A30 a A35 pro A32/W7 dává **{r['lg_max_cooling_a32_w7_kw']:.2f} kW**. "
-        'Nejde o tichý režim. Tepelný a chladicí výkon jsou odlišné provozní body. '
+        f"Mitsubishi Electric PUZ-SWM80YAA má při A35/W7 referenční celkový chladicí výkon "
+        f"{r['hp_reference_cooling_a35_w7_kw']:.2f} kW a maximum 8,00 kW. Interpolace maxim "
+        f"mezi A30 a A35 pro A32/W7 dává **{r['hp_max_cooling_a32_w7_kw']:.2f} kW**. "
+        'Nejde o tichý režim ani záruku výkonu při libovolném průtoku. Proti referenčním '
+        f"7,10 kW vychází se stíněním všech oken asi {r['hp_reference_cooling_a35_w7_kw']-sh['house_peak']['total_w']/1000:.2f} kW rezervy. "
+        f"Maximum 8,30 kW vyžaduje při projektových {HP_FLOW_L_H/60:.1f} l/min spád asi "
+        f"{HP_COOLING_A32_W7_KW*1000/(HP_FLOW_L_H*CP_WATER_WH_L_K):.2f} K; "
+        'pro přesný spád 5 K by vyžadovalo 23,8 l/min, nad dovolenými 22,9 l/min. '
+        'Tabulkové maximum se proto nezaměňuje za garantovaný výkon při přesných 7/12 °C. '
+        'Tepelný a chladicí výkon jsou odlišné provozní body. '
         'Příprava TV přerušuje chlazení; tabulka nezajišťuje její časovou rezervu.',
         f"Bez stínění vychází při RH 50 % celkem **{un['house_peak']['total_w']/1000:.2f} kW**, "
-        f"tedy nad maximem zdroje; se zahradním stíněním **{sh['house_peak']['total_w']/1000:.2f} kW**, s rezervou na straně zdroje. "
+        f"tedy nad referenčním výkonem 7,10 kW a pod tabulkovým maximem; se stíněním všech oken "
+        f"**{sh['house_peak']['total_w']/1000:.2f} kW**, pod referenčním výkonem s rezervou na straně zdroje. "
         f"Obývací pokoj bez stínění vychází citelně **{un['room_sensible_peaks']['1.01']['sensible_w']/1000:.2f} kW**, "
-        f"se zahradním stíněním **{sh['room_sensible_peaks']['1.01']['sensible_w']/1000:.2f} kW**; odhad maxima SL1000 je asi 2,56 kW. "
+        f"se stíněním všech oken **{sh['room_sensible_peaks']['1.01']['sensible_w']/1000:.2f} kW**; odhad maxima SL1000 je asi 2,56 kW. "
         'Zvolená sestava proto tímto odhadem nezaručuje 25 °C bez dalších podmínek. '
         'Při nedostatečné rezervě má smysl nejprve prověřit '
         'venkovní stínění, skutečné g oken, vlhkost a provozní zisky. Silnější tepelné čerpadlo '
         'samo nezvyšuje výkon jediného obývacího fan-coilu nebo neřeší rozvod vzduchu za příčkami.',
-        'Zpřesnění vyžaduje vybrané zasklení a stínění, klimatické podmínky, skutečné vnitřní zisky '
+        'V dokumentaci se předepisuje venkovní stínění všech oken bez závazného '
+        'solárního faktoru zasklení či stínění. Volnější specifikace umožňuje uvedený '
+        'odhad a citlivosti, nikoli neomezenou záruku 25 °C pro libovolnou kombinaci '
+        'skla, rámu a polohy lamel. '
+        'Další zpřesnění vyžaduje klimatické podmínky, skutečné vnitřní zisky '
         'a výběr jednotek při 25 °C včetně citelné a latentní složky. Zpráva nenahrazuje dynamické '
         'posouzení letní stability ani výpočet roční potřeby chladu.','', '## Podklady','']
     lines += [f'- [{name}]({url})' for name,url in r['references'].items()]
@@ -293,7 +358,8 @@ if __name__=='__main__':
     r=run()
     Path('cache/cooling_estimate.json').write_text(json.dumps(r,ensure_ascii=False,indent=2)+'\n')
     output=PROJECT_DIR/VYT/'D.1.2.1-VYT-04. Orientační odhad letní chladicí zátěže.md'
-    output.write_text(report(r))
+    from report_sources import write_report
+    write_report(output,report(r))
     if args.pdf:
         from pdf_utils import markdown_to_pdf
         markdown_to_pdf(output,output.with_suffix('.pdf'))

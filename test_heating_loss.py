@@ -94,6 +94,22 @@ class HeatingLossTests(unittest.TestCase):
         self.assertAlmostEqual(sum(b["budget_w"] for b in budgets.values()), result["total_w"])
         self.assertAlmostEqual(sum(b["water_l_h"] for b in budgets.values()), result["total_w"]*.86/5)
 
+    def test_warmer_bathroom_internal_transfers_conserve_house_energy(self):
+        geom=dict(inputs=Inputs(),rooms={'0.05':room_geometry(),'0.03':room_geometry()},
+                  bathroom_internal_conductances_w_k={'0.03':12})
+        uniform=calculate(geom,Assumptions(bathroom_c=20))
+        warm=calculate(geom,Assumptions(bathroom_c=25))
+        self.assertEqual(warm['rooms']['0.05']['indoor_c'],25)
+        self.assertEqual(warm['rooms']['0.03']['indoor_c'],20)
+        self.assertEqual(warm['rooms']['0.05']['components_w']['internal_transfer'],60)
+        self.assertEqual(warm['rooms']['0.03']['components_w']['internal_transfer'],-60)
+        self.assertAlmostEqual(warm['components_w']['internal_transfer'],0)
+        self.assertAlmostEqual(warm['rooms']['0.05']['components_w']['bathroom_air_reheat'],102)
+        # Disabling inter-room conduction changes emitter allocation, not house demand.
+        no_transfer=calculate(dict(inputs=Inputs(),rooms=geom['rooms']),Assumptions(bathroom_c=25))
+        self.assertAlmostEqual(warm['total_w'],no_transfer['total_w'])
+        self.assertGreater(warm['total_w'],uniform['total_w'])
+
     def test_invalid_inputs_rejected(self):
         for change in (dict(recovery=1.1), dict(infiltration_ach=-.1), dict(window_u=0),
                        dict(basement_c=21), dict(timber_fraction=1)):

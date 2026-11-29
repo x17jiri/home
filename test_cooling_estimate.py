@@ -55,6 +55,11 @@ class CoolingEstimateTests(unittest.TestCase):
         self.assertAlmostEqual(solar_gain(2,600,a,'garden'),112.5)
         self.assertAlmostEqual(solar_gain(2,600,a,'street'),450)
 
+    def test_all_window_shading_reduces_gains_on_every_facade(self):
+        a=Summer(shade_factor=.25)
+        for facade in ('garden','street','x+','x-'):
+            self.assertAlmostEqual(solar_gain(2,600,a,facade),112.5)
+
     def test_invalid_humidity_or_shading_rejected(self):
         for call in (lambda:humidity_ratio(25,1.1),lambda:Summer(shade_factor=-.1),
                      lambda:Summer(outdoor_c=20)):
