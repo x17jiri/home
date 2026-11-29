@@ -45,7 +45,7 @@ class Assumptions:
     infiltration_ach: float = .10  # Operational ACH, NOT a blower-door n50.
     bridge_delta_u: float = .05
     window_u: float = 1.2
-    door_u: float = 1.5
+    door_u: float = 1.2
     timber_fraction: float = .10
     timber_lambda: float = .18
     insulation_lambda_factor: float = 1.0
@@ -365,7 +365,7 @@ def markdown_report(geometry, base, cases, budgets):
         "| Dodatečná provozní infiltrace | 0,10 h⁻¹; nejde o n50 |",
         f"| Hrubý objem uvnitř obálky pro infiltraci | {area('gross_volume_m3'):.1f} m³ |",
         "| Přirážka na tepelné mosty | ΔU = 0,05 W/(m²·K) celé hrubé obálky |",
-        "| Okna / vstupní dveře | Uw = 1,20 / předpoklad Ud = 1,50 W/(m²·K) |",
+        f"| Okna / vstupní dveře | Uw = {base['assumptions']['window_u']:.2f} / Ud = {base['assumptions']['door_u']:.2f} W/(m²·K), celé výplně včetně rámu |",
         "| Podíl dřeva v obou střešních izolačních vrstvách | předpoklad 10 %, λ dřeva 0,18 W/(m·K) |",
         "", "Objem pro infiltraci je záměrně hrubý, tedy včetně vnitřního zdiva a mezistropu; "
         "nejde o čistý vzduchový objem používaný při kontrole větrání. "

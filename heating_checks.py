@@ -447,7 +447,7 @@ def report(r):
         lines.append(f"| {c['outdoor_c']:+g} / {c['basement_c']:+g} | {c['floor_kw']['0.']:.2f} | {c['floor_kw']['1.']:.2f} | {loss:.2f} | {c['capacity_kw']['40']:.2f} | {c['capacity_kw']['40']-loss:.2f} |")
     lines += ['', 'Výkony jsou tabulková maxima Mitsubishi, nikoli tichý režim. Výrobce zahrnuje '
         'odmrazování do šedě vyznačených bodů tabulky (−7 a +2 °C); nelze tento údaj zobecnit '
-        'na každou buňku. Při hypotetickém suterénu −15 °C zbývá asi 2,07 kW; '
+        f"na každou buňku. Při hypotetickém suterénu −15 °C zbývá asi {cases[0]['capacity_kw']['40']-cases[0]['heat_loss']['total_w']/1000:.2f} kW; "
         'nejde o zaručenou horní mez skutečné ztráty. '
         'Změna infiltrace na 0,20 h⁻¹, účinnosti větrání nebo tepelných mostů může rezervu vyčerpat. '
         'Přesný návrhový stav se koordinuje se stavební částí a energetickým hodnocením.','',

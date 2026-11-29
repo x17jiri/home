@@ -2,6 +2,10 @@
 
 Interní seznam podkladů a internetových odkazů. Není součástí vydávané technické zprávy ani jejích příloh. Zachovává i dřívější podklady pro pozdější dohledání; jejich uvedení neznamená potvrzení aktuálního návrhu.
 
+## Důvod změny tepelného čerpadla – 29. 11. 2026
+
+Přechod z jednofázové LG THERMA V na třífázovou sestavu Mitsubishi Electric PUZ-SWM80YAA + ERSF-YM9E byl motivován zejména snahou vyhnout se vysokému odběru na jediné fázi při hlavním jističi 3×25 A. Jednofázový kompresor a původní jednofázový elektrický dohřev by omezovaly dostupnou rezervu dané fáze pro sporák a ostatní spotřebiče. Mitsubishi rozděluje příkon kompresoru i dohřevu mezi tři fáze. Cílem změny je příznivější rozložení proudů; nejde o tvrzení, že třífázové napájení samo snižuje spotřebu energie. Dohřev je omezen na 3 kW a proudové priority zůstávají potřebné, zejména kvůli samostatné jednofázové 2,5kW patroně TV. Zůstává požadavek na chladivový split, aby voda nebyla vedena venkem a nehrozilo její zamrznutí při výpadku elektřiny.
+
 ## VYT-01 – dosavadní podklady
 
 - [AGC – hodnoty nízkoemisivních trojskel](<https://www.agc-yourglass.com/sites/default/files/2024-10/Pocket_Value_Coatings-10-2024_EN_FIN.pdf>)
@@ -75,3 +79,48 @@ Topný/chladicí okruh využije vestavěnou **10l expanzní nádobu ERSF-YM9E**.
 Delší kontrolní rozvody VYT-03 mají asi 56,7 l vody; s 51l bufferem, všemi šesti FCU a 5,1 l v hydroboxu jde o 119,6 l. Se srovnávacím 25l výměníkem TV a 10l rezervou je součet asi 154,6 l. Nejde o změřený stav, objem skutečného Quantum není potvrzen. Buffer při 5K hysterezi uchová 0,297 kWh, asi 18 minut proti přebytku 1 kW nebo 6 minut proti 3 kW; počet startů z toho určit nelze.
 
 Před objednáním se doloží **skutečné parametry spirály Quantum** vůči přejímací obálce včetně provedení hygienického prohřátí. Tyto údaje Quantum veřejné podklady nedokládají a projekt je nevydává za ověřené. Maximum normálního provozu Mitsubishi 60 dB(A) je doloženo výrobcem deklarovanými údaji; individuální provozní křivky z něj nejsou odvozovány. Výkonové údaje objednaných FCU se doloží pro uvedené pracovní podmínky; výpočtová rezerva nenahrazuje přejímku dodávky. Odchylka od přejímacích mezí vyvolá přepočet dotčené části před realizací.
+
+## Zjednodušení posouzení vlastního pokoje 0.03 – 29. 11. 2026
+
+Zkrácen oficiální text, výpočet ponechán v heating_noise.py a cache/heating_noise.json. Rw +Ctr ≥40 dB se přímo neodečítá od vnějšího dB(A): laboratorní hodnota prvku není rozdílem hladin venek–vnitř celé fasády. Ten závisí také na spektru, ploše a osazení prvků, přenosových cestách a podmínkách přijímací místnosti. Výpočtově uvažovaný účinný útlum celé instalované fasády 25–30 dB je samostatným předpokladem, nikoli důsledkem samotného Rw +Ctr ≥40.
+
+Při Lw 60 dB(A), nejbližší vzdálenosti 2,61018 m a přirážce 3 dB za odraz je venku 46,6848 dB(A), uvnitř podmíněně 16,6848–21,6848 dB(A). Opravena textová hodnota 43,7 dB(A), která nezahrnovala přirážku za odraz a nesouhlasila s tabulkou. Původní podrobný text před zkrácením:
+
+#### 4.3.2. Vlastní pokoj 0.03 – zavřené akustické okno
+
+Pro **všechna okna na uliční fasádě se předepisuje Rw + Ctr ≥ 40 dB za celé zavřené okno včetně rámu**, doložené pro objednané rozměry a způsob otevírání. Vyšší neprůzvučnost je přípustná. Pokoj 0.03 je větrán mechanickou soustavou s rekuperací; pro běžný provoz se předpokládá zavřené okno. Těsné osazení a řešení prostupů musí zachovat akustickou ochranu fasády. U dodávky se doloží úplný zápis Rw(C; Ctr); samotné Rw ≥ 40 dB ani stejná hodnota za samotné zasklení požadavek nenahrazují.
+
+Ze současné geometrie je vzdálenost středu jednotky ke středu okna **3,63 m**, k nejbližší části výplně **2,61 m**. Při maximálním normálním Lw = 60 dB(A) a stejném modelu šíření vychází **43,7 dB(A)** u nejbližší části okna.
+
+Účinný rozdíl venek–vnitř **25–30 dB** je samostatným citlivostním předpokladem přenosu celou fasádou, nikoli odpočtem Rw +Ctr či paušální montážní ztrátou. Předpokládá se, že neprůsvitné části, spáry a prostupy ochranu nesníží pod tento rozsah. Ctr představuje normalizované dopravní spektrum; nenahrazuje pásmové posouzení konkrétního TČ.
+
+| Účinný rozdíl venek–vnitř | Příspěvek TČ uvnitř při maximu normálního provozu |
+|---|---:|
+| 25 dB | 21,7 dB(A) |
+| 30 dB | 16,7 dB(A) |
+
+**Podmíněný samostatný vzdušný příspěvek je asi 17–22 dB(A)**, pod nočním kritériem 30 dB(A) i 25 dB(A) při tónové korekci. Nejde o pásmový výpočet skutečné fasády ani součet s VZT, FCU a dopravou. NV č.272/2011 Sb. §11.
+
+Okno v této koncepci není primárním větracím otvorem; potřebný čerstvý vzduch zajišťuje VZT při jeho zavření. Tento princip odpovídá vymezení významné části fasády v § 2 NV č. 272/2011 Sb. a postupu MZ pro obytné místnosti větrané jiným způsobem než exponovanými okny. Vnitřní akustická ochrana přitom musí zůstat zachována.
+
+Při hypotetickém vnitřním hlukovém pozadí 30 dB(A) zvýší nejvyšší uvedený příspěvek TČ výslednou hladinu asi o **0,6 dB**. Skutečný hluk ulice zde není změřen, proto se jeho převaha nepoužívá jako důkaz splnění limitu. Přenos vibrací a hluku konstrukcemi se omezuje antivibračním uložením jednotky a pružným oddělením připojení; tato cesta není zahrnuta ve výše uvedeném vzdušném odhadu.
+
+## Akustické veličiny při zjednodušení kapitoly 4.3.2
+
+- [Saint-Gobain – laboratorní Rw a rozdíl hladin ve stavbě](<https://www.saint-gobain-glass.nl/en/documents/solution-guides/building-acoustics-principles-solutions-guide.pdf>)
+- [FHWA – vliv ploch a pohltivosti místnosti na útlum fasády](<https://www.fhwa.dot.gov/ENVironment/noise/noise_barriers/abatement/insulation/high03.cfm>)
+
+## Tepelný parametr vstupních dveří – 29. 11. 2026
+
+Vstupní dveře z vytápěného prostoru do venkovního prostředí jsou zadány Ud ≤1,20 W/(m²·K) za celé dveře včetně rámu, stejně jako doporučená hodnota pro okna Uw. Dřívější Ud 1,50 byla konzervativní výpočtová hypotéza, nikoli doporučená hodnota normy; byla chybně přenesena do specifikace. ČSN 73 0540-2 rozlišuje pro dveře požadovanou 1,70 a doporučenou 1,20, pro svislá okna 1,50 a 1,20. Pro nevytápěný suterén nelze toto zadání automaticky ztotožnit s vytápěnou obálkou.
+
+Plocha vnějších dveří vytápěné části v modelu 2,446875 m²; snížení Ud o 0,30 při ΔT 35 K snižuje bilanci o 25,692 W. Návrhově korigovaná ztráta při suterénu +5 °C je 4,508 kW, při 0 °C 4,607 kW a při −15 °C 4,902 kW. Volba zdroje a FCU zůstává. Letní hlavní odhad klesá o 5,14 W na 6,024 kW. Historické starší údaje v pracovních poznámkách zůstávají jako podklady předchozích variant.
+
+## Doporučené hodnoty oken a vnějších dveří
+
+- [Atelier DEK – Vybrané podklady pro projektování 2026, tabulka 3.8.4–1, strana 172](<https://atelier-dek.cz/file/vybrane-podklady-pro-projektovani-2026.pdf>)
+- [ČKAIT – normové požadované a doporučené hodnoty, tabulka 3.12](<https://profesis.ckait.cz/dokumenty-ckait/tp-1-8-2/>)
+
+## Referenční a maximální výkony Mitsubishi – 29. 11. 2026
+
+Ověřeno v Mitsubishi Electric Ecodan Databook V6.0, A-14 (PDF strana 18) a A-94 (PDF strana 98). Pro PUZ-SWM80YAA: referenční A2/W35 8,00 kW, příkon 2,16 kW, COP 3,70, zkušební průtok 22,9 l/min; referenční A7/W35 6,00 kW, příkon 1,20 kW, COP 5,02, zkušební průtok 17,2 l/min. V podrobné výkonové tabulce jde o body řádku Part load 1. Maximální tabulka při W35: A2 9,3 kW /COP 3,38, A7 8,9 kW /COP 4,66. Rozdíl referenčních 8/6 kW tedy není rozdílem maximální dosažitelné kapacity. Ani skutečná maximální křivka není mezi +2 a +7 přesně monotónní; tabulka sama neudává konkrétní regulační nebo provozní omezení, které způsobuje tento menší pokles. Nelze tvrdit, že maximum při +7 je 6 kW nebo že jednotka při +7 nedokáže dodat 8 kW.

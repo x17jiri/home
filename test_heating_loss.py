@@ -58,7 +58,7 @@ class HeatingLossTests(unittest.TestCase):
     def test_known_steady_state_budget(self):
         geometry = dict(inputs=Inputs(), rooms={"0.01": room_geometry()})
         result = calculate(geometry, Assumptions(infiltration_ach=0, bridge_delta_u=0,
-                                               ventilation_m3_h=0, timber_fraction=0))
+                                               ventilation_m3_h=0, timber_fraction=0, door_u=1.5))
         expected = 35*(20/(5+.17) + 2*1.2 + 1*1.5 + 10/(5+.14)
                        + 8/(.15/.04+.34) + 2/(5+.34))
         self.assertAlmostEqual(result["total_w"], expected)

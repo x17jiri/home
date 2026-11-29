@@ -20,7 +20,8 @@ from project_documents import PROJECT_DIR, VYT
 
 TITLE = 'D.1.2.1-VYT-05. Hydraulické a regulační řešení'
 SVG_NAME = 'D.1.2.1-VYT-05. Hydraulické schéma.svg'
-WINDOW_LIMITS = dict(uw_max_w_m2k=1.2, street_window_rw_plus_ctr_min_db=40,
+WINDOW_LIMITS = dict(uw_max_w_m2k=1.2, entrance_door_ud_max_w_m2k=1.2,
+    street_window_rw_plus_ctr_min_db=40,
     external_shading_all_windows=True, solar_glass_factor_specified=False,
     numeric_shading_factor_specified=False)
 # Initial commissioning targets, not manufacturer-rated FCU flow selections.
@@ -375,7 +376,7 @@ def report(r):
         '| Samotné zasklení | Bez číselného požadavku na solární faktor g |',
         '| Všechna okna | Venkovní stínění celé zasklené plochy, bez číselné přejímací meze gtot |',
         '| Uliční okna | Rw + Ctr ≥40 dB za celé zavřené okno včetně rámu |',
-        '| Vstupní dveře | Ud ≤1,50 W/(m²·K), podle zimní bilance |',
+        '| Vstupní dveře | Ud ≤1,20 W/(m²·K), celé dveře včetně rámu |',
         '','Pro odhad VYT-04 se uvažuje **g =0,60**, podíl skla 75 % '
         'a činitel spuštěného venkovního stínění **0,35**; tyto hodnoty '
         'jsou výpočtové předpoklady, nikoli požadavky objednávky. '

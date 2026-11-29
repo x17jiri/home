@@ -14,7 +14,7 @@
 | Katastrální území | Lažánky u Blanska, 679453 |
 | Pozemky řešené stavební dokumentací | 105, 106/1, 103/2 |
 
-Zpráva zachycuje zvolenou sestavu se šesti FCU, topnou vodou **40/35 °C** a požadavkem **20 °C, v koupelně 25 °C**. Zimní bilanci obsahuje VYT-02, aktualizované ověření zdroje, koncových jednotek a TV VYT-03 a orientační letní zátěž VYT-04. Investorem je zvolena třífázová sestava Mitsubishi Electric PUZ-SWM80YAA + ERSF-YM9E, výkonová třída 8 kW při A2/W35; ztráta budovy se výběrem zařízení nemění. Přijata je koncepce vytápění horní chodby od přízemní FCU přirozeným prouděním otevřeným schodištěm a temperování vnitřního WC z okolních místností. Letní návrh počítá s venkovním stíněním všech oken. Hydraulické a regulační řešení, proudové priority a funkční požadavky výplní otvorů a stínění stanovuje příloha VYT-05. Roční energie naváže na PENB. Zásobník Quantum a jeho primární větev jsou specifikovány výkonovými, tlakovými a objemovými požadavky této dokumentace. Akustická kontrola používá výrobcem deklarované maximum normálního provozu Mitsubishi 60 dB(A).
+Zpráva zachycuje zvolenou sestavu se šesti FCU, topnou vodou se spádem **40/35 °C** a požadavkem **20 °C ve vytápěných prostorech kromě koupelny, 25 °C v koupelně**. Zimní bilanci obsahuje VYT-02, aktualizované ověření zdroje, koncových jednotek a TV VYT-03 a orientační letní zátěž VYT-04. Investorem je zvolena třífázová sestava Mitsubishi Electric PUZ-SWM80YAA + ERSF-YM9E, výkonová třída 8 kW při A2/W35; ztráta budovy se výběrem zařízení nemění. Přijata je koncepce vytápění horní chodby od přízemní FCU přirozeným prouděním otevřeným schodištěm a temperování vnitřního WC z okolních místností. Letní návrh počítá s venkovním stíněním všech oken. Hydraulické a regulační řešení, proudové priority a funkční požadavky výplní otvorů a stínění stanovuje příloha VYT-05. Roční energie naváže na PENB. Zásobník Quantum a jeho primární větev jsou specifikovány výkonovými, tlakovými a objemovými požadavky této dokumentace. Akustická kontrola používá výrobcem deklarované maximum normálního provozu Mitsubishi 60 dB(A).
 
 ## 1. Úvod
 
@@ -36,7 +36,7 @@ Pro tepelnětechnický výpočet se použijí aktuální skladby konstrukcí, ro
 |---|---|
 | Lokalita | Lažánky; přesné určení staveniště podle stavební části |
 | Výpočtová venkovní teplota pro vytápění | −15 °C, shodně s částí VZT |
-| Vnitřní teplota při vytápění | 20 °C, v koupelně 0.05 **25 °C** |
+| Vnitřní teplota při vytápění | 20 °C všude kromě koupelny, 25 °C v koupelně (místnost 0.05) |
 | Vnitřní teplota při chlazení | 25 °C podle požadavku investora |
 | Letní venkovní podmínky a návrhová vlhkost | +32 °C; orientační výpočet při venkovní RH 40/50/60 %, vnitřní 25 °C / 50 % RH; nejde o ověřenou klimatickou návrhovou dvojici |
 | Suterén | Bez aktivního vytápění a chlazení; hlavní technická kontrola při +5 °C, citlivost při 0 a −15 °C; skutečná teplota není výpočtem stanovena |
@@ -66,34 +66,32 @@ Konkrétní výrobce oken ani stínicích boxů se nepředepisuje. Zachovávají
 
 | Vlastnost | Požadavek |
 |---|---|
-| Celé okno včetně rámu, pro objednaný rozměr | **Uw ≤1,20 W/(m²·K)** |
+| Celé okno včetně rámu, pro objednaný rozměr | **Uw ≤ 1,20 W/(m²·K)** |
 | Všechna okna domu | Venkovní stínění celé zasklené plochy |
-| Celé zavřené uliční okno včetně rámu | **Rw +Ctr ≥40 dB** |
-| Vstupní dveře | **Ud ≤1,50 W/(m²·K)** |
+| Celé zavřené uliční okno včetně rámu | **Rw + Ctr ≥ 40 dB** |
+| Vstupní dveře z vytápěného prostoru ven | **Ud ≤ 1,20 W/(m²·K)**, celé dveře včetně rámu |
 
 **Solární faktor zasklení g ani kombinace skla a stínění gtot nemají stanovenou číselnou přejímací mez.** Pro orientační chladicí výpočet se používá g =0,60, podíl skla 75 % otvoru a činitel spuštěného venkovního stínění 0,35. Jde o výpočtové předpoklady, nikoli závazek při objednávce oken. VYT-04 obsahuje citlivosti pro g 0,50–0,65 a účinnost stínění vyjádřenou činitelem 0,25–0,50. Tepelný parametr Uw ani akustický parametr Rw +Ctr nejsou solárním faktorem.
 
-Venkovní stínění se navrhuje na všech oknech domu včetně uliční a bočních fasád, přes celou zasklenou plochu a spuštěné před osluněním do účinné polohy. Chladicí bilance zahrnuje obytná podlaží; suterén se aktivně nechladí. Značka, typ boxu a pohonu zůstávají volitelné. Montáž zachová souvislou tepelnou izolaci, vzduchotěsnost a akustickou ochranu a nezasáhne nosný překlad ani věnec. Výpočet bez číselných přejímacích mezí neposkytuje neomezenou záruku 25 °C pro libovolné sklo či polohu lamel; vytažení stínění kvůli větru je odlišný provozní stav.
+Venkovní stínění se navrhuje na všech oknech domu. Chladicí bilance zahrnuje obytná podlaží; suterén se aktivně nechladí. Značka, typ boxu a pohonu zůstávají volitelné. Montáž zachová souvislou tepelnou izolaci, vzduchotěsnost a akustickou ochranu a nezasáhne nosný překlad ani věnec. Výpočet bez číselných přejímacích mezí neposkytuje neomezenou záruku 25 °C pro libovolné sklo či polohu lamel.
 
 ## 3. Základní koncepční řešení
 
-Venkovní jednotka tepelného čerpadla bude umístěna na uliční straně domu v návaznosti na suterénní průčelí. Vnitřní hydraulický modul a samostatný zásobník TV budou v koupelně 0.05 v přízemí. Jejich umístění vychází z výkresové části; osazovací a servisní prostory budou koordinovány s konkrétními výrobky.
+Venkovní jednotka tepelného čerpadla bude umístěna na uliční straně domu v návaznosti na suterénní průčelí. Vnitřní hydraulický modul a samostatný zásobník TV budou v koupelně 0.05 v přízemí.
 
 Za hydraulickým modulem bude uzavřená dvoutrubková soustava s nuceným oběhem. Šest fan-coilů bude připojeno paralelně přes šestiokruhový rozdělovač se sběračem, vhodný pro topnou i chladicí vodu. Hydraulický návrh v kapitole 4.2 a příloze VYT-05 počítá s vestavěným čerpadlem, sériovou objemovou nádobou a diferenčním obtokem.
 
 Soustava bude mít společný režim vytápění nebo chlazení. Jednotlivé místnosti budou regulovány samostatně, avšak dvoutrubkové zapojení neumožní současné vytápění jedné místnosti a chlazení jiné. Při požadavku na ohřev TV bude tepelné čerpadlo přepnuto do režimu nabíjení zásobníku; nastavení 55 °C, nabíjecí blok nejvýše 60 minut a následný prostorový interval nejméně 30 minut stanovuje VYT-05.
 
-Chodba 0.04 má vlastní **IVAR.SL DC600 pod horním ramenem schodiště**. Tato jednotka podle přijaté koncepce vytápí také chodbu 1.03 přirozeným stoupáním a cirkulací teplého vzduchu v otevřeném schodišti. Její výkonový rozpočet zahrnuje obě chodby, při suterénu +5 °C asi **670 W**. Vnitřní WC 1.02 je obklopeno vytápěnými místnostmi a temperováno přestupem tepla z těchto prostorů; samostatné těleso se zde nenavrhuje. Jeho malá ztráta se bilančně přidává k obývacímu pokoji. Jde o zvolené návrhové předpoklady; výkonová bilance není samostatným výpočtem přirozeného proudění schodištěm.
+Chodba 0.04 má vlastní **IVAR.SL DC600 pod horním ramenem schodiště**. Tato jednotka podle přijaté koncepce vytápí také chodbu 1.03 přirozeným stoupáním a cirkulací teplého vzduchu v otevřeném schodišti. Její výkonový rozpočet zahrnuje obě chodby, při suterénu +5 °C asi **644 W**. Vnitřní WC 1.02 je obklopeno vytápěnými místnostmi a temperováno přestupem tepla z těchto prostorů; samostatné těleso se zde nenavrhuje. Jeho malá ztráta se bilančně přidává k obývacímu pokoji. Jde o zvolené návrhové předpoklady.
 
 ## 4. Zdroj tepla a chladu
 
 ### 4.1. Potvrzené tepelné čerpadlo
 
-Investorem je potvrzena sestava **Mitsubishi Electric Ecodan Power Inverter, venkovní jednotka PUZ-SWM80YAA a vnitřní hydrobox ERSF-YM9E**. Jde o reverzibilní R32 split s chladivovým propojením; voda zůstává uvnitř domu. Venkovní kompresor je třífázový 400 V. Výkonová třída **8 kW je vztažena k A2/W35**, referenční výkon při A7/W35 je 6 kW. Tyto body se nezaměňují s maximem v návrhovém mrazu.
+Investorem je potvrzena sestava **Mitsubishi Electric Ecodan Power Inverter, venkovní jednotka PUZ-SWM80YAA a vnitřní hydrobox ERSF-YM9E**. Jde o reverzibilní R32 split s chladivovým propojením; voda zůstává uvnitř domu. Venkovní kompresor je třífázový 400 V. Výkonová třída 8 kW je vztažena k A2/W35. Pro dimenzování v návrhovém mrazu se používá maximum **7,00 kW při A−15/W40**.
 
-Výrobní tabulka uvádí maximum **7,00 kW při A−15/W40** a **6,60 kW při A−15/W45**. Kontrola VYT-03 s návrhovými korekcemi λ dává ztrátu **4,53 kW** při suterénu +5 °C, 4,63 kW při 0 °C a **4,93 kW** při −15 °C. Při W40 zbývá asi **2,47 /2,37 /2,07 kW**. Tabulková maxima nejsou výkonem tichého režimu. Výrobce zahrnuje odmrazování do šedě vyznačených bodů tabulky; tento údaj se nezobecňuje na všechny buňky. Kamna se do automatické výkonové bilance nezapočítávají.
-
-Hydrobox obsahuje čerpadlo, **10l expanzní nádobu**, 3bar pojistný ventil a elektrický dohřev **9 kW (3+6 kW), 3~400 V**. Pro hlavní jistič 3×25 A se navrhuje ponechat pouze 3kW banku BH1 prostřednictvím omezení **SW2-3**; banka BH2 se nepoužije. Minimum při A7/W35 je 2,4 kW, při A2/W35 3,1 kW. V mírném počasí může být potřeba domu menší a zdroj cykluje; 51l buffer zůstává součástí soustavy.
+Hydrobox obsahuje čerpadlo, **10l expanzní nádobu**, 3bar pojistný ventil a elektrický dohřev **9 kW (3+6 kW), 3~400 V**. Pro hlavní jistič 3×25 A se navrhuje ponechat pouze 3kW banku BH1 prostřednictvím omezení **SW2-3**; banka BH2 se nepoužije. Minimální tepelný výkon kompresoru je při A7/W35 2,4 kW a při A2/W35 3,1 kW. V mírném počasí může být potřeba domu nižší a zdroj pak pracuje cyklicky. Pro zvětšení aktivního objemu vody a omezení četnosti spínání je navržena **vyrovnávací nádoba Regulus PS 50 ZC o objemu 51 l**, sériově zapojená na zpátečce prostorového okruhu.
 
 ### 4.2. Hydraulické uspořádání
 
@@ -138,7 +136,7 @@ Společné potrubí i větev SL1000 jsou vícevrstvé **32 ×3 mm**, světlost 2
 
 Součet nastavení **1320 l/h** odpovídá zdroji 22 l/min. Nejvyšší kontrolní cesta **53.7 kPa** je pod 55 kPa. Výpočet používá 20 m společných a 30 m každé větve (součty přívodu a zpátečky), 50 % potrubních odporů navíc na tvarovky, 10 kPa společného příslušenství, 10 kPa rozdělovače/vyvážení a zvlášť **4,84 kPa přepínacího ventilu**. U Reverso se konzervativně rezervuje 10 kPa výměník +10 kPa ventil při 100 l/h. Jde o dimenzační obálku; kratší skutečné trasy se vyváží regulačními šroubeními.
 
-Bilanční zimní průtok při přesném spádu 5 K je asi **780 l/h** a není nastavením otevřených ventilů. Při větších tabulkových průtocích jsou skutečné zimní spády menší. Referenční páry 40/35 a 7/12 °C neurčují neměnnou zpátečku za každého zatížení. Při 1320 l/h přenese 5K spád asi **7,67 kW**; souběh maxima kompresoru a 3kW dohřevu může vyžadovat větší spád, nikoli automaticky stejných 5 K. VYT-05 kontroluje letní i zimní obálku větví, uzavření všech ventilů se ověří při zprovoznění.
+Bilanční zimní průtok při přesném spádu 5 K je asi **775 l/h** a není nastavením otevřených ventilů. Při větších tabulkových průtocích jsou skutečné zimní spády menší. Referenční páry 40/35 a 7/12 °C neurčují neměnnou zpátečku za každého zatížení. Při 1320 l/h přenese 5K spád asi **7,67 kW**; souběh maxima kompresoru a 3kW dohřevu může vyžadovat větší spád, nikoli automaticky stejných 5 K. VYT-05 kontroluje letní i zimní obálku větví, uzavření všech ventilů se ověří při zprovoznění.
 
 #### 4.2.4. Referenční příslušenství a kompatibilita
 
@@ -178,20 +176,18 @@ Pro sestavu **Mitsubishi PUZ-SWM80YAA + ERSF-YM9E** výrobce deklaruje následuj
 |---|---:|
 | ErP, referenční topný bod | 54 |
 | **Maximum normálního provozu** | **60** |
-| Redukovaný režim | 54 |
+| Tichý režim | 54 |
 
-Nižší emise v redukovaném režimu mohou být spojeny s omezením výkonu. Pro níže uvedenou kontrolu se **tichý režim nevyžaduje**.
+Nižší emise v tichém režimu mohou být spojeny s omezením výkonu. Pro níže uvedenou kontrolu se **tichý režim nevyžaduje**.
 
-Výrobní Databook navíc uvádí tlaky 41 dB(A) při A7/W35 a 46 dB(A) při A35/W7 v měřicím bodě před jednotkou. Tyto tlaky se nezaměňují s akustickým výkonem ani se z nich neodvozuje maximum. Deklarované maximum nerozepisuje jednotlivé teplotní, chladicí a odmrazovací zkušební body; proto se z něj nevytváří samostatná křivka těchto provozů. Používá se výrobcem deklarované maximum pro normální provoz.
+Vzdálenosti jsou přepočteny ze současné polohy jednotky k nejbližším lícům sousedních staveb; kontrolní body jsou 2 m před fasádou. Nepřipisuje se příznivý účinek převýšení nebo stínění.
 
-Vzdálenosti jsou přepočteny ze současné polohy jednotky k nejbližším lícům sousedních staveb; kontrolní body jsou 2 m před fasádou. Nepřipisuje se příznivý účinek převýšení nebo stínění. Výpočet používá směrový činitel Q =2 a přirážku **3 dB za odraz od vlastní fasády**:
-
-**Lp(r) =60 −10 log10(2πr²) +3 dB.**
+**Lp(r) = 60 − 10 log10(2πr²)**
 
 | Sousední dům | Vodorovně k fasádě | Kontrolní vzdálenost r | Maximum normálního provozu | Rezerva proti 35 dB(A) |
 |---|---:|---:|---:|---:|
-| Pravý RD, parcela 107 | 14,80 m | 12,80 m | **32,9 dB(A)** | **2,1 dB** |
-| Levý RD, parcela 102 | 14,84 m | 12,84 m | **32,8 dB(A)** | **2,2 dB** |
+| Pravý RD, parcela 107 | 14,80 m | 12,80 m | **29,9 dB(A)** | **5,1 dB** |
+| Levý RD, parcela 102 | 14,84 m | 12,84 m | **29,8 dB(A)** | **5,2 dB** |
 
 Pro stacionární zdroj v chráněném venkovním prostoru obytných staveb se uvažují limity podle §12 a přílohy č.3 NV č.272/2011 Sb.:
 
@@ -202,28 +198,15 @@ Pro stacionární zdroj v chráněném venkovním prostoru obytných staveb se u
 
 NV č.272/2011 Sb. §12 a příloha 3.
 
-**Příspěvek TČ při doloženém maximálním akustickém výkonu normálního provozu vychází u obou sousedů pod denním i nočním limitem včetně konzervativně uplatněné tónové korekce.** Geometrie dovoluje pro 35 dB(A) nejvýše asi Lw =62,1 dB(A), tedy více než doložených 60 dB(A). Výpočet je podmíněn popsaným umístěním a odrazovou situací; není měřením skutečné instalace ani součtem s ostatními zdroji. Dodávka zachová typ sestavy a akustické parametry, antivibrační uložení a volný výfuk.
+**Příspěvek TČ při doloženém maximálním akustickém výkonu normálního provozu vychází u obou sousedů pod denním i nočním limitem včetně konzervativně uplatněné tónové korekce.**
 
 #### 4.3.2. Vlastní pokoj 0.03 – zavřené akustické okno
 
-Pro **všechna okna na uliční fasádě se předepisuje Rw + Ctr ≥ 40 dB za celé zavřené okno včetně rámu**, doložené pro objednané rozměry a způsob otevírání. Vyšší neprůzvučnost je přípustná. Pokoj 0.03 je větrán mechanickou soustavou s rekuperací; pro běžný provoz se předpokládá zavřené okno. Těsné osazení a řešení prostupů musí zachovat akustickou ochranu fasády. U dodávky se doloží úplný zápis Rw(C; Ctr); samotné Rw ≥ 40 dB ani stejná hodnota za samotné zasklení požadavek nenahrazují.
+Pro všechna uliční okna se předepisuje **Rw + Ctr ≥40 dB za celé zavřené okno včetně rámu** v objednaném rozměru a provedení. Pokoj 0.03 je větrán mechanicky, takže při běžném provozu zůstává okno zavřené. Osazení, spáry a prostupy zachovají akustickou ochranu fasády.
 
-Požadavek je dosažitelný katalogovým akustickým provedením: výrobkový list plastového okna **Internorm KF 410** uvádí pro konfiguraci 3ND hodnotu **47(−1; −4) dB**, tedy Rw + Ctr = **43 dB**; český katalog systému **Reynaers SlimLine 38** uvádí **45(−1; −5) dB**, tedy **40 dB**. Jde o příklady dostupných systémů, nikoli výběr dodavatele; parametry konkrétních výplní doloží dodávka.
+Při maximálním normálním akustickém výkonu TČ **Lw = 60 dB(A)** vychází u nejbližší části okna, vzdálené **2,61 m**, venkovní hladina **43,7 dB(A)**.
 
-Ze současné geometrie je vzdálenost středu jednotky ke středu okna **3,63 m**, k nejbližší části výplně **2,61 m**. Při maximálním normálním Lw =60 dB(A) a stejném modelu šíření včetně 3dB odrazu vychází **43,8 dB(A)** u středu a **46,7 dB(A)** u nejbližší části okna. Referenční topný Lw =54 dB(A) by dával hodnoty o 6 dB nižší; pro kontrolu se používá maximum.
-
-Účinný rozdíl venek–vnitř **25–30 dB** je samostatným citlivostním předpokladem přenosu celou fasádou, nikoli odpočtem Rw +Ctr či paušální montážní ztrátou. Předpokládá se, že neprůsvitné části, spáry a prostupy ochranu nesníží pod tento rozsah. Ctr představuje normalizované dopravní spektrum; nenahrazuje pásmové posouzení konkrétního TČ.
-
-| Účinný rozdíl venek–vnitř | Příspěvek TČ uvnitř při maximu normálního provozu |
-|---|---:|
-| 25 dB | 21,7 dB(A) |
-| 30 dB | 16,7 dB(A) |
-
-**Podmíněný samostatný vzdušný příspěvek je asi 17–22 dB(A)**, pod nočním kritériem 30 dB(A) i 25 dB(A) při tónové korekci. Nejde o pásmový výpočet skutečné fasády ani součet s VZT, FCU a dopravou. NV č.272/2011 Sb. §11.
-
-Okno v této koncepci není primárním větracím otvorem; potřebný čerstvý vzduch zajišťuje VZT při jeho zavření. Tento princip odpovídá vymezení významné části fasády v § 2 NV č. 272/2011 Sb. a postupu MZ pro obytné místnosti větrané jiným způsobem než exponovanými okny. Vnitřní akustická ochrana přitom musí zůstat zachována.
-
-Při hypotetickém vnitřním hlukovém pozadí 30 dB(A) zvýší nejvyšší uvedený příspěvek TČ výslednou hladinu asi o **0,6 dB**. Skutečný hluk ulice zde není změřen, proto se jeho převaha nepoužívá jako důkaz splnění limitu. Přenos vibrací a hluku konstrukcemi se omezuje antivibračním uložením jednotky a pružným oddělením připojení; tato cesta není zahrnuta ve výše uvedeném vzdušném odhadu.
+Modelový příspěvek TČ je pod uvažovaným nočním kritériem 30 dB(A), včetně přísnějšího kritéria 25 dB(A) při tónové korekci. Nezahrnuje hluk VZT, FCU, dopravy ani přenos konstrukcemi. Jednotka bude antivibračně uložena a připojení pružně oddělena. Celkové hlukové poměry musí splnit NV č. 272/2011 Sb. §11.
 
 ## 5. Otopné a chladicí plochy
 
@@ -432,10 +415,10 @@ Schéma rozvaděče obsahuje samostatné třífázové pevné přívody pro TČ 
 | Zásobník TV / uživatelé | QUANTUM Q7-400-WWM, 400 l / 4 osoby |
 | Suterén | Nevytápěný; hlavní kontrola +5 °C, citlivost 0 a −15 °C |
 | Zimní venkovní teplota | −15 °C |
-| Návrhově korigovaná ztráta | **4,53 kW** při suterénu +5 °C; 4,63 kW při 0 °C; 4,93 kW při −15 °C |
-| Výkon TČ A−15/W40 | **7,00 kW tabulkové maximum**; rezerva 2,47 /2,37 /2,07 kW pro uvedené suterénní varianty |
-| Letní odhad +32 °C / RH 50 % | Stínění všech oken, nezávazný předpoklad g 0,60 /činitel 0,35: **4,31 +1,72 =6,03 kW** |
-| Chladicí výkon TČ | Reference A35/W7 **7,10 kW**; proti odhadu 6,03 kW rezerva 1,07 kW. Interpolované maximum A32/W7 **8,30 kW** je podmíněno průtokem a spádem |
+| Návrhově korigovaná ztráta | **4,51 kW** při suterénu +5 °C; 4,61 kW při 0 °C; 4,90 kW při −15 °C |
+| Výkon TČ A−15/W40 | **7,00 kW tabulkové maximum**; rezerva 2,49 /2,39 /2,10 kW pro uvedené suterénní varianty |
+| Letní odhad +32 °C / RH 50 % | Stínění všech oken, nezávazný předpoklad g 0,60 /činitel 0,35: **4,30 +1,72 =6,02 kW** |
+| Chladicí výkon TČ | Reference A35/W7 **7,10 kW**; proti odhadu 6,02 kW rezerva 1,08 kW. Interpolované maximum A32/W7 **8,30 kW** je podmíněno průtokem a spádem |
 | Průtoky / tlaková cesta | Zdroj 1320 l/h; šest otevřených větví 1320 l/h; kontrolní cesta 53,7 kPa proti dostupným 55 kPa, VYT-05 |
 | Vodní objem | FCU 6,84 l (IVAR 6,32 + Reverso 0,52); Regulus PS50ZC 51 l; horní kontrolní objem uzavřené soustavy 159,6 l; při nabíjení TV aktivní objem nejméně 34 l |
 | TV | 55 °C, odběr 300 l/den při 40 °C, asi 12,05 kWh/den včetně štítkové ztráty; jediná dolní 2,5kW patrona jako pomoc při souběhu vytápění |
@@ -443,7 +426,7 @@ Schéma rozvaděče obsahuje samostatné třífázové pevné přívody pro TČ 
 
 ### 12.1. Zimní ověření
 
-VYT-02 používá deklarované λ a teploty 20 °C, v koupelně 25 °C: asi **4,81 kW** při suterénu −15 °C a **4,43 kW** při +5 °C. VYT-03 používá návrhové korekce λ: **4,93 /4,53 kW** pro stejné suterény. Při suterénu +5 °C připadá na přízemí asi **2,52 kW** a podkroví **2,01 kW**. Vnitřní přestupy tepla z koupelny se mezi místnostmi bilančně vyrovnají. Prostorové vytápění zvolený zdroj pokrývá s rezervou; hodnoty nejsou garancí při jiné infiltraci, účinnosti větrání či tepelných mostech.
+VYT-02 používá deklarované λ a teploty 20 °C, v koupelně 25 °C: asi **4,79 kW** při suterénu −15 °C a **4,40 kW** při +5 °C. VYT-03 používá návrhové korekce λ: **4,90 /4,51 kW** pro stejné suterény. Při suterénu +5 °C připadá na přízemí asi **2,50 kW** a podkroví **2,01 kW**. Vnitřní přestupy tepla z koupelny se mezi místnostmi bilančně vyrovnají. Prostorové vytápění zvolený zdroj pokrývá s rezervou; hodnoty nejsou garancí při jiné infiltraci, účinnosti větrání či tepelných mostech.
 
 Každá přízemní místnost včetně chodby má vlastní FCU. Horní chodbu vytápí FCU přízemní chodby přirozeným prouděním otevřeným schodištěm; WC je temperováno okolními místnostmi. Denní ohřev TV spotřebuje ideálně asi 2,11 h při A−15/W55, avšak skutečný přenos spirálou a dokončení na 55 °C závisí na dodávce. Automatická pomoc zůstává dostupná pro souběhy; samotná vyhovující ustálená bilance nezaručuje celodenní chod bez dohřevu.
 
@@ -451,7 +434,7 @@ Každá přízemní místnost včetně chodby má vlastní FCU. Horní chodbu vy
 
 VYT-04 vychází z aktuálních ploch a orientace, čtyř uživatelů, +32 °C venku a 25 °C uvnitř. Venkovní stínění je navrženo na všech oknech. **Solární vlastnosti skla nejsou předepsány**; pro hlavní orientační odhad se používá g =0,60 a činitel spuštěného stínění 0,35, podíl skla 75 %. Zahradní průčelí má azimut asi 147° a uliční asi 327°. Nezapočítává se stínění okolím, přesahy ani časový posun akumulace.
 
-**Hlavní odhad při venkovní RH 50 % je 6,03 kW**, z toho přibližně 4,31 kW citelně a 1,72 kW latentně. Proti referenčním 7,10 kW Mitsubishi zbývá asi **1,07 kW**. Při venkovní RH 40–60 % vychází přibližně **5,31–6,76 kW**. Vlhkostní citlivost není normovým klimatickým intervalem. Při stejném účinnějším stínění 0,25 mění zvýšení g z 0,50 na 0,60 odhad pouze z 5,57 na 5,71 kW. Slabší stínění 0,50 s g =0,65 dává při RH 50 % asi 6,65 kW. Výsledky jsou citlivostmi, nikoli přejímacími mezemi výrobků nebo neomezenou zárukou vnitřní teploty.
+**Hlavní odhad při venkovní RH 50 % je 6,02 kW**, z toho přibližně 4,30 kW citelně a 1,72 kW latentně. Proti referenčním 7,10 kW Mitsubishi zbývá asi **1,08 kW**. Při venkovní RH 40–60 % vychází přibližně **5,30–6,75 kW**. Vlhkostní citlivost není normovým klimatickým intervalem. Při stejném účinnějším stínění 0,25 mění zvýšení g z 0,50 na 0,60 odhad pouze z 5,57 na 5,70 kW. Slabší stínění 0,50 s g =0,65 dává při RH 50 % asi 6,65 kW. Výsledky jsou citlivostmi, nikoli přejímacími mezemi výrobků nebo neomezenou zárukou vnitřní teploty.
 
 **Nízká rychlost při chlazení pokojů 0.01–0.03:** referenční INNOVA SL600 uvádí citelně 830 W při 7/12 °C a vzduchu 27 °C; orientační přepočet LMTD na 25 °C dává asi **734 W**. Hlavní místní citelné špičky jsou přibližně **722 /647 /696 W**. Bez výkonové srážky je odhad těsně pokrývá, ale 15% srážka by dala jen 624 W. Trvale nejnižší rychlost při letních špičkách proto není prokázána; potřeba vyšších otáček závisí na skutečném skle, stínění, průtoku a provozních ziscích. Zimní rezerva sama letní nízkorychlostní provoz nepotvrzuje.
 

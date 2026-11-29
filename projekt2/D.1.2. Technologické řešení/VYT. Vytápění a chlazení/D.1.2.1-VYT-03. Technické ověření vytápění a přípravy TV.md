@@ -6,7 +6,7 @@
 
 Mitsubishi Electric Ecodan PUZ-SWM80YAA + ERSF-YM9E, šest paralelních FCU: 4× IVAR.SL DC600 (pokoje 0.01–0.03 a chodba 0.04), 1× IVAR.SL DC1000 (obývací pokoj 1.01) a 1× Reverso BT400 (koupelna 0.05). Zásobník TV QUANTUM Q7-400-WWM, 400 l pro čtyři osoby.
 Návrh vytápění: +20 °C, koupelna +25 °C, venku −15 °C, voda 40/35 °C. Nevytápěný suterén se zkouší při +5 °C a samostatně při 0 a −15 °C. Hodnota +5 °C není výsledkem výpočtu teploty suterénu. Nízké otáčky jsou cílem pro pokoje 0.01–0.03; u chodby, koupelny a obývacího pokoje jsou přípustné vyšší otáčky podle potřebného výkonu. Kamna nejsou započtena jako automatický zdroj.
-Při suterénu +5 °C je ztráta **4.53 kW** a Mitsubishi při A−15/W40 poskytuje **7.00 kW**, rezerva **2.47 kW**. Investorem je zvolen třífázový model Power Inverter výkonové třídy 8 kW (A2/W35). Vestavěný 9kW třífázový dohřev se pro přívod 3×25 A navrhuje omezit na 3 kW; pro společné prostory je přijata níže uvedená koncepce předání tepla do místností bez těles. Přesný čas nabíjení TV závisí na skutečném provedení. Jde o předběžné technické ověření, nikoli normový výpočet ČSN EN 12831-1.
+Při suterénu +5 °C je ztráta **4.51 kW** a Mitsubishi při A−15/W40 poskytuje **7.00 kW**, rezerva **2.49 kW**. Investorem je zvolen třífázový model Power Inverter výkonové třídy 8 kW (A2/W35). Vestavěný 9kW třífázový dohřev se pro přívod 3×25 A navrhuje omezit na 3 kW; pro společné prostory je přijata níže uvedená koncepce předání tepla do místností bez těles. Přesný čas nabíjení TV závisí na skutečném provedení. Jde o předběžné technické ověření, nikoli normový výpočet ČSN EN 12831-1.
 
 ## 2. Ztráty a zdroj
 
@@ -14,19 +14,19 @@ Použita je aktuální geometrie VYT-02 a návrhová citlivost vodivostí: miner
 
 | Venku / suterén [°C] | 1.NP [kW] | 2.NP [kW] | Celkem [kW] | Mitsubishi W40 [kW] | Rezerva [kW] |
 |---|---:|---:|---:|---:|---:|
-| -15 / -15 | 2.92 | 2.01 | 4.93 | 7.00 | 2.07 |
-| -15 / +5 | 2.52 | 2.01 | 4.53 | 7.00 | 2.47 |
-| -15 / +0 | 2.62 | 2.01 | 4.63 | 7.00 | 2.37 |
-| -5 / +5 | 1.93 | 1.43 | 3.36 | 8.71 | 5.35 |
+| -15 / -15 | 2.89 | 2.01 | 4.90 | 7.00 | 2.10 |
+| -15 / +5 | 2.50 | 2.01 | 4.51 | 7.00 | 2.49 |
+| -15 / +0 | 2.60 | 2.01 | 4.61 | 7.00 | 2.39 |
+| -5 / +5 | 1.92 | 1.43 | 3.34 | 8.71 | 5.37 |
 
-Výkony jsou tabulková maxima Mitsubishi, nikoli tichý režim. Výrobce zahrnuje odmrazování do šedě vyznačených bodů tabulky (−7 a +2 °C); nelze tento údaj zobecnit na každou buňku. Při hypotetickém suterénu −15 °C zbývá asi 2,07 kW; nejde o zaručenou horní mez skutečné ztráty. Změna infiltrace na 0,20 h⁻¹, účinnosti větrání nebo tepelných mostů může rezervu vyčerpat. Přesný návrhový stav se koordinuje se stavební částí a energetickým hodnocením.
+Výkony jsou tabulková maxima Mitsubishi, nikoli tichý režim. Výrobce zahrnuje odmrazování do šedě vyznačených bodů tabulky (−7 a +2 °C); nelze tento údaj zobecnit na každou buňku. Při hypotetickém suterénu −15 °C zbývá asi 2.10 kW; nejde o zaručenou horní mez skutečné ztráty. Změna infiltrace na 0,20 h⁻¹, účinnosti větrání nebo tepelných mostů může rezervu vyčerpat. Přesný návrhový stav se koordinuje se stavební částí a energetickým hodnocením.
 
 ### Orientační bod bivalence pro prostorové vytápění
 
 | Přívod [°C] | Suterén [°C] | Venkovní bod [°C] |
 |---:|---:|---:|
 | 40 | -15 | -22.4 |
-| 40 | +5 | -23.2 |
+| 40 | +5 | -23.3 |
 
 Toto není teplota zákazu elektrodohřevu. Nabíjení TV přerušuje vytápění, teploty a výkony jsou přibližné a dohřev musí zůstat dostupný i nad tímto bodem.
 
@@ -39,7 +39,7 @@ Odhad používá poměr LMTD vůči referenci 45/40/20 °C, přibližně 0,776. 
 | 0.01, SL 600 DC | 552 | 0 | 552 | 2342 | 95 |
 | 0.02, SL 600 DC | 552 | 0 | 552 | 2342 | 95 |
 | 0.03, SL 600 DC | 559 | 0 | 559 | 2342 | 96 |
-| 0.04, SL 600 DC | 395 | 275 | 670 | 2342 | 115 |
+| 0.04, SL 600 DC | 369 | 275 | 644 | 2342 | 111 |
 | 0.05, Reverso BT400 | 465 | 0 | 465 | 527–666 (odhad) | 80 |
 | 1.01, SL 1000 DC | 1722 | 15 | 1736 | 3351 | 299 |
 
@@ -70,11 +70,11 @@ SL600 má katalogový akustický tlak nízko/středně 26/34 dB(A), SL1000 28/38
 | 0.01 | 95 | 34.3 | Odhad z tlakové charakteristiky IVAR a Kvs 3,6 |
 | 0.02 | 95 | 34.3 | Odhad z tlakové charakteristiky IVAR a Kvs 3,6 |
 | 0.03 | 96 | 34.3 | Odhad z tlakové charakteristiky IVAR a Kvs 3,6 |
-| 0.04 | 115 | 34.8 | Odhad z tlakové charakteristiky IVAR a Kvs 3,6 |
+| 0.04 | 111 | 34.7 | Odhad z tlakové charakteristiky IVAR a Kvs 3,6 |
 | 0.05 | 80 | 53.5 | Rezerva 10 kPa výměník + 10 kPa ventil; návod: výměník 5 kPa při 103 l/h topení |
 | 1.01 | 299 | 37.8 | Odhad z tlakové charakteristiky IVAR a Kvs 3,6 |
 
-Součet větví **780 l/h**, zdroj **1320 l/h**; obtok přibližně **540 l/h**. Nejvyšší kontrolní cesta **53.5 kPa** proti konzervativně odečteným **55.0 kPa** z křivky ERSF při rychlosti 5 a zvoleném průtoku (B-123). Při přívodu 40 °C je smíšená zpátečka asi **37.0 °C**. Spád 5 K je návrhový na větvích; obtok mění spád zdroje. Ztráty zahrnují Darcyho výpočet vody přibližně 10 °C, 50 % potrubních odporů na tvarovky a 20 kPa na společné prvky a vyvážení, navíc 4.84 kPa ESBE VZD162. Reverso má v návodu odpor výměníku 5/8/11 kPa při 103/154/206 l/h v topení a 6,2/9,1/12,2 kPa při stejných průtocích v chlazení. Pro jeho nižší bilanční průtok se ponechává konzervativní rezerva 10 kPa na výměník a 10 kPa na ventil. Jde o bilanční průtoky při přesném spádu 5 K; výchozí seřízení otevřených ventilů a kontrolu letního průtoku obsahuje VYT-05. Konečné vyvážení respektuje skutečné armatury a délky.
+Součet větví **775 l/h**, zdroj **1320 l/h**; obtok přibližně **545 l/h**. Nejvyšší kontrolní cesta **53.5 kPa** proti konzervativně odečteným **55.0 kPa** z křivky ERSF při rychlosti 5 a zvoleném průtoku (B-123). Při přívodu 40 °C je smíšená zpátečka asi **37.1 °C**. Spád 5 K je návrhový na větvích; obtok mění spád zdroje. Ztráty zahrnují Darcyho výpočet vody přibližně 10 °C, 50 % potrubních odporů na tvarovky a 20 kPa na společné prvky a vyvážení, navíc 4.84 kPa ESBE VZD162. Reverso má v návodu odpor výměníku 5/8/11 kPa při 103/154/206 l/h v topení a 6,2/9,1/12,2 kPa při stejných průtocích v chlazení. Pro jeho nižší bilanční průtok se ponechává konzervativní rezerva 10 kPa na výměník a 10 kPa na ventil. Jde o bilanční průtoky při přesném spádu 5 K; výchozí seřízení otevřených ventilů a kontrolu letního průtoku obsahuje VYT-05. Konečné vyvážení respektuje skutečné armatury a délky.
 Regulus PS50ZC, 51 l sériově na zpátečce prostorového okruhu; Caleffi519500 před bufferem zajistí průtok při zavřených místních ventilech. Dovolený rozsah je 7,2–22,9 l/min; projektový průtok je 22,0 l/min. Konzervativní požadavek tabulky pro chladnější klima je 5 l uvnitř + 29 l dodatečně, tedy 34 l i v obtokovém režimu. Nastavení obtoku přibližně 35 kPa je počáteční, potvrzuje se měřením všech provozních stavů. Větev výměníku TV buffer obchází, a proto musí samostatně splnit objem i průtok.
 Známý objem pěti IVAR je **6,32 l**, Reverso BT400 má **0,52 l**. Kontrolní potrubí má **56.7 l**, hydrobox **5.1 l**, prostorová větev včetně všech šesti jednotek **119.6 l**. S horní návrhovou mezí 30 l spirály TV a 10l rezervou je kontrolní součet **159.6 l**, vestavěná topná expanze má **10 l**. Při předtlaku 1 bar a nejvyšším pracovním přetlaku 2,5 bar je přijímaný objem asi **4.29 l**. Kontrola s objemovou roztažností 2,3 % (10→70 °C) a 0,5l rezervou potřebuje **4.17 l**, tedy méně než dostupný přijímaný objem. Soustava se provede v této objemové a teplotní obálce; předtlak a plnicí tlak se nastaví při zprovoznění podle statické výšky.
 51l buffer při rozdílu 5 K uchová **0.297 kWh**, asi 18 minut proti přebytku 1 kW nebo 6 minut proti 3 kW. Minimum A7/W35 je 2,4 kW; při menší okamžité potřebě se očekává cyklování. Četnost závisí na hysterezi, aktivním objemu a aktuální teplotě vody, nikoli jen na katalogovém minimu.

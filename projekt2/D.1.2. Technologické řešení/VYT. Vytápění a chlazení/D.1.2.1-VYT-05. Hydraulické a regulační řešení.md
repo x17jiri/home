@@ -17,7 +17,7 @@ Projektový průtok zdroje **22.0 l/min**, nastavení čerpadla 5, konzervativn�
 | 0.01 | 20 × 2 mm | 155 | 3.06 | 5.67 | 37.4 |
 | 0.02 | 20 × 2 mm | 135 | 3.51 | 5.68 | 35.4 |
 | 0.03 | 20 × 2 mm | 225 | 2.14 | 3.61 | 42.0 |
-| 0.04 | 20 × 2 mm | 135 | 4.27 | 2.82 | 35.4 |
+| 0.04 | 20 × 2 mm | 135 | 4.10 | 2.79 | 35.4 |
 | 0.05 | 20 × 2 mm | 100 | 4.00 | 2.84 | 53.7 |
 | 1.01 | 32 × 3 mm | 570 | 2.62 | 4.83 | 50.9 |
 
@@ -64,7 +64,7 @@ Provedení ELE: samostatné pevné přívody venkovní jednotky a dohřevu hydro
 | Samotné zasklení | Bez číselného požadavku na solární faktor g |
 | Všechna okna | Venkovní stínění celé zasklené plochy, bez číselné přejímací meze gtot |
 | Uliční okna | Rw + Ctr ≥40 dB za celé zavřené okno včetně rámu |
-| Vstupní dveře | Ud ≤1,50 W/(m²·K), podle zimní bilance |
+| Vstupní dveře | Ud ≤1,20 W/(m²·K), celé dveře včetně rámu |
 
 Pro odhad VYT-04 se uvažuje **g =0,60**, podíl skla 75 % a činitel spuštěného venkovního stínění **0,35**; tyto hodnoty jsou výpočtové předpoklady, nikoli požadavky objednávky. Citlivosti zahrnují g 0,50–0,65 a stínění 0,25–0,50. Bez numerických přejímacích mezí jde o orientační posouzení pro popsané scénáře, nikoli záruku pro libovolný výrobek a polohu stínění. Tepelná izolace Uw a uliční akustika zůstávají samostatnými požadavky.
 Venkovní stínění všech oken pokryje veškerou zasklenou plochu a bude spuštěno před osluněním, včetně uliční a bočních fasád. Značka, typ boxu a pohonu zůstávají volitelné; detail musí zachovat souvislou tepelnou izolaci, vzduchotěsnost a akustickou ochranu. Box se nevyřezává do nosného překladu nebo věnce. Větší otvory nebo provoz se zatažením stínění kvůli větru vyžadují přehodnocení letního komfortu; okamžitých 25 °C se mimo návrhové podmínky nezaručuje.

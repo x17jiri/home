@@ -26,17 +26,17 @@ Citelný prostup Q = A·U·ΔT, pro osluněné neprůsvitné plochy s výše uve
 
 | Varianta | Citelná [kW] | Latentní [kW] | Celkem [kW] |
 |---|---:|---:|---:|
-| Srovnání: bez stínění, g 0,50, RH 50 % | 5.87 | 1.72 | 7.60 |
-| Srovnání: všechna okna, g 0,50 / F 0,25 / RH 50 % | 3.85 | 1.72 | 5.57 |
-| Hlavní odhad: g 0,60 / F 0,35 / RH 50 % | 4.31 | 1.72 | 6.03 |
-| g 0,60 / F 0,35 / RH 40 % | 4.31 | 1.00 | 5.31 |
-| g 0,60 / F 0,35 / RH 60 % | 4.31 | 2.46 | 6.76 |
-| g 0,55 / F 0,25 / RH 50 % | 3.91 | 1.72 | 5.64 |
-| g 0,60 / F 0,25 / RH 50 % | 3.98 | 1.72 | 5.71 |
-| g 0,65 / F 0,25 / RH 50 % | 4.05 | 1.72 | 5.77 |
-| g 0,65 / F 0,35 / RH 50 % | 4.40 | 1.72 | 6.12 |
-| g 0,60 / F 0,50 / RH 50 % | 4.79 | 1.72 | 6.52 |
-| g 0,65 / F 0,50 / RH 50 % | 4.93 | 1.72 | 6.65 |
+| Srovnání: bez stínění, g 0,50, RH 50 % | 5.87 | 1.72 | 7.59 |
+| Srovnání: všechna okna, g 0,50 / F 0,25 / RH 50 % | 3.84 | 1.72 | 5.57 |
+| Hlavní odhad: g 0,60 / F 0,35 / RH 50 % | 4.30 | 1.72 | 6.02 |
+| g 0,60 / F 0,35 / RH 40 % | 4.30 | 1.00 | 5.30 |
+| g 0,60 / F 0,35 / RH 60 % | 4.30 | 2.46 | 6.75 |
+| g 0,55 / F 0,25 / RH 50 % | 3.91 | 1.72 | 5.63 |
+| g 0,60 / F 0,25 / RH 50 % | 3.98 | 1.72 | 5.70 |
+| g 0,65 / F 0,25 / RH 50 % | 4.04 | 1.72 | 5.77 |
+| g 0,65 / F 0,35 / RH 50 % | 4.39 | 1.72 | 6.12 |
+| g 0,60 / F 0,50 / RH 50 % | 4.79 | 1.72 | 6.51 |
+| g 0,65 / F 0,50 / RH 50 % | 4.92 | 1.72 | 6.65 |
 
 Latentní výkon odvlhčuje vzduch; nelze jej zaměňovat s citelným výkonem, který snižuje teplotu. Součty místních maxim nejsou maximem celého domu.
 
@@ -47,7 +47,7 @@ Latentní výkon odvlhčuje vzduch; nelze jej zaměňovat s citelným výkonem, 
 | 0.01 | 1.13 | 0.72 |
 | 0.02 | 1.05 | 0.65 |
 | 0.03 | 1.06 | 0.70 |
-| 0.04 | 0.20 | 0.20 |
+| 0.04 | 0.19 | 0.19 |
 | 0.05 | 0.26 | 0.17 |
 | 1.01 | 2.92 | 2.23 |
 | 1.02 | 0.02 | 0.02 |
@@ -70,6 +70,6 @@ Reverso BT400 má podle návodu MIU.REBATH.015.22 celkový/citelný chladicí v�
 
 ## 5. Zdroj a závěr
 
-Mitsubishi Electric PUZ-SWM80YAA má při A35/W7 referenční celkový chladicí výkon 7.10 kW a maximum 8,00 kW. Interpolace maxim mezi A30 a A35 pro A32/W7 dává **8.30 kW**. Nejde o tichý režim ani záruku výkonu při libovolném průtoku. Proti referenčním 7,10 kW vychází se stíněním všech oken asi 1.07 kW rezervy. Maximum 8,30 kW vyžaduje při projektových 22.0 l/min spád asi 5.41 K; pro přesný spád 5 K by vyžadovalo 23,8 l/min, nad dovolenými 22,9 l/min. Tabulkové maximum se proto nezaměňuje za garantovaný výkon při přesných 7/12 °C. Tepelný a chladicí výkon jsou odlišné provozní body. Příprava TV přerušuje chlazení; tabulka nezajišťuje její časovou rezervu.
-Bez stínění vychází při RH 50 % celkem **7.60 kW**, tedy nad referenčním výkonem 7,10 kW a pod tabulkovým maximem; se stíněním všech oken **6.03 kW**, pod referenčním výkonem s rezervou na straně zdroje. Obývací pokoj bez stínění vychází citelně **2.92 kW**, se stíněním všech oken **2.23 kW**; odhad maxima SL1000 je asi 2,56 kW. Zvolená sestava proto tímto odhadem nezaručuje 25 °C bez dalších podmínek. Při nedostatečné rezervě má smysl nejprve prověřit venkovní stínění, skutečné g oken, vlhkost a provozní zisky. Silnější tepelné čerpadlo samo nezvyšuje výkon jediného obývacího fan-coilu nebo neřeší rozvod vzduchu za příčkami.
+Mitsubishi Electric PUZ-SWM80YAA má při A35/W7 referenční celkový chladicí výkon 7.10 kW a maximum 8,00 kW. Interpolace maxim mezi A30 a A35 pro A32/W7 dává **8.30 kW**. Nejde o tichý režim ani záruku výkonu při libovolném průtoku. Proti referenčním 7,10 kW vychází se stíněním všech oken asi 1.08 kW rezervy. Maximum 8,30 kW vyžaduje při projektových 22.0 l/min spád asi 5.41 K; pro přesný spád 5 K by vyžadovalo 23,8 l/min, nad dovolenými 22,9 l/min. Tabulkové maximum se proto nezaměňuje za garantovaný výkon při přesných 7/12 °C. Tepelný a chladicí výkon jsou odlišné provozní body. Příprava TV přerušuje chlazení; tabulka nezajišťuje její časovou rezervu.
+Bez stínění vychází při RH 50 % celkem **7.59 kW**, tedy nad referenčním výkonem 7,10 kW a pod tabulkovým maximem; se stíněním všech oken **6.02 kW**, pod referenčním výkonem s rezervou na straně zdroje. Obývací pokoj bez stínění vychází citelně **2.92 kW**, se stíněním všech oken **2.23 kW**; odhad maxima SL1000 je asi 2,56 kW. Zvolená sestava proto tímto odhadem nezaručuje 25 °C bez dalších podmínek. Při nedostatečné rezervě má smysl nejprve prověřit venkovní stínění, skutečné g oken, vlhkost a provozní zisky. Silnější tepelné čerpadlo samo nezvyšuje výkon jediného obývacího fan-coilu nebo neřeší rozvod vzduchu za příčkami.
 V dokumentaci se předepisuje venkovní stínění všech oken bez závazného solárního faktoru zasklení či stínění. Volnější specifikace umožňuje uvedený odhad a citlivosti, nikoli neomezenou záruku 25 °C pro libovolnou kombinaci skla, rámu a polohy lamel. Další zpřesnění vyžaduje klimatické podmínky, skutečné vnitřní zisky a výběr jednotek při 25 °C včetně citelné a latentní složky. Zpráva nenahrazuje dynamické posouzení letní stability ani výpočet roční potřeby chladu.

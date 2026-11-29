@@ -2,7 +2,7 @@
 
 **RD Lažánky – orientační ustálená zimní bilance**
 
-Výsledná ztráta při 20 °C v místnostech, 25 °C v koupelně, venku a v suterénu −15 °C je **4.81 kW**. Jde o konzervativní kontrolu velikosti zdroje a otopných těles, nikoli o výpočet podle ČSN EN 12831-1. Zvolená míra infiltrace, tepelné mosty, účinnost větrání a U dveří nejsou změřené ani konečně doložené; výsledek proto není zaručenou horní mezí skutečné ztráty.
+Výsledná ztráta při 20 °C v místnostech, 25 °C v koupelně, venku a v suterénu −15 °C je **4.79 kW**. Jde o konzervativní kontrolu velikosti zdroje a otopných těles, nikoli o výpočet podle ČSN EN 12831-1. Zvolená míra infiltrace, tepelné mosty, účinnost větrání a U dveří nejsou změřené ani konečně doložené; výsledek proto není zaručenou horní mezí skutečné ztráty.
 
 ## 1. Hranice a předpoklady
 
@@ -18,7 +18,7 @@ Suterén je pro hlavní kontrolu nahrazen venkovním prostředím −15 °C. Zap
 | Dodatečná provozní infiltrace | 0,10 h⁻¹; nejde o n50 |
 | Hrubý objem uvnitř obálky pro infiltraci | 428.3 m³ |
 | Přirážka na tepelné mosty | ΔU = 0,05 W/(m²·K) celé hrubé obálky |
-| Okna / vstupní dveře | Uw = 1,20 / předpoklad Ud = 1,50 W/(m²·K) |
+| Okna / vstupní dveře | Uw = 1.20 / Ud = 1.20 W/(m²·K), celé výplně včetně rámu |
 | Podíl dřeva v obou střešních izolačních vrstvách | předpoklad 10 %, λ dřeva 0,18 W/(m·K) |
 
 Objem pro infiltraci je záměrně hrubý, tedy včetně vnitřního zdiva a mezistropu; nejde o čistý vzduchový objem používaný při kontrole větrání. Nezapočítávají se tepelné zisky od osob, spotřebičů, slunce, zásobníku TV ani kamen. Není přidána další paušální výkonová rezerva. Bilance neobsahuje ohřev TV, zátop po útlumu ani samostatné ztráty potrubí a VZT vedených suterénem.
@@ -45,7 +45,7 @@ Prostup Q = A·U·ΔT; větrání Q = 0,34·q·(1−η)·ΔT; infiltrace Q = 0,3
 |---|---:|---:|
 | Obvodové stěny bez otvorů | 150.24 | 1023 |
 | Okna | 14.08 | 594 |
-| Vstupní dveře | 2.45 | 128 |
+| Vstupní dveře | 2.45 | 103 |
 | Šikmé části střechy | 70.98 | 329 |
 | Vodorovný podhled | 21.22 | 193 |
 | Běžná podlaha nad suterénem | 75.67 | 657 |
@@ -54,7 +54,7 @@ Prostup Q = A·U·ΔT; větrání Q = 0,34·q·(1−η)·ΔT; infiltrace Q = 0,3
 | Infiltrace | — | 514 |
 | Řízené větrání po rekuperaci | — | 657 |
 | Dohřev přestupního vzduchu v koupelně | — | 102 |
-| **Celkem** | | **4811** |
+| **Celkem** | | **4786** |
 
 Zaokrouhlené řádky se mohou od celku lišit o jednotky wattů.
 
@@ -67,7 +67,7 @@ Plochy otvorů jsou převzaty z konstrukčních otvorů, nikoli z rozměru dveř
 | 0.01 Pokoj 1 | 12.86 | 20.79 | 2.59 | 617 |
 | 0.02 Pokoj 2 | 12.86 | 20.79 | 2.59 | 617 |
 | 0.03 Pokoj 3 | 15.78 | 25.02 | 2.18 | 638 |
-| 0.04 Chodba | 13.52 | 20.96 | 0.00 | 478 |
+| 0.04 Chodba | 13.52 | 20.96 | 0.00 | 452 |
 | 0.05 Koupelna | 6.25 | 6.18 | 0.53 | 500 |
 | 1.01 Obývací pokoj + KK | 52.82 | 45.77 | 6.19 | 1682 |
 | 1.02 Zachod | 1.20 | 0.00 | 0.00 | 14 |
@@ -84,13 +84,13 @@ Každá přízemní místnost včetně chodby 0.04 má vlastní FCU. Horní chod
 | 0.01, SL 600 DC | 617 | 0 | 617 | 3020 | 106 |
 | 0.02, SL 600 DC | 617 | 0 | 617 | 3020 | 106 |
 | 0.03, SL 600 DC | 638 | 0 | 638 | 3020 | 110 |
-| 0.04, SL 600 DC | 478 | 266 | 744 | 3020 | 128 |
+| 0.04, SL 600 DC | 452 | 266 | 718 | 3020 | 123 |
 | 0.05, Reverso BT400 | 500 | 0 | 500 | nedoložen | 86 |
 | 1.01, SL 1000 DC | 1682 | 14 | 1696 | 4320 | 292 |
 
 Uvedené maximální výkony IVAR jsou referenční při 45/40/20 °C; Reverso BT400 se v této tabulce neodhaduje. List IVAR však nedokládá tyto výkony při nejnižších otáčkách. Nelze je poměrově přepočítat podle průtoku vzduchu ani tím prohlásit splnění hlukového cíle. Uvedené průtoky vody jsou orientační potřeby místností při 5 K; obtok musí nadále zajistit minimální průtok zdrojem a při chlazení mohou být potřeby jiné.
 
-Mitsubishi Electric PUZ-SWM80YAA + ERSF-YM9E má podle výkonové tabulky při A−15/W40 **7,00 kW**. Proti odhadu 4.81 kW zbývá **2.19 kW**. Jde o tabulkový maximální provoz, nikoli doložený tichý režim; skutečné podmínky instalace výkon ovlivňují. Výkonová třída 8 kW je vztažena k A2/W35; referenční A7/W35 je 6 kW. Tepelné čerpadlo pro základní zjednodušený případ vychází s rezervou; nezbývá tím automaticky rezerva na souběžný ohřev TV. Soustava využívá prioritu TV a vestavěný elektrický dohřev, jejich provozní podíl však tato ustálená bilance nestanovuje.
+Mitsubishi Electric PUZ-SWM80YAA + ERSF-YM9E má podle výkonové tabulky při A−15/W40 **7,00 kW**. Proti odhadu 4.79 kW zbývá **2.21 kW**. Jde o tabulkový maximální provoz, nikoli doložený tichý režim; skutečné podmínky instalace výkon ovlivňují. Výkonová třída 8 kW je vztažena k A2/W35; referenční A7/W35 je 6 kW. Tepelné čerpadlo pro základní zjednodušený případ vychází s rezervou; nezbývá tím automaticky rezerva na souběžný ohřev TV. Soustava využívá prioritu TV a vestavěný elektrický dohřev, jejich provozní podíl však tato ustálená bilance nestanovuje.
 
 ## 6. Citlivost výsledku
 
@@ -98,17 +98,17 @@ Každý řádek mění jen uvedený předpoklad vůči hlavnímu případu; komb
 
 | Případ | Ztráta [kW] |
 |---|---:|
-| Suterén -15 °C | 4.81 |
-| Suterén +0 °C | 4.53 |
-| Suterén +5 °C | 4.43 |
-| Suterén +10 °C | 4.34 |
-| Boost 300 m³/h | 5.00 |
-| Rekuperace pouze 65 % | 5.15 |
-| Infiltrace 0,20 h⁻¹ | 5.33 |
-| Tepelné mosty ΔU = 0,10 | 5.41 |
-| Vodivosti izolací +10 % | 5.01 |
-| Kombinovaný nepříznivý případ | 6.46 |
-| Bez zpětného získávání tepla | 7.01 |
+| Suterén -15 °C | 4.79 |
+| Suterén +0 °C | 4.50 |
+| Suterén +5 °C | 4.40 |
+| Suterén +10 °C | 4.31 |
+| Boost 300 m³/h | 4.98 |
+| Rekuperace pouze 65 % | 5.13 |
+| Infiltrace 0,20 h⁻¹ | 5.30 |
+| Tepelné mosty ΔU = 0,10 | 5.38 |
+| Vodivosti izolací +10 % | 4.98 |
+| Kombinovaný nepříznivý případ | 6.43 |
+| Bez zpětného získávání tepla | 6.98 |
 
 ## 7. Rozsah použití a podklady
 
