@@ -28,7 +28,8 @@ IVAR_SOURCE = "https://www.ivarcs.cz/storage/Folder_File/82001-84000/360054f7-d6
 METHOD_SOURCE = "https://handbook.ashrae.org/Handbooks/F21/SI/f21_ch17/F21_Ch17_si.aspx"
 SUPPLIES = {"0.01": 40, "0.02": 40, "0.03": 40, "1.01": 120}
 FCUS = {"0.01": ("SL 600 DC", 3020), "0.02": ("SL 600 DC", 3020),
-        "0.03": ("SL 600 DC", 3020), "0.05": ("SL 400 DC", 2210),
+        "0.03": ("SL 600 DC", 3020), "0.04": ("SL 600 DC", 3020),
+        "0.05": ("Thermann THE-BT400", None),
         "1.01": ("SL 1000 DC", 4320)}
 
 
@@ -274,12 +275,10 @@ def calculate(geometry, assumptions=Assumptions()):
 def emitter_budgets(geometry, result):
     """Apportion common-space loss; this does NOT prove heat transfer to it."""
     budgets = {}
-    ground_fc = [r for r in FCUS if r.startswith("0.")]
-    area = sum(geometry["rooms"][r]["clear_floor_area_m2"] for r in ground_fc)
     for room, (model, capacity) in FCUS.items():
         own = result["rooms"][room]["total_w"]
         if room.startswith("0."):
-            common = result["rooms"]["0.04"]["total_w"]*geometry["rooms"][room]["clear_floor_area_m2"]/area
+            common = 0  # Ground hallway now has its own SL600.
         else:
             common = sum(result["rooms"][r]["total_w"] for r in ("1.02", "1.03"))
         budgets[room] = dict(model=model, own_w=own, common_w=common,
@@ -394,27 +393,26 @@ def markdown_report(geometry, base, cases, budgets):
     lines += ["", "Čistá plocha chodby 0.04 v tabulce nezahrnuje samostatnou dřevěnou podlahu pod schody; "
               "její konstrukce je přesto zahrnuta do ztráty této chodby.",
               "", "## 5. Kontrola zařízení", "",
-              "Pro rozpočtovou kontrolu se ztráta chodby 0.04 dělí mezi čtyři přízemní fan-coily podle čistých "
-              "ploch jejich místností. Ztráty WC 1.02 a chodby 1.03 se přidávají k obývacímu pokoji. "
-              "Toto rozdělení dokládá pouze výkonový rozpočet, **nikoli schopnost vytápět chodby a WC přes "
-              "uzavřené dveře**. Při shodné teplotě přívodních a odvodních místností vzduch přestupující "
-              "mezi nimi nepokrývá jejich vlastní tepelné ztráty. Udržení 20 °C v prostorech bez těles "
-              "zůstává neověřené.", "",
+              "Každá přízemní místnost včetně chodby 0.04 má vlastní FCU. Ztráty WC 1.02 a chodby 1.03 "
+              "se bilančně přidávají k obývacímu pokoji. Toto přiřazení samo neprokazuje předání tepla do "
+              "prostorů bez těles. Při shodné teplotě všech místností přestupující vzduch jejich ztrátu nepokryje. "
+              "Koupelna používá Thermann THE-BT400; jeho výkon při 40/35/20 °C není výrobcem doložen.", "",
               "| FCU | Vlastní místnost [W] | Podíl společných prostor [W] | Rozpočtový výkon [W] | Max. katalog 45/40/20 [W] | Voda při ΔT 5 K [l/h] |",
               "|---|---:|---:|---:|---:|---:|"]
     for room, b in budgets.items():
-        lines.append(f"| {room}, {b['model']} | {b['own_w']:.0f} | {b['common_w']:.0f} | {b['budget_w']:.0f} | {b['catalogue_max_w']:.0f} | {b['water_l_h']:.0f} |")
-    lines += ["", "Katalogové maximální výkony FCU mají proti tomuto odhadu rezervu. "
+        capacity = "nedoložen" if b["catalogue_max_w"] is None else f"{b['catalogue_max_w']:.0f}"
+        lines.append(f"| {room}, {b['model']} | {b['own_w']:.0f} | {b['common_w']:.0f} | {b['budget_w']:.0f} | {capacity} | {b['water_l_h']:.0f} |")
+    lines += ["", "Uvedené maximální výkony IVAR jsou referenční při 45/40/20 °C; Thermann se v této tabulce neodhaduje. "
               "List IVAR však nedokládá tyto výkony při nejnižších otáčkách. "
               "Nelze je poměrově přepočítat podle průtoku vzduchu ani tím prohlásit splnění hlukového cíle. "
               "Uvedené průtoky vody jsou orientační potřeby místností při 5 K; obtok musí nadále zajistit "
               "minimální průtok zdrojem a při chlazení mohou být potřeby jiné.", "",
-              f"LG HU051MR.U44 + HN091MR.NK5 má podle výkonové tabulky při A−15/W45 **4,85 kW** "
+              f"LG HU071MR.U44 + HN091MR.NK5 má podle výkonové tabulky při A−15/W40 **5,83 kW** "
               f"včetně vlivu odmrazování. Proti odhadu {base['total_w']/1000:.2f} kW zbývá "
-              f"jen **{(4850-base['total_w'])/1000:.2f} kW**. "
+              f"jen **{(5830-base['total_w'])/1000:.2f} kW**. "
               "Jde o tabulkový maximální provoz, nikoli doložený tichý režim; skutečné podmínky instalace "
-              "výkon ovlivňují. Jmenovitých 5,50 kW při A7/W35 není výkon pro návrhový mráz. "
-              "Tepelné čerpadlo pro základní zjednodušený případ vychází těsně; nezbývá tím automaticky "
+              "výkon ovlivňují. Jmenovitých 7,00 kW při A7/W35 není výkon pro návrhový mráz. "
+              "Tepelné čerpadlo pro základní zjednodušený případ vychází s rezervou; nezbývá tím automaticky "
               "rezerva na souběžný ohřev TV. Soustava využívá prioritu TV a vestavěný elektrický dohřev, "
               "jejich provozní podíl však tato ustálená bilance nestanovuje.",
               "", "## 6. Citlivost výsledku", "",

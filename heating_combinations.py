@@ -35,8 +35,11 @@ REFERENCES = {
 # interpolation away from this condition still need a manufacturer selection.
 REFERENCE_W = {"SL600": {"low": 1200, "medium": 2160},
                "SL800": {"low": 1470, "medium": 2590}}
-SELECTED = dict(confirmed_date="2026-11-28", water_c=[45, 40],
-                living_pair="SL800", hall="SL600")
+COMPARISON_SELECTION = dict(confirmed_date="2026-11-28", water_c=[45, 40],
+                           living_pair="SL800", hall="SL600")
+SELECTED = dict(confirmed_date="2026-11-29", water_c=[40, 35], indoor_c=20, heat_pump="HU071MR.U44",
+                living_model="SL1000", living_count=1, hall="SL600",
+                cold_weather_operation="higher fan speed or supplementary wood stove")
 
 
 def ventilation_loads(temperatures, outdoor_c=-15, recovery=.77):
@@ -111,7 +114,7 @@ def run():
                                 recovery=assumptions.recovery,
                                 internal_wall_transfer="not calculated; cancels from whole-house total",
                                 bathroom_low_output="unknown; electric panel excluded"),
-                selected_alternative=SELECTED,
+                selected_alternative=SELECTED, historical_comparison_selection=COMPARISON_SELECTION,
                 input_sha256=cached["input_sha256"], references=REFERENCES,
                 ventilation=ventilation, rooms=rooms, total_loss_w=total, combinations=rows)
 
@@ -121,12 +124,15 @@ def worksheet(result):
              "Screening worksheet: outdoors −15 °C, basement +5 °C, both hallways +20 °C; "
              "bedrooms, bathroom, living room and separate WC +25 °C. Existing design-conductivity "
              "corrections and conservative envelope assumptions are retained.", "",
-             "**Selected by the investor on 2026-11-28:** 45/40 °C water, two SL800s in the living "
+             "**Current selection, 2026-11-29:** 40/35 °C water and 20 °C throughout heated spaces; six FCUs, four SL600s, one BT400, and one SL1000 on the street face of the middle wall; "
+             "the garden-wall unit is removed. Higher fan speed or the supplementary wood stove "
+             "is accepted in the coldest weather. This single-unit choice is not one of the eight "
+             "historical alternatives below.", "",
+             "**Historical comparison selection, 2026-11-28:** 45/40 °C water, two SL800s in the living "
              "room at low speed and one SL600 in the downstairs hallway at medium speed; bedrooms "
              "retain SL600s and the bathroom candidate is THE-BT400. This is the enhanced-comfort "
-             "case (25 °C rooms / 20 °C hallways). Lower normal-operation water temperatures and "
-             "the statutory PENB profile remain separate questions. Equipment positions, revised "
-             "seven-branch hydraulics and the official report have not been updated by this worksheet.", "",
+             "case (25 °C rooms / 20 °C hallways). This is retained only as a historical comparison. Updated six-branch hydraulics and the "
+             "20 °C selection are in VYT-03. The statutory PENB profile is separate.", "",
              f"**Whole-house loss: {result['total_loss_w']/1000:.3f} kW.** Internal partition heat "
              "transfer cancels from this total, but is not calculated for individual rooms.", "",
              "The balanced 240 m³/h ventilation scheme gives an extract temperature of "

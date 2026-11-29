@@ -76,19 +76,20 @@ Plochy otvorů jsou převzaty z konstrukčních otvorů, nikoli z rozměru dveř
 
 ## 5. Kontrola zařízení
 
-Pro rozpočtovou kontrolu se ztráta chodby 0.04 dělí mezi čtyři přízemní fan-coily podle čistých ploch jejich místností. Ztráty WC 1.02 a chodby 1.03 se přidávají k obývacímu pokoji. Toto rozdělení dokládá pouze výkonový rozpočet, **nikoli schopnost vytápět chodby a WC přes uzavřené dveře**. Při shodné teplotě přívodních a odvodních místností vzduch přestupující mezi nimi nepokrývá jejich vlastní tepelné ztráty. Udržení 20 °C v prostorech bez těles zůstává neověřené.
+Každá přízemní místnost včetně chodby 0.04 má vlastní FCU. Ztráty WC 1.02 a chodby 1.03 se bilančně přidávají k obývacímu pokoji. Toto přiřazení samo neprokazuje předání tepla do prostorů bez těles. Při shodné teplotě všech místností přestupující vzduch jejich ztrátu nepokryje. Koupelna používá Thermann THE-BT400; jeho výkon při 40/35/20 °C není výrobcem doložen.
 
 | FCU | Vlastní místnost [W] | Podíl společných prostor [W] | Rozpočtový výkon [W] | Max. katalog 45/40/20 [W] | Voda při ΔT 5 K [l/h] |
 |---|---:|---:|---:|---:|---:|
-| 0.01, SL 600 DC | 617 | 157 | 774 | 3020 | 133 |
-| 0.02, SL 600 DC | 617 | 157 | 774 | 3020 | 133 |
-| 0.03, SL 600 DC | 680 | 193 | 873 | 3020 | 150 |
-| 0.05, SL 400 DC | 186 | 76 | 262 | 2210 | 45 |
+| 0.01, SL 600 DC | 617 | 0 | 617 | 3020 | 106 |
+| 0.02, SL 600 DC | 617 | 0 | 617 | 3020 | 106 |
+| 0.03, SL 600 DC | 680 | 0 | 680 | 3020 | 117 |
+| 0.04, SL 600 DC | 584 | 0 | 584 | 3020 | 100 |
+| 0.05, Thermann THE-BT400 | 186 | 0 | 186 | nedoložen | 32 |
 | 1.01, SL 1000 DC | 1715 | 284 | 1999 | 4320 | 344 |
 
-Katalogové maximální výkony FCU mají proti tomuto odhadu rezervu. List IVAR však nedokládá tyto výkony při nejnižších otáčkách. Nelze je poměrově přepočítat podle průtoku vzduchu ani tím prohlásit splnění hlukového cíle. Uvedené průtoky vody jsou orientační potřeby místností při 5 K; obtok musí nadále zajistit minimální průtok zdrojem a při chlazení mohou být potřeby jiné.
+Uvedené maximální výkony IVAR jsou referenční při 45/40/20 °C; Thermann se v této tabulce neodhaduje. List IVAR však nedokládá tyto výkony při nejnižších otáčkách. Nelze je poměrově přepočítat podle průtoku vzduchu ani tím prohlásit splnění hlukového cíle. Uvedené průtoky vody jsou orientační potřeby místností při 5 K; obtok musí nadále zajistit minimální průtok zdrojem a při chlazení mohou být potřeby jiné.
 
-LG HU051MR.U44 + HN091MR.NK5 má podle výkonové tabulky při A−15/W45 **4,85 kW** včetně vlivu odmrazování. Proti odhadu 4.68 kW zbývá jen **0.17 kW**. Jde o tabulkový maximální provoz, nikoli doložený tichý režim; skutečné podmínky instalace výkon ovlivňují. Jmenovitých 5,50 kW při A7/W35 není výkon pro návrhový mráz. Tepelné čerpadlo pro základní zjednodušený případ vychází těsně; nezbývá tím automaticky rezerva na souběžný ohřev TV. Soustava využívá prioritu TV a vestavěný elektrický dohřev, jejich provozní podíl však tato ustálená bilance nestanovuje.
+LG HU071MR.U44 + HN091MR.NK5 má podle výkonové tabulky při A−15/W40 **5,83 kW** včetně vlivu odmrazování. Proti odhadu 4.68 kW zbývá jen **1.15 kW**. Jde o tabulkový maximální provoz, nikoli doložený tichý režim; skutečné podmínky instalace výkon ovlivňují. Jmenovitých 7,00 kW při A7/W35 není výkon pro návrhový mráz. Tepelné čerpadlo pro základní zjednodušený případ vychází s rezervou; nezbývá tím automaticky rezerva na souběžný ohřev TV. Soustava využívá prioritu TV a vestavěný elektrický dohřev, jejich provozní podíl však tato ustálená bilance nestanovuje.
 
 ## 6. Citlivost výsledku
 

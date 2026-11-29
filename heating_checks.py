@@ -23,15 +23,9 @@ LG_INSTALL = "https://www.lgklimaat.nl/media/reofgoez/installatie-handleiding-hn
 QUANTUM = "https://quantumas.cz/files/2024/06/quantum_produktove-listy_q7-wwm-2.pdf"
 IVAR_CONTROLS = "https://www.ivarcs.cz/storage/Folder_File/78001-80000/fc078428-b5f0-420e-8603-603d0b21f574_file_csnavod-instalace-regulace-fancoily-ivar-749-649-644-647-b3v-08-2024.pdf"
 
-# LG maximum heat output including defrost, not minimum modulation or quiet mode.
-# Blank manufacturer cells are intentionally absent. Never extrapolate them.
-LG_CAPACITY = {
-    35: [(-25, 3.90), (-20, 4.51), (-15, 5.12), (-7, 5.50), (7, 5.50)],
-    40: [(-25, 3.78), (-20, 4.38), (-15, 4.99), (-7, 5.50), (7, 5.50)],
-    45: [(-25, 3.66), (-20, 4.26), (-15, 4.85), (-7, 5.50), (7, 5.50)],
-    50: [(-20, 4.13), (-15, 4.72), (-7, 5.50), (7, 5.50)],
-    55: [(-15, 4.58), (-7, 5.50), (7, 5.50)],
-}
+from heating_equipment import (LG_CAPACITY, LG_OUTDOOR, LG_FLOW_L_H,
+    LG_AVAILABLE_HEAD_M, LG_COP_A_MINUS15_W40, bathroom_estimate, tank_estimate, CONDENSATE_ROUTES)
+
 FCU_DATA = {
     "SL 400 DC": dict(max_w=2210, air_m3_h=[118, 210, 294], lp_1m_db=[25, 34, 42],
                       rated_water_l_h=390, rated_drop_kpa=9.2, water_l=.8),
@@ -195,7 +189,7 @@ def run_checks(source=Path("house2.py"), ifc=Path("house2.ifc"), daily_mixed_l=3
     use_kwh = water_energy(daily_mixed_l, 10, 40)
     dhw_kwh = use_kwh+.066*24
     cases = []
-    for outside, basement in [(-15, -15), (-15, 5), (-5, 5)]:
+    for outside, basement in [(-15, -15), (-15, 5), (-15, 0), (-5, 5)]:
         loss = calculate(geometry, Assumptions(outdoor_c=outside, basement_c=basement))
         capacities = {str(t): interpolate(LG_CAPACITY[t], outside) for t in (35, 40, 45, 50, 55)}
         cases.append(dict(outdoor_c=outside, basement_c=basement, heat_loss=loss,
@@ -204,11 +198,20 @@ def run_checks(source=Path("house2.py"), ifc=Path("house2.ifc"), daily_mixed_l=3
                           capacity_kw=capacities,
                           daily={str(t): daily_balance(loss["total_w"]/1000, capacities[str(t)], capacities["55"], dhw_kwh)
                                  for t in (40, 45)}))
-    design = cases[0]["heat_loss"]
+    design = cases[1]["heat_loss"]  # Selected: unheated basement +5 C; colder sensitivities retained.
     budgets = emitter_budgets(geometry, design)
     ratio = temperature_derating(40, 35)
     for room, budget in budgets.items():
-        data = FCU_DATA[budget["model"]]
+        data = FCU_DATA.get(budget["model"])
+        if data is None:
+            budget.update(own_water_l_h=water_flow_l_h(budget["own_w"]),
+                          budget_water_l_h=water_flow_l_h(budget["budget_w"]),
+                          max_estimate_40_35_w=None,
+                          analogue_estimate_40_35_w_range=bathroom_estimate()["rows"]["maximum"]["estimated_w_range"],
+                          min_airflow_m3_h=120,
+                          absolute_low_airflow_limit_40_w=CP_AIR*120*20,
+                          outlet_at_own_load_low_air_c=20+budget["own_w"]/(CP_AIR*120))
+            continue
         budget.update(own_water_l_h=water_flow_l_h(budget["own_w"]),
                       budget_water_l_h=water_flow_l_h(budget["budget_w"]),
                       max_estimate_40_35_w=data["max_w"]*ratio,
@@ -223,39 +226,37 @@ def run_checks(source=Path("house2.py"), ifc=Path("house2.ifc"), daily_mixed_l=3
                       for room in ("0.01", "0.02", "0.03")}
     hall_ids = ("0.04", "1.03")
     hall_loss = sum(design["rooms"][room]["total_w"] for room in hall_ids)
-    # At the cold-basement case all environmental boundaries are -15 C; no direct supply in halls.
-    hall_g = hall_loss/35
     halls = dict(rooms={room: design["rooms"][room]["total_w"] for room in hall_ids},
-                 total_at20_w=hall_loss,
-                 tests=[transfer_check(hall_loss, hall_g, target_c=t) for t in (20, 18, 16)],
+                 ground_has_emitter=True, upper_has_emitter=False,
                  wc_at20_w=design["rooms"]["1.02"]["total_w"])
     # Preliminary routes are LENGTH ALLOWANCES, not the schematic heating arrows.
-    common = pipe_loss(948, .026, 20)
+    common = pipe_loss(LG_FLOW_L_H, .026, 20)
     pipes = {}
     for room, budget in budgets.items():
-        data = FCU_DATA[budget["model"]]
+        data = FCU_DATA.get(budget["model"])
         diameter = .020 if room == "1.01" else .016
         q = budget["budget_water_l_h"]
         branch = pipe_loss(q, diameter, 30)
-        coil = data["rated_drop_kpa"]*(q/data["rated_water_l_h"])**2
-        valve = 100*(q/1000/3.6)**2  # Kvs = 3.60 m3/h at 1 bar.
+        coil = data["rated_drop_kpa"]*(q/data["rated_water_l_h"])**2 if data else 10
+        valve = 100*(q/1000/3.6)**2 if data else 10  # Kvs = 3.60 m3/h at 1 bar.
         # 50% pipe fitting allowance + common components 10 kPa + balancing 10 kPa.
         total = 1.5*(common["drop_kpa"]+branch["drop_kpa"])+coil+valve+20
         pipes[room] = dict(flow_l_h=q, diameter_m=diameter, pipe_length_m=30,
                            **branch, coil_estimate_kpa=coil, valve_kpa=valve,
+                           bath_coil_valve_allowance_unverified=data is None,
                            route_estimate_kpa=total)
     total_flow = sum(b["budget_water_l_h"] for b in budgets.values())
     hydraulic = dict(common=common, branches=pipes, total_branch_l_h=total_flow,
-                     bypass_l_h=max(0, 948-total_flow), available_head_kpa=7.3*9.81,
+                     bypass_l_h=max(0, LG_FLOW_L_H-total_flow), available_head_kpa=LG_AVAILABLE_HEAD_M*9.81,
                      maximum_route_kpa=max(v["route_estimate_kpa"] for v in pipes.values()),
-                     hp_delta_k=design["total_w"]/(CP_WATER*948),
-                     controlled_return_c=40-design["total_w"]/(CP_WATER*948))
-    pipe_volume = 20*pi*.026**2/4*1000+4*30*pi*.016**2/4*1000+30*pi*.020**2/4*1000
-    space_volume = 51+5.99+pipe_volume
+                     hp_delta_k=design["total_w"]/(CP_WATER*LG_FLOW_L_H),
+                     controlled_return_c=40-design["total_w"]/(CP_WATER*LG_FLOW_L_H))
+    pipe_volume = 20*pi*.026**2/4*1000+5*30*pi*.016**2/4*1000+30*pi*.020**2/4*1000
+    space_volume = 51+6.32+pipe_volume  # Known IVAR coils only; unknown BT400 added at final sizing.
     dhw_volume_provisional = 25  # Hu.Ray comparable tank; NOT confirmed QUANTUM.
     volumes = dict(pipe_allowance_l=pipe_volume, space_circuit_l=space_volume,
                    total_with_comparable_tank_and_10l_reserve_l=space_volume+dhw_volume_provisional+10,
-                   buffer_l=51, minimum_l=20, buffer_energy_at5k_kwh=water_energy(51, 0, 5),
+                   buffer_l=51, minimum_l=20, known_ivar_coils_l=6.32, bathroom_coil_l=None, buffer_energy_at5k_kwh=water_energy(51, 0, 5),
                    available_expansion_l=8, lg_reference_max_l=230)
     # Confirmed incoming/high-use DHW profile, no circulation or pipe-loss allowance.
     dhw = dict(people=4, mixed_l_day=daily_mixed_l, use_c=40, cold_c=10, tank_c=55,
@@ -266,249 +267,255 @@ def run_checks(source=Path("house2.py"), ifc=Path("house2.ifc"), daily_mixed_l=3
                booster_only_h=dhw_kwh/2.5,
                entire_tank_45_to55_kwh=water_energy(400, 45, 55),
                entire_tank_50_to55_kwh=water_energy(400, 50, 55),
-               cold_point_dhw_water_max_kw=4.58)
-    electric = dict(compressor_kw_at_minus15_w40=4.99/2.09,
+               cold_point_dhw_water_max_kw=5.32)
+    electric = dict(compressor_kw_at_minus15_w40=5.83/LG_COP_A_MINUS15_W40,
                     backup_kw=6, dhw_booster_kw=2.5,
-                    coincident_input_kw=4.99/2.09+6+2.5)
+                    coincident_input_kw=5.83/LG_COP_A_MINUS15_W40+6+2.5)
     return dict(source_hashes=cached["input_sha256"], assumptions=dict(
         daily_mixed_l=daily_mixed_l, floor_eps_lambda_factor=1.03, wool_lambda_factor=1.07,
         cold_water_c=10, design_setpoint_c=20, standing_loss_w=66,
-        flow_l_h=948, total_common_pipe_m=20, total_branch_pipe_m=30),
+        flow_l_h=LG_FLOW_L_H, total_common_pipe_m=20, total_branch_pipe_m=30),
         cases=cases, budgets=budgets, low600=low600_results, halls=halls,
         hydraulics=hydraulic, volumes=volumes, dhw=dhw, electric=electric,
         bivalence=[dict(supply_c=t, basement_c=b, outdoor_c=bivalence(geometry, t, b))
                    for t in (40, 45) for b in (-15, 5)],
         clearance=equipment_clearance(ifc, inputs.get("ground_floor_height")),
+        accessory_estimates=dict(thermann=bathroom_estimate(), quantum=tank_estimate(dhw_kwh)),
+        equipment=dict(outdoor=LG_OUTDOOR, flow_l_h=LG_FLOW_L_H),
+        condensate=dict(method="gravity concept; falls and penetrations to be coordinated",
+            routes=CONDENSATE_ROUTES,hydrobox="Local bathroom drainage, protected sewer connection"),
         references=dict(lg_capacity=LG_SOURCE, lg_engineering=LG_ENGINEERING,
                         lg_installation=LG_INSTALL, ivar=IVAR_SOURCE,
                         ivar_controls=IVAR_CONTROLS, reference_sl600=EUROVENT_SL600,
                         tank=QUANTUM))
 
 
+def accessory_report(estimates):
+    bath,tank=estimates['thermann'],estimates['quantum']
+    lines=['## 6. Odhad výkonu Thermann a nabíjení Quantum','',
+        '### 6.1. Thermann Pro THE-BT400 při 40/35/20 °C','',
+        'Thermann udává vodní výkon 1,45 kW při vstupu 50 °C a místnosti 20 °C, průtok '
+        'vzduchu 120–225 m³/h a samostatný elektrický panel 150 W. Výrobce nezveřejňuje '
+        'návrat vody ani výkon po rychlostech. Thermics Zefiro Bath400 má shodné publikované '
+        'body 1,45 kW topení, 1,20 kW chlazení, průtok 120/175/225 m³/h a hluk 19,1/26/34 dB(A), '
+        'ale rozdíly v hmotnosti a příslušenství neumožňují prohlásit totožnost dodávky.',
+        'Zefiro uvádí při vstupu 50 °C výkony 720/1100/1450 W a vodní průtoky 103/154/206 l/h. '
+        'Z nich vychází zpátečka přibližně 44 °C. Odhad pro 40/35/20 používá poměr '
+        'LMTD voda–místnost k referenci s exponentem 1 až 1,3 jako citlivost. '
+        'Panel 150 W se nepřičítá. Jde o analogový odhad, nikoli potvrzený výběr Thermann.','',
+        '| Rychlost reference | Odhad 40/35/20 [W] | Referenční vzduch [m³/h] |','|---|---:|---:|']
+    for speed,row in bath['rows'].items():
+        lo,hi=row['estimated_w_range']
+        label={'low':'Nízká','medium':'Střední','maximum':'Maximální standardní'}[speed]
+        lines.append(f"| {label} | {lo:.0f}–{hi:.0f} | {row['air_m3_h']} |")
+    lines += ['', 'Odhad nízké rychlosti přibližně 0,4–0,5 kW převyšuje předběžnou ztrátu '
+        'koupelny asi 0,15 kW při suterénu +5 °C a 0,19 kW při suterénu −15 °C. '
+        'Početně tedy vypadá vhodně; skutečný nízkoteplotní režim, ventil, čidla a nastavení '
+        'Thermann je třeba potvrdit. Odhad nízkého výkonu předpokládá odpovídající průtok vody, asi 70–80 l/h při spádu 5 K; bilančních 26 l/h pro místní ztrátu není potvrzeným nastavením plného referenčního výkonu. Zefiro má při 7/12 °C a 27 °C citelný výkon '
+        '0,45/0,60/0,89 kW; orientačně po LMTD přepočtu na 25 °C asi 0,40/0,53/0,79 kW. '
+        'Tato čísla nejsou potvrzením latence ani výkonu skutečného Thermann při 25 °C.',
+        '', '### 6.2. Quantum Q7-400-WWM','',
+        'Quantum potvrzuje 400 l a výměník 4,7 m². Produktový list výslovně připouští '
+        'šroubovací TJ6/4; hrdlo N je 6/4 palce ve výšce 895 mm, jímky čidel ve výškách '
+        '595 a 1135 mm. Pro návrh se předpokládá vyhovující mechanická zástavba 2,5kW patrony '
+        'délky 405±10 mm včetně vůle vůči spirále. Návod ani produktový list nedává křivku nabíjení nebo UA.',
+        'Srovnávací Hu.Ray Q7 400 WWM má stejné hlavní rozměry a plochu, uvádí 25 l '
+        've spirále a 42 kW při průtocích/teplotách 50/30–45/10 °C. Jde o průtočnou '
+        'zkoušku, nikoli výkon do celého zásobníku o teplotě 45 °C. Z tohoto bodu se '
+        'nesmí přímo slíbit 42 kW při nabíjení. Další list stejného označení uvádí '
+        '130 kW při 80/60–45/10 °C. Oba jsou podpůrné analogie, nikoli potvrzení Quantum.',
+        'Pro odhad se používá úplně promíchaných 400 l a výměník s předpokládaným '
+        'UA = 0,5 / 1,0 / 1,5 kW/K, tedy U asi 106 / 213 / 319 W/(m²·K). '
+        'Tyto hodnoty jsou zvolená citlivost, nejsou odvozeným ani garantovaným parametrem. '
+        'Při návrhovém průtoku LG 1206 l/h je Cw asi 1,40 kW/K a '
+        'G = Cw·[1−exp(−UA/Cw)]. Přenos Q = min(Pzdroje, G·[Tpřívod−Tzásobník]). '
+        'Čas se integruje z 400·cp·dT/Q; nepřipočítává se podruhé štítková ztráta zahrnutá v denní energii.',
+        '', '| Předpokládané UA [kW/K] | Výměník při 55 °C přívod / 45 °C zásobník [kW] | Při 55 / 50 °C [kW] |',
+        '|---:|---:|---:|']
+    for row in tank['rows']:
+        lines.append(f"| {row['assumed_ua_kw_k']:.1f} | {row['coil_at55_kw']['45']:.2f} | {row['coil_at55_kw']['50']:.2f} |")
+    lines += ['', 'Výkony tabulky jsou schopnost výměníku v předpokládaném modelu; '
+        'výkon kompresoru ji může dále omezit. Většinu nabíjení by měl omezovat zdroj, '
+        'u konce může omezovat spirála. Při 55 °C přívodu a 55 °C v celém zásobníku '
+        'je přenos nulový bez ohledu na plochu spirály.',
+        f"Denních 12,05 kWh odpovídá v tomto pouze početním modelu ochlazení celých 400 l "
+        f"z 55 °C na **{tank['equivalent_mixed_start_c']:.1f} °C**. Není to předpověď "
+        'skutečného rozvrstvení po sprchování. Za mírného počasí se zkouší přívod 60 °C '
+        'a výkon zdroje 7 kW; za −15 °C přívod 55 °C / zdroj nejvýše 5,32 kW, '
+        'dosažení 50 °C a následné dokončení elektrickou patronou.','',
+        '| UA [kW/K] | Denní obnova na 55 °C, přívod 60 °C [h TČ] | Denní zimní obnova na 50 °C, přívod 55 °C [h TČ] | Studený start 10→55 °C, přívod 60 °C [h TČ] |',
+        '|---:|---:|---:|---:|']
+    for row in tank['rows']:
+        lines.append(f"| {row['assumed_ua_kw_k']:.1f} | {row['mild_daily_hp_h']:.2f} | {row['cold_daily_hp_to50_h']:.2f} | {row['mild_cold_start_h']:.2f} |")
+    lines += ['', f"Zimní dokončení z 50 na 55 °C celého idealizovaného objemu představuje "
+        f"**{tank['heater50to55_kwh']:.2f} kWh**, tedy asi **{tank['heater50to55_h']:.2f} h** "
+        'patronou 2,5 kW. Ta může běžet v době, kdy kompresor opět vytápí dům. '
+        'Reálná patrona ve výšce 895 mm ohřívá zejména horní část; nelze tím slíbit '
+        'homogenních 55 °C v celých 400 l nebo hygienické prohřátí spodní části. '
+        'Volba čidla, využitelný objem, nastavení LG a hygienický režim se ověří samostatně.',
+        'Uvedený odhad znamená řádově 1,8–2,3 h kompresoru pro denní obnovu za mírného '
+        'počasí, v návrhovém mrazu asi 1,8–2,2 h do 50 °C a následně pomoc patrony. '
+        'Nejde o garantované doby: stratifikace, čidla, modulace, přepínání, skutečný '
+        'průtok a UA je mohou změnit. Setpointy jsou zkoušený scénář, nikoli nastavení již dodaného zařízení.',
+        'Srovnávací tlakové podklady dávají po kvadratickém přepočtu na 1,206 m³/h asi '
+        '8,6–13,4 kPa spirály. Potrubí a armatury se přičítají; tato rozpětí nenahrazují '
+        'ověření minimálního průtoku a objemu skutečné TV větve.','',
+        '[Thermann – údaje BT400]('+bath['references']['thermann']+'), '
+        '[Thermics – Zefiro Bath, str. 15–16]('+bath['references']['analogue']+').',
+        '[Quantum – produktový list]('+tank['references']['quantum']+'), '
+        '[Quantum – návod]('+tank['references']['manual']+'), '
+        '[Hu.Ray – srovnávací Q7 WWM]('+tank['references']['comparable']+').','']
+    return lines
+
+
 def report(r):
-    cases, budgets = r["cases"], r["budgets"]
-    d, h, vol, halls = r["dhw"], r["hydraulics"], r["volumes"], r["halls"]
-    lines = [
-        "# D.1.2.1-VYT-03. Technické ověření vytápění a přípravy TV", "",
-        "**RD Lažánky – LG HU051MR.U44 + HN091MR.NK5, pět IVAR.SL DC, QUANTUM Q7-400-WWM**", "",
-        "## 1. Výsledek kontroly", "",
-        "Malé tepelné čerpadlo lze ponechat jako základ bivalentní soustavy s automatickým elektrickým dohřevem. "
-        "Provoz 40/35 °C je vhodnou výchozí variantou, avšak splnění všech teplot a hluku současným rozmístěním pěti FCU "
-        "**není potvrzeno**. Hlavní neuzavřené body jsou dodávka tepla do chodeb a WC, tichý výkon horní FCU, "
-        "nabíjecí charakteristika skutečného zásobníku a boční servisní prostor hydroboxu. "
-        "Tato příloha rozlišuje početní ověření, odhad a zkoušku na stavbě; není autorizovaným normovým projektem.", "",
-        "| Kontrola | Výsledek |", "|---|---|",
-        "| Výkon zdroje pro vytápění | V uvedeném základním odhadu vychází; malá rezerva, automatický dohřev zůstává součástí návrhu |",
-        "| Energetická bilance TV pro 4 osoby, vyšší odběr | Vyčíslena; za návrhových mrazů počítat s elektřinou také pro TV |",
-        "| FCU při 40/35 °C, maximální otáčky | Odhad rezervy vychází; nejde o výrobcem potvrzený výběr při daném průtoku |",
-        "| Chodby a WC při 20 °C | Současná koncepce bez vlastního tělesa neprokazuje potřebné předání tepla |",
-        "| Horní FCU na nejnižším publikovaném průtoku vzduchu | 40 °C přívod nestačí pro celý horní výkon ani při ideálním přenosu |",
-        "| Čerpadlo a dimenze potrubí | Vyhovují kontrolním délkám; skutečné trasy a tlaková zkouška zbývají |",
-        "| Objem prostorové větve a topná expanze | Dostatečná předběžná rezerva; průtok při zavřených FCU ověřit měřením |",
-        "| Větev zásobníku TV | Přesný objem, odpor a výkon skutečného QUANTUM potvrdit dodavatelem |",
-        "| Umístění hydroboxu | Nevyhovuje boční servisní mezeře vedle zásobníku |", "",
-        "## 2. Zimní vstupy a aktualizace vodivostí", "",
-        "Přebírají se geometrie a konzervativní předpoklady přílohy VYT-02. Pro tuto kontrolu je navíc použita "
-        "zjednodušená návrhová korekce deklarovaných λ: minerální vata +7 %, EPS +3 %, XPS beze změny. "
-        "Jde o transparentní citlivostní variantu podle možnosti uvedené v příloze 5 části C vyhlášky 264/2020 Sb.; "
-        "výrobkový návrhový přepočet může dát jinou hodnotu. Původní odhad VYT-02 s λD se tím zpětně nepřepisuje. "
-        "Nadále se neuvažují kladné odpory zdiva a dalších pevných vrstev ani vnitřní a solární zisky.", "",
-        "| Venkovní / suterén [°C] | 1.NP [kW] | 2.NP [kW] | Celkem [kW] | LG při W40 [kW] | LG při W45 [kW] |",
-        "|---|---:|---:|---:|---:|---:|",
-    ]
+    cases, budgets = r['cases'], r['budgets']
+    h, v, d = r['hydraulics'], r['volumes'], r['dhw']
+    selected=cases[1]
+    lines=[
+        '# D.1.2.1-VYT-03. Technické ověření vytápění a přípravy TV','',
+        '**RD Lažánky – aktualizace 29. 11. 2026**','',
+        '## 1. Zvolená soustava a výsledek','',
+        'LG HU071MR.U44 + HN091MR.NK5, šest paralelních FCU: 4× IVAR.SL DC600 '
+        '(pokoje 0.01–0.03 a chodba 0.04), 1× IVAR.SL DC1000 (obývací pokoj 1.01) '
+        'a 1× Thermann Pro THE-BT400 (koupelna 0.05). Zásobník TV QUANTUM Q7-400-WWM, 400 l pro čtyři osoby.',
+        'Návrh vytápění: +20 °C ve všech vytápěných prostorech, venku −15 °C, voda 40/35 °C. '
+        'Nevytápěný suterén se zkouší při +5 °C a samostatně při 0 a −15 °C. Hodnota +5 °C '
+        'není výsledkem výpočtu teploty suterénu. Nejnižší otáčky nejsou požadavkem pro obývací pokoj '
+        'v návrhovém mrazu. Kamna nejsou započtena jako automatický zdroj.',
+        f"Při suterénu +5 °C je ztráta **{selected['heat_loss']['total_w']/1000:.2f} kW** "
+        f"a LG při A−15/W40 poskytuje **5,83 kW**, rezerva **{5.83-selected['heat_loss']['total_w']/1000:.2f} kW**. "
+        'Pro ustálené prostorové vytápění v uvedených podmínkách je investorem zvolen 7kW model. '
+        'Automatický 6kW dohřev zůstává dostupný; velikost zdroje sama neprokazuje předání tepla '
+        'do místností bez těles nebo přesný čas nabíjení TV. Jde o předběžné technické ověření, nikoli normový výpočet ČSN EN 12831-1.','',
+        '## 2. Ztráty a zdroj','',
+        'Použita je aktuální geometrie VYT-02 a návrhová citlivost vodivostí: minerální vata '
+        '+7 %, EPS +3 %, XPS beze změny. Nadále se vynechává kladný odpor zdiva a dalších pevných '
+        'vrstev; nezapočítávají se slunce, osoby ani kamna. Větrání 240 m³/h, účinnost 77 %, '
+        'dodatečná infiltrace 0,10 h⁻¹ a přirážka tepelných mostů ΔU 0,05 W/(m²·K). '
+        'Vlastní ztráty suterénu se k jeho podlaze nepřičítají podruhé.','',
+        '| Venku / suterén [°C] | 1.NP [kW] | 2.NP [kW] | Celkem [kW] | LG W40 [kW] | Rezerva [kW] |',
+        '|---|---:|---:|---:|---:|---:|']
     for c in cases:
-        lines.append(f"| {c['outdoor_c']:+g} / {c['basement_c']:+g} | {c['floor_kw']['0.']:.2f} | {c['floor_kw']['1.']:.2f} | {c['heat_loss']['total_w']/1000:.2f} | {c['capacity_kw']['40']:.2f} | {c['capacity_kw']['45']:.2f} |")
-    lines += ["", "LG výkony jsou maximální, včetně odmrazování, nikoli v tichém režimu. "
-              "Nesmějí být zaměňovány s minimální modulací nebo zaručeným výkonem ve skutečné instalaci. "
-              "Suterén se samostatně nevytápí; jeho vlastní ztráta se k podlaze nepřičítá podruhé.", "",
-              "### Bod bivalence – pouze prostorové vytápění", "",
-              "Při konstantní teplotě vody vychází z průsečíku výkonové a ztrátové křivky:", "",
-              "| Přívod [°C] | Suterén [°C] | Orientační venkovní bod bivalence [°C] |", "|---:|---:|---:|"]
-    for b in r["bivalence"]:
-        lines.append(f"| {b['supply_c']} | {b['basement_c']:+g} | {b['outdoor_c']:.1f} |")
-    lines += ["", "Toto **není teplota zákazu elektrodohřevu**. Příprava TV odebírá čas, předpoklady ztráty jsou přibližné "
-              "a provozní rezerva je malá. Automatická pomoc musí být dostupná také nad vypočteným bodem. "
-              "Kamna jsou dobrovolný doplněk; v těchto výsledcích nemají připsaný výkon.", "",
-              "## 3. Fan-coily při 40/35 °C", "",
-              "Publikované maximální výkony IVAR jsou při 45/40/20 °C. Pro kontrolu 40/35/20 °C se používá pouze "
-              "první přiblížení poměrem logaritmických rozdílů teplot voda–místnost: "
-              "LMTD(40/35/20) / LMTD(45/40/20) = 0,776. Není to výstup výběrového programu. "
-              "Změna průtoku vody mění i přestup tepla; odhad nelze použít jako potvrzený výkon při nejnižších otáčkách.", "",
-              "| FCU | Vlastní místnost [W] | Bilanční podíl chodeb/WC [W] | Celkem [W] | Odhad maxima 40/35 [W] | Průtok pro celkový podíl při 5 K [l/h] |",
-              "|---|---:|---:|---:|---:|---:|"]
-    for room, b in budgets.items():
-        lines.append(f"| {room}, {b['model']} | {b['own_w']:.0f} | {b['common_w']:.0f} | {b['budget_w']:.0f} | {b['max_estimate_40_35_w']:.0f} | {b['budget_water_l_h']:.0f} |")
-    lines += ["", "Přiřazení chodeb do tabulky je výhradně bilanční. Nevytváří cestu, kterou se do nich teplo dostane. "
-              "Průtoky jsou potřebou pro daný výkon při ΔT 5 K, ne konečným vyvážením ventilů. "
-              "Při nižším výkonu může být skutečná vratná teplota vyšší než 35 °C.", "",
-              "### Nízké otáčky a hluk", "",
-              "Certifikovaný referenční INNOVA AirLeaf SL600 má při 45/40/20 °C výkon 1,20 kW na nízké "
-              "a 2,16 kW na střední rychlosti. Shodují se rozměry a maximální výkon s publikovaným IVAR.SL600; "
-              "totožnost konkrétní dodávky IVAR však musí být potvrzena. Pro nízkou rychlost vychází první odhad "
-              "při 40/35 °C přibližně 931 W, s dodatečnou kontrolní srážkou 15 % asi 791 W. "
-              "To pokrývá vlastní ztrátu pokojů v základním případě, ale neprokazuje předání připsané části ztráty chodby. "
-              "Srážka 15 % není výrobcem garantovanou tolerancí.", "",
-              "Pro SL1000 je publikovaný nejnižší průtok vzduchu 262 m³/h. I kdyby výstupní vzduch dosáhl celých "
-              f"40 °C, odnesl by nejvýše **{budgets['1.01']['absolute_low_airflow_limit_40_w']:.0f} W**, "
-              f"zatímco bilanční horní výkon je **{budgets['1.01']['budget_w']:.0f} W**. "
-              "Skutečný výstup je chladnější, takže nejnižší publikovaný průtok není řešením pro celé horní podlaží "
-              "v návrhovém stavu. Při 479 m³/h a tomto výkonu by potřebný výstupní vzduch měl přibližně "
-              f"{20+budgets['1.01']['budget_w']/(CP_AIR*479):.1f} °C; výkon na této rychlosti musí potvrdit výběr jednotky.", "",
-              "IVAR uvádí akustický tlak při nízké/střední rychlosti ve vzdálenosti 1 m: SL600 26/34 dB(A), "
-              "SL1000 28/38 dB(A). Nejsou to hladiny u postele nebo sedačky a nejsou přímo zaměnitelné "
-              "s akustickým výkonem. Reverberace, poloha a souběh s VZT nejsou doloženy. "
-              "Splnění komfortního cíle 25 dB(A) v pokojích nelze z těchto údajů potvrdit; prosté odečtení útlumu "
-              "volného pole v malé místnosti není dostatečné. Pokud má být tento cíl závazný i pro FCU, "
-              "je třeba výběr při požadovaném výkonu a akustický návrh nebo měření.", "",
-              "### Teplota vyfukovaného vzduchu a regulace", "",
-              "Platí Tair,out = Troom + Q/(0,34·qair). Při vlastních ztrátách a nejnižším publikovaném průtoku:", "",
-              "| FCU | Potřebný výkon místnosti [W] | Průtok vzduchu [m³/h] | Potřebný výstup vzduchu [°C] |",
-              "|---|---:|---:|---:|"]
-    for room, b in budgets.items():
-        lines.append(f"| {room} | {b['own_w']:.0f} | {b['min_airflow_m3_h']} | {b['outlet_at_own_load_low_air_c']:.1f} |")
-    lines += ["", "Tabulka je energetická potřeba, nikoli potvrzený pracovní bod. Zejména v koupelně by "
-              "nepřetržité vyfukování při malé ztrátě bylo vlažné; ventilátor má při uspokojeném požadavku "
-              "omezit nebo ukončit činnost, nikoli zbytečně rozdmýchávat vzduch. "
-              "Čidlo vody H2/T2 musí zůstat zapojené; ovladač blokuje ventilaci při nevhodné teplotě vody, "
-              "v topení pod 30 °C. Zpočátku držet přívod přibližně 36–40 °C, aby při ΔT do 5 K zbývala rezerva "
-              "nad blokovacím prahem, a křivku nastavit při zprovoznění. Hodnota 40/35 je varianta k ověření; "
-              "možnost 45/40 zůstává pro mráz či nedostatečný komfort. U běžného SL nepoužít nastavení nočního režimu, "
-              "které zakáže ventilátor, a současně nepředpokládat nucený katalogový výkon.", "",
-              "## 4. Místnosti bez FCU", "",
-              f"Při 20 °C činí vlastní ztráta chodby 0.04 **{halls['rooms']['0.04']:.0f} W**, "
-              f"chodby 1.03 **{halls['rooms']['1.03']:.0f} W** a WC 1.02 **{halls['wc_at20_w']:.0f} W**. "
-              "Při stejné teplotě všech sousedních místností neexistuje hnací rozdíl pro přestup z interiéru. "
-              "Přestupující vzduch o 20 °C také nemůže udržovat ztrátovou místnost na 20 °C bez dalšího zdroje. "
-              "Samotná zásoba výkonu v pěti FCU tedy tento požadavek nesplňuje.", "",
-              "Obě chodby se pro nutnou podmínku sloučí do jedné cirkulační zóny. Přitéká do ní "
-              "120 m³/h z přízemních pokojů a čistých 40 m³/h z horního obývacího pokoje po odečtení "
-              "kuchyňského odvodu. Není přidán nový větrací průtok. Otevřeným schodištěm se může vzduch "
-              "míchat, ale samo o sobě nepřidává tepelný zdroj.", "",
-              "| Teplota chodeb [°C] | Ztráta chodeb [W] | Přenos větracím vzduchem z místností 20 °C [W] | Zbývá dodat stěnami nebo jinou cestou [W] |",
-              "|---:|---:|---:|---:|"]
-    for t in halls["tests"]:
-        lines.append(f"| {t['target_c']} | {t['loss_w']:.0f} | {t['air_gain_w']:.0f} | {t['unexplained_w']:.0f} |")
-    lines += ["", "Jde o nutnou energetickou podmínku, ne o výpočet skutečné teploty chodby. Pro ni chybí "
-              "potvrzené tepelné odpory vnitřních příček a dveří, jejich stav otevření a proudění. "
-              "Nelze pouze prohlásit, že snížení požadavku na 18 °C problém vyřeší. "
-              "K uzavření návrhu je nutné buď doložit konkrétní přenos tepla při přijatých nižších teplotách, "
-              "nebo upravit rozdělení koncových zařízení. Orientační přímý výkon pro chodby při 20 °C je "
-              "asi 0,6 kW v 1.NP a 0,3 kW ve 2.NP; to je podklad pro rozhodnutí, nikoli pokyn k přidání těles. "
-              "WC může využívat přenos ze skutečně vytápěné chodby, ale i jeho výsledná teplota musí být doložena. "
-              "Současný model s pěti FCU nebyl touto kontrolou změněn.", "",
-              "## 5. Vyšší odběr TV a zimní časová bilance", "",
-              f"Potvrzený odběr: čtyři osoby, **{d['mixed_l_day']:g} l/den při 40 °C**, studená voda 10 °C, "
-              f"zásobník 400 l při 55 °C. Ohřev spotřebované vody potřebuje **{d['draw_kwh']:.2f} kWh/den**. "
-              f"Se štítkovou ztrátou 66 W ({d['tank_loss_kwh']:.2f} kWh/den) jde o **{d['daily_kwh']:.2f} kWh/den**. "
-              "Ztráty odboček a čekání na vodu nejsou zahrnuty; cirkulace se neuvažuje. "
-              "Štítková ztráta není měřením skutečného denního provozu a zisk do koupelny se současně nezapočítává.", "",
-              f"Ideálních 400 l při 55 °C odpovídá **{d['ideal_usable_mixed_l']:.0f} l při 40 °C** smícháním "
-              f"se studenou vodou 10 °C. Denní odběr odpovídá **{d['equivalent_hot_draw_l']:.0f} l vody 55 °C**. "
-              "Skutečnou využitelnost snižují promíchání, teplotní rozvrstvení, regulace a špičkový odběr; "
-              "nejde o certifikovaný odběrový profil zásobníku. "
-              f"Studený start celého zásobníku 10→55 °C je **{d['whole_cold_start_kwh']:.2f} kWh**, odlišný od běžného dne.", "",
-              "### Idealizovaná časová bilance kompresoru", "",
-              "V tabulce se celá denní energie TV dělí maximálním výkonem LG při výstupní vodě 55 °C. "
-              "Po tento čas kompresor netopí do místností. Zbytek dne smí pro kontrolu pracovat na maximální "
-              "výkon při 40 °C. Jde o optimistický výpočet doby nabíjení a dolní odhad potřebné pomoci "
-              "v tomto konkrétním způsobu řízení; není garantován přenos výměníkem ani dokončení ohřevu na 55 °C.", "",
-              "| Venkovní / suterén [°C] | Teplo místnosti [kWh/den] | Ideální nabíjení TV [h/den] | Prostorová pomoc elektřinou při W40 [kWh/den] |",
-              "|---|---:|---:|---:|"]
+        loss=c['heat_loss']['total_w']/1000
+        lines.append(f"| {c['outdoor_c']:+g} / {c['basement_c']:+g} | {c['floor_kw']['0.']:.2f} | {c['floor_kw']['1.']:.2f} | {loss:.2f} | {c['capacity_kw']['40']:.2f} | {c['capacity_kw']['40']-loss:.2f} |")
+    lines += ['', 'Výkony LG jsou maxima včetně odmrazování, nikoli tichý režim. Při hypotetickém '
+        'suterénu −15 °C zbývá asi 1,03 kW; nejde o zaručenou horní mez skutečné ztráty. '
+        'Změna infiltrace na 0,20 h⁻¹, účinnosti větrání nebo tepelných mostů může rezervu vyčerpat. '
+        'Přesný návrhový stav se koordinuje se stavební částí a energetickým hodnocením.','',
+        '### Orientační bod bivalence pro prostorové vytápění','',
+        '| Přívod [°C] | Suterén [°C] | Venkovní bod [°C] |','|---:|---:|---:|']
+    for b in r['bivalence']:
+        if b['supply_c']==40:
+            lines.append(f"| 40 | {b['basement_c']:+g} | {b['outdoor_c']:.1f} |")
+    lines += ['', 'Toto není teplota zákazu elektrodohřevu. Nabíjení TV přerušuje vytápění, '
+        'teploty a výkony jsou přibližné a dohřev musí zůstat dostupný i nad tímto bodem.','',
+        '## 3. Jednotky při 40/35/20 °C','',
+        'Odhad používá poměr LMTD vůči referenci 45/40/20 °C, přibližně 0,776. '
+        'Jde o první přiblížení, nikoli garantovaný výrobkový výběr. SL600 má referenční výkon '
+        '1,20 kW na nízké rychlosti, SL1000 2,82 kW na střední rychlosti podle certifikovaných '
+        'referenčních INNOVA AirLeaf; shodu skutečné dodávky IVAR a pracovní průtok potvrdit. '
+        'Z toho vychází přibližně 0,931 kW pro SL600 nízko a 2,187 kW pro SL1000 středně.','',
+        '| Místnost / jednotka | Vlastní ztráta [W] | Připsané horní společné prostory [W] | Bilanční potřeba [W] | Odhad maxima 40/35 [W] | Voda při 5 K [l/h] |',
+        '|---|---:|---:|---:|---:|---:|']
+    for room,b in budgets.items():
+        maximum=(f"{b['analogue_estimate_40_35_w_range'][0]:.0f}–{b['analogue_estimate_40_35_w_range'][1]:.0f} (analogie)"
+                 if b['max_estimate_40_35_w'] is None else f"{b['max_estimate_40_35_w']:.0f}")
+        lines.append(f"| {room}, {b['model']} | {b['own_w']:.0f} | {b['common_w']:.0f} | {b['budget_w']:.0f} | {maximum} | {b['budget_water_l_h']:.0f} |")
+    lines += ['', 'Chodba 0.04 má vlastní SL600 pod schody. Každý přízemní FCU nese svou místní ztrátu. '
+        'Ztráta horní chodby a WC je pouze bilančně připsána SL1000; toto rozdělení neprokazuje '
+        'skutečný přenos. Při stejné teplotě přestupující vzduch nepřináší tepelný zisk; '
+        'musí se doložit cesta předání do horní chodby a WC nebo upřesnit místní teploty či koncové zařízení.',
+        'Thermann publikuje 1,45 kW při vstupní vodě 50 °C / místnosti 20 °C bez údaje zpátečky '
+        'a výkonu jednotlivých rychlostí. Samotný neúplný bod neurčuje výkon při 40/35 °C; analogový odhad je v kapitole 6. '
+        'Elektrický čelní panel 150 W se do vodního výkonu nezapočítává. Ověřit kompatibilní '
+        'ventil, termostat a centrální sezónní přepínání; IVAR regulace se na Thermann nepřenáší.',
+        'SL600 má katalogový akustický tlak nízko/středně 26/34 dB(A), SL1000 28/38 dB(A) v 1 m. '
+        'Nejde o hluk u postele nebo sedačky. V nejchladnějších dnech jsou u SL1000 přípustné '
+        'vyšší otáčky nebo dobrovolná kamna; kompresorová bilance kamna nezapočítává. '
+        'V běžném počasí ekvitermní regulace snižuje teplotu přívodu, při zprovoznění se '
+        'respektuje blokace ventilátoru při nedostatečně teplé vodě.','',
+        '## 4. Hydraulika a objem','',
+        'Šest větví: pět IVAR s ventilovou sadou IVAR.139 V20139 a ECA644II; jedna samostatně '
+        'koordinovaná Thermann. Vestavěné čerpadlo LG, společná potrubí 32×3 mm, větve SL600 '
+        '20×2 mm a SL1000 26×3 mm. Větev Thermann předběžně 20×2 mm, potvrdit výrobcem. '
+        'Kontrolní délky jsou 20 m společných a 30 m každé větve, vždy součet přívodu a zpátečky; '
+        'nejde o zaměřené trasy ani délku schématických šipek.','',
+        '| Větev | Průtok [l/h] | Cesta [kPa] | Poznámka |','|---|---:|---:|---|']
+    for room,b in h['branches'].items():
+        note='10 kPa výměník + 10 kPa ventil pouze rezervováno, neověřeno' if b['bath_coil_valve_allowance_unverified'] else 'Odhad z tlakové charakteristiky IVAR a Kvs 3,6'
+        lines.append(f"| {room} | {b['flow_l_h']:.0f} | {b['route_estimate_kpa']:.1f} | {note} |")
+    lines += ['', f"Součet větví **{h['total_branch_l_h']:.0f} l/h**, zdroj **1206 l/h**; "
+        f"obtok přibližně **{h['bypass_l_h']:.0f} l/h**. Nejvyšší kontrolní cesta "
+        f"**{h['maximum_route_kpa']:.1f} kPa** proti katalogově dostupným **{h['available_head_kpa']:.1f} kPa**. "
+        f"Při přívodu 40 °C je smíšená zpátečka asi **{h['controlled_return_c']:.1f} °C**. "
+        'Spád 5 K je návrhový na větvích; obtok mění spád zdroje. Ztráty zahrnují Darcyho '
+        'výpočet vody přibližně 10 °C, 50 % potrubních odporů na tvarovky a 20 kPa na společné '
+        'prvky a vyvážení. Přesné trasy, armatury a charakteristiku Thermann doplnit před realizací.',
+        'Regulus PS50ZC, 51 l sériově na zpátečce prostorového okruhu; Caleffi519500 před bufferem '
+        'zajistí průtok při zavřených místních ventilech. Minimum LG 20 l a 15 l/min musí být '
+        'dostupné i při uzavření jednotek. Nastavení obtoku přibližně 20 kPa je počáteční, '
+        'potvrzuje se měřením všech provozních stavů. Větev výměníku TV buffer obchází, a proto '
+        'musí samostatně splnit objem i průtok.',
+        f"Známý objem pěti IVAR je **6,32 l** plus zatím neznámý Thermann. Kontrolní potrubí má "
+        f"**{v['pipe_allowance_l']:.1f} l**, prostorová větev bez objemu Thermann "
+        f"**{v['space_circuit_l']:.1f} l**. Se srovnávacím 25l výměníkem TV a 10l rezervou "
+        f"je součet **{v['total_with_comparable_tank_and_10l_reserve_l']:.1f} l + Thermann**, "
+        'pod referencí LG 230 l pro 8l expanzi za stanovených tlaků a výšek. Objem/odpor Quantum '
+        'nejsou potvrzeny: 25 l a kvadraticky přepočtené ztráty asi 8,6–13,4 kPa pocházejí ze '
+        'srovnávacího Hu.Ray, nikoli potvrzené dodávky. Konečné součty a nastavení se ověří.',
+        f"51l buffer při rozdílu 5 K uchová **{v['buffer_energy_at5k_kwh']:.3f} kWh**, "
+        'asi 18 minut proti přebytku 1 kW nebo 6 minut proti 3 kW. Bez minima modulace LG '
+        'nelze stanovit počty startů.','',
+        '## 5. Teplá voda a časová bilance','',
+        f"Čtyři osoby, 300 l/den vody smíchané na 40 °C, studená voda 10 °C. Energie odběru "
+        f"**{d['draw_kwh']:.2f} kWh/den**, štítková ztráta zásobníku **{d['tank_loss_kwh']:.2f} kWh/den**, "
+        f"celkem **{d['daily_kwh']:.2f} kWh/den** bez rozvodů; cirkulace se neuvažuje. "
+        f"Při 55 °C by 400 l ideálně poskytlo **{d['ideal_usable_mixed_l']:.0f} l** smíchaných na 40 °C; "
+        'skutečná využitelná dodávka závisí na stratifikaci a řízení.','',
+        '| Venku / suterén [°C] | Ideální čas TV [h/den] | Zbývající čas vytápění [h/den] | Chybějící teplo prostoru [kWh/den] |',
+        '|---|---:|---:|---:|']
     for c in cases:
-        b = c["daily"]["40"]
-        lines.append(f"| {c['outdoor_c']:+g} / {c['basement_c']:+g} | {b['space_kwh']:.1f} | {b['charging_h']:.2f} | {b['space_backup_kwh']:.2f} |")
-    lines += ["", "Tento denní součet sám neprokazuje udržení teploty při dlouhém nepřerušeném nabíjení TV. "
-              "LG umožňuje omezit délku jedné nabíjecí periody a vložit přestávku pro prostorové vytápění. "
-              "Výchozí časování v citovaném návodu je 30 minut nabíjení / 30 minut přestávky; konkrétní firmware "
-              "a nastavení ověřit. Nepředepisuje se jeden mnohahodinový blok bez vytápění místností.", "",
-              "### Dokončení ohřevu zásobníku", "",
-              "Výkon LG při W55 je výkon zdroje při teplotě jeho topné vody, nikoli výkon nabíjení zásobníku "
-              "o teplotě 55 °C. Při stejné teplotě vody ve spirále a zásobníku přestup klesá k nule. "
-              "Při A−15/W60 není v tabulce doložený výkon; nelze jej extrapolovat. Samotná plocha výměníku "
-              "4,7 m² nestačí k určení jeho výkonu při malém teplotním rozdílu. "
-              "Proto musí zůstat součástí návrhu samostatná elektrická patrona TV a její regulace. "
-              "Objem vody a tlaková charakteristika převzaté ze srovnatelného Hu.Ray nejsou potvrzením dodávky QUANTUM.", "",
-              f"Celých 400 l při 45→55 °C potřebuje **{d['entire_tank_45_to55_kwh']:.2f} kWh**; "
-              f"při 50→55 °C **{d['entire_tank_50_to55_kwh']:.2f} kWh**. "
-              "Skutečná energie poslední fáze závisí na rozvrstvení a poloze čidla.", "",
-              f"Kapacitní záložní varianta: patrona 2,5 kW dodá celých {d['daily_kwh']:.2f} kWh za "
-              f"**{d['booster_only_h']:.2f} h/den**. LG v návodu popisuje prioritu prostorového vytápění, "
-              "při které TV přebírá patrona a kompresor se věnuje místnostem. Tím není nutné ani za mrazu "
-              "spoléhat na obsluhu kamen. Vyžaduje to skutečně osazenou a mechanicky ověřenou patronu, "
-              "správnou konfiguraci LG/PHLTA a dostatečné elektrické napájení. "
-              "Jde o energetickou dostupnost, nikoli předpoklad, že se tak bude ohřívat celý rok. "
-              "Hygienický režim a ochranu proti opaření stanoví návrh TV a návody výrobků.", "",
-              "## 6. Hydraulická kontrola", "",
-              "Kontrolní délky: společné potrubí 32×3 mm celkem 20 m přívod+zpátečka; každá větev celkem "
-              "30 m. Pokojové a koupelnová větev 20×2 mm, horní větev 26×3 mm. Nejsou to zaměřené trasy "
-              "ani délky konceptuálních šipek v půdorysu. Tření je počítáno konzervativně pro vodu 10 °C "
-              "s laminárním/turbulentním rozlišením. Přičteno 50 % potrubního tření na místní odpory, "
-              "10 kPa na společné armatury/filtr/nádobu a 10 kPa na rozdělovač a vyvážení. "
-              "Odpor výměníku FCU je pouze kvadratický odhad z katalogového bodu, odpor ventilu z Kvs = 3,60.", "",
-              "| Větev | Průtok [l/h] | Rychlost [m/s] | Potrubí [kPa] | Výměník – odhad [kPa] | Celá cesta – odhad [kPa] |",
-              "|---|---:|---:|---:|---:|---:|"]
-    for room, p in h["branches"].items():
-        lines.append(f"| {room} | {p['flow_l_h']:.0f} | {p['velocity_m_s']:.2f} | {p['drop_kpa']:.2f} | {p['coil_estimate_kpa']:.2f} | {p['route_estimate_kpa']:.1f} |")
-    lines += ["", f"Nejnepříznivější kontrolní cesta **{h['maximum_route_kpa']:.1f} kPa** je pod "
-              f"disponibilní výškou přibližně **{h['available_head_kpa']:.1f} kPa** při 948 l/h. "
-              "Druhé čerpadlo není pro tyto předpoklady potřeba. Výškový rozdíl podlaží se v uzavřeném "
-              "okruhu nepřičítá k třecí tlakové ztrátě. Výsledek neplatí pro nezměřené dlouhé trasy "
-              "nebo zanesené filtry bez kontroly skutečného průtoku.", "",
-              f"Součet bilančních větví je **{h['total_branch_l_h']:.0f} l/h**. Při průtoku hydroboxu "
-              f"948 l/h projde obtokem asi **{h['bypass_l_h']:.0f} l/h**. Při přívodu 40 °C a návrhové ztrátě "
-              f"vyjde směšovaná zpátečka u zdroje asi **{h['controlled_return_c']:.1f} °C**, "
-              "nikoli přesně 35 °C. Obtok tedy ovlivňuje skutečný pracovní bod. Při zavření větví musí "
-              "obtok a buffer zajistit doporučené minimum LG 15 l/min; ověřit měřením, samotné nastavení "
-              "20 kPa není důkazem. Rozdělovač/ventily musí umět měřit přibližně 0,5–0,8 l/min "
-              "u koupelny, 2–3 l/min u pokojů a asi 6 l/min u horní větve; běžná stupnice 0–5 l/min "
-              "nemusí vyhovět celému rozsahu.", "",
-              "## 7. Dostupný objem, expanze a cyklování", "",
-              f"Z kontrolních délek vychází potrubí **{vol['pipe_allowance_l']:.1f} l**, "
-              f"prostorová větev s bufferem 51 l a výměníky FCU 5,99 l asi **{vol['space_circuit_l']:.1f} l**. "
-              "Jde o horní kontrolní délky, nikoli skutečný napuštěný objem. Při zavření FCU zůstává dostupný "
-              "buffer a společná větev; samotný buffer přesahuje minimum LG 20 l. "
-              "Pro režim TV se připojení vrací až za bufferem. Požadavek 20 l se vztahuje k dostupnému "
-              "součtu výměníku TV, potrubí a hydroboxu; výměník sám nemusí mít 20 l, pokud součet minimum splní.", "",
-              f"Se srovnávacím 25l výměníkem a další 10l objemovou rezervou vychází nejvýše přibližně "
-              f"**{vol['total_with_comparable_tank_and_10l_reserve_l']:.0f} l**, pod referenčními 230 l "
-              "LG pro vestavěnou 8l expanzi a odpovídající statickou výšku. Skutečný objem, výška a předtlak "
-              "se před plněním ověří. Pitná 25l expanze zásobníku zůstává samostatná a není součástí této 8l nádoby.", "",
-              f"Buffer 51 l při využitelné hysterezi 5 K uloží **{vol['buffer_energy_at5k_kwh']:.3f} kWh**. "
-              "Například při přebytku 1 kW prodlouží běh asi o 18 minut, při 3 kW asi o 6 minut. "
-              "Nejde o předpověď počtu startů: minimální modulace LG v daném bodě, celkový dostupný objem "
-              "a regulační hystereze nejsou doloženy. Zdroj má reagovat na součet požadavků FCU; "
-              "při nulovém požadavku nepokračovat zbytečně v prostorovém ohřevu, ale zachovat ochrany "
-              "proti mrazu, odmrazování a doběhy. Nevypínat celý zdroj odpojením napájení.", "",
-              "## 8. Elektrické a prostorové podmínky", "",
-              f"Při A−15/W40 a tabulkovém COP 2,09 činí příkon kompresorové sestavy asi "
-              f"**{r['electric']['compressor_kw_at_minus15_w40']:.2f} kW**. S plným 6kW dohřevem a patronou TV "
-              f"2,5 kW může souběh dosáhnout asi **{r['electric']['coincident_input_kw']:.1f} kW** před ostatními "
-              "spotřebiči. Není to zaručené maximum příkonu instalace. Jde o jednofázové spotřebiče se samostatnými "
-              "přívody podle návodů; nelze je bez kontroly seskupit na jednu fázi. Elektro musí ověřit "
-              "přívody, fáze, jištění, hlavní jistič a případné omezení souběhů či stupňů dohřevu. "
-              "Stávající symbol třífázového přívodu TČ sám neodpovídá ověřenému zapojení této splitové sestavy.", "",
-              f"Modelová mezera vedle hydroboxu k zásobníku je **{r['clearance']['tank_side_gap_m']*1000:.1f} mm** "
-              "v části, kde se jejich výšky překrývají. LG požaduje 200 mm po stranách. "
-              f"Chybí tedy **{r['clearance']['missing_gap_m']*1000:.1f} mm**. "
-              "Poloha musí být upravena před potvrzením montáže; touto kontrolou se zařízení neposouvají. "
-              f"Horní odstup {r['clearance']['top_gap_m']*1000:.0f} mm je proti požadavku 250 mm dostatečný.", "",
-              "## 9. Uzavření kontroly a nezbytné podklady", "",
-              "Početně byly prověřeny zimní výkonová a denní bilance, přepočet 40/35 °C, nutné podmínky "
-              "pro místnosti bez těles, kontrolní hydraulické cesty, objemy, základní expanzní rezerva a servisní mezera. "
-              "Neuzavřené body se nerozepisují jako hotové ani jako požadavek na další PENB:", "",
-              "- **Rozhodnutí o chodbách/WC:** doložit konkrétní přenos tepla a výsledné teploty, nebo upravit rozdělení zdrojů v místnostech.",
-              "- **Výběr FCU:** výrobková identita IVAR/INNOVA, výkon při 40/35 °C a skutečném průtoku vody, potřebné otáčky a hluk v místě pobytu.",
-              "- **QUANTUM:** výkon/UA při vodě 50–55 °C, tlaková charakteristika, objem výměníku, poloha čidla a slučitelnost konkrétní 2,5kW patrony se zástavbou.",
-              "- **Provedení:** přesné trasy, měřicí rozsahy vyvážení, servisní mezera hydroboxu, elektrické přívody/fáze a schéma regulace.",
-              "- **Zprovoznění:** průtok při všech kombinacích ventilů včetně zavřených, časování TV/topení, spínání patrony, směšování TV, expanze, počet startů a hluk.",
-              "- **Další rozsah:** letní chladicí zátěže, skutečné trasy šesti kondenzátních odvodů a roční energie nejsou výsledkem této zimní kontroly. PENB řeší energetický specialista s těmito vstupy.", "",
-              "## Podklady", "",
-              f"- [LG – výkonové tabulky]({LG_SOURCE}); [LG – technický datový list, hydraulika a provozní obálka]({LG_ENGINEERING}); [LG – instalační návod, řízení TV]({LG_INSTALL}).",
-              f"- [IVAR – technický list SL DC]({IVAR_SOURCE}); [IVAR – regulace]({IVAR_CONTROLS}); [Eurovent – referenční INNOVA SL600]({EUROVENT_SL600}).",
-              f"- [QUANTUM – Q7-WWM]({QUANTUM}). Srovnávací Hu.Ray je uveden v technické zprávě VYT-01, nenahrazuje potvrzení QUANTUM.",
-              "- [Vyhláška 264/2020 Sb., příloha 5, C.1 – návrhové vodivosti](https://www.zakonyprolidi.cz/cs/2020-264#prilohy).",
-              "- Stavební část dokumentace, skladby, příloha VYT-02 a návrhové průtoky VZT.", ""]
-    return "\n".join(lines)
+        b=c['daily']['40']
+        lines.append(f"| {c['outdoor_c']:+g} / {c['basement_c']:+g} | {b['charging_h']:.2f} | {24-b['charging_h']:.2f} | {b['space_backup_kwh']:.2f} |")
+    lines += ['', 'Jde o ideální denní dostupnost: stálý výkon LG podle tabulky, bez přepínacích '
+        'ztrát a omezení přenosu výměníku; nulový deficit nepotvrzuje skutečné nabití. '
+        'Při A−15/W55 je dostupné maximum 5,32 kW, ale voda 55 °C sama nezaručuje '
+        'dokončení celého zásobníku na 55 °C. UA výměníku, čidlo, skutečnou nabíjecí křivku '
+        'a hygienický režim potvrdí dodavatel a zprovoznění. Studený start 400 l z 10 na 55 °C '
+        f"vyžaduje **{d['whole_cold_start_kwh']:.2f} kWh**, nejde o běžný denní odběr.",
+        f"Navržená 2,5kW patrona dodá denních 12,05 kWh asi za **{d['booster_only_h']:.2f} h**. "
+        'V návrhovém mrazu může ohřívat TV a ponechat kompresoru čas na vytápění. '
+        'Vnitřní 6kW dohřev je další automatická záloha. Příslušenství LG PHLTA/PHRSTA0 '
+        'a OSHA-3V se koordinuje s řízením Dražice TJ6/4, 2,5 kW. Mechanická zástavba '
+        'délky 405±10 mm v Quantum se pro návrh předpokládá vyhovující. '
+        'Zvětšení na 7kW model je zvoleno investorem; samo neřeší '
+        'nabíjecí charakteristiku zásobníku.','',
+        '## 7. Koordinace a zbývající ověření','',
+        '- Horní chodba a WC: doložit předání tepla; vodní výkony a teplota ve všech místnostech '
+        'nejsou zajištěny pouhým součtem výkonů.',
+        '- Thermann: potvrdit výkon 40/35/20, ventil, řízení, rozměry, vodní objem a odpor. '
+        'Stávající koupelnový půdorysný obrys je do ověření rozměrů schematický.',
+        '- Gravitační kondenzát: 0.03 a 0.04 přes nejbližší stěnu do koupelny; 0.01 a 0.02 '
+        'stropem do suterénu a suterénem do S.04; 0.05 místně u sprchy; 1.01 stropem do '
+        'chodby 0.04 a dále do koupelny. Vanička hydroboxu místně v koupelně. Koordinovat '
+        'výšky, spády (IVAR min. 3 %), nosné prvky v prostupech a ochranu proti zápachu. '
+        'Čerpadla se v této koncepci nepředepisují. Parotěsné izolace studených částí '
+        'včetně armatur; letní zátěže a místní citelné výkony jsou ve VYT-04.',
+        '- Hydrobox má nahoře 475 mm proti požadovaným 250 mm, avšak vedle zásobníku '
+        'jen 102,5 mm proti požadovaným 200 mm. Upravit osazení a umístit buffer i pitnou expanzi.',
+        '- Koordinovat jednofázové napájení LG, souběh 6kW dohřevu a 2,5kW patrony TV, '
+        'jištění a oddělené kontakty požadavků/regulace IVAR a Thermann. Kontrolní souběh '
+        'má příkon přibližně 11,7 kW před ostatními spotřebiči; není maximem všech stavů.',
+        '- Venkovní osazení/hluk, konečné dimenze a měření průtoku ve všech režimech '
+        'zůstávají podle technické zprávy; měření při zprovoznění není dopředu provedenou zkouškou.',
+        '', '## Podklady','']
+    at=lines.index('## 7. Koordinace a zbývající ověření')
+    lines[at:at]=accessory_report(r['accessory_estimates'])
+    refs={**r['references'], 'reference_sl1000':'https://www.eurovent-certification.com/en/catalog/program/certificate/participant/model/show/200275046',
+          'thermann':'https://www.thermannpro.cz/sortiment/fancoily/koupelnove-fancoily/'}
+    lines += [f'- [{name}]({url})' for name,url in refs.items()]
+    return '\n'.join(lines)+'\n'
 
 
 def main():

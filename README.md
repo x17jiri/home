@@ -660,7 +660,7 @@ the heating arrows and its dashed projection on the upper heating plan.
 mounting height; the top is 2.15 m above the finished floor, with 475 mm
 to the structural ceiling. Its X/Y centre is unchanged. The present gap
 toward the DHW tank remains only 102.5 mm versus LG's 200 mm side clearance;
-coordinate that service space before installation. The outdoor LG HU051MR.U44 now measures
+coordinate that service space before installation. The outdoor LG HU071MR.U44 now measures
 950 × 330 × 834 mm (X/Y/Z), with `HEAT_PUMP_WALL_CLEARANCE = .30 m`
 for its rear inlet. IVAR SL 600 / 400 / 1000 consoles use casing widths
 1135 / 935 / 1535 mm, 129 mm depth and 579 mm casing height; the shared

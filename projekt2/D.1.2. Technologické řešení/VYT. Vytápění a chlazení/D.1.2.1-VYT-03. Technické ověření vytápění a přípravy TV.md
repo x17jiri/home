@@ -1,169 +1,144 @@
 # D.1.2.1-VYT-03. Technické ověření vytápění a přípravy TV
 
-**RD Lažánky – LG HU051MR.U44 + HN091MR.NK5, pět IVAR.SL DC, QUANTUM Q7-400-WWM**
+**RD Lažánky – aktualizace 29. 11. 2026**
 
-## 1. Výsledek kontroly
+## 1. Zvolená soustava a výsledek
 
-Malé tepelné čerpadlo lze ponechat jako základ bivalentní soustavy s automatickým elektrickým dohřevem. Provoz 40/35 °C je vhodnou výchozí variantou, avšak splnění všech teplot a hluku současným rozmístěním pěti FCU **není potvrzeno**. Hlavní neuzavřené body jsou dodávka tepla do chodeb a WC, tichý výkon horní FCU, nabíjecí charakteristika skutečného zásobníku a boční servisní prostor hydroboxu. Tato příloha rozlišuje početní ověření, odhad a zkoušku na stavbě; není autorizovaným normovým projektem.
+LG HU071MR.U44 + HN091MR.NK5, šest paralelních FCU: 4× IVAR.SL DC600 (pokoje 0.01–0.03 a chodba 0.04), 1× IVAR.SL DC1000 (obývací pokoj 1.01) a 1× Thermann Pro THE-BT400 (koupelna 0.05). Zásobník TV QUANTUM Q7-400-WWM, 400 l pro čtyři osoby.
+Návrh vytápění: +20 °C ve všech vytápěných prostorech, venku −15 °C, voda 40/35 °C. Nevytápěný suterén se zkouší při +5 °C a samostatně při 0 a −15 °C. Hodnota +5 °C není výsledkem výpočtu teploty suterénu. Nejnižší otáčky nejsou požadavkem pro obývací pokoj v návrhovém mrazu. Kamna nejsou započtena jako automatický zdroj.
+Při suterénu +5 °C je ztráta **4.40 kW** a LG při A−15/W40 poskytuje **5,83 kW**, rezerva **1.43 kW**. Pro ustálené prostorové vytápění v uvedených podmínkách je investorem zvolen 7kW model. Automatický 6kW dohřev zůstává dostupný; velikost zdroje sama neprokazuje předání tepla do místností bez těles nebo přesný čas nabíjení TV. Jde o předběžné technické ověření, nikoli normový výpočet ČSN EN 12831-1.
 
-| Kontrola | Výsledek |
-|---|---|
-| Výkon zdroje pro vytápění | V uvedeném základním odhadu vychází; malá rezerva, automatický dohřev zůstává součástí návrhu |
-| Energetická bilance TV pro 4 osoby, vyšší odběr | Vyčíslena; za návrhových mrazů počítat s elektřinou také pro TV |
-| FCU při 40/35 °C, maximální otáčky | Odhad rezervy vychází; nejde o výrobcem potvrzený výběr při daném průtoku |
-| Chodby a WC při 20 °C | Současná koncepce bez vlastního tělesa neprokazuje potřebné předání tepla |
-| Horní FCU na nejnižším publikovaném průtoku vzduchu | 40 °C přívod nestačí pro celý horní výkon ani při ideálním přenosu |
-| Čerpadlo a dimenze potrubí | Vyhovují kontrolním délkám; skutečné trasy a tlaková zkouška zbývají |
-| Objem prostorové větve a topná expanze | Dostatečná předběžná rezerva; průtok při zavřených FCU ověřit měřením |
-| Větev zásobníku TV | Přesný objem, odpor a výkon skutečného QUANTUM potvrdit dodavatelem |
-| Umístění hydroboxu | Nevyhovuje boční servisní mezeře vedle zásobníku |
+## 2. Ztráty a zdroj
 
-## 2. Zimní vstupy a aktualizace vodivostí
+Použita je aktuální geometrie VYT-02 a návrhová citlivost vodivostí: minerální vata +7 %, EPS +3 %, XPS beze změny. Nadále se vynechává kladný odpor zdiva a dalších pevných vrstev; nezapočítávají se slunce, osoby ani kamna. Větrání 240 m³/h, účinnost 77 %, dodatečná infiltrace 0,10 h⁻¹ a přirážka tepelných mostů ΔU 0,05 W/(m²·K). Vlastní ztráty suterénu se k jeho podlaze nepřičítají podruhé.
 
-Přebírají se geometrie a konzervativní předpoklady přílohy VYT-02. Pro tuto kontrolu je navíc použita zjednodušená návrhová korekce deklarovaných λ: minerální vata +7 %, EPS +3 %, XPS beze změny. Jde o transparentní citlivostní variantu podle možnosti uvedené v příloze 5 části C vyhlášky 264/2020 Sb.; výrobkový návrhový přepočet může dát jinou hodnotu. Původní odhad VYT-02 s λD se tím zpětně nepřepisuje. Nadále se neuvažují kladné odpory zdiva a dalších pevných vrstev ani vnitřní a solární zisky.
-
-| Venkovní / suterén [°C] | 1.NP [kW] | 2.NP [kW] | Celkem [kW] | LG při W40 [kW] | LG při W45 [kW] |
+| Venku / suterén [°C] | 1.NP [kW] | 2.NP [kW] | Celkem [kW] | LG W40 [kW] | Rezerva [kW] |
 |---|---:|---:|---:|---:|---:|
-| -15 / -15 | 2.75 | 2.05 | 4.80 | 4.99 | 4.85 |
-| -15 / +5 | 2.36 | 2.05 | 4.40 | 4.99 | 4.85 |
-| -5 / +5 | 1.77 | 1.46 | 3.23 | 5.50 | 5.50 |
+| -15 / -15 | 2.75 | 2.05 | 4.80 | 5.83 | 1.03 |
+| -15 / +5 | 2.36 | 2.05 | 4.40 | 5.83 | 1.43 |
+| -15 / +0 | 2.45 | 2.05 | 4.50 | 5.83 | 1.33 |
+| -5 / +5 | 1.77 | 1.46 | 3.23 | 7.00 | 3.77 |
 
-LG výkony jsou maximální, včetně odmrazování, nikoli v tichém režimu. Nesmějí být zaměňovány s minimální modulací nebo zaručeným výkonem ve skutečné instalaci. Suterén se samostatně nevytápí; jeho vlastní ztráta se k podlaze nepřičítá podruhé.
+Výkony LG jsou maxima včetně odmrazování, nikoli tichý režim. Při hypotetickém suterénu −15 °C zbývá asi 1,03 kW; nejde o zaručenou horní mez skutečné ztráty. Změna infiltrace na 0,20 h⁻¹, účinnosti větrání nebo tepelných mostů může rezervu vyčerpat. Přesný návrhový stav se koordinuje se stavební částí a energetickým hodnocením.
 
-### Bod bivalence – pouze prostorové vytápění
+### Orientační bod bivalence pro prostorové vytápění
 
-Při konstantní teplotě vody vychází z průsečíku výkonové a ztrátové křivky:
-
-| Přívod [°C] | Suterén [°C] | Orientační venkovní bod bivalence [°C] |
+| Přívod [°C] | Suterén [°C] | Venkovní bod [°C] |
 |---:|---:|---:|
-| 40 | -15 | -15.8 |
-| 40 | +5 | -17.4 |
-| 45 | -15 | -15.2 |
-| 45 | +5 | -16.9 |
+| 40 | -15 | -19.5 |
+| 40 | +5 | -21.2 |
 
-Toto **není teplota zákazu elektrodohřevu**. Příprava TV odebírá čas, předpoklady ztráty jsou přibližné a provozní rezerva je malá. Automatická pomoc musí být dostupná také nad vypočteným bodem. Kamna jsou dobrovolný doplněk; v těchto výsledcích nemají připsaný výkon.
+Toto není teplota zákazu elektrodohřevu. Nabíjení TV přerušuje vytápění, teploty a výkony jsou přibližné a dohřev musí zůstat dostupný i nad tímto bodem.
 
-## 3. Fan-coily při 40/35 °C
+## 3. Jednotky při 40/35/20 °C
 
-Publikované maximální výkony IVAR jsou při 45/40/20 °C. Pro kontrolu 40/35/20 °C se používá pouze první přiblížení poměrem logaritmických rozdílů teplot voda–místnost: LMTD(40/35/20) / LMTD(45/40/20) = 0,776. Není to výstup výběrového programu. Změna průtoku vody mění i přestup tepla; odhad nelze použít jako potvrzený výkon při nejnižších otáčkách.
+Odhad používá poměr LMTD vůči referenci 45/40/20 °C, přibližně 0,776. Jde o první přiblížení, nikoli garantovaný výrobkový výběr. SL600 má referenční výkon 1,20 kW na nízké rychlosti, SL1000 2,82 kW na střední rychlosti podle certifikovaných referenčních INNOVA AirLeaf; shodu skutečné dodávky IVAR a pracovní průtok potvrdit. Z toho vychází přibližně 0,931 kW pro SL600 nízko a 2,187 kW pro SL1000 středně.
 
-| FCU | Vlastní místnost [W] | Bilanční podíl chodeb/WC [W] | Celkem [W] | Odhad maxima 40/35 [W] | Průtok pro celkový podíl při 5 K [l/h] |
+| Místnost / jednotka | Vlastní ztráta [W] | Připsané horní společné prostory [W] | Bilanční potřeba [W] | Odhad maxima 40/35 [W] | Voda při 5 K [l/h] |
 |---|---:|---:|---:|---:|---:|
-| 0.01, SL 600 DC | 631 | 162 | 793 | 2342 | 136 |
-| 0.02, SL 600 DC | 631 | 162 | 793 | 2342 | 136 |
-| 0.03, SL 600 DC | 697 | 198 | 895 | 2342 | 154 |
-| 0.05, SL 400 DC | 191 | 79 | 269 | 1714 | 46 |
+| 0.01, SL 600 DC | 552 | 0 | 552 | 2342 | 95 |
+| 0.02, SL 600 DC | 552 | 0 | 552 | 2342 | 95 |
+| 0.03, SL 600 DC | 601 | 0 | 601 | 2342 | 103 |
+| 0.04, SL 600 DC | 501 | 0 | 501 | 2342 | 86 |
+| 0.05, Thermann THE-BT400 | 151 | 0 | 151 | 823–938 (analogie) | 26 |
 | 1.01, SL 1000 DC | 1755 | 294 | 2049 | 3351 | 352 |
 
-Přiřazení chodeb do tabulky je výhradně bilanční. Nevytváří cestu, kterou se do nich teplo dostane. Průtoky jsou potřebou pro daný výkon při ΔT 5 K, ne konečným vyvážením ventilů. Při nižším výkonu může být skutečná vratná teplota vyšší než 35 °C.
+Chodba 0.04 má vlastní SL600 pod schody. Každý přízemní FCU nese svou místní ztrátu. Ztráta horní chodby a WC je pouze bilančně připsána SL1000; toto rozdělení neprokazuje skutečný přenos. Při stejné teplotě přestupující vzduch nepřináší tepelný zisk; musí se doložit cesta předání do horní chodby a WC nebo upřesnit místní teploty či koncové zařízení.
+Thermann publikuje 1,45 kW při vstupní vodě 50 °C / místnosti 20 °C bez údaje zpátečky a výkonu jednotlivých rychlostí. Samotný neúplný bod neurčuje výkon při 40/35 °C; analogový odhad je v kapitole 6. Elektrický čelní panel 150 W se do vodního výkonu nezapočítává. Ověřit kompatibilní ventil, termostat a centrální sezónní přepínání; IVAR regulace se na Thermann nepřenáší.
+SL600 má katalogový akustický tlak nízko/středně 26/34 dB(A), SL1000 28/38 dB(A) v 1 m. Nejde o hluk u postele nebo sedačky. V nejchladnějších dnech jsou u SL1000 přípustné vyšší otáčky nebo dobrovolná kamna; kompresorová bilance kamna nezapočítává. V běžném počasí ekvitermní regulace snižuje teplotu přívodu, při zprovoznění se respektuje blokace ventilátoru při nedostatečně teplé vodě.
 
-### Nízké otáčky a hluk
+## 4. Hydraulika a objem
 
-Certifikovaný referenční INNOVA AirLeaf SL600 má při 45/40/20 °C výkon 1,20 kW na nízké a 2,16 kW na střední rychlosti. Shodují se rozměry a maximální výkon s publikovaným IVAR.SL600; totožnost konkrétní dodávky IVAR však musí být potvrzena. Pro nízkou rychlost vychází první odhad při 40/35 °C přibližně 931 W, s dodatečnou kontrolní srážkou 15 % asi 791 W. To pokrývá vlastní ztrátu pokojů v základním případě, ale neprokazuje předání připsané části ztráty chodby. Srážka 15 % není výrobcem garantovanou tolerancí.
+Šest větví: pět IVAR s ventilovou sadou IVAR.139 V20139 a ECA644II; jedna samostatně koordinovaná Thermann. Vestavěné čerpadlo LG, společná potrubí 32×3 mm, větve SL600 20×2 mm a SL1000 26×3 mm. Větev Thermann předběžně 20×2 mm, potvrdit výrobcem. Kontrolní délky jsou 20 m společných a 30 m každé větve, vždy součet přívodu a zpátečky; nejde o zaměřené trasy ani délku schématických šipek.
 
-Pro SL1000 je publikovaný nejnižší průtok vzduchu 262 m³/h. I kdyby výstupní vzduch dosáhl celých 40 °C, odnesl by nejvýše **1782 W**, zatímco bilanční horní výkon je **2049 W**. Skutečný výstup je chladnější, takže nejnižší publikovaný průtok není řešením pro celé horní podlaží v návrhovém stavu. Při 479 m³/h a tomto výkonu by potřebný výstupní vzduch měl přibližně 32.6 °C; výkon na této rychlosti musí potvrdit výběr jednotky.
+| Větev | Průtok [l/h] | Cesta [kPa] | Poznámka |
+|---|---:|---:|---|
+| 0.01 | 95 | 28.3 | Odhad z tlakové charakteristiky IVAR a Kvs 3,6 |
+| 0.02 | 95 | 28.3 | Odhad z tlakové charakteristiky IVAR a Kvs 3,6 |
+| 0.03 | 103 | 28.5 | Odhad z tlakové charakteristiky IVAR a Kvs 3,6 |
+| 0.04 | 86 | 28.1 | Odhad z tlakové charakteristiky IVAR a Kvs 3,6 |
+| 0.05 | 26 | 46.9 | 10 kPa výměník + 10 kPa ventil pouze rezervováno, neověřeno |
+| 1.01 | 352 | 36.8 | Odhad z tlakové charakteristiky IVAR a Kvs 3,6 |
 
-IVAR uvádí akustický tlak při nízké/střední rychlosti ve vzdálenosti 1 m: SL600 26/34 dB(A), SL1000 28/38 dB(A). Nejsou to hladiny u postele nebo sedačky a nejsou přímo zaměnitelné s akustickým výkonem. Reverberace, poloha a souběh s VZT nejsou doloženy. Splnění komfortního cíle 25 dB(A) v pokojích nelze z těchto údajů potvrdit; prosté odečtení útlumu volného pole v malé místnosti není dostatečné. Pokud má být tento cíl závazný i pro FCU, je třeba výběr při požadovaném výkonu a akustický návrh nebo měření.
+Součet větví **758 l/h**, zdroj **1206 l/h**; obtok přibližně **448 l/h**. Nejvyšší kontrolní cesta **46.9 kPa** proti katalogově dostupným **68.7 kPa**. Při přívodu 40 °C je smíšená zpátečka asi **36.9 °C**. Spád 5 K je návrhový na větvích; obtok mění spád zdroje. Ztráty zahrnují Darcyho výpočet vody přibližně 10 °C, 50 % potrubních odporů na tvarovky a 20 kPa na společné prvky a vyvážení. Přesné trasy, armatury a charakteristiku Thermann doplnit před realizací.
+Regulus PS50ZC, 51 l sériově na zpátečce prostorového okruhu; Caleffi519500 před bufferem zajistí průtok při zavřených místních ventilech. Minimum LG 20 l a 15 l/min musí být dostupné i při uzavření jednotek. Nastavení obtoku přibližně 20 kPa je počáteční, potvrzuje se měřením všech provozních stavů. Větev výměníku TV buffer obchází, a proto musí samostatně splnit objem i průtok.
+Známý objem pěti IVAR je **6,32 l** plus zatím neznámý Thermann. Kontrolní potrubí má **50.2 l**, prostorová větev bez objemu Thermann **107.5 l**. Se srovnávacím 25l výměníkem TV a 10l rezervou je součet **142.5 l + Thermann**, pod referencí LG 230 l pro 8l expanzi za stanovených tlaků a výšek. Objem/odpor Quantum nejsou potvrzeny: 25 l a kvadraticky přepočtené ztráty asi 8,6–13,4 kPa pocházejí ze srovnávacího Hu.Ray, nikoli potvrzené dodávky. Konečné součty a nastavení se ověří.
+51l buffer při rozdílu 5 K uchová **0.297 kWh**, asi 18 minut proti přebytku 1 kW nebo 6 minut proti 3 kW. Bez minima modulace LG nelze stanovit počty startů.
 
-### Teplota vyfukovaného vzduchu a regulace
+## 5. Teplá voda a časová bilance
 
-Platí Tair,out = Troom + Q/(0,34·qair). Při vlastních ztrátách a nejnižším publikovaném průtoku:
+Čtyři osoby, 300 l/den vody smíchané na 40 °C, studená voda 10 °C. Energie odběru **10.46 kWh/den**, štítková ztráta zásobníku **1.58 kWh/den**, celkem **12.05 kWh/den** bez rozvodů; cirkulace se neuvažuje. Při 55 °C by 400 l ideálně poskytlo **600 l** smíchaných na 40 °C; skutečná využitelná dodávka závisí na stratifikaci a řízení.
 
-| FCU | Potřebný výkon místnosti [W] | Průtok vzduchu [m³/h] | Potřebný výstup vzduchu [°C] |
+| Venku / suterén [°C] | Ideální čas TV [h/den] | Zbývající čas vytápění [h/den] | Chybějící teplo prostoru [kWh/den] |
 |---|---:|---:|---:|
-| 0.01 | 631 | 180 | 30.3 |
-| 0.02 | 631 | 180 | 30.3 |
-| 0.03 | 697 | 180 | 31.4 |
-| 0.05 | 191 | 118 | 24.8 |
-| 1.01 | 1755 | 262 | 39.7 |
+| -15 / -15 | 2.26 | 21.74 | 0.00 |
+| -15 / +5 | 2.26 | 21.74 | 0.00 |
+| -15 / +0 | 2.26 | 21.74 | 0.00 |
+| -5 / +5 | 1.72 | 22.28 | 0.00 |
 
-Tabulka je energetická potřeba, nikoli potvrzený pracovní bod. Zejména v koupelně by nepřetržité vyfukování při malé ztrátě bylo vlažné; ventilátor má při uspokojeném požadavku omezit nebo ukončit činnost, nikoli zbytečně rozdmýchávat vzduch. Čidlo vody H2/T2 musí zůstat zapojené; ovladač blokuje ventilaci při nevhodné teplotě vody, v topení pod 30 °C. Zpočátku držet přívod přibližně 36–40 °C, aby při ΔT do 5 K zbývala rezerva nad blokovacím prahem, a křivku nastavit při zprovoznění. Hodnota 40/35 je varianta k ověření; možnost 45/40 zůstává pro mráz či nedostatečný komfort. U běžného SL nepoužít nastavení nočního režimu, které zakáže ventilátor, a současně nepředpokládat nucený katalogový výkon.
+Jde o ideální denní dostupnost: stálý výkon LG podle tabulky, bez přepínacích ztrát a omezení přenosu výměníku; nulový deficit nepotvrzuje skutečné nabití. Při A−15/W55 je dostupné maximum 5,32 kW, ale voda 55 °C sama nezaručuje dokončení celého zásobníku na 55 °C. UA výměníku, čidlo, skutečnou nabíjecí křivku a hygienický režim potvrdí dodavatel a zprovoznění. Studený start 400 l z 10 na 55 °C vyžaduje **20.93 kWh**, nejde o běžný denní odběr.
+Navržená 2,5kW patrona dodá denních 12,05 kWh asi za **4.82 h**. V návrhovém mrazu může ohřívat TV a ponechat kompresoru čas na vytápění. Vnitřní 6kW dohřev je další automatická záloha. Příslušenství LG PHLTA/PHRSTA0 a OSHA-3V se koordinuje s řízením Dražice TJ6/4, 2,5 kW. Mechanická zástavba délky 405±10 mm v Quantum se pro návrh předpokládá vyhovující. Zvětšení na 7kW model je zvoleno investorem; samo neřeší nabíjecí charakteristiku zásobníku.
 
-## 4. Místnosti bez FCU
+## 6. Odhad výkonu Thermann a nabíjení Quantum
 
-Při 20 °C činí vlastní ztráta chodby 0.04 **600 W**, chodby 1.03 **275 W** a WC 1.02 **19 W**. Při stejné teplotě všech sousedních místností neexistuje hnací rozdíl pro přestup z interiéru. Přestupující vzduch o 20 °C také nemůže udržovat ztrátovou místnost na 20 °C bez dalšího zdroje. Samotná zásoba výkonu v pěti FCU tedy tento požadavek nesplňuje.
+### 6.1. Thermann Pro THE-BT400 při 40/35/20 °C
 
-Obě chodby se pro nutnou podmínku sloučí do jedné cirkulační zóny. Přitéká do ní 120 m³/h z přízemních pokojů a čistých 40 m³/h z horního obývacího pokoje po odečtení kuchyňského odvodu. Není přidán nový větrací průtok. Otevřeným schodištěm se může vzduch míchat, ale samo o sobě nepřidává tepelný zdroj.
+Thermann udává vodní výkon 1,45 kW při vstupu 50 °C a místnosti 20 °C, průtok vzduchu 120–225 m³/h a samostatný elektrický panel 150 W. Výrobce nezveřejňuje návrat vody ani výkon po rychlostech. Thermics Zefiro Bath400 má shodné publikované body 1,45 kW topení, 1,20 kW chlazení, průtok 120/175/225 m³/h a hluk 19,1/26/34 dB(A), ale rozdíly v hmotnosti a příslušenství neumožňují prohlásit totožnost dodávky.
+Zefiro uvádí při vstupu 50 °C výkony 720/1100/1450 W a vodní průtoky 103/154/206 l/h. Z nich vychází zpátečka přibližně 44 °C. Odhad pro 40/35/20 používá poměr LMTD voda–místnost k referenci s exponentem 1 až 1,3 jako citlivost. Panel 150 W se nepřičítá. Jde o analogový odhad, nikoli potvrzený výběr Thermann.
 
-| Teplota chodeb [°C] | Ztráta chodeb [W] | Přenos větracím vzduchem z místností 20 °C [W] | Zbývá dodat stěnami nebo jinou cestou [W] |
+| Rychlost reference | Odhad 40/35/20 [W] | Referenční vzduch [m³/h] |
+|---|---:|---:|
+| Nízká | 408–466 | 120 |
+| Střední | 626–713 | 175 |
+| Maximální standardní | 823–938 | 225 |
+
+Odhad nízké rychlosti přibližně 0,4–0,5 kW převyšuje předběžnou ztrátu koupelny asi 0,15 kW při suterénu +5 °C a 0,19 kW při suterénu −15 °C. Početně tedy vypadá vhodně; skutečný nízkoteplotní režim, ventil, čidla a nastavení Thermann je třeba potvrdit. Odhad nízkého výkonu předpokládá odpovídající průtok vody, asi 70–80 l/h při spádu 5 K; bilančních 26 l/h pro místní ztrátu není potvrzeným nastavením plného referenčního výkonu. Zefiro má při 7/12 °C a 27 °C citelný výkon 0,45/0,60/0,89 kW; orientačně po LMTD přepočtu na 25 °C asi 0,40/0,53/0,79 kW. Tato čísla nejsou potvrzením latence ani výkonu skutečného Thermann při 25 °C.
+
+### 6.2. Quantum Q7-400-WWM
+
+Quantum potvrzuje 400 l a výměník 4,7 m². Produktový list výslovně připouští šroubovací TJ6/4; hrdlo N je 6/4 palce ve výšce 895 mm, jímky čidel ve výškách 595 a 1135 mm. Pro návrh se předpokládá vyhovující mechanická zástavba 2,5kW patrony délky 405±10 mm včetně vůle vůči spirále. Návod ani produktový list nedává křivku nabíjení nebo UA.
+Srovnávací Hu.Ray Q7 400 WWM má stejné hlavní rozměry a plochu, uvádí 25 l ve spirále a 42 kW při průtocích/teplotách 50/30–45/10 °C. Jde o průtočnou zkoušku, nikoli výkon do celého zásobníku o teplotě 45 °C. Z tohoto bodu se nesmí přímo slíbit 42 kW při nabíjení. Další list stejného označení uvádí 130 kW při 80/60–45/10 °C. Oba jsou podpůrné analogie, nikoli potvrzení Quantum.
+Pro odhad se používá úplně promíchaných 400 l a výměník s předpokládaným UA = 0,5 / 1,0 / 1,5 kW/K, tedy U asi 106 / 213 / 319 W/(m²·K). Tyto hodnoty jsou zvolená citlivost, nejsou odvozeným ani garantovaným parametrem. Při návrhovém průtoku LG 1206 l/h je Cw asi 1,40 kW/K a G = Cw·[1−exp(−UA/Cw)]. Přenos Q = min(Pzdroje, G·[Tpřívod−Tzásobník]). Čas se integruje z 400·cp·dT/Q; nepřipočítává se podruhé štítková ztráta zahrnutá v denní energii.
+
+| Předpokládané UA [kW/K] | Výměník při 55 °C přívod / 45 °C zásobník [kW] | Při 55 / 50 °C [kW] |
+|---:|---:|---:|
+| 0.5 | 4.21 | 2.10 |
+| 1.0 | 7.15 | 3.58 |
+| 1.5 | 9.21 | 4.61 |
+
+Výkony tabulky jsou schopnost výměníku v předpokládaném modelu; výkon kompresoru ji může dále omezit. Většinu nabíjení by měl omezovat zdroj, u konce může omezovat spirála. Při 55 °C přívodu a 55 °C v celém zásobníku je přenos nulový bez ohledu na plochu spirály.
+Denních 12,05 kWh odpovídá v tomto pouze početním modelu ochlazení celých 400 l z 55 °C na **29.1 °C**. Není to předpověď skutečného rozvrstvení po sprchování. Za mírného počasí se zkouší přívod 60 °C a výkon zdroje 7 kW; za −15 °C přívod 55 °C / zdroj nejvýše 5,32 kW, dosažení 50 °C a následné dokončení elektrickou patronou.
+
+| UA [kW/K] | Denní obnova na 55 °C, přívod 60 °C [h TČ] | Denní zimní obnova na 50 °C, přívod 55 °C [h TČ] | Studený start 10→55 °C, přívod 60 °C [h TČ] |
 |---:|---:|---:|---:|
-| 20 | 875 | 0 | 875 |
-| 18 | 825 | 109 | 716 |
-| 16 | 775 | 218 | 557 |
+| 0.5 | 2.28 | 2.19 | 3.55 |
+| 1.0 | 1.84 | 1.87 | 3.11 |
+| 1.5 | 1.76 | 1.83 | 3.03 |
 
-Jde o nutnou energetickou podmínku, ne o výpočet skutečné teploty chodby. Pro ni chybí potvrzené tepelné odpory vnitřních příček a dveří, jejich stav otevření a proudění. Nelze pouze prohlásit, že snížení požadavku na 18 °C problém vyřeší. K uzavření návrhu je nutné buď doložit konkrétní přenos tepla při přijatých nižších teplotách, nebo upravit rozdělení koncových zařízení. Orientační přímý výkon pro chodby při 20 °C je asi 0,6 kW v 1.NP a 0,3 kW ve 2.NP; to je podklad pro rozhodnutí, nikoli pokyn k přidání těles. WC může využívat přenos ze skutečně vytápěné chodby, ale i jeho výsledná teplota musí být doložena. Současný model s pěti FCU nebyl touto kontrolou změněn.
+Zimní dokončení z 50 na 55 °C celého idealizovaného objemu představuje **2.33 kWh**, tedy asi **0.93 h** patronou 2,5 kW. Ta může běžet v době, kdy kompresor opět vytápí dům. Reálná patrona ve výšce 895 mm ohřívá zejména horní část; nelze tím slíbit homogenních 55 °C v celých 400 l nebo hygienické prohřátí spodní části. Volba čidla, využitelný objem, nastavení LG a hygienický režim se ověří samostatně.
+Uvedený odhad znamená řádově 1,8–2,3 h kompresoru pro denní obnovu za mírného počasí, v návrhovém mrazu asi 1,8–2,2 h do 50 °C a následně pomoc patrony. Nejde o garantované doby: stratifikace, čidla, modulace, přepínání, skutečný průtok a UA je mohou změnit. Setpointy jsou zkoušený scénář, nikoli nastavení již dodaného zařízení.
+Srovnávací tlakové podklady dávají po kvadratickém přepočtu na 1,206 m³/h asi 8,6–13,4 kPa spirály. Potrubí a armatury se přičítají; tato rozpětí nenahrazují ověření minimálního průtoku a objemu skutečné TV větve.
 
-## 5. Vyšší odběr TV a zimní časová bilance
+[Thermann – údaje BT400](https://www.thermannpro.cz/sortiment/fancoily/koupelnove-fancoily/), [Thermics – Zefiro Bath, str. 15–16](https://www.thermics-energie.it/images/pdf/depliant-prodotti/Zefiro.pdf?=1677684835).
+[Quantum – produktový list](https://quantumas.cz/files/2024/06/quantum_produktove-listy_q7-wwm-2.pdf), [Quantum – návod](https://quantumas.cz/files/2024/06/quantum_manualy_q7-wwm-1.pdf), [Hu.Ray – srovnávací Q7 WWM](https://huray.hu/hu/termek/hmv-tarolo-hoszivattyukhoz-300-500-liter).
 
-Potvrzený odběr: čtyři osoby, **300 l/den při 40 °C**, studená voda 10 °C, zásobník 400 l při 55 °C. Ohřev spotřebované vody potřebuje **10.46 kWh/den**. Se štítkovou ztrátou 66 W (1.58 kWh/den) jde o **12.05 kWh/den**. Ztráty odboček a čekání na vodu nejsou zahrnuty; cirkulace se neuvažuje. Štítková ztráta není měřením skutečného denního provozu a zisk do koupelny se současně nezapočítává.
+## 7. Koordinace a zbývající ověření
 
-Ideálních 400 l při 55 °C odpovídá **600 l při 40 °C** smícháním se studenou vodou 10 °C. Denní odběr odpovídá **200 l vody 55 °C**. Skutečnou využitelnost snižují promíchání, teplotní rozvrstvení, regulace a špičkový odběr; nejde o certifikovaný odběrový profil zásobníku. Studený start celého zásobníku 10→55 °C je **20.93 kWh**, odlišný od běžného dne.
-
-### Idealizovaná časová bilance kompresoru
-
-V tabulce se celá denní energie TV dělí maximálním výkonem LG při výstupní vodě 55 °C. Po tento čas kompresor netopí do místností. Zbytek dne smí pro kontrolu pracovat na maximální výkon při 40 °C. Jde o optimistický výpočet doby nabíjení a dolní odhad potřebné pomoci v tomto konkrétním způsobu řízení; není garantován přenos výměníkem ani dokončení ohřevu na 55 °C.
-
-| Venkovní / suterén [°C] | Teplo místnosti [kWh/den] | Ideální nabíjení TV [h/den] | Prostorová pomoc elektřinou při W40 [kWh/den] |
-|---|---:|---:|---:|
-| -15 / -15 | 115.2 | 2.63 | 8.54 |
-| -15 / +5 | 105.7 | 2.63 | 0.00 |
-| -5 / +5 | 77.5 | 2.19 | 0.00 |
-
-Tento denní součet sám neprokazuje udržení teploty při dlouhém nepřerušeném nabíjení TV. LG umožňuje omezit délku jedné nabíjecí periody a vložit přestávku pro prostorové vytápění. Výchozí časování v citovaném návodu je 30 minut nabíjení / 30 minut přestávky; konkrétní firmware a nastavení ověřit. Nepředepisuje se jeden mnohahodinový blok bez vytápění místností.
-
-### Dokončení ohřevu zásobníku
-
-Výkon LG při W55 je výkon zdroje při teplotě jeho topné vody, nikoli výkon nabíjení zásobníku o teplotě 55 °C. Při stejné teplotě vody ve spirále a zásobníku přestup klesá k nule. Při A−15/W60 není v tabulce doložený výkon; nelze jej extrapolovat. Samotná plocha výměníku 4,7 m² nestačí k určení jeho výkonu při malém teplotním rozdílu. Proto musí zůstat součástí návrhu samostatná elektrická patrona TV a její regulace. Objem vody a tlaková charakteristika převzaté ze srovnatelného Hu.Ray nejsou potvrzením dodávky QUANTUM.
-
-Celých 400 l při 45→55 °C potřebuje **4.65 kWh**; při 50→55 °C **2.33 kWh**. Skutečná energie poslední fáze závisí na rozvrstvení a poloze čidla.
-
-Kapacitní záložní varianta: patrona 2,5 kW dodá celých 12.05 kWh za **4.82 h/den**. LG v návodu popisuje prioritu prostorového vytápění, při které TV přebírá patrona a kompresor se věnuje místnostem. Tím není nutné ani za mrazu spoléhat na obsluhu kamen. Vyžaduje to skutečně osazenou a mechanicky ověřenou patronu, správnou konfiguraci LG/PHLTA a dostatečné elektrické napájení. Jde o energetickou dostupnost, nikoli předpoklad, že se tak bude ohřívat celý rok. Hygienický režim a ochranu proti opaření stanoví návrh TV a návody výrobků.
-
-## 6. Hydraulická kontrola
-
-Kontrolní délky: společné potrubí 32×3 mm celkem 20 m přívod+zpátečka; každá větev celkem 30 m. Pokojové a koupelnová větev 20×2 mm, horní větev 26×3 mm. Nejsou to zaměřené trasy ani délky konceptuálních šipek v půdorysu. Tření je počítáno konzervativně pro vodu 10 °C s laminárním/turbulentním rozlišením. Přičteno 50 % potrubního tření na místní odpory, 10 kPa na společné armatury/filtr/nádobu a 10 kPa na rozdělovač a vyvážení. Odpor výměníku FCU je pouze kvadratický odhad z katalogového bodu, odpor ventilu z Kvs = 3,60.
-
-| Větev | Průtok [l/h] | Rychlost [m/s] | Potrubí [kPa] | Výměník – odhad [kPa] | Celá cesta – odhad [kPa] |
-|---|---:|---:|---:|---:|---:|
-| 0.01 | 136 | 0.19 | 1.61 | 1.25 | 28.2 |
-| 0.02 | 136 | 0.19 | 1.61 | 1.25 | 28.2 |
-| 0.03 | 154 | 0.21 | 1.97 | 1.60 | 29.1 |
-| 0.05 | 46 | 0.06 | 0.31 | 0.13 | 25.0 |
-| 1.01 | 352 | 0.31 | 2.79 | 4.98 | 34.5 |
-
-Nejnepříznivější kontrolní cesta **34.5 kPa** je pod disponibilní výškou přibližně **71.6 kPa** při 948 l/h. Druhé čerpadlo není pro tyto předpoklady potřeba. Výškový rozdíl podlaží se v uzavřeném okruhu nepřičítá k třecí tlakové ztrátě. Výsledek neplatí pro nezměřené dlouhé trasy nebo zanesené filtry bez kontroly skutečného průtoku.
-
-Součet bilančních větví je **825 l/h**. Při průtoku hydroboxu 948 l/h projde obtokem asi **123 l/h**. Při přívodu 40 °C a návrhové ztrátě vyjde směšovaná zpátečka u zdroje asi **35.6 °C**, nikoli přesně 35 °C. Obtok tedy ovlivňuje skutečný pracovní bod. Při zavření větví musí obtok a buffer zajistit doporučené minimum LG 15 l/min; ověřit měřením, samotné nastavení 20 kPa není důkazem. Rozdělovač/ventily musí umět měřit přibližně 0,5–0,8 l/min u koupelny, 2–3 l/min u pokojů a asi 6 l/min u horní větve; běžná stupnice 0–5 l/min nemusí vyhovět celému rozsahu.
-
-## 7. Dostupný objem, expanze a cyklování
-
-Z kontrolních délek vychází potrubí **44.2 l**, prostorová větev s bufferem 51 l a výměníky FCU 5,99 l asi **101.2 l**. Jde o horní kontrolní délky, nikoli skutečný napuštěný objem. Při zavření FCU zůstává dostupný buffer a společná větev; samotný buffer přesahuje minimum LG 20 l. Pro režim TV se připojení vrací až za bufferem. Požadavek 20 l se vztahuje k dostupnému součtu výměníku TV, potrubí a hydroboxu; výměník sám nemusí mít 20 l, pokud součet minimum splní.
-
-Se srovnávacím 25l výměníkem a další 10l objemovou rezervou vychází nejvýše přibližně **136 l**, pod referenčními 230 l LG pro vestavěnou 8l expanzi a odpovídající statickou výšku. Skutečný objem, výška a předtlak se před plněním ověří. Pitná 25l expanze zásobníku zůstává samostatná a není součástí této 8l nádoby.
-
-Buffer 51 l při využitelné hysterezi 5 K uloží **0.297 kWh**. Například při přebytku 1 kW prodlouží běh asi o 18 minut, při 3 kW asi o 6 minut. Nejde o předpověď počtu startů: minimální modulace LG v daném bodě, celkový dostupný objem a regulační hystereze nejsou doloženy. Zdroj má reagovat na součet požadavků FCU; při nulovém požadavku nepokračovat zbytečně v prostorovém ohřevu, ale zachovat ochrany proti mrazu, odmrazování a doběhy. Nevypínat celý zdroj odpojením napájení.
-
-## 8. Elektrické a prostorové podmínky
-
-Při A−15/W40 a tabulkovém COP 2,09 činí příkon kompresorové sestavy asi **2.39 kW**. S plným 6kW dohřevem a patronou TV 2,5 kW může souběh dosáhnout asi **10.9 kW** před ostatními spotřebiči. Není to zaručené maximum příkonu instalace. Jde o jednofázové spotřebiče se samostatnými přívody podle návodů; nelze je bez kontroly seskupit na jednu fázi. Elektro musí ověřit přívody, fáze, jištění, hlavní jistič a případné omezení souběhů či stupňů dohřevu. Stávající symbol třífázového přívodu TČ sám neodpovídá ověřenému zapojení této splitové sestavy.
-
-Modelová mezera vedle hydroboxu k zásobníku je **102.5 mm** v části, kde se jejich výšky překrývají. LG požaduje 200 mm po stranách. Chybí tedy **97.5 mm**. Poloha musí být upravena před potvrzením montáže; touto kontrolou se zařízení neposouvají. Horní odstup 475 mm je proti požadavku 250 mm dostatečný.
-
-## 9. Uzavření kontroly a nezbytné podklady
-
-Početně byly prověřeny zimní výkonová a denní bilance, přepočet 40/35 °C, nutné podmínky pro místnosti bez těles, kontrolní hydraulické cesty, objemy, základní expanzní rezerva a servisní mezera. Neuzavřené body se nerozepisují jako hotové ani jako požadavek na další PENB:
-
-- **Rozhodnutí o chodbách/WC:** doložit konkrétní přenos tepla a výsledné teploty, nebo upravit rozdělení zdrojů v místnostech.
-- **Výběr FCU:** výrobková identita IVAR/INNOVA, výkon při 40/35 °C a skutečném průtoku vody, potřebné otáčky a hluk v místě pobytu.
-- **QUANTUM:** výkon/UA při vodě 50–55 °C, tlaková charakteristika, objem výměníku, poloha čidla a slučitelnost konkrétní 2,5kW patrony se zástavbou.
-- **Provedení:** přesné trasy, měřicí rozsahy vyvážení, servisní mezera hydroboxu, elektrické přívody/fáze a schéma regulace.
-- **Zprovoznění:** průtok při všech kombinacích ventilů včetně zavřených, časování TV/topení, spínání patrony, směšování TV, expanze, počet startů a hluk.
-- **Další rozsah:** letní chladicí zátěže, skutečné trasy šesti kondenzátních odvodů a roční energie nejsou výsledkem této zimní kontroly. PENB řeší energetický specialista s těmito vstupy.
+- Horní chodba a WC: doložit předání tepla; vodní výkony a teplota ve všech místnostech nejsou zajištěny pouhým součtem výkonů.
+- Thermann: potvrdit výkon 40/35/20, ventil, řízení, rozměry, vodní objem a odpor. Stávající koupelnový půdorysný obrys je do ověření rozměrů schematický.
+- Gravitační kondenzát: 0.03 a 0.04 přes nejbližší stěnu do koupelny; 0.01 a 0.02 stropem do suterénu a suterénem do S.04; 0.05 místně u sprchy; 1.01 stropem do chodby 0.04 a dále do koupelny. Vanička hydroboxu místně v koupelně. Koordinovat výšky, spády (IVAR min. 3 %), nosné prvky v prostupech a ochranu proti zápachu. Čerpadla se v této koncepci nepředepisují. Parotěsné izolace studených částí včetně armatur; letní zátěže a místní citelné výkony jsou ve VYT-04.
+- Hydrobox má nahoře 475 mm proti požadovaným 250 mm, avšak vedle zásobníku jen 102,5 mm proti požadovaným 200 mm. Upravit osazení a umístit buffer i pitnou expanzi.
+- Koordinovat jednofázové napájení LG, souběh 6kW dohřevu a 2,5kW patrony TV, jištění a oddělené kontakty požadavků/regulace IVAR a Thermann. Kontrolní souběh má příkon přibližně 11,7 kW před ostatními spotřebiči; není maximem všech stavů.
+- Venkovní osazení/hluk, konečné dimenze a měření průtoku ve všech režimech zůstávají podle technické zprávy; měření při zprovoznění není dopředu provedenou zkouškou.
 
 ## Podklady
 
-- [LG – výkonové tabulky](https://www.lg.com/content/dam/channel/wcms/hu/business/download/airsolution/2021_THERMA_V_%28AWHP%29_R32_Split_R410A_Split_leaflet_0302_FIN_20211102_223018918_.pdf); [LG – technický datový list, hydraulika a provozní obálka](https://cms.intermetal.bg/storage/uploads/2022/07/20/62d7c8195b938PDB-R32-heatpump-KR_ThermaV_SplitR32_50Hz_HP_EU_MFL66101114_5BPU0-03DNov.2021_compressed.pdf); [LG – instalační návod, řízení TV](https://www.lgklimaat.nl/media/reofgoez/installatie-handleiding-hn091mrnk5.pdf).
-- [IVAR – technický list SL DC](https://www.ivarcs.cz/storage/Folder_File/82001-84000/360054f7-d649-40dc-bfc5-9bfc64f13a35_file_cstl-ivar-sl-fancoil.pdf); [IVAR – regulace](https://www.ivarcs.cz/storage/Folder_File/78001-80000/fc078428-b5f0-420e-8603-603d0b21f574_file_csnavod-instalace-regulace-fancoily-ivar-749-649-644-647-b3v-08-2024.pdf); [Eurovent – referenční INNOVA SL600](https://www.eurovent-certification.com/en/catalog/program/certificate/participant/model/show/200275034).
-- [QUANTUM – Q7-WWM](https://quantumas.cz/files/2024/06/quantum_produktove-listy_q7-wwm-2.pdf). Srovnávací Hu.Ray je uveden v technické zprávě VYT-01, nenahrazuje potvrzení QUANTUM.
-- [Vyhláška 264/2020 Sb., příloha 5, C.1 – návrhové vodivosti](https://www.zakonyprolidi.cz/cs/2020-264#prilohy).
-- Stavební část dokumentace, skladby, příloha VYT-02 a návrhové průtoky VZT.
+- [lg_capacity](https://www.lg.com/content/dam/channel/wcms/hu/business/download/airsolution/2021_THERMA_V_%28AWHP%29_R32_Split_R410A_Split_leaflet_0302_FIN_20211102_223018918_.pdf)
+- [lg_engineering](https://cms.intermetal.bg/storage/uploads/2022/07/20/62d7c8195b938PDB-R32-heatpump-KR_ThermaV_SplitR32_50Hz_HP_EU_MFL66101114_5BPU0-03DNov.2021_compressed.pdf)
+- [lg_installation](https://www.lgklimaat.nl/media/reofgoez/installatie-handleiding-hn091mrnk5.pdf)
+- [ivar](https://www.ivarcs.cz/storage/Folder_File/82001-84000/360054f7-d649-40dc-bfc5-9bfc64f13a35_file_cstl-ivar-sl-fancoil.pdf)
+- [ivar_controls](https://www.ivarcs.cz/storage/Folder_File/78001-80000/fc078428-b5f0-420e-8603-603d0b21f574_file_csnavod-instalace-regulace-fancoily-ivar-749-649-644-647-b3v-08-2024.pdf)
+- [reference_sl600](https://www.eurovent-certification.com/en/catalog/program/certificate/participant/model/show/200275034)
+- [tank](https://quantumas.cz/files/2024/06/quantum_produktove-listy_q7-wwm-2.pdf)
+- [reference_sl1000](https://www.eurovent-certification.com/en/catalog/program/certificate/participant/model/show/200275046)
+- [thermann](https://www.thermannpro.cz/sortiment/fancoily/koupelnove-fancoily/)

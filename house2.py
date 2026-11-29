@@ -105,13 +105,14 @@ KITCHEN_UNIT_SIZE = (0.64, 0.64, 0.75)
 FRIDGE_SIZE = (0.64, 1.0, 1.95)
 DINING_TABLE_SIZE = (1.25, 1.7)  # Complete asset footprint, including chairs.
 DINING_TABLE_WALL_GAP = 1.0  # Clear distance from the east wall's inner face.
+DINING_TABLE_FAN_COIL_CLEARANCE = .45  # Clear from the street FCU front to the chairs.
 KITCHEN_WALL_GAP = 0.03  # Same 350 mm centre offset as the old house's 640 mm units.
 STOVE_SIZE = (.460, .488, 1.441)  # HAAS+SOHN PISA RLU, casing envelope.
 SOFA_SIZE = (2.5, 1.1)
 ARMCHAIR_SIZE = (1.1, 1.1)
 SEATING_WALL_GAP = 0.10
 SEATING_GAP = 0.10
-HEAT_PUMP_SIZE = (.950, .330, .834)  # LG HU051MR.U44, width, depth, height.
+HEAT_PUMP_SIZE = (.950, .330, .834)  # LG HU071MR.U44 (7 kW), width, depth, height.
 HEAT_PUMP_WALL_CLEARANCE = .30  # Minimum rear air inlet clearance in the LG installation manual.
 HEAT_PUMP_GARAGE_GAP = 0.30  # Clear gap from the unit's west edge to the garage opening.
 HEAT_PUMP_HEIGHT_ABOVE_BASEMENT_FLOOR = 0.60
@@ -121,11 +122,11 @@ ROZVADEC_WALL_GAP = 0.05
 FAN_COIL_FOOT_HEIGHT = .080
 FAN_COIL_SIZE = (1.135, .129, .579+FAN_COIL_FOOT_HEIGHT)  # IVAR SL 600 DC; overall height includes feet.
 BATHROOM_FAN_COIL_SIZE = (.935, .129, .579+FAN_COIL_FOOT_HEIGHT)  # SL 400 DC.
-LIVING_ROOM_FAN_COIL_SIZE = (1.535, .129, .579+FAN_COIL_FOOT_HEIGHT)  # SL 1000 DC.
-GARDEN_FAN_COIL_WALL_GAP = .01
+LIVING_ROOM_FAN_COIL_SIZE = (1.535, .129, .579+FAN_COIL_FOOT_HEIGHT)  # Single SL 1000 DC unit.
+GARDEN_FAN_COIL_WALL_GAP = .05
 GARDEN_FAN_COIL_GARDEN_WALL_CLEARANCE = .75  # Inside wall face to nearest casing end.
-ROOM3_FAN_COIL_WALL_GAP = .01
-HALLWAY_FAN_COIL_WALL_GAP = .01
+ROOM3_FAN_COIL_WALL_GAP = .05
+HALLWAY_FAN_COIL_WALL_GAP = .05
 HALLWAY_FAN_COIL_UPPER_END_CLEARANCE = .065  # Along Y, from the upper flight's garden end.
 LIVING_ROOM_FAN_COIL_WALL_GAP = .01
 # Bathroom placement references, independent of casing size.
@@ -1326,6 +1327,7 @@ heat_pump = basement.furniture(
             -EXTERIOR_XPS_INSULATION_THICKNESS-FACADE_THICKNESS-HEAT_PUMP_WALL_CLEARANCE-HEAT_PUMP_SIZE[1]/2),
     start_height=BASEMENT_FLOOR_THICKNESS+HEAT_PUMP_HEIGHT_ABOVE_BASEMENT_FLOOR+0.4,
 )
+heat_pump.Description = "LG THERMA V HU071MR.U44, 7 kW R32 split; hydrobox HN091MR.NK5"
 # Per-wall (width, height) overrides in metres; other strips keep the defaults.
 foundation_footing_dimensions = {
     wall_basement_east: (0.8, 0.60),
@@ -3035,25 +3037,19 @@ upper_room_windows = {
     upper_toilet_room.room_id: (),
 }
 
-# Centre the living-room radiator on the wall section between the garden windows.
-upper_garden_window_spans = []
-for window in windows_living_room_back:
-    window_placement = ifcopenshell.util.placement.get_local_placement(window.ObjectPlacement)
-    start_x = float(window_placement[0, 3])
-    end_x = start_x+float(window_placement[0, 0])*window.OverallWidth
-    upper_garden_window_spans.append(tuple(sorted((start_x, end_x))))
-upper_garden_window_spans.sort()
-upper_garden_wall_inner_y = float(wall_body_centreline_point(wall_back_u)[1])-wall_back_u.thickness/2
+# Single living-room unit on the street face of the middle wall, east of the
+# large opening. Cold-weather operation may use higher fan speed or the stove.
 upper_fan_coil_center = (
-    (upper_garden_window_spans[0][1]+upper_garden_window_spans[1][0])/2,
-    upper_garden_wall_inner_y-LIVING_ROOM_FAN_COIL_WALL_GAP-LIVING_ROOM_FAN_COIL_SIZE[1]/2,
+    BWT+LIVING_ROOM_OPENING_EAST_CLEARANCE/2,
+    living_room_right_wall_front_y-LIVING_ROOM_FAN_COIL_WALL_GAP-LIVING_ROOM_FAN_COIL_SIZE[1]/2,
 )
 upper_fan_coil_bottom = UPPER_FINISHED_FLOOR_HEIGHT-upper.elevation
 upper_fan_coil = upper.fan_coil(
-    "Fan coil 1.01 console", center=upper_fan_coil_center, size=LIVING_ROOM_FAN_COIL_SIZE,
+    "Fan coil 1.01 street console", center=upper_fan_coil_center, size=LIVING_ROOM_FAN_COIL_SIZE,
     start_height=upper_fan_coil_bottom, rotation=0, form="console", label="FCU",
     console_foot_height=FAN_COIL_FOOT_HEIGHT,
 )
+upper_fan_coils = (upper_fan_coil,)
 
 # Reuse the old house's technical-equipment sizes, with small wall gaps.
 upper_fixture_wall_gap = 0.05
@@ -3156,9 +3152,14 @@ kitchen_front_counter = upper.furniture(
             kitchen_front_counter_start_y+KITCHEN_UNIT_SIZE[0]/2),
     start_height=kitchen_start_height,
 )
+dining_table_center_y = min(
+    kitchen_cooker_y,
+    upper_fan_coil_center[1]-LIVING_ROOM_FAN_COIL_SIZE[1]/2
+    -DINING_TABLE_FAN_COIL_CLEARANCE-DINING_TABLE_SIZE[1]/2,
+)
 living_room_dining_table = upper.asset(
     "Jídelní stůl", asset="retail_4_seater_rectangular_table", size=DINING_TABLE_SIZE,
-    center=(BWT+DINING_TABLE_WALL_GAP+DINING_TABLE_SIZE[0]/2, kitchen_cooker_y),
+    center=(BWT+DINING_TABLE_WALL_GAP+DINING_TABLE_SIZE[0]/2, dining_table_center_y),
     start_height=UPPER_FLOOR_THICKNESS,
 )
 # Reuse the old seating assets in an L at the garden/east corner.
@@ -3922,6 +3923,20 @@ def add_plumbing_plan(name, storey, cut_height, room_floors, *, room_positions=N
     return drawing
 
 
+def add_hallway_fan_coil_projection(drawing, *, color="#6FB9D6"):
+    """Keep the under-stairs FCU legible above the stair plan symbol."""
+    x, y = hallway_fan_coil_center
+    half_depth, half_width = FAN_COIL_SIZE[1]/2, FAN_COIL_SIZE[0]/2
+    outline = [
+        (x-half_depth, y-half_width), (x+half_depth, y-half_width),
+        (x+half_depth, y+half_width), (x-half_depth, y+half_width),
+        (x-half_depth, y-half_width),
+    ]
+    drawing.add_poly_line(
+        outline, style="dashed", color=color, line_width=.25, foreground=True,
+        name=f"{drawing.name} Hallway FCU below stair flight - projected outline",
+    )
+
 def equipment_plan_stylesheet(drawing, equipment):
     """Reuse architectural styles with orange equipment and optional heating arrows."""
     equipment_selectors = [
@@ -4111,12 +4126,16 @@ def electrical_ground_fan_coil_layout():
 
 
 def electrical_upper_fan_coil_layout():
-    """Receive the shared circuit, clear the chimney, and meet the garden-wall unit."""
+    """Receive the shared circuit and feed the single street-side living-room FCU."""
     riser = electrical_ground_fan_coil_layout()["junction"]
     clear_x = CHIMNEY_CENTER[0]-CHIMNEY_SIZE[0]/2-.10
     placement = ifcopenshell.util.placement.get_local_placement(upper_fan_coil.ObjectPlacement)
     end = tuple(placement[:2, 3]-placement[:2, 1]*LIVING_ROOM_FAN_COIL_SIZE[1]/2)
-    return dict(riser=riser, route=(riser, (clear_x, riser[1]), (clear_x, end[1]), end))
+    street_run_y = end[1]-.10
+    return dict(
+        riser=riser, route=(riser, (clear_x, riser[1]), (clear_x, street_run_y),
+                            (end[0], street_run_y), end),
+    )
 
 
 def add_electrical_trunk_legend(drawing, extra_lines=()):
@@ -5218,6 +5237,7 @@ if "ground" in sys.argv:
     drawing1.add_stair_annotation(lower_stairs)
     drawing1.add_stair_annotation(upper_stairs)
     drawing1.add_stair_landing_annotation(middle_stair_landing)
+    add_hallway_fan_coil_projection(drawing1)
     add_stairway_plan_dimensions(drawing1)
     drawing1.add_poly_line(
         stair_walking_route,
@@ -7429,25 +7449,7 @@ if "vytapeni" in sys.argv or "vytapeni_ground" in sys.argv:
     vytapeni_ground = add_plumbing_plan("vytapeni_ground", ground, 2.0, ground_room_floors)
     vytapeni_ground.include_element(heat_pump)
     add_ground_heating_connections(vytapeni_ground)
-    # Show the unit beneath the stair flight even where the stair symbol masks
-    # the ordinary projected equipment. A dashed outline denotes its position.
-    hallway_x, hallway_y = hallway_fan_coil_center
-    hallway_half_depth, hallway_half_width = FAN_COIL_SIZE[1]/2, FAN_COIL_SIZE[0]/2
-    hallway_fcu_outline = [
-        (hallway_x-hallway_half_depth, hallway_y-hallway_half_width),
-        (hallway_x+hallway_half_depth, hallway_y-hallway_half_width),
-        (hallway_x+hallway_half_depth, hallway_y+hallway_half_width),
-        (hallway_x-hallway_half_depth, hallway_y+hallway_half_width),
-        (hallway_x-hallway_half_depth, hallway_y-hallway_half_width),
-    ]
-    vytapeni_ground.add_poly_line(
-        hallway_fcu_outline, style="dashed", color="#ff8000", line_width=.25,
-        foreground=True, name="Hallway FCU below stair flight - projected outline",
-    )
-    vytapeni_ground.add_text(
-        (hallway_x+.35, hallway_y), "FCU", font_size=1.7, color="#ff8000",
-        name="Hallway FCU below stair flight label",
-    )
+    add_hallway_fan_coil_projection(vytapeni_ground, color="#ff8000")
     heating_equipment = (*ground_fan_coils, bathroom_fan_coil, hallway_fan_coil, heat_pump,
                          bathroom_hydrobox, bathroom_water_heater)
     vytapeni_ground.render(
@@ -7484,12 +7486,12 @@ if "vytapeni" in sys.argv or "vytapeni_upper" in sys.argv:
     start = hydrobox+(0., HYDROBOX_SIZE[1]/2+.05)
     end = np.array(upper_fan_coil_center)-(0., LIVING_ROOM_FAN_COIL_SIZE[1]/2+.12)
     add_heating_connection_arrow(
-        vytapeni_upper, start, start+(1.6, .8), end+(.8, -.8), end,
+        vytapeni_upper, start, start+(-1.2, .8), end+(.9, -.8), end,
         name="Ground hydrobox connection to upper FCU",
     )
     vytapeni_upper.render(
         PROJECT_DIR / "vytapeni_upper.svg", pdf=PDF_VYTAPENI_UPPER,
-        stylesheet=equipment_plan_stylesheet(vytapeni_upper, (upper_fan_coil,)),
+        stylesheet=equipment_plan_stylesheet(vytapeni_upper, upper_fan_coils),
     )
 
 
@@ -7794,7 +7796,7 @@ if "elektro" in sys.argv or "elektro_upper" in sys.argv:
     elektro_upper.add_poly_line(
         upper_fan_coil_layout["route"], color=ELECTRICAL_FAN_COIL_CIRCUIT_COLOR,
         line_width=ELECTRICAL_LINE_WIDTH, foreground=True,
-        name="elektro_upper Fan coil circuit to garden unit",
+        name="elektro_upper Fan coil circuit to street unit",
     )
     elektro_upper.add_change_floor_symbol(
         *electrical_trunk_layout()["up"], "from down", color="black",
