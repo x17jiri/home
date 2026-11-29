@@ -113,3 +113,41 @@ def tank_estimate(daily_kwh=12.049):
         comparable_pressure_kpa_range=[186*(LG_FLOW_L_H/1000/5.6)**2,30.2*(LG_FLOW_L_H/1000/1.81)**2],
         status='assumed-UA sensitivity; not a measured or guaranteed Quantum charging curve',
         references=dict(quantum=QUANTUM_SOURCE,manual=QUANTUM_MANUAL,comparable=COMPARABLE_TANK_SOURCE))
+
+
+def buffer_assessment():
+    """Water-volume check, not a compressor cycling prediction."""
+    volume=51
+    energy=volume*CP_WATER_WH_L_K*5/1000
+    return dict(selected_model='Regulus PS 50 ZC',volume_l=volume,
+        diameter_m=.480,height_m=.579,empty_mass_kg=38,filled_mass_without_extra_fittings_kg=89,
+        body_enclosing_footprint_m2=.480**2,lg_minimum_active_water_l=20,
+        usable_energy_at_5k_kwh=energy,
+        illustrative_minutes_at_excess_kw={str(p):energy/p*60 for p in (1,2,3,4)},
+        larger_comparison_volume_l=97,
+        larger_comparison_energy_at_5k_kwh=97*CP_WATER_WH_L_K*5/1000,
+        recommendation='Retain 51 l; revisit only if actual modulation/commissioning indicates excessive cycling',
+        note='Buffer and bypass must remain in the active circuit with all FCU valves closed',
+        source='https://www.regulus.cz/download/_/p.21717/tl_cz_technicky-list_ps-50-zc.21717.380947.20260713162236223000.pdf')
+
+
+def electrical_assessment(main_breaker_a=25, voltage_v=230):
+    """Per-phase screening; resistive currents are not an installation design."""
+    if min(main_breaker_a, voltage_v) <= 0:
+        raise ValueError('Supply rating and voltage must be positive')
+    full_backup_a = 6000/voltage_v
+    limited_backup_a = 3000/voltage_v
+    booster_a = 2500/voltage_v
+    return dict(main_breaker_a_per_phase=main_breaker_a, phases=3, voltage_v=voltage_v,
+        installed_backup_kw=6, proposed_backup_limit_kw=3,
+        full_backup_current_a=full_backup_a, limited_backup_current_a=limited_backup_a,
+        full_backup_exceeds_main=full_backup_a>main_breaker_a,
+        backup_phase_remaining_a=main_breaker_a-limited_backup_a,
+        dhw_booster_current_a=booster_a,
+        phase_allocation=dict(L1='LG outdoor unit', L2='Hydrobox backup heater limited to 3 kW',
+                              L3='DHW immersion heater 2.5 kW'),
+        outdoor_catalogue_breaker_a=20, outdoor_catalogue_cable_mm2=4,
+        full_backup_catalogue_protection_a=40,
+        status='preliminary phase allocation; final circuits, RCDs and whole-house demand remain to be designed',
+        control='Use manufacturer-supported half-capacity mode, per-phase load monitoring and supported control inputs; do not shed compressor mains',
+        buffer_electric_power_w=0)

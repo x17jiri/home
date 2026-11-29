@@ -185,7 +185,7 @@ Rodinný dům SO 01 je podsklepená zděná stavba s přízemím a obytným podk
 
 Rodinný dům je navržen jako zděná stavba založená na základových pasech v nezámrzné hloubce.
 
-Rodinný dům bude napojen na elektrickou energii. Elektroměrný pilíř je umístěn na hranici pozemku. Uvnitř objektu budou provedeny zásuvkové a světelné obvody. V rodinném domě bude osazen samostatný domovní rozvaděč a bude proveden hromosvod.
+Rodinný dům bude napojen na elektrickou energii. Elektroměrný pilíř je umístěn na hranici pozemku. Uvnitř objektu budou provedeny zásuvkové a světelné obvody. V rodinném domě bude osazen samostatný domovní rozvaděč a bude proveden hromosvod. Potvrzený hlavní jistič je **3×25 A**. Pro LG HU071MR.U44 + HN091MR.NK5 se navrhují oddělené jednofázové přívody; vestavěný záložní ohřívač 3+3 kW bude pro tento přívod omezen na 3 kW. Samostatná patrona TV má 2,5 kW. Rozdělení fází a řízení proudových priorit se koordinují podle části D.1.2 VYT, kapitoly 11.2, a konečného návrhu ELE.
 
 Zásobování vodou bude zajištěno ze stávající vodovodní přípojky která je přivedená na hranici pozemku. Od hranice pozemku povede chráničkou do místnosti S.04, kde bude ukončena vodoměrnou sestavou umístěnou u vsupních dveří. Potrubí je z materiálu PE100 RC d32x3,0 mm. Vodovodní přípojka má délku 15 m.
 
@@ -277,7 +277,7 @@ Uvedené hodnoty λD jsou nejvyšší přípustné deklarované tepelné vodivos
 
 Obvodové stěny obytných podlaží jsou zatepleny fasádní minerální vatou tl. 200 mm, λD ≤ 0,036 W/(m·K), s armovací vrstvou a finální fasádní omítkou tl. 5 mm v bílé barvě. Vnitřní omítka zdiva je uvažována tl. 5 mm. Obvodové konstrukce suterénu a navazující základové konstrukce jsou z vnější strany opatřeny perimetrickou izolací z extrudovaného polystyrenu tl. 100 mm, λD ≤ 0,035 W/(m·K), v rozsahu vyznačeném v půdorysech a řezech. V suterénu se vnitřní omítka stěn nenavrhuje. Skladby SK5 a SK6 jsou uvedeny ve výkresech **D.1.1.2-04 až D.1.1.2-06**.
 
-Okna jsou navržena z plastových profilů s izolačním trojsklem. Pro okna je předepsán součinitel prostupu tepla celého okna **Uw ≤ 1,20 W/(m²·K)**; nejde o hodnotu samotného zasklení Ug. Pro předběžné energetické hodnocení se uvažuje Uw = 1,20 W/(m²·K). Solární činitel g a podíl rámu se doloží pro zvolený výrobek; jejich hodnoty tímto požadavkem nejsou určeny. Vstupní dveře budou z plastového profilu, částečně prosklené izolačním trojsklem. Vnitřní dveře a obložkové zárubně budou zvoleny podle požadovaných rozměrů a případných požárních požadavků. Klempířské konstrukce budou z povrchově upraveného pozinkovaného plechu, vnější parapety hliníkové.
+Okna jsou navržena z plastových profilů s izolačním trojsklem. Pro všechna okna uliční fasády se předepisuje **Rw + Ctr ≥ 40 dB za celé zavřené okno včetně rámu**. Dodavatel doloží úplný zápis Rw(C; Ctr) pro skutečné rozměry a způsob otevírání. Připojovací spáry a prostupy musí zachovat akustickou ochranu; běžné větrání obytných prostor zajišťuje mechanická soustava při zavřených oknech. Pro okna je předepsán součinitel prostupu tepla celého okna **Uw ≤ 1,20 W/(m²·K)**; nejde o hodnotu samotného zasklení Ug. Pro předběžné energetické hodnocení se uvažuje Uw = 1,20 W/(m²·K). Solární činitel g a podíl rámu se doloží pro zvolený výrobek; jejich hodnoty tímto požadavkem nejsou určeny. Vstupní dveře budou z plastového profilu, částečně prosklené izolačním trojsklem. Vnitřní dveře a obložkové zárubně budou zvoleny podle požadovaných rozměrů a případných požárních požadavků. Klempířské konstrukce budou z povrchově upraveného pozinkovaného plechu, vnější parapety hliníkové.
 
 Světlá výška běžných místností 1.NP po dokončení stropní omítky je 2,610 m, v 1.PP 2,285 m. V podkroví se výška mění podle šikmých a vodorovných podhledů; rozhodující úrovně jsou uvedeny v řezech. Výškové osazení stavby je **±0,000 = 418,070 m Bpv**, úroveň podlahy 1.PP je 415,340 m Bpv a podlahy 2.NP 421,005 m Bpv.
 
@@ -295,7 +295,7 @@ Na pozemku je objekt určený k demolici. Na hranici pozemku jsou přivedeny pit
 
 2)  **popis navrženého řešení**
 
-Rodinný dům bude napojen na elektrickou energii. Elektroměrný pilíř je umístěn na hranici pozemku p.č. 105. Uvnitř objektu budou provedeny zásuvkové a světelné obvody. V rodinném domě bude osazen samostatný domovní rozvaděč a bude proveden hromosvod.
+Rodinný dům bude napojen na elektrickou energii. Elektroměrný pilíř je umístěn na hranici pozemku p.č. 105. Uvnitř objektu budou provedeny zásuvkové a světelné obvody. V rodinném domě bude osazen samostatný domovní rozvaděč a bude proveden hromosvod. Potvrzený hlavní jistič je **3×25 A**. Pro LG HU071MR.U44 + HN091MR.NK5 se navrhují oddělené jednofázové přívody; vestavěný záložní ohřívač 3+3 kW bude pro tento přívod omezen na 3 kW. Samostatná patrona TV má 2,5 kW. Rozdělení fází a řízení proudových priorit se koordinují podle části D.1.2 VYT, kapitoly 11.2, a konečného návrhu ELE.
 
 Zásobování vodou bude zajištěno ze stávající vodovodní přípojky která je přivedená na hranici pozemku. Od hranice pozemku povede chráničkou do místnosti S.04, kde bude ukončena vodoměrnou sestavou umístěnou u vsupních dveří. Potrubí je z materiálu PE100 RC d32x3,0 mm. Vodovodní přípojka má délku 15 m.
 

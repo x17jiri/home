@@ -79,11 +79,14 @@ BATHROOM_PARTITION_Y = STAIRWAY_OPENING_FRONT_Y-DRY_WALL_WIDTH
 BATHROOM_DEPTH = BATHROOM_PARTITION_Y-FRONT_WALL_THICKNESS
 BATHROOM_TOILET_ZONE_DEPTH = 1.00
 BATHROOM_BASIN_ZONE_DEPTH = 0.80
+BATHROOM_BASIN_HALLWAY_EDGE_CLEARANCE = 1.00  # Inner hallway wall face to nearest basin edge.
+BATHROOM_BASIN_ALONG_WALL_WIDTH = .60  # Current basin_large asset, rotated -90 degrees.
 BATHROOM_TUV_ZONE_DEPTH = 0.80
 BATHROOM_TUV_STAIRWAY_CLEARANCE = 0.10
 BATHROOM_TUV_REFERENCE_DIAMETER = 0.70  # Retain the established fixture centre.
 DHW_TANK_SIZE = (0.710, 0.710, 1.670)  # QUANTUM Q7-400-WWM, including insulation.
 BATHROOM_HYDROBOX_WALL_GAP = 0.05
+BATHROOM_HYDROBOX_TANK_CLEARANCE = .22
 HYDROBOX_SIZE = (.315, .490, .850)  # LG HN091MR.NK5: depth along X, width along the stairway wall (Y).
 HYDROBOX_BOTTOM_ABOVE_FLOOR = 1.30  # LG minimum clear distance under the wall-mounted unit.
 RECUPERATION_SIZE = (.796, .492, .759)  # HERU 100 T EC-y2: width, depth, overall height.
@@ -127,7 +130,11 @@ GARDEN_FAN_COIL_WALL_GAP = .05
 GARDEN_FAN_COIL_GARDEN_WALL_CLEARANCE = .75  # Inside wall face to nearest casing end.
 ROOM3_FAN_COIL_WALL_GAP = .05
 HALLWAY_FAN_COIL_WALL_GAP = .05
-HALLWAY_FAN_COIL_UPPER_END_CLEARANCE = .065  # Along Y, from the upper flight's garden end.
+HALLWAY_FAN_COIL_WALL_END_CLEARANCE = 0.0  # Casing end aligned with the hallway opening's wall end.
+HEATING_BUFFER_DIAMETER = .480  # Regulus PS 50 ZC, 51 l, including insulation.
+HEATING_BUFFER_HEIGHT = .579
+HEATING_BUFFER_WALL_GAP = .020  # Mounting allowance; total projection reserved at 500 mm.
+HEATING_BUFFER_BOTTOM_ABOVE_FLOOR = .20
 LIVING_ROOM_FAN_COIL_WALL_GAP = .01
 # Bathroom placement references, independent of casing size.
 BATHROOM_FAN_COIL_CENTER_WALL_OFFSET = .160
@@ -1627,7 +1634,8 @@ rozvadec = ground.furniture(
 # Stairway-wall fixtures: WC, basin, remaining hydrobox zone, then TUV at the street end.
 bathroom_right_x = BATHROOM_RIGHT_X
 bathroom_toilet_center_y = BATHROOM_PARTITION_Y-BATHROOM_TOILET_ZONE_DEPTH/2
-bathroom_basin_center_y = BATHROOM_PARTITION_Y-BATHROOM_TOILET_ZONE_DEPTH-BATHROOM_BASIN_ZONE_DEPTH/2
+bathroom_basin_center_y = (BATHROOM_PARTITION_Y-BATHROOM_BASIN_HALLWAY_EDGE_CLEARANCE
+                           -BATHROOM_BASIN_ALONG_WALL_WIDTH/2)
 bathroom_tuv_center_y = FRONT_WALL_THICKNESS+BATHROOM_TUV_ZONE_DEPTH/2
 bathroom_hydrobox_zone_start_y = FRONT_WALL_THICKNESS+BATHROOM_TUV_ZONE_DEPTH
 bathroom_hydrobox_zone_end_y = BATHROOM_PARTITION_Y-BATHROOM_TOILET_ZONE_DEPTH-BATHROOM_BASIN_ZONE_DEPTH
@@ -1663,7 +1671,7 @@ bathroom_water_heater = ground.furniture(
 bathroom_water_heater.Description = "QUANTUM Q7-400-WWM, 400 l, výměník 4.7 m², statická ztráta 66 W, třída B"
 bathroom_hydrobox_center = (
     bathroom_right_x-BATHROOM_HYDROBOX_WALL_GAP-HYDROBOX_SIZE[0]/2,
-    (bathroom_hydrobox_zone_start_y+bathroom_hydrobox_zone_end_y)/2,
+    bathroom_tuv_center_y+DHW_TANK_SIZE[1]/2+BATHROOM_HYDROBOX_TANK_CLEARANCE+HYDROBOX_SIZE[1]/2,
 )
 bathroom_hydrobox = ground.furniture(
     "Hydro-\nbox", kind="USERDEFINED", size=HYDROBOX_SIZE, color="#ffffff",
@@ -1683,7 +1691,7 @@ bathroom_fan_coil = ground.fan_coil(
 # under-stairs space. Width runs along Y; the bathroom/stairway wall is behind.
 hallway_fan_coil_center = (
     STAIRWAY_WALL_X+HALLWAY_FAN_COIL_WALL_GAP+FAN_COIL_SIZE[1]/2,
-    STAIR_UPPER_END_Y-HALLWAY_FAN_COIL_UPPER_END_CLEARANCE-FAN_COIL_SIZE[0]/2,
+    STAIRWAY_OPENING_FRONT_Y-HALLWAY_FAN_COIL_WALL_END_CLEARANCE-FAN_COIL_SIZE[0]/2,
 )
 hallway_fan_coil = ground.fan_coil(
     "Fan coil 0.04 console", center=hallway_fan_coil_center, size=FAN_COIL_SIZE,
@@ -1691,6 +1699,19 @@ hallway_fan_coil = ground.fan_coil(
     console_foot_height=FAN_COIL_FOOT_HEIGHT,
 )
 hallway_fan_coil.Description = "IVAR.SL DC 600, under the upper stair flight"
+# Centre the buffer in the clear wall strip between the landing post and the FCU.
+heating_buffer_center = (
+    STAIRWAY_WALL_X+HEATING_BUFFER_WALL_GAP+HEATING_BUFFER_DIAMETER/2,
+    (STAIR_LANDING_END_Y+hallway_fan_coil_center[1]-FAN_COIL_SIZE[0]/2)/2,
+)
+heating_buffer = ground.furniture(
+    "Akumulační\nnádoba 51 l", kind="USERDEFINED",
+    size=(HEATING_BUFFER_DIAMETER, HEATING_BUFFER_DIAMETER, HEATING_BUFFER_HEIGHT),
+    center=heating_buffer_center,
+    start_height=GROUND_FLOOR_THICKNESS+HEATING_BUFFER_BOTTOM_ABOVE_FLOOR,
+    color="#ffffff", label="51 l",
+)
+heating_buffer.Description = "Regulus PS 50 ZC, 51 l, Ø480 × 579 mm, wall-hung; serial heating/cooling return buffer"
 basement_water_meter = basement.furniture(
     "Vodo-\nměr", kind="USERDEFINED",
     size=(0.6, 0.55, 0.5),
@@ -3924,18 +3945,20 @@ def add_plumbing_plan(name, storey, cut_height, room_floors, *, room_positions=N
 
 
 def add_hallway_fan_coil_projection(drawing, *, color="#6FB9D6"):
-    """Keep the under-stairs FCU legible above the stair plan symbol."""
-    x, y = hallway_fan_coil_center
-    half_depth, half_width = FAN_COIL_SIZE[1]/2, FAN_COIL_SIZE[0]/2
-    outline = [
-        (x-half_depth, y-half_width), (x+half_depth, y-half_width),
-        (x+half_depth, y+half_width), (x-half_depth, y+half_width),
-        (x-half_depth, y-half_width),
-    ]
-    drawing.add_poly_line(
-        outline, style="dashed", color=color, line_width=.25, foreground=True,
-        name=f"{drawing.name} Hallway FCU below stair flight - projected outline",
-    )
+    """Keep under-stairs equipment legible above the stair plan symbol."""
+    for name, (x, y), half_depth, half_width in (
+        ("Hallway FCU", hallway_fan_coil_center, FAN_COIL_SIZE[1]/2, FAN_COIL_SIZE[0]/2),
+        ("Heating buffer", heating_buffer_center, HEATING_BUFFER_DIAMETER/2, HEATING_BUFFER_DIAMETER/2),
+    ):
+        outline = [
+            (x-half_depth, y-half_width), (x+half_depth, y-half_width),
+            (x+half_depth, y+half_width), (x-half_depth, y+half_width),
+            (x-half_depth, y-half_width),
+        ]
+        drawing.add_poly_line(
+            outline, style="dashed", color=color, line_width=.25, foreground=True,
+            name=f"{drawing.name} {name} below stair flight - projected outline",
+        )
 
 def equipment_plan_stylesheet(drawing, equipment):
     """Reuse architectural styles with orange equipment and optional heating arrows."""
@@ -4482,7 +4505,7 @@ def electrical_basement_s05_light_layout():
 
 
 def electrical_basement_three_phase_layout():
-    """Red branches from the basement receiving point to the garage and heat pump."""
+    """Existing garage socket and route reused for the LG's single-phase supply."""
     origin = electrical_trunk_layout()["down"]
     garage = (basement_rooms_by_id["S.03"].bounds[2]-ELECTRICAL_SOCKET_WALL_OFFSET, origin[1])
     pump = sewer_fixture_center(heat_pump)
@@ -4762,6 +4785,8 @@ def electrical_distribution_circuits():
         Circuit("entrance-light", "1.NP", "Vstupní podesta", "light", "venku"),
         Circuit("stairs-light", "1.NP", "Schodiště a mezipodesta", "light", "1.NP + podkroví"),
         Circuit("fan-coils", "1.NP", "Společný okruh", "fan_coil", "1.NP + podkroví"),
+        Circuit("hydrobox-backup", "1.NP", "Hydrobox, dohřev max. 3 kW", "appliance", "0.05"),
+        Circuit("dhw-booster", "1.NP", "Patrona TV 2,5 kW", "appliance", "0.05"),
     ))
     room_circuits("Podkroví", living_room, electrical_upper_living_light_layout())
     for side, label in (("garden", "zahrada"), ("street", "ulice + KK")):
@@ -4781,10 +4806,12 @@ def electrical_distribution_circuits():
     circuits.extend((
         Circuit("basement-sockets", "Suterén", "Celý suterén", "socket", "S.01–S.05"),
         Circuit("garden-socket", "Suterén", "Zahrada", "socket", "venku"),
+        Circuit("ventilation", "Suterén", "HERU 100 T EC-y2", "appliance", "S.04"),
     ))
     for name, _, _, _ in electrical_basement_three_phase_layout():
         description, room = {"Garage": ("Garáž", "S.03"), "Heat pump": ("Tepelné čerpadlo", "venku")}[name]
-        circuits.append(Circuit(f"basement-{name}", "Suterén", description, "three_phase", room))
+        circuits.append(Circuit(f"basement-{name}", "Suterén", description,
+                                "three_phase" if name == "Garage" else "appliance", room))
     return tuple(circuits)
 
 
@@ -7451,7 +7478,7 @@ if "vytapeni" in sys.argv or "vytapeni_ground" in sys.argv:
     add_ground_heating_connections(vytapeni_ground)
     add_hallway_fan_coil_projection(vytapeni_ground, color="#ff8000")
     heating_equipment = (*ground_fan_coils, bathroom_fan_coil, hallway_fan_coil, heat_pump,
-                         bathroom_hydrobox, bathroom_water_heater)
+                         bathroom_hydrobox, bathroom_water_heater, heating_buffer)
     vytapeni_ground.render(
         PROJECT_DIR / "vytapeni_ground.svg", pdf=PDF_VYTAPENI_GROUND,
         stylesheet=equipment_plan_stylesheet(vytapeni_ground, heating_equipment),
@@ -7702,10 +7729,23 @@ if "elektro" in sys.argv or "elektro_basement" in sys.argv:
         name="elektro_basement Garden outside single socket",
     )
     for name, route, socket, direction in electrical_basement_three_phase_layout():
+        is_heat_pump = name == "Heat pump"
         elektro_basement.add_poly_line(
-            route, color="red", line_width=ELECTRICAL_LINE_WIDTH,
-            foreground=True, name=f"elektro_basement {name} three-phase cable",
+            route, color="black" if is_heat_pump else "red", line_width=ELECTRICAL_LINE_WIDTH,
+            foreground=True, name=f"elektro_basement {name} {'230V fixed supply' if is_heat_pump else 'three-phase cable'}",
         )
+        if is_heat_pump:
+            elektro_basement.add_poly_line(
+                tuple((socket[0]+dx, socket[1]+dy) for dx,dy in
+                      ((-.06,-.06),(.06,-.06),(.06,.06),(-.06,.06),(-.06,-.06))),
+                line_width=ELECTRICAL_LINE_WIDTH, foreground=True,
+                name="elektro_basement Heat pump fixed connection",
+            )
+            elektro_basement.add_text(
+                (socket[0]+.16, socket[1]), "TČ 230 V", font_size=2, alignment="left",
+                name="elektro_basement Heat pump single-phase supply label",
+            )
+            continue
         elektro_basement.add_socket_symbol(
             socket, direction, color="red", line_width=ELECTRICAL_LINE_WIDTH,
             name=f"elektro_basement {name} 380V socket",

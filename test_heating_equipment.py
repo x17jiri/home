@@ -2,10 +2,21 @@
 import unittest
 from math import exp
 from heating_equipment import (LG_CAPACITY,LG_FLOW_L_H,LG_COOLING_A32_W7_KW,
-    CP_WATER_WH_L_K,lmtd,bathroom_estimate,tank_conductance_kw_k,tank_charge_hours,tank_estimate)
+    CP_WATER_WH_L_K,lmtd,bathroom_estimate,tank_conductance_kw_k,tank_charge_hours,tank_estimate,
+    electrical_assessment)
 
 
 class EquipmentChecks(unittest.TestCase):
+    def test_resistive_heater_load_exceeds_25a_only_at_full_capacity(self):
+        r=electrical_assessment()
+        self.assertGreater(r['full_backup_current_a'],25)
+        self.assertLess(r['limited_backup_current_a'],25)
+        self.assertAlmostEqual(r['limited_backup_current_a']*230,3000)
+        self.assertAlmostEqual(r['dhw_booster_current_a']*230,2500)
+        self.assertAlmostEqual(r['limited_backup_current_a']+r['backup_phase_remaining_a'],25)
+        self.assertFalse(electrical_assessment(32)['full_backup_exceeds_main'])
+        with self.assertRaises(ValueError):electrical_assessment(voltage_v=0)
+
     def test_selected_model_operating_points(self):
         self.assertEqual(dict(LG_CAPACITY[40])[-15],5.83)
         self.assertEqual(dict(LG_CAPACITY[55])[-15],5.32)

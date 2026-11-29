@@ -278,9 +278,10 @@ def emitter_budgets(geometry, result):
     for room, (model, capacity) in FCUS.items():
         own = result["rooms"][room]["total_w"]
         if room.startswith("0."):
-            common = 0  # Ground hallway now has its own SL600.
+            common = result["rooms"]["1.03"]["total_w"] if room == "0.04" else 0
+            # Ground hallway FCU also serves the open upper stair hall by design assumption.
         else:
-            common = sum(result["rooms"][r]["total_w"] for r in ("1.02", "1.03"))
+            common = result["rooms"]["1.02"]["total_w"]  # Internal WC tempered by neighbouring spaces.
         budgets[room] = dict(model=model, own_w=own, common_w=common,
                              budget_w=own+common, catalogue_max_w=capacity,
                              water_l_h=(own+common)*.86/5)
@@ -393,9 +394,9 @@ def markdown_report(geometry, base, cases, budgets):
     lines += ["", "Čistá plocha chodby 0.04 v tabulce nezahrnuje samostatnou dřevěnou podlahu pod schody; "
               "její konstrukce je přesto zahrnuta do ztráty této chodby.",
               "", "## 5. Kontrola zařízení", "",
-              "Každá přízemní místnost včetně chodby 0.04 má vlastní FCU. Ztráty WC 1.02 a chodby 1.03 "
-              "se bilančně přidávají k obývacímu pokoji. Toto přiřazení samo neprokazuje předání tepla do "
-              "prostorů bez těles. Při shodné teplotě všech místností přestupující vzduch jejich ztrátu nepokryje. "
+              "Každá přízemní místnost včetně chodby 0.04 má vlastní FCU. Horní chodba 1.03 se "
+              "bilančně přičítá přízemní chodbě, odkud se podle návrhové koncepce vytápí přirozeným prouděním "
+              "otevřeným schodištěm. Vnitřní WC 1.02 se temperuje z okolních místností; jeho malá ztráta je připsána obývacímu pokoji. "
               "Koupelna používá Thermann THE-BT400; jeho výkon při 40/35/20 °C není výrobcem doložen.", "",
               "| FCU | Vlastní místnost [W] | Podíl společných prostor [W] | Rozpočtový výkon [W] | Max. katalog 45/40/20 [W] | Voda při ΔT 5 K [l/h] |",
               "|---|---:|---:|---:|---:|---:|"]
@@ -427,7 +428,7 @@ def markdown_report(geometry, base, cases, budgets):
               "normovou tepelnou ztrátu místností. Pro konečné potvrzení je třeba ověřit zejména "
               "těsnost stavby, tepelné mosty, provedení a návrhové U skladeb, venkovní dveře, "
               "zimní čistou účinnost větrání včetně rozvodů v suterénu, výkon FCU při přijatelném hluku "
-              "a předávání tepla do místností bez těles. Změny rozměrů a skladeb vyžadují přepočet.", "",
+              "a dodržení zvolené koncepce přirozeného proudění do horní chodby a temperování vnitřního WC. Změny rozměrů a skladeb vyžadují přepočet.", "",
               f"- [ASHRAE – princip ustálené zimní bilance a nevytápěné sousední prostory]({METHOD_SOURCE}).",
               f"- [LG – tabulka výkonů R32 Split, strana 2]({LG_SOURCE}).",
               f"- [IVAR – technický list SL DC, 03/2026]({IVAR_SOURCE}).",

@@ -24,7 +24,8 @@ QUANTUM = "https://quantumas.cz/files/2024/06/quantum_produktove-listy_q7-wwm-2.
 IVAR_CONTROLS = "https://www.ivarcs.cz/storage/Folder_File/78001-80000/fc078428-b5f0-420e-8603-603d0b21f574_file_csnavod-instalace-regulace-fancoily-ivar-749-649-644-647-b3v-08-2024.pdf"
 
 from heating_equipment import (LG_CAPACITY, LG_OUTDOOR, LG_FLOW_L_H,
-    LG_AVAILABLE_HEAD_M, LG_COP_A_MINUS15_W40, bathroom_estimate, tank_estimate, CONDENSATE_ROUTES)
+    LG_AVAILABLE_HEAD_M, LG_COP_A_MINUS15_W40, bathroom_estimate, tank_estimate, CONDENSATE_ROUTES, buffer_assessment,
+    electrical_assessment)
 
 FCU_DATA = {
     "SL 400 DC": dict(max_w=2210, air_m3_h=[118, 210, 294], lp_1m_db=[25, 34, 42],
@@ -228,6 +229,7 @@ def run_checks(source=Path("house2.py"), ifc=Path("house2.ifc"), daily_mixed_l=3
     hall_loss = sum(design["rooms"][room]["total_w"] for room in hall_ids)
     halls = dict(rooms={room: design["rooms"][room]["total_w"] for room in hall_ids},
                  ground_has_emitter=True, upper_has_emitter=False,
+                 upper_heating_concept="Natural air circulation from ground hallway FCU through open stairs",
                  wc_at20_w=design["rooms"]["1.02"]["total_w"])
     # Preliminary routes are LENGTH ALLOWANCES, not the schematic heating arrows.
     common = pipe_loss(LG_FLOW_L_H, .026, 20)
@@ -269,8 +271,10 @@ def run_checks(source=Path("house2.py"), ifc=Path("house2.ifc"), daily_mixed_l=3
                entire_tank_50_to55_kwh=water_energy(400, 50, 55),
                cold_point_dhw_water_max_kw=5.32)
     electric = dict(compressor_kw_at_minus15_w40=5.83/LG_COP_A_MINUS15_W40,
-                    backup_kw=6, dhw_booster_kw=2.5,
-                    coincident_input_kw=5.83/LG_COP_A_MINUS15_W40+6+2.5)
+                    backup_kw=6, proposed_backup_limit_kw=3, dhw_booster_kw=2.5,
+                    coincident_input_kw=5.83/LG_COP_A_MINUS15_W40+6+2.5,
+                    proposed_coincident_input_kw=5.83/LG_COP_A_MINUS15_W40+3+2.5,
+                    coordination=electrical_assessment())
     return dict(source_hashes=cached["input_sha256"], assumptions=dict(
         daily_mixed_l=daily_mixed_l, floor_eps_lambda_factor=1.03, wool_lambda_factor=1.07,
         cold_water_c=10, design_setpoint_c=20, standing_loss_w=66,
@@ -281,6 +285,7 @@ def run_checks(source=Path("house2.py"), ifc=Path("house2.ifc"), daily_mixed_l=3
                    for t in (40, 45) for b in (-15, 5)],
         clearance=equipment_clearance(ifc, inputs.get("ground_floor_height")),
         accessory_estimates=dict(thermann=bathroom_estimate(), quantum=tank_estimate(dhw_kwh)),
+        buffer_assessment=buffer_assessment(),
         equipment=dict(outdoor=LG_OUTDOOR, flow_l_h=LG_FLOW_L_H),
         condensate=dict(method="gravity concept; falls and penetrations to be coordinated",
             routes=CONDENSATE_ROUTES,hydrobox="Local bathroom drainage, protected sewer connection"),
@@ -386,8 +391,8 @@ def report(r):
         f"Při suterénu +5 °C je ztráta **{selected['heat_loss']['total_w']/1000:.2f} kW** "
         f"a LG při A−15/W40 poskytuje **5,83 kW**, rezerva **{5.83-selected['heat_loss']['total_w']/1000:.2f} kW**. "
         'Pro ustálené prostorové vytápění v uvedených podmínkách je investorem zvolen 7kW model. '
-        'Automatický 6kW dohřev zůstává dostupný; velikost zdroje sama neprokazuje předání tepla '
-        'do místností bez těles nebo přesný čas nabíjení TV. Jde o předběžné technické ověření, nikoli normový výpočet ČSN EN 12831-1.','',
+        'Vestavěný 6kW dohřev se pro přívod 3×25 A navrhuje omezit na 3 kW; pro společné prostory je přijata níže uvedená koncepce předání tepla '
+        'do místností bez těles. Přesný čas nabíjení TV závisí na skutečném provedení. Jde o předběžné technické ověření, nikoli normový výpočet ČSN EN 12831-1.','',
         '## 2. Ztráty a zdroj','',
         'Použita je aktuální geometrie VYT-02 a návrhová citlivost vodivostí: minerální vata '
         '+7 %, EPS +3 %, XPS beze změny. Nadále se vynechává kladný odpor zdiva a dalších pevných '
@@ -416,16 +421,17 @@ def report(r):
         '1,20 kW na nízké rychlosti, SL1000 2,82 kW na střední rychlosti podle certifikovaných '
         'referenčních INNOVA AirLeaf; shodu skutečné dodávky IVAR a pracovní průtok potvrdit. '
         'Z toho vychází přibližně 0,931 kW pro SL600 nízko a 2,187 kW pro SL1000 středně.','',
-        '| Místnost / jednotka | Vlastní ztráta [W] | Připsané horní společné prostory [W] | Bilanční potřeba [W] | Odhad maxima 40/35 [W] | Voda při 5 K [l/h] |',
+        '| Místnost / jednotka | Vlastní ztráta [W] | Připsané společné prostory [W] | Bilanční potřeba [W] | Odhad maxima 40/35 [W] | Voda při 5 K [l/h] |',
         '|---|---:|---:|---:|---:|---:|']
     for room,b in budgets.items():
         maximum=(f"{b['analogue_estimate_40_35_w_range'][0]:.0f}–{b['analogue_estimate_40_35_w_range'][1]:.0f} (analogie)"
                  if b['max_estimate_40_35_w'] is None else f"{b['max_estimate_40_35_w']:.0f}")
         lines.append(f"| {room}, {b['model']} | {b['own_w']:.0f} | {b['common_w']:.0f} | {b['budget_w']:.0f} | {maximum} | {b['budget_water_l_h']:.0f} |")
-    lines += ['', 'Chodba 0.04 má vlastní SL600 pod schody. Každý přízemní FCU nese svou místní ztrátu. '
-        'Ztráta horní chodby a WC je pouze bilančně připsána SL1000; toto rozdělení neprokazuje '
-        'skutečný přenos. Při stejné teplotě přestupující vzduch nepřináší tepelný zisk; '
-        'musí se doložit cesta předání do horní chodby a WC nebo upřesnit místní teploty či koncové zařízení.',
+    lines += ['', 'Chodba 0.04 má vlastní SL600 pod schody. Její FCU podle zvoleného návrhového '
+        'předpokladu vytápí také horní chodbu přirozeným prouděním otevřeným schodištěm; její '
+        'ztráta se proto přičítá přízemní chodbě. Vnitřní WC 1.02 je temperováno z okolních '
+        'vytápěných místností a jeho malá ztráta je bilančně připsána obývacímu pokoji. '
+        'Nejde o samostatný výpočet přirozeného proudění; jde o přijatou koncepci návrhu.',
         'Thermann publikuje 1,45 kW při vstupní vodě 50 °C / místnosti 20 °C bez údaje zpátečky '
         'a výkonu jednotlivých rychlostí. Samotný neúplný bod neurčuje výkon při 40/35 °C; analogový odhad je v kapitole 6. '
         'Elektrický čelní panel 150 W se do vodního výkonu nezapočítává. Ověřit kompatibilní '
@@ -467,7 +473,14 @@ def report(r):
         f"51l buffer při rozdílu 5 K uchová **{v['buffer_energy_at5k_kwh']:.3f} kWh**, "
         'asi 18 minut proti přebytku 1 kW nebo 6 minut proti 3 kW. Bez minima modulace LG '
         'nelze stanovit počty startů.','',
-        '## 5. Teplá voda a časová bilance','',
+        '51l nádrž má s izolací průměr 480 mm, výšku 579 mm a hmotnost prázdná asi 38 kg, '
+        's vodou nejméně 89 kg. Ponechává se 51 l: samotná stále průtočná nádoba překračuje '
+        'minimum LG 20 l; větší objem není nutný pouze kvůli změně zdroje z 5 na 7 kW. '
+        'Při 5K využitelném rozdílu teplot je energie 0,297 kWh, při ilustračním přebytku '
+        '2 kW asi 8,9 min. Větší 97l provedení by uchovalo asi 0,564 kWh, tedy 16,9 min; '
+        'jde o ilustraci, nikoli počet startů. Větší nádrž má smysl při doložené potřebě '
+        'omezit cyklování. Místo pro trubky, odvzdušnění a servis se přidává k rozměru tělesa.',
+        '', '## 5. Teplá voda a časová bilance','',
         f"Čtyři osoby, 300 l/den vody smíchané na 40 °C, studená voda 10 °C. Energie odběru "
         f"**{d['draw_kwh']:.2f} kWh/den**, štítková ztráta zásobníku **{d['tank_loss_kwh']:.2f} kWh/den**, "
         f"celkem **{d['daily_kwh']:.2f} kWh/den** bez rozvodů; cirkulace se neuvažuje. "
@@ -486,15 +499,16 @@ def report(r):
         f"vyžaduje **{d['whole_cold_start_kwh']:.2f} kWh**, nejde o běžný denní odběr.",
         f"Navržená 2,5kW patrona dodá denních 12,05 kWh asi za **{d['booster_only_h']:.2f} h**. "
         'V návrhovém mrazu může ohřívat TV a ponechat kompresoru čas na vytápění. '
-        'Vnitřní 6kW dohřev je další automatická záloha. Příslušenství LG PHLTA/PHRSTA0 '
+        'Vnitřní automatická záloha je pro přívod 3×25 A navržena s omezením na 3 kW z instalovaných 6 kW. Příslušenství LG PHLTA/PHRSTA0 '
         'a OSHA-3V se koordinuje s řízením Dražice TJ6/4, 2,5 kW. Mechanická zástavba '
         'délky 405±10 mm v Quantum se pro návrh předpokládá vyhovující. '
         'Zvětšení na 7kW model je zvoleno investorem; samo neřeší '
         'nabíjecí charakteristiku zásobníku.','',
         '## 7. Koordinace a zbývající ověření','',
-        '- Horní chodba a WC: doložit předání tepla; vodní výkony a teplota ve všech místnostech '
-        'nejsou zajištěny pouhým součtem výkonů.',
-        '- Thermann: potvrdit výkon 40/35/20, ventil, řízení, rozměry, vodní objem a odpor. '
+        '- Horní chodba: přijatý návrhový předpoklad přirozeného proudění od FCU přízemní chodby '
+        'otevřeným schodištěm. Vnitřní WC je temperováno okolními vytápěnými prostory. '
+        '- TODO – výrobková koordinace a regulace: Thermann ventil/řízení, rozměry, vodní objem a odpor; '
+        'výkon 40/35/20 je zatím přijatým analogovým odhadem. '
         'Stávající koupelnový půdorysný obrys je do ověření rozměrů schematický.',
         '- Gravitační kondenzát: 0.03 a 0.04 přes nejbližší stěnu do koupelny; 0.01 a 0.02 '
         'stropem do suterénu a suterénem do S.04; 0.05 místně u sprchy; 1.01 stropem do '
@@ -502,14 +516,23 @@ def report(r):
         'výšky, spády (IVAR min. 3 %), nosné prvky v prostupech a ochranu proti zápachu. '
         'Čerpadla se v této koncepci nepředepisují. Parotěsné izolace studených částí '
         'včetně armatur; letní zátěže a místní citelné výkony jsou ve VYT-04.',
-        '- Hydrobox má nahoře 475 mm proti požadovaným 250 mm, avšak vedle zásobníku '
-        'jen 102,5 mm proti požadovaným 200 mm. Upravit osazení a umístit buffer i pitnou expanzi.',
-        '- Koordinovat jednofázové napájení LG, souběh 6kW dohřevu a 2,5kW patrony TV, '
-        'jištění a oddělené kontakty požadavků/regulace IVAR a Thermann. Kontrolní souběh '
-        'má příkon přibližně 11,7 kW před ostatními spotřebiči; není maximem všech stavů.',
-        '- Venkovní osazení/hluk, konečné dimenze a měření průtoku ve všech režimech '
+        '- Hydrobox má nahoře 475 mm proti požadovaným 250 mm a vedle zásobníku '
+        '220 mm proti požadovaným 200 mm. Buffer 51 l je osazen za stěnou pod horním '
+        'ramenem schodiště, 200 mm nad podlahou. Umístění pitné expanze zbývá koordinovat.',
+        '- Elektro: potvrzeno 3×25 A. Plný 6kW jednofázový dohřev by při 230 V odebíral '
+        '26,1 A; navrhuje se výrobcem podporované omezení na 3 kW (13,0 A). L1 venkovní '
+        'jednotka, L2 dohřev, L3 patrona TV 2,5 kW (10,9 A), s kontrolou zatížení jednotlivých '
+        'fází a prioritním omezením pomocných ohřevů. Kontrolní souběh A−15/W40 klesá '
+        'na 8,7 kW před ostatními spotřebiči. Nenahrazuje celodomovní bilanci; konečné '
+        'kabely, jištění, chrániče a reléové svorkové schéma zůstávají k návrhu ELE.',
+        '- Všechna uliční okna: Rw + Ctr ≥40 dB za celé okno včetně rámu, doložené pro '
+        'objednané rozměry a způsob otevírání; běžné větrání mechanické při zavření. Pro pokoj 0.03 '
+        'podmíněný odhad vzduchem přenášeného příspěvku TČ je 17–22 dB(A) v interiéru při '
+        'samostatně předpokládaném účinném rozdílu venek–vnitř 25–30 dB; nejde o odpočet '
+        'Rw + Ctr ani paušální montážní ztrátu. Viz kap. 4.3.2 hlavní zprávy. '
+        'Konečné dimenze a měření průtoku ve všech režimech '
         'zůstávají podle technické zprávy; měření při zprovoznění není dopředu provedenou zkouškou.',
-        '', '## Podklady','']
+        '', 'TODO: roční potřeba tepla a elektřiny se převezme z PENB po jeho zpracování.', '', '## Podklady','']
     at=lines.index('## 7. Koordinace a zbývající ověření')
     lines[at:at]=accessory_report(r['accessory_estimates'])
     refs={**r['references'], 'reference_sl1000':'https://www.eurovent-certification.com/en/catalog/program/certificate/participant/model/show/200275046',

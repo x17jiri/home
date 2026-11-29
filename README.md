@@ -654,13 +654,14 @@ reference. The 400 l DHW cylinder has a 4.7 m² coil and a declared standing
 heat loss of 66 W (class B); it is separate from any heating buffer. The
 LG HN091MR.NK5 hydrobox uses its 490 × 850 × 315 mm manufacturer dimensions:
 315 mm along X, 490 mm along Y, and 850 mm high. It sits 50 mm from the
-stairway wall, centred in the unassigned zone. Its shared position also updates
+stairway wall, with 220 mm clearance from the DHW tank. The basin edge is
+1000 mm from the hallway wall; the WC stays in place. Its shared position also updates
 the heating arrows and its dashed projection on the upper heating plan.
 `HYDROBOX_BOTTOM_ABOVE_FLOOR = 1.30 m` sets its underside at LG's required
 mounting height; the top is 2.15 m above the finished floor, with 475 mm
-to the structural ceiling. Its X/Y centre is unchanged. The present gap
-toward the DHW tank remains only 102.5 mm versus LG's 200 mm side clearance;
-coordinate that service space before installation. The outdoor LG HU071MR.U44 now measures
+to the structural ceiling. Its along-wall position follows
+`BATHROOM_HYDROBOX_TANK_CLEARANCE`; the 220 mm tank gap exceeds LG's
+200 mm side clearance. The outdoor LG HU071MR.U44 now measures
 950 × 330 × 834 mm (X/Y/Z), with `HEAT_PUMP_WALL_CLEARANCE = .30 m`
 for its rear inlet. IVAR SL 600 / 400 / 1000 consoles use casing widths
 1135 / 935 / 1535 mm, 129 mm depth and 579 mm casing height; the shared
@@ -669,7 +670,12 @@ for its rear inlet. IVAR SL 600 / 400 / 1000 consoles use casing widths
 without changing the requested overall envelope. The preliminary hydraulic
 layout, pipe sizing, compatible accessories and outstanding checks are in
 `topeni.md`, sections 4.2, 8 and 9. Proposed buffer/valves/expansion vessels
-are documented there and have not yet been placed in the model.
+are documented there. The 51 l Regulus PS 50 ZC buffer is now represented
+under the upper stair flight, between the landing post and hallway FCU,
+200 mm above the finished floor. The FCU end aligns with the stairway wall
+end at the hallway opening; the buffer has 320 mm of clear wall on either
+side. Its two return connections pass through the bathroom wall; detailed
+pipes, valves and the potable-water expansion vessel are not yet modeled.
 The 600 × 550 × 900 mm water-meter box is in the basement, at its former
 ground-floor X/Y position and on the basement finished floor. Fixtures start at the
 finished floor, with the basin rim at 850 mm above it.

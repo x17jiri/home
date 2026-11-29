@@ -953,20 +953,22 @@ tspan.door-dimension {
 }
 
 /* Equipment emphasis, limited to this drawing. */
-#product-0a4ca6e9-7ca5-40f5-aa5d-ffbb8e038fce,
-#product-eadbfd39-22e2-488f-9248-ec9cc1766ee8,
-#product-0805786a-8388-43f2-9496-846374920411,
-#product-ddacd629-446b-4f58-88be-8280f76dc9f3,
-#product-c1a9b4dc-33c3-46e0-93a1-397a153738d1,
-#product-d75d7d5f-0fa2-4369-9596-48acf57cf2d9,
-#product-ca6beb23-1d62-4eab-aa80-98f3b11fa9ee,
-#product-a0e2776e-5c21-4283-9ce7-4d06670be2d8 { stroke: #ff8000 !important; stroke-width: 0.25 !important; }
-.furniture-label[class~="GlobalId-0vITWV2N94Z8yTQ2lis4fH"],
-.furniture-label[class~="GlobalId-0QU_AB80b7VgwyZ8o2Rfa5"],
-.furniture-label[class~="GlobalId-0FsrjqkuD8rAPslKisob$j"],
-.furniture-label[class~="GlobalId-2dsNSb1mnAxgpIWwFoht17"],
-.furniture-label[class~="GlobalId-3HEsMn0jn8XeWF9XR1PSln"],
-.furniture-label[class~="GlobalId-2Od8$pvPz2ZPfrmB1T65Gh"],
-.furniture-label[class~="GlobalId-0KOrnFNpz49A2apRMDvAqp"],
-.furniture-label[class~="GlobalId-0knPtSLTbERfDKxxolZS9s"] { fill: #ff8000 !important; }
+#product-862d3eac-40ed-4cd6-a284-c5524f78c7c4,
+#product-f61fbae8-a4ab-47da-b9ff-5c782c6fd4d3,
+#product-bcebe625-9eb0-4033-8150-8c1d3464ed67,
+#product-b6d97419-f72c-4a7d-8ed2-c7996be7b005,
+#product-5d2bb6fe-6ab0-4380-b96d-21b50941a8c8,
+#product-80942344-168b-40db-abf0-b935d6782a93,
+#product-eecdf7a2-61d6-4e9d-b677-e9a7306a02d1,
+#product-f7e310a1-7079-4a6b-98e7-3459c66cef92,
+#product-ac7b99f1-8d10-4d38-8627-3d64d8e59e4e { stroke: #ff8000 !important; stroke-width: 0.25 !important; }
+.furniture-label[class~="GlobalId-0jrD2Kc8L05QkZQ52ugv1P"],
+.furniture-label[class~="GlobalId-3ieYmhv5HALwwN6YwfG2G8"],
+.furniture-label[class~="GlobalId-0q1nzGjKr7HAXBJ8n10Sjg"],
+.furniture-label[class~="GlobalId-3M4gkb3ef9OBiMhIx6qlFv"],
+.furniture-label[class~="GlobalId-3YcquwWAf6iPkSFZ4848Fz"],
+.furniture-label[class~="GlobalId-0R5jGov8r8FetQiszOXQAH"],
+.furniture-label[class~="GlobalId-0hlu435FL3ZBxdCWvv_erj"],
+.furniture-label[class~="GlobalId-30b7RdTCL0UwBDPk9tBxJG"],
+.furniture-label[class~="GlobalId-0PAKWVbO9EshddaM3OBgdh"] { fill: #ff8000 !important; }
 .PredefinedType-FILLAREA.heating-connection-arrow { fill: #e82030 !important; stroke: none !important; opacity: 0.40; }

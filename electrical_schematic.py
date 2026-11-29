@@ -26,7 +26,10 @@ def add_distribution_board(house, circuits):
     circuits = tuple(circuits)
     if not circuits or len({c.key for c in circuits}) != len(circuits):
         raise ValueError("Distribution-board circuits must have unique keys")
-    pitch, first_x = 18, 69
+    first_x = 69
+    # Retain readable native paper sizes as dedicated equipment feeds are added.
+    # A2 landscape has 574 mm usable width in the project's sheet template.
+    pitch = min(18, (570-first_x-10)/max(1, len(circuits)-1))
     width = first_x+(len(circuits)-1)*pitch+10
     drawing = house.add_drawing(
         "rozvadec", x=width/2000, y=.09, z=1,
@@ -144,9 +147,10 @@ def add_distribution_board(house, circuits):
                 text(x, 15, "3~", f"{identifier} Three-phase load", size=1.8)
         else:
             rectangle(x-3.5, 18, x+3.5, 24, f"{identifier} Equipment load")
-            text(x, 21, "FCU", f"{identifier} Equipment symbol label", size=1.8)
+            text(x, 21, "FCU" if circuit.kind == "fan_coil" else "230 V",
+                 f"{identifier} Equipment symbol label", size=1.8)
         purpose = {"light": "Světla", "socket": "Zásuvky", "three_phase": "3f přívod",
-                   "fan_coil": "Fancoily"}[circuit.kind]
+                   "fan_coil": "Fancoily", "appliance": "Pevný přívod"}[circuit.kind]
         description_lines = wrap(circuit.description, width=13)
         for row in range(1, len(description_lines)):
             # Bonsai treats leading '+' as a bullet; keep 'pokoj + KK' together.

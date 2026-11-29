@@ -38,16 +38,22 @@ class CoolingEstimateTests(unittest.TestCase):
         self.assertGreater(capacity_at25(2900),2500)
         self.assertLess(capacity_at25(2900),2900)
 
-    def test_six_emitters_keep_ground_hall_loss_local(self):
+    def test_six_emitters_assign_upper_hall_to_ground_hall_and_wc_to_living(self):
         rooms={r:room_geometry() for r in ('0.01','0.02','0.03','0.04','0.05','1.01','1.02','1.03')}
         g=dict(inputs=Inputs(),rooms=rooms)
         loss=calculate(g)
         b=emitter_budgets(g,loss)
         self.assertEqual(len(b),6)
-        self.assertEqual(b['0.04']['common_w'],0)
-        self.assertAlmostEqual(b['0.04']['budget_w'],loss['rooms']['0.04']['total_w'])
+        self.assertEqual(b['0.04']['common_w'],loss['rooms']['1.03']['total_w'])
+        self.assertEqual(b['1.01']['common_w'],loss['rooms']['1.02']['total_w'])
+        self.assertAlmostEqual(b['0.04']['budget_w'],loss['rooms']['0.04']['total_w']+loss['rooms']['1.03']['total_w'])
         self.assertIsNone(b['0.05']['catalogue_max_w'])
         self.assertAlmostEqual(sum(v['budget_w'] for v in b.values()),loss['total_w'])
+
+    def test_garden_shading_does_not_shade_street(self):
+        a=Summer(shade_factor=.25,shaded_facades=('garden',))
+        self.assertAlmostEqual(solar_gain(2,600,a,'garden'),112.5)
+        self.assertAlmostEqual(solar_gain(2,600,a,'street'),450)
 
     def test_invalid_humidity_or_shading_rejected(self):
         for call in (lambda:humidity_ratio(25,1.1),lambda:Summer(shade_factor=-.1),

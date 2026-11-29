@@ -38,6 +38,7 @@ class Summer:
     glass_fraction: float = .75
     glass_g: float = .50
     shade_factor: float = 1
+    shaded_facades: tuple[str, ...] | None = None  # None means all windows in the comparison case.
     beam_normal_w_m2: float = 750
     diffuse_horizontal_w_m2: float = 120
     ground_albedo: float = .20
@@ -86,8 +87,9 @@ def irradiance_vertical(sun, bearing_deg, a):
     return beam+.5*a.diffuse_horizontal_w_m2+.5*a.ground_albedo*global_horizontal
 
 
-def solar_gain(area_m2, irradiance_w_m2, a):
-    return area_m2*a.glass_fraction*a.glass_g*a.shade_factor*irradiance_w_m2
+def solar_gain(area_m2, irradiance_w_m2, a, facade_name=None):
+    shade = a.shade_factor if a.shaded_facades is None or facade_name in a.shaded_facades else 1
+    return area_m2*a.glass_fraction*a.glass_g*shade*irradiance_w_m2
 
 
 def site_orientation():
@@ -145,7 +147,7 @@ def scenario(cache, inputs, orientation, a):
                     components = sensible_base(geom, u, a, occupants.get(room, 0))
                     components['equipment'] = EQUIPMENT_W[room]
                     components['solar_windows'] = sum(solar_gain(o['area_m2'], irradiance_vertical(
-                        sun, orientation['facades_deg'][o['facade']], a), a)
+                        sun, orientation['facades_deg'][o['facade']], a), a, o['facade'])
                         for o in windows if o['room']==room)
                     # Supply distribution. Transfer air at equal indoor temperature has no net sensible load.
                     supply = {'0.01':40,'0.02':40,'0.03':40,'1.01':120}.get(room, 0)
@@ -183,6 +185,9 @@ def run():
     scenarios = {name:scenario(cache, inputs, orientation, Summer(shade_factor=shade, outdoor_rh=rh))
                  for name,shade,rh in (('unshaded',1,.5),('external_shading',.25,.5),
                      ('unshaded_dry',1,.4),('unshaded_humid',1,.6))}
+    for name, rh in (('garden_shading', .5), ('garden_shading_dry', .4), ('garden_shading_humid', .6)):
+        scenarios[name] = scenario(cache, inputs, orientation,
+            Summer(shade_factor=.25, shaded_facades=('garden',), outdoor_rh=rh))
     return dict(input_sha256={**cache['input_sha256'], 'points.txt':hashlib.sha256(Path('points.txt').read_bytes()).hexdigest()},
         orientation=orientation, scenarios=scenarios,
         fcu_sensible_estimate_25_max_w={'SL600':capacity_at25(2110), 'SL1000':capacity_at25(2900)},
@@ -191,7 +196,7 @@ def run():
 
 
 def report(r):
-    un, sh = (r['scenarios'][n] for n in ('unshaded','external_shading'))
+    un, sh = (r['scenarios'][n] for n in ('unshaded','garden_shading'))
     lines = ['# D.1.2.1-VYT-04. Orientační odhad letní chladicí zátěže','',
         '**RD Lažánky – 29. 11. 2026**','',
         'Jde o transparentní předběžný odhad z aktuální obálky domu, nikoli dynamický výpočet nebo '
@@ -205,9 +210,11 @@ def report(r):
         'Podlaha nad chladnějším suterénem nemá připsaný chladicí zisk.',
         '- Okna: plocha skla 75 % konstrukčního otvoru; solární faktor skla g = 0,50. '
         'Tyto hodnoty nejsou potvrzeným výběrem oken.',
-        '- Varianta bez stínění: činitel 1,00; účinné venkovní stínění: 0,25. '
+        '- Zvolené řešení: účinné venkovní stínění zahradních oken s činitelem 0,25. '
+        'Uliční okna zůstávají bez venkovního stínění, činitel 1,00. Pro srovnání se zachovává '
+        'varianta všech oken bez stínění i se stíněním. '
         'Stínění sousedními domy, stromy ani přesahy střechy není započteno. Varianta 0,25 '
-        'je podmíněná, venkovní žaluzie nejsou tímto prohlášeny za navržené.',
+        'představuje návrhový předpoklad účinku vybraného venkovního stínění.',
         '- Slunce: místní orientace průčelí a zeměpisná šířka z geodetického osazení; dny '
         '21. 6., 21. 7., 21. 8. a 15. 9., krok 15 minut v místním slunečním čase. '
         'Zkušební přímé záření 750 W/m² kolmo k paprskům, difuzní 120 W/m², albedo 0,20; '
@@ -237,15 +244,18 @@ def report(r):
         'průtok, odtah se nepřičítá podruhé.','',
         '## 3. Současná zátěž celého domu','',
         '| Varianta | Citelná [kW] | Latentní [kW] | Celkem [kW] |', '|---|---:|---:|---:|']
-    names={'unshaded':'Bez venkovního stínění, RH 50 %','external_shading':'Účinné venkovní stínění, RH 50 %',
-           'unshaded_dry':'Bez stínění, RH 40 %','unshaded_humid':'Bez stínění, RH 60 %'}
+    names={'unshaded':'Bez venkovního stínění, RH 50 %','external_shading':'Všechna okna stíněná, srovnávací varianta RH 50 %',
+           'unshaded_dry':'Bez stínění, RH 40 %','unshaded_humid':'Bez stínění, RH 60 %',
+           'garden_shading':'Zvoleno: stínění zahradní strany, RH 50 %',
+           'garden_shading_dry':'Stínění zahradní strany, RH 40 %',
+           'garden_shading_humid':'Stínění zahradní strany, RH 60 %'}
     for name, s in r['scenarios'].items():
         p=s['house_peak']
         lines.append(f"| {names[name]} | {p['sensible_w']/1000:.2f} | {p['latent_w']/1000:.2f} | {p['total_w']/1000:.2f} |")
     lines += ['', 'Latentní výkon odvlhčuje vzduch; nelze jej zaměňovat s citelným výkonem, '
         'který snižuje teplotu. Součty místních maxim nejsou maximem celého domu.','',
         '## 4. Místnosti a koncové jednotky','',
-        '| Místnost | Bez stínění, citelná [kW] | Se stíněním, citelná [kW] |', '|---|---:|---:|']
+        '| Místnost | Bez stínění, citelná [kW] | Zahradní stínění, citelná [kW] |', '|---|---:|---:|']
     for room in ROOMS:
         lines.append(f"| {room} | {un['room_sensible_peaks'][room]['sensible_w']/1000:.2f} | {sh['room_sensible_peaks'][room]['sensible_w']/1000:.2f} |")
     lines += ['',f"IVAR publikuje maximální citelné výkony 2,11 kW pro SL600 a 2,90 kW pro SL1000 "
@@ -262,9 +272,9 @@ def report(r):
         'Nejde o tichý režim. Tepelný a chladicí výkon jsou odlišné provozní body. '
         'Příprava TV přerušuje chlazení; tabulka nezajišťuje její časovou rezervu.',
         f"Bez stínění vychází při RH 50 % celkem **{un['house_peak']['total_w']/1000:.2f} kW**, "
-        f"tedy nad maximem zdroje; se stíněním **{sh['house_peak']['total_w']/1000:.2f} kW**, s rezervou asi 1,57 kW na straně zdroje. "
+        f"tedy nad maximem zdroje; se zahradním stíněním **{sh['house_peak']['total_w']/1000:.2f} kW**, s rezervou na straně zdroje. "
         f"Obývací pokoj bez stínění vychází citelně **{un['room_sensible_peaks']['1.01']['sensible_w']/1000:.2f} kW**, "
-        f"se stíněním **{sh['room_sensible_peaks']['1.01']['sensible_w']/1000:.2f} kW**; odhad maxima SL1000 je asi 2,56 kW. "
+        f"se zahradním stíněním **{sh['room_sensible_peaks']['1.01']['sensible_w']/1000:.2f} kW**; odhad maxima SL1000 je asi 2,56 kW. "
         'Zvolená sestava proto tímto odhadem nezaručuje 25 °C bez dalších podmínek. '
         'Při nedostatečné rezervě má smysl nejprve prověřit '
         'venkovní stínění, skutečné g oken, vlhkost a provozní zisky. Silnější tepelné čerpadlo '

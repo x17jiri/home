@@ -14,7 +14,7 @@
 | Katastrální území | Lažánky u Blanska, 679453 |
 | Pozemky řešené stavební dokumentací | 105, 106/1, 103/2 |
 
-Zpráva zachycuje zvolenou sestavu se šesti FCU, topnou vodou **40/35 °C** a požadavkem **20 °C ve všech vytápěných prostorech**. Zimní bilanci obsahuje VYT-02, aktualizované ověření zdroje, koncových jednotek a TV VYT-03 a orientační letní zátěž VYT-04. Investorem je zvolen 7kW LG pro větší výkonovou rezervu; ztráta budovy se touto změnou nemění. Otevřené zůstávají výrobková data Thermann, skutečné nabíjení Quantum, předání tepla do horní chodby a WC a potvrzení letního výkonu podle stínění a vlhkosti. Označení **DOPLNIT** zůstává u roční energie.
+Zpráva zachycuje zvolenou sestavu se šesti FCU, topnou vodou **40/35 °C** a požadavkem **20 °C ve všech vytápěných prostorech**. Zimní bilanci obsahuje VYT-02, aktualizované ověření zdroje, koncových jednotek a TV VYT-03 a orientační letní zátěž VYT-04. Investorem je zvolen 7kW LG pro větší výkonovou rezervu; ztráta budovy se touto změnou nemění. Přijata je koncepce vytápění horní chodby od přízemní FCU přirozeným prouděním otevřeným schodištěm a temperování vnitřního WC z okolních místností. Letní návrh počítá s venkovním stíněním zahradních oken. TODO zůstává u regulace a přípravy TV, elektrické koordinace a roční energie, která se převezme z PENB.
 
 ## 1. Úvod
 
@@ -67,7 +67,7 @@ Za hydraulickým modulem bude uzavřená dvoutrubková soustava s nuceným oběh
 
 Soustava bude mít společný režim vytápění nebo chlazení. Jednotlivé místnosti budou regulovány samostatně, avšak dvoutrubkové zapojení neumožní současné vytápění jedné místnosti a chlazení jiné. Při požadavku na ohřev TV bude tepelné čerpadlo přepnuto do režimu nabíjení zásobníku; konkrétní priority a časová omezení se nastaví při uvedení do provozu.
 
-Chodba 0.04 má vlastní **IVAR.SL DC600 pod horním ramenem schodiště**. Horní chodba 1.03 a WC 1.02 vlastní FCU nemají; jejich ztráty se bilančně přičítají k obývacímu pokoji. Toto přiřazení neprokazuje skutečný přenos tepla. Při shodné teplotě všech místností přestupující vzduch jejich ztrátu nepokryje; udržení 20 °C vyžaduje doložení přenosu nebo dopracování místního řešení. Umístění pod schody samo nedokládá dodání určitého výkonu do horních prostorů.
+Chodba 0.04 má vlastní **IVAR.SL DC600 pod horním ramenem schodiště**. Tato jednotka podle přijaté koncepce vytápí také chodbu 1.03 přirozeným stoupáním a cirkulací teplého vzduchu v otevřeném schodišti. Její výkonový rozpočet zahrnuje obě chodby, při suterénu +5 °C asi **776 W**. Vnitřní WC 1.02 je obklopeno vytápěnými místnostmi a temperováno přestupem tepla z těchto prostorů; samostatné těleso se zde nenavrhuje. Jeho malá ztráta se bilančně přidává k obývacímu pokoji. Jde o zvolené návrhové předpoklady; výkonová bilance není samostatným výpočtem přirozeného proudění schodištěm.
 
 ## 4. Zdroj tepla a chladu
 
@@ -87,11 +87,13 @@ Pro sestavu 7 kW uvádí LG jmenovitý průtok **20,1 l/min = 1,206 m³/h**, dop
 
 Pět výměníků IVAR obsahuje **6,32 l** vody (4 × 1,13 + 1,80 l); vodní objem šestého výměníku Thermann není doložen. Při uzavření jejich ventilů navíc tento objem přestává být průtočně dostupný. Pitná voda v zásobníku TV o objemu 400 l se do tohoto požadavku vůbec nezapočítává.
 
-Navrhuje se proto **objemová nádoba přibližně 50 l v sérii ve vratné větvi prostorového topení/chlazení**. Referenční výrobek **Regulus PS 50 ZC, kód 21717**, má skutečný objem 51 l, hrdla G 1", parotěsnou izolaci a rozsah 5–95 °C / nejvýše 4 bar. Vyhovuje vodě 7/12 i 40/35 °C a soustavě jištěné na 3 bar. Nejde o nádrž pitné vody. Dva návarky se využijí pro sériové zapojení, ostatní se zaslepí podle návodu. Rozměry s izolací Ø480 × 579 mm; pro zavěšení uvažovat hmotnost naplněné nádoby přibližně 90 kg a přístup k odvzdušnění. Její osazení a potrubí dosud nejsou vloženy do půdorysů. [Regulus – PS 50 ZC](https://www.regulus.cz/cz/akumulacni-nadrz-ps-50-zc.21717).
+Navrhuje se proto **objemová nádoba přibližně 50 l v sérii ve vratné větvi prostorového topení/chlazení**. Referenční výrobek **Regulus PS 50 ZC, kód 21717**, má skutečný objem 51 l, hrdla G 1", parotěsnou izolaci a rozsah 5–95 °C / nejvýše 4 bar. Vyhovuje vodě 7/12 i 40/35 °C a soustavě jištěné na 3 bar. Nejde o nádrž pitné vody. Dva návarky se využijí pro sériové zapojení, ostatní se zaslepí podle návodu. Rozměry s izolací Ø480 × 579 mm; pro zavěšení uvažovat hmotnost naplněné nádoby přibližně 90 kg a přístup k odvzdušnění. Nádoba je osazena na schodišťové straně koupelnové stěny v 1.NP, pod horním ramenem schodiště, mimo střední podestu. Dno je 200 mm nad hotovou podlahou; připojení vratné větve projde koupelnovou stěnou. Podrobné potrubí a armatury se koordinují při instalaci. [Regulus – PS 50 ZC](https://www.regulus.cz/cz/akumulacni-nadrz-ps-50-zc.21717).
 
 Mezi přívodem k rozdělovači a vratným sběračem **před objemovou nádobou** bude diferenční obtok. Referenčně **Caleffi 519500, G 3/4", nastavitelný 10–60 kPa**, nikoli vysokotlaká varianta 519504. Obtok i nádoba musí zůstat dostupné při uzavření všech šesti místních ventilů. Nastavení obtoku a čerpadla musí při této zkoušce zajistit nejméně 15 l/min přes hydrobox a nádobu; samotné osazení obtoku průtok nezaručuje. Za výchozí bod se uvažuje otevření přibližně 20 kPa, konečná hodnota se určí z charakteristiky ventilu a měřením. [Caleffi – řada 519, charakteristiky a seřízení](https://raccoltar.caleffi.it/prodotti/prod519/01007_it.pdf).
 
-Objem 51 l zajišťuje rezervu proti minimu LG, ale nepotvrzuje konkrétní minimální dobu běhu kompresoru. Ta závisí na jeho modulaci, hysterezi a okamžité zátěži; při uvádění do provozu se ověří četnost startů a odmrazování.
+Pro aktuální 7kW zdroj se **ponechává 51l nádoba**. Samotný stále průtočný buffer překračuje minimum LG 20 l; součet vody v otevřené prostorové větvi podle kontrolních délek je asi 107,5 l plus Thermann. Změna výkonu TČ sama nevyžaduje zvětšení nádoby. Těleso s izolací zabírá **480 × 579 × 480 mm (šířka × výška × hloubka)**; s montážní rezervou se počítá s vyložením 500 mm od stěny. Obdélníkový obal samotného tělesa má půdorys 0,23 m². Mezi podpěrným sloupkem podesty a FCU je 1120 mm, nádoba je vystředěna s 320 mm na každé straně pro připojení. Nad horní hranou nádoby zbývá nejméně přibližně 789 mm k současné konstrukci schodů; před nádobou je přibližně 580 mm k půdorysu druhého ramene. Kotvení se navrhne do zdiva pro naplněnou nádobu. Prázdná nádoba má přibližně 38 kg, s vodou nejméně 89 kg. [Regulus – technický list PS50ZC](https://www.regulus.cz/download/_/p.21717/tl_cz_technicky-list_ps-50-zc.21717.380947.20260713162236223000.pdf).
+
+Při využitelném rozdílu 5 K je kapacita 51 l asi 0,297 kWh: ilustračně 8,9 min proti přebytku 2 kW. Větší 97l provedení by uchovalo asi 0,564 kWh, tedy 16,9 min při stejném přebytku; jde o srovnání objemů, nikoli předpověď startů. Zvětšení má smysl při doloženém nadměrném cyklování. Objem 51 l nepotvrzuje konkrétní minimální dobu běhu kompresoru. Ta závisí na jeho modulaci, hysterezi a okamžité zátěži; při uvádění do provozu se ověří četnost startů a odmrazování.
 
 #### 4.2.2. Zapojení
 
@@ -115,9 +117,9 @@ Tabulka je **výpočet předběžného rozsahu, nikoli zaměření tras nebo nas
 
 Průtok místnosti se určí z její skutečné ztráty/zátěže, přibližně **q [l/h] = 860 × P [kW] / ΔT [K]**. Není správné současně nastavit katalogové maximální průtoky všech fan-coilů: součet jmenovitých průtoků pěti IVAR při 45/40 °C je 2,890 m³/h ještě bez Thermann a odpovídá vyššímu tepelnému výkonu než tato sestava TČ. Při menším součtu průtoků větví doplní potřebný průtok hydroboxu obtok. Konečné vyvážení po místnostech zůstává navázané na výpočet zátěží.
 
-Hodnota 1,206 m³/h při spádu 5 K odpovídá přenosu přibližně 7,0 kW. Při návrhu souběhu kompresoru a elektrického dohřevu se ověří také celkový přenášený výkon, průtok a přípustný spád; uvedená tlaková kontrola sama nepotvrzuje přenos součtu 7,0 + 6 kW při stejném spádu a průtoku.
+Hodnota 1,206 m³/h při spádu 5 K odpovídá přenosu přibližně 7,0 kW. Při návrhu souběhu kompresoru a elektrického dohřevu se ověří také celkový přenášený výkon, průtok a přípustný spád; uvedená tlaková kontrola sama nepotvrzuje přenos součtu 7,0 + 3 kW při stejném spádu a průtoku; dohřev je pro přívod 3×25 A navržen s omezením na 3 kW podle kapitoly 11.2.
 
-Kontrola VYT-03 používá šest větví, návrhově korigované ztráty při 20/−15 °C, suterén +5 °C a delší 30m větve (součet přívodu a zpátečky). Součet bilančních průtoků vychází **758 l/h**, nejnepříznivější kontrolní cesta asi **46,9 kPa** proti dostupným 68,7 kPa. U Thermann se pouze rezervuje 10 kPa pro výměník a 10 kPa pro ventil, nejde o potvrzené odpory. Zdroj 1206 l/h doplňuje obtok asi 448 l/h; smíšená zpátečka vychází asi 36,9 °C. Horní společné prostory zůstávají pouze bilančně přiřazeny SL1000. Rozsah měřidel musí pokrýt zhruba 6 l/min horní větve i malé koupelnové průtoky; skutečné trasy a průtok při zavřených ventilech se ověří.
+Kontrola VYT-03 používá šest větví, návrhově korigované ztráty při 20/−15 °C, suterén +5 °C a delší 30m větve (součet přívodu a zpátečky). Součet bilančních průtoků vychází **758 l/h**, nejnepříznivější kontrolní cesta asi **46,9 kPa** proti dostupným 68,7 kPa. U Thermann se pouze rezervuje 10 kPa pro výměník a 10 kPa pro ventil, nejde o potvrzené odpory. Zdroj 1206 l/h doplňuje obtok asi 448 l/h; smíšená zpátečka vychází asi 36,9 °C. Horní chodba je přiřazena FCU přízemní chodby, vnitřní WC bilančně obývacímu pokoji. Rozsah měřidel musí pokrýt zhruba 6 l/min horní větve i malé koupelnové průtoky; skutečné trasy a průtok při zavřených ventilech se ověří.
 
 #### 4.2.4. Referenční příslušenství a kompatibilita
 
@@ -177,9 +179,26 @@ Pro hluk stacionárního zdroje v chráněném venkovním prostoru obytných sta
 
 **Výsledek výpočtu:** Příspěvek tepelného čerpadla u obou posuzovaných sousedních rodinných domů nepřesahuje **32,9 dB(A)**. **Při uvedeném katalogovém provozu je hygienický limit u obou sousedních domů výpočtově splněn ve dne i v noci, a to i při uplatnění korekce na tónovou složku.** Proti nejpřísnějšímu posuzovanému limitu 35 dB(A) zbývá nejméně 2,1 dB. Splnění v tomto výpočtu nevyžaduje tichý režim; ten hladinu dále snižuje o 2 dB. Výpočtovým vstupem pro tento závěr je deklarovaný běžný režim 38 dB(A) v 5 m a výše uvedené podmínky šíření.
 
-#### 4.3.2. Vlastní obytné prostory
+#### 4.3.2. Vlastní pokoj 0.03 – zavřené akustické okno
 
-Samostatně ověřit vlastní pokoj 0.03: střed jeho uličního okna je od středu venkovní jednotky ve 3D přibližně **3,7 m**. Zajistit zejména omezení přenosu vibrací do domu a hluku k tomuto oknu; větší odstup sousedních domů tento vlastní komfortní požadavek neřeší.
+Pro **všechna okna na uliční fasádě se předepisuje Rw + Ctr ≥ 40 dB za celé zavřené okno včetně rámu**, doložené pro objednané rozměry a způsob otevírání. Vyšší neprůzvučnost je přípustná. Pokoj 0.03 je větrán mechanickou soustavou s rekuperací; pro běžný provoz se předpokládá zavřené okno. Těsné osazení a řešení prostupů musí zachovat akustickou ochranu fasády. U dodávky se doloží úplný zápis Rw(C; Ctr); samotné Rw ≥ 40 dB ani stejná hodnota za samotné zasklení požadavek nenahrazují.
+
+Požadavek je dosažitelný katalogovým akustickým provedením: výrobkový list plastového okna **Internorm KF 410** uvádí pro konfiguraci 3ND hodnotu **47(−1; −4) dB**, tedy Rw + Ctr = **43 dB**; český katalog systému **Reynaers SlimLine 38** uvádí **45(−1; −5) dB**, tedy **40 dB**. Jde o příklady dostupných systémů, nikoli výběr dodavatele; parametry konkrétních výplní doloží dodávka. [Internorm – výrobkový list KF 410, 08/2024, str. 3](https://wohnvision.eu/wp-content/uploads/2024/10/KF-410_Kunststoff_home-pure_23-09-2024.pdf), [Reynaers – SlimLine 38](https://www.reynaersathome.cz/wp-content/uploads/2023/11/SlimLine-38_ENG.pdf).
+
+Ze současné geometrie vychází vzdálenost středu venkovní jednotky ke středu okna **3.67 m**, k nejbližší části výplně **2.65 m**. Stejným geometrickým přepočtem jako u sousedů, včetně přirážky 3 dB za vlastní fasádu, činí příspěvek běžného katalogového režimu přibližně **43.7 dB(A)** u středu a konzervativně **46.5 dB(A)** u nejbližší části okna. V tichém režimu jsou hodnoty o 2 dB nižší.
+
+Pro předběžné vnitřní hodnocení se nadále uvažuje **účinný rozdíl venek–vnitř 25–30 dB**. Jde o samostatný citlivostní předpoklad pro přenos celou fasádou, nikoli o převod Rw + Ctr nebo paušální montážní ztrátu 10–15 dB. Silnější požadavek na okna se zde nepoužívá k automatickému snížení původního odhadu. Předpokládá se, že neprůsvitné části, spáry a prostupy výslednou ochranu nesníží pod tento rozsah. Ctr zohledňuje normalizované dopravní spektrum; nenahrazuje pásmové posouzení konkrétního TČ. [Saint-Gobain – Rw a korekce C/Ctr](https://www.saint-gobain-glass.com/STADIP-SILENCE).
+
+| Účinný rozdíl venek–vnitř | Příspěvek TČ uvnitř, běžný režim | Tichý režim |
+|---|---:|---:|
+| 25 dB | 21.5 dB(A) | 19.5 dB(A) |
+| 30 dB | 16.5 dB(A) | 14.5 dB(A) |
+
+**Za těchto podmínek vychází samostatný vzduchem přenášený příspěvek TČ uvnitř asi 17–22 dB(A)**, tedy pod nočním limitem 30 dB(A) a také pod 25 dB(A) při použití tónové korekce podle § 11 a přílohy č. 2 NV č. 272/2011 Sb. Nejde o pásmový výpočet skutečné fasády nebo součet s VZT a dopravou. [NV č. 272/2011 Sb., § 11](https://www.zakonyprolidi.cz/cs/2011-272#p11).
+
+Okno v této koncepci není primárním větracím otvorem; potřebný čerstvý vzduch zajišťuje VZT při jeho zavření. Tento princip odpovídá vymezení významné části fasády v § 2 NV č. 272/2011 Sb. a postupu MZ pro obytné místnosti větrané jiným způsobem než exponovanými okny. Vnitřní akustická ochrana přitom musí zůstat zachována. [MZ – větrání obytných místností a hluk, MZDR 31307/2021-1/OVZ](https://hluk.nrl.cz/Content/files/Metodicke-navody/mn-k-vetrani-obytnych-mistnosti.pdf).
+
+Při hypotetickém vnitřním hlukovém pozadí 30 dB(A) zvýší nejvyšší uvedený příspěvek TČ výslednou hladinu pouze asi o **0,6 dB**. Skutečný hluk ulice zde není změřen, proto se jeho převaha nepoužívá jako důkaz splnění limitu. Přenos vibrací a hluku konstrukcemi se omezuje antivibračním uložením jednotky a pružným oddělením připojení; tato cesta není zahrnuta ve výše uvedeném vzdušném odhadu.
 
 ## 5. Otopné a chladicí plochy
 
@@ -210,7 +229,7 @@ Hodnoty IVAR platí pro vodu 45/40 °C a vzduch 20 °C; chladicí pro vodu 7/12 
 
 Katalogové výkony nejsou tepelnými ztrátami místností. Při návrhu se doloží výkon každé jednotky při skutečných teplotách vody a přijatelných otáčkách ventilátoru, zejména v pokojích určených ke spaní. Součet katalogových výkonů jednotek neurčuje potřebný výkon tepelného čerpadla.
 
-Příloha VYT-03 používá zvolených **40/35/20 °C**. První odhad LMTD dává maximálně 2,34 kW pro SL600 a 3,35 kW pro SL1000. Referenční nízký SL600 vychází asi 0,931 kW, střední SL1000 asi 2,187 kW; proti bilanční potřebě celého horního podlaží asi 2,049 kW má střední rychlost malou odhadovanou rezervu. Nejde o potvrzení skutečného přenosu do horní chodby a WC. Shodu referenčního INNOVA AirLeaf se skutečnou dodávkou IVAR a výkon při návrhovém průtoku je třeba potvrdit. Pro Thermann obsahuje VYT-03 transparentní odhad z analogického Thermics Zefiro Bath400: při 40/35/20 asi 0,41–0,47 kW nízko a 0,82–0,94 kW při standardním maximu, bez 150W elektrického panelu. Jeho shodné katalogové body nepotvrzují totožnost dodávky; jde o odhad, nikoli garantovaný výběr. Předběžná ztráta koupelny 0,15–0,19 kW je nižší. Akustický tlak SL600 26/34 dB(A) a SL1000 28/38 dB(A) nízko/středně v 1 m není hlukem u lůžka nebo sedačky. [Eurovent – referenční SL600](https://www.eurovent-certification.com/en/catalog/program/certificate/participant/model/show/200275034), [referenční SL1000](https://www.eurovent-certification.com/en/catalog/program/certificate/participant/model/show/200275046), [Thermann – BT400](https://www.thermannpro.cz/sortiment/fancoily/koupelnove-fancoily/).
+Příloha VYT-03 používá zvolených **40/35/20 °C**. První odhad LMTD dává maximálně 2,34 kW pro SL600 a 3,35 kW pro SL1000. Referenční nízký SL600 vychází asi 0,931 kW, střední SL1000 asi 2,187 kW; proti rozpočtu obývacího pokoje a vnitřního WC asi 1.774 kW má střední rychlost odhadovanou rezervu. Horní chodbu nově nese FCU přízemní chodby podle koncepce uvedené v kapitole 3. Shodu referenčního INNOVA AirLeaf se skutečnou dodávkou IVAR a výkon při návrhovém průtoku je třeba potvrdit. Pro Thermann obsahuje VYT-03 transparentní odhad z analogického Thermics Zefiro Bath400: při 40/35/20 asi 0,41–0,47 kW nízko a 0,82–0,94 kW při standardním maximu, bez 150W elektrického panelu. Jeho shodné katalogové body nepotvrzují totožnost dodávky; jde o odhad, nikoli garantovaný výběr. Předběžná ztráta koupelny 0,15–0,19 kW je nižší. Akustický tlak SL600 26/34 dB(A) a SL1000 28/38 dB(A) nízko/středně v 1 m není hlukem u lůžka nebo sedačky. [Eurovent – referenční SL600](https://www.eurovent-certification.com/en/catalog/program/certificate/participant/model/show/200275034), [referenční SL1000](https://www.eurovent-certification.com/en/catalog/program/certificate/participant/model/show/200275046), [Thermann – BT400](https://www.thermannpro.cz/sortiment/fancoily/koupelnove-fancoily/).
 
 Pro prostorovou koordinaci IVAR se používají rozměry skříní z tabulky a **80mm podlahové podpěry**, tedy celková výška 659 mm. Hydrobox má rozměry šířka × výška × hloubka **490 × 850 × 315 mm**; šířka vede podél schodišťové stěny, hloubka do koupelny. Venkovní jednotka má **950 × 834 × 330 mm** a zadní stranu 300 mm od dokončené fasády kvůli sání vzduchu. Zásobník TV má rozměry Ø710 × 1670 mm.
 
@@ -220,7 +239,7 @@ V obývacím pokoji je navržena jediná jednotka SL 1000 na uliční straně st
 
 Pro nejchladnější dny investor připouští provoz obývacího pokoje s vyššími a hlučnějšími otáčkami ventilátoru nebo doplňkové vytápění kamny na kusové dřevo. Závazným zadáním tohoto odhadu je +20 °C, předchozí varianty s +25 °C sloužily pouze k porovnání a nejsou návrhovým stavem této zprávy. Kamna zůstávají ručně obsluhovaným doplňkovým zdrojem; toto provozní rozhodnutí nenahrazuje automatické řízení elektrického dohřevu tepelného čerpadla.
 
-Hydrobox je zavěšen **spodní hranou 1300 mm nad hotovou podlahou**, horní hranou 2150 mm. Ke spodku nosného stropu zbývá 475 mm, takže je splněn požadavek 250 mm nad jednotkou. Návod dále požaduje 200 mm po stranách. **Směrem k zásobníku TV je zatím pouze 102,5 mm**; tato servisní mezera se musí při koordinaci upravit. [LG – instalační návod HN091MR.NK5, str. 61](https://www.lgklimaat.nl/media/reofgoez/installatie-handleiding-hn091mrnk5.pdf).
+Hydrobox je zavěšen **spodní hranou 1300 mm nad hotovou podlahou**, horní hranou 2150 mm. Ke spodku nosného stropu zbývá 475 mm, takže je splněn požadavek 250 mm nad jednotkou. Návod dále požaduje 200 mm po stranách. **Směrem k zásobníku TV je nově 220 mm**, tedy více než požadovaných 200 mm. Umyvadlo je posunuto k chodbě: jeho bližší hrana je 1000 mm od vnitřního líce chodbové stěny; mezi obrysy umyvadla a WC zbývá 225 mm. FCU chodby končí v rovině konce schodišťové stěny u otvoru do chodby, což uvolňuje místo pro buffer pod horním ramenem. [LG – instalační návod HN091MR.NK5, str. 61](https://www.lgklimaat.nl/media/reofgoez/installatie-handleiding-hn091mrnk5.pdf).
 
 ### 5.3. Návrhové teploty vody
 
@@ -229,7 +248,7 @@ Hydrobox je zavěšen **spodní hranou 1300 mm nad hotovou podlahou**, horní hr
 | Vytápění | **40/35 °C** | Venku −15 °C, všechny vytápěné místnosti 20 °C |
 | Chlazení | **7/12 °C** | Interiér 25 °C; venku +32 °C; orientační vlhkostní varianty podle VYT-04 |
 
-Topná voda se řídí ekvitermně; 40/35 °C je návrhový stav, nikoli celoroční konstantní teplota. V mírnějším počasí přívod klesá při respektování blokace ventilátorů při nedostatečně teplém výměníku. Investorem je zvolen 7kW zdroj; při A−15/W40 má výkon 5,83 kW. Přesný výkon FCU, tichý provoz a přenos do místností bez těles zůstávají oddělenými kontrolami.
+Topná voda se řídí ekvitermně; 40/35 °C je návrhový stav, nikoli celoroční konstantní teplota. V mírnějším počasí přívod klesá při respektování blokace ventilátorů při nedostatečně teplém výměníku. Investorem je zvolen 7kW zdroj; při A−15/W40 má výkon 5,83 kW. Přesný výkon FCU, tichý provoz a přijatá koncepce temperování místností bez těles se zohledňují při zprovoznění.
 
 Příprava TV používá vlastní vyšší teplotu podle nabíjení zásobníku, nikoli 40/35 °C. V létě se zdroj přepíná mezi chlazením a ohřevem TV. Chladicí výkon musí být porovnán s celkovou zátěží včetně vlhkosti, citelný výkon jednotlivých FCU s místní citelnou zátěží. Provoz 7/12 °C vyžaduje funkční odvodnění a parotěsnou izolaci všech studených částí.
 
@@ -350,11 +369,36 @@ Po instalaci se provedou předepsané zkoušky těsnosti, odvzdušnění, hydrau
 
 ### 11.2. Elektro
 
-Sestava LG je v citované variantě jednofázová, 220–240 V / 50 Hz; elektrický dohřev představuje samostatně posuzovanou významnou zátěž. [LG – elektrické údaje](https://www.lg.com/gr/business/download/airsolution/Therma_V_R32_Split_Leaflet%5B20220621_225825898%5D.pdf) Stávající zakreslení třífázového přívodu k TČ se proto musí koordinovat s konečným zapojením venkovní jednotky a hydroboxu.
+Investorem je potvrzen hlavní jistič **3×25 A**. Dům má třífázový přívod, avšak vybraná sestava LG HU071MR.U44 + HN091MR.NK5 používá **samostatné jednofázové přívody** pro venkovní jednotku a elektrický dohřev hydroboxu. Garážová třífázová zásuvka zůstává samostatným okruhem. Příkon kompresoru se nezaměňuje se 7kW tepelným výkonem.
 
-Profese elektro doplní potřebné přívody, jištění, ochrany, odpojování, komunikaci a regulaci podle výrobních návodů a výpočtu instalace. Posoudí příkon a souběhy kompresoru, dohřevu, případné patrony zásobníku a ostatních spotřebičů domu. Fan-coily a případná čerpadla kondenzátu budou zahrnuty do napájení a ovládání. Parametry kabelů a ochranných prvků zde nejsou předepsány.
+#### 11.2.1. Přívody a rozdělení fází
 
-Kontrolní souběh při A−15/W40: přibližně 3,20 kW příkon kompresorové sestavy podle COP 1,82, k tomu až 6 kW dohřev a 2,5 kW patrona TV, tedy přibližně **11,7 kW před ostatními spotřebiči**. Nejde o maximum příkonu ve všech stavech. Jednofázové přívody je nutné ověřit po jednotlivých fázích a případně řídit souběhy; celkový třífázový příkon domu sám neprokazuje vhodné rozložení těchto spotřebičů.
+| Zařízení | Výchozí rozdělení | Elektrický požadavek |
+|---|---|---|
+| LG HU071MR.U44, venkovní jednotka | L1, 230 V | Samostatný pevný přívod. LG uvádí jištění 20 A a kabel H07RN-F 3×4 mm²; konečný kabel a ochrany ověří ELE podle uložení a délky |
+| HN091MR.NK5, vestavěný záložní ohřívač | L2, 230 V | Vestavěno 3+3 kW; pro 3×25 A se navrhuje omezení na **3 kW**, přibližně **13,0 A při 230 V**, režim polovičního výkonu podle LG |
+| Patrona QUANTUM, TJ 6/4 – 2,5 kW | L3, 230 V | Samostatný přívod, přibližně **10,9 A**, ovládání LG/PHLTA a vlastní bezpečnostní termostat; ne běžný koupelnový zásuvkový okruh |
+| Pět IVAR + koupelnový Thermann | Společný okruh FCU 230 V | Ventilátory, elektronika, ventily a případně 150W panel Thermann; nejde o elektrický příkon odpovídající jejich vodnímu topnému výkonu |
+| HERU 100 T EC-y2 v S.04 | Samostatný okruh 230 V | Katalogově 1,41 kW včetně 1,2kW dohřevu, přibližně 6,1 A; fázi určit v celodomovní bilanci |
+| Regulus PS 50 ZC, 51 l | Bez napájení | Pasivní nádoba, bez vlastního topného tělesa nebo dalšího čerpadla |
+
+Rozdělení L1/L2/L3 je návrhová koordinace pro uvedené spotřebiče, nikoli potvrzení celkové bilance domu. FCU, VZT, vaření, zásuvky a ostatní spotřebiče se rozloží podle konečných okruhů. V rozvaděčovém schématu jsou odděleny venkovní jednotka, dohřev hydroboxu, patrona TV, FCU a VZT. Trasy samostatných přívodů k hydroboxu, patroně a HERU je ještě nutné doplnit do půdorysů; dosavadní běžné zásuvky u těchto zařízení samostatné přívody nenahrazují.
+
+Podklady: [LG – elektrické údaje, tabulka R32 Split na straně 2](https://www.lg.com/content/dam/channel/wcms/uk/business/download/airsolution/THERMA%20V%20%28AWHP%29%20R32%20Split%20and%20R410A%20Split%20leaflet_20240521_140316_.pdf), [LG – instalační návod, str. 74 a volba výkonu ohřívače, str. 237](https://www.lgklimaat.nl/media/reofgoez/installatie-handleiding-hn091mrnk5.pdf).
+
+#### 11.2.2. Omezení příkonu a souběhy
+
+Plný 6kW jednofázový dohřev by při 230 V odebíral **26,1 A**, tedy více než potvrzený 25A hlavní jistič jedné fáze. Nelze jej posuzovat pouze proti celkovým přibližně 17,25 kVA třífázového přívodu. LG uvádí pro neomezený záložní ohřívač ochranu 40 A; tento údaj se nesmí automaticky převzít jako návrh pro přívod domu 3×25 A. Pro tuto stavbu se navrhuje výrobcem podporovaný režim polovičního výkonu **3 kW**; nastavení, přívod a odpovídající ochrany se potvrdí v konečném návrhu ELE a při uvedení do provozu. V zařízení zůstává fyzicky osazen 6kW ohřívač, ale 6kW provoz není pro současný přívod navržen.
+
+Při A−15/W40 vychází příkon kompresorové sestavy podle COP 1,82 přibližně 3,20 kW. Se 3kW zálohou a 2,5kW patronou činí kontrolní souběh **8,7 kW před ostatními spotřebiči**. Bez omezení by to bylo 11,7 kW. Nejde o maxima všech stavů ani o součet celého domu. Samostatná návrhová tepelná ztráta 4,40–4,80 kW zůstává menší než výkon kompresoru 5,83 kW při A−15/W40; návrh v tomto bodě nevyžaduje plný 6kW dohřev.
+
+Navrhuje se sledování proudu **každé fáze** a prioritní odlehčení pomocných ohřevů při souběhu s ostatními spotřebiči. Přednostně se časově odloží patrona TV nebo omezí elektrický dohřev prostřednictvím podporovaného řízení, při zachování bezpečnostních a protimrazových funkcí. Kompresor se neodpojuje opakovaným vypínáním silového přívodu. Omezení ohřevu nesmí trvale znemožnit hygienický cyklus TV; regulace zajistí pozdější dokončení. Konkrétní měření proudu, řídicí relé a vazba na LG/PHLTA se doplní ve svorkovém schématu.
+
+#### 11.2.3. Ochrany a ovládací vedení
+
+Konečný návrh ELE ověří délky a uložení kabelů, zatížitelnost, úbytek napětí, zkratové poměry, vypínací podmínky, selektivitu a proudové chrániče kompatibilní s měničem LG. Proudová citlivost a typ chráničů, charakteristiky jističů, místní odpojování a zóny koupelny se určí pro skutečné provedení; katalogový průřez sám tento návrh nenahrazuje. Jištění omezeného 3kW dohřevu musí odpovídat dovolenému nastavení a kabelu, nikoli automaticky neomezenému 6kW režimu.
+
+Propojení vnitřní a venkovní jednotky se provede podle svorek LG; katalog uvádí kombinovaný napájecí/komunikační kabel 4×0,75 mm². Nezaměňuje se za samostatný přívod elektrického dohřevu. PHLTA obsluhuje patronu a čidlo TV, přepínací ventil směr prostorové vytápění/TV se připojí podle LG. Signály IVAR BO/C2 a CH/C1 se slučují přes oddělovací relé podle kapitoly 8; 230V výstupy Y1 se mezi jednotkami nespojují. Oddělit silové přívody, komunikaci a čidla podle návodů. Samostatná čerpadla kondenzátu nejsou v přijaté gravitační koncepci navržena.
 
 ### 11.3. Zdravotnětechnické instalace a větrání
 
@@ -368,7 +412,7 @@ Kontrolní souběh při A−15/W40: přibližně 3,20 kW příkon kompresorové 
 | Parametr | Hodnota / stav |
 |---|---|
 | Koncové jednotky | 6: 4× IVAR.SL DC600, 1× IVAR.SL DC1000, 1× Thermann THE-BT400 |
-| Zdroj | LG HU071MR.U44 + HN091MR.NK5; zvolen 7kW model a automatický 6kW dohřev |
+| Zdroj | LG HU071MR.U44 + HN091MR.NK5; zvolen 7kW model; vestavěný dohřev 6 kW navržen s omezením na 3 kW pro 3×25 A |
 | Vnitřní teploty | 20 °C ve všech vytápěných místnostech v zimě / 25 °C v létě |
 | Voda prostorového okruhu | **40/35 °C topení; 7/12 °C chlazení** |
 | Zásobník TV / uživatelé | QUANTUM Q7-400-WWM, 400 l / 4 osoby |
@@ -376,34 +420,36 @@ Kontrolní souběh při A−15/W40: přibližně 3,20 kW příkon kompresorové 
 | Zimní venkovní teplota | −15 °C |
 | Návrhově korigovaná ztráta | **4,40 kW** při suterénu +5 °C; 4,50 kW při 0 °C; 4,80 kW při −15 °C |
 | Výkon LG A−15/W40 | **5,83 kW včetně odmrazování**; rezerva 1,43 / 1,33 / 1,03 kW pro uvedené suterénní varianty |
-| Letní odhad +32 °C / RH 50 % | Bez stínění **5.87 kW citelně + 1.72 kW latentně = 7.60 kW celkem**; s účinným venkovním stíněním **3.85 + 1.72 = 5.57 kW**, podmíněný orientační výpočet VYT-04 |
-| Výkon LG A32/W7 | Interpolované maximum **7,14 kW**; odhad bez stínění při RH 50 % nepokrývá, se stíněním zbývá asi 1,57 kW na straně zdroje |
+| Letní odhad +32 °C / RH 50 % | Zvolené stínění zahradní strany: **4.62 kW citelně + 1.72 kW latentně = 6.35 kW celkem**; srovnávací varianta bez stínění 7,60 kW |
+| Výkon LG A32/W7 | Interpolované maximum **7,14 kW**; odhad bez stínění při RH 50 % nepokrývá, se zvoleným zahradním stíněním zbývá asi 0.79 kW na straně zdroje |
 | Průtoky / tlaková cesta | Zdroj 1206 l/h, větve asi 758 l/h, cesta 46,9 kPa; rezerva Thermann není ověřenou tlakovou charakteristikou |
 | Vodní objem | Známé IVAR 6,32 l + Thermann; Regulus PS50ZC 51 l; konečný objem potrubí a výměníku Quantum potvrdit |
 | TV | 55 °C, odběr 300 l/den při 40 °C, asi 12,05 kWh/den včetně štítkové ztráty; 2,5kW patrona jako pomoc při souběhu vytápění |
-| Roční potřeba tepla a elektřiny | **DOPLNIT energetickým výpočtem**, koordinovat s PENB |
+| Roční potřeba tepla a elektřiny | **TODO – převzít z PENB po jeho zpracování** |
 
 ### 12.1. Zimní ověření
 
 VYT-02 zachovává konzervativní variantu s deklarovanými λ a suterénem −15 °C: asi 4,68 kW; při +5 °C asi 4,30 kW. VYT-03 používá návrhové korekce λ a zvolených 20 °C: 4,80 / 4,40 kW pro stejné suterény. Hodnoty se nesměšují. Při suterénu +5 °C připadá na přízemí asi 2,36 kW a podkroví 2,05 kW. Prostorové vytápění 7kW zdroj pokrývá v uvedených podmínkách; rezervy nejsou garancí při jiné infiltraci, účinnosti VZT nebo tepelných mostech.
 
-Každá přízemní FCU nese svou místní ztrátu včetně nové chodby. Horní společné prostory jsou pouze bilančně připsány SL1000. Denní ohřev TV spotřebuje ideálně asi 2,26 h při A−15/W55, avšak skutečný přenos a dokončení zásobníku na 55 °C se musí potvrdit. Automatická pomoc zůstává dostupná i pro provozní souběhy; samotná vyhovující ustálená ztráta nezaručuje celodenní chod bez dohřevu.
+Každá přízemní FCU nese svou místní ztrátu včetně nové chodby. Horní chodbu podle přijaté koncepce vytápí FCU přízemní chodby přirozeným prouděním otevřeným schodištěm; vnitřní WC je temperováno z okolních prostorů. Denní ohřev TV spotřebuje ideálně asi 2,26 h při A−15/W55, avšak skutečný přenos a dokončení zásobníku na 55 °C se musí potvrdit. Automatická pomoc zůstává dostupná i pro provozní souběhy; samotná vyhovující ustálená ztráta nezaručuje celodenní chod bez dohřevu.
 
 ### 12.2. Letní odhad
 
-VYT-04 počítá z aktuálních ploch, orientace z geodetického osazení, citelných a vlhkostních zisků pro čtyři osoby. Používá zkušební g = 0,50, podíl skla 75 % otvoru, činitel stínění 1 nebo 0,25 a ustálené ohřátí neprůsvitných konstrukcí. Nezapočítává příznivé stínění okolím, přesahy ani časový posun akumulace; nejde o dynamický výpočet nebo zaručenou horní mez.
+VYT-04 počítá z aktuálních ploch, orientace z geodetického osazení, citelných a vlhkostních zisků pro čtyři osoby. Zvolená varianta obsahuje účinné venkovní stínění zahradních oken, činitel 0,25; uliční okna zůstávají nestíněná. Zahradní průčelí má azimut asi 147° (jihovýchod), uliční asi 327° (severozápad), a proto se u něj nepomíjí odpolední letní slunce. Používá zkušební g = 0,50, podíl skla 75 % otvoru, činitel stínění 1 nebo 0,25 a ustálené ohřátí neprůsvitných konstrukcí. Nezapočítává příznivé stínění okolím, přesahy ani časový posun akumulace; nejde o dynamický výpočet nebo zaručenou horní mez.
 
-Bez venkovního stínění vychází při venkovní RH 40–60 % celková současná zátěž asi 6,87–8,33 kW. Účinné venkovní stínění ji při RH 50 % snižuje asi na 5,57 kW, pod maximum 7kW LG s rezervou asi 1,57 kW na straně zdroje. Samotný SL1000 má orientační maximální citelný výkon při 25 °C asi 2,56 kW; místní obývací zátěž vychází bez stínění asi 2,92 kW, se stíněním 2,02 kW. **Celoroční dosažení 25 °C současnou sestavou zatím není prokázáno.** Volba 7kW zdroje sama nezvětší výkon obývacího FCU. Je třeba upřesnit skutečné zasklení, venkovní stínění a provozní vlhkost a potvrdit místní výkony jednotek.
+Bez venkovního stínění vychází při venkovní RH 40–60 % celková současná zátěž asi 6,87–8,33 kW. **Při zvoleném stínění pouze zahradní strany** vychází při RH 50 % **6.35 kW**, tedy pod maximem LG 7,14 kW s rezervou asi **0.79 kW na straně zdroje**. Citlivost při venkovní RH 40–60 % dává přibližně 5,62–7,08 kW. Tato vlhkostní citlivost není normovým klimatickým intervalem.
+
+SL1000 má první odhad maximálního citelného výkonu při 25 °C asi 2,56 kW; místní obývací zátěž se zvoleným zahradním stíněním vychází asi **2.35 kW**. Tento předběžný screen tedy při vyšší rychlosti vychází. Definitivní výběr při 25 °C a skutečné vlhkosti není nahrazen lineárním odhadem; vliv rozložení proudění v členitém obývacím pokoji, čidla a přerušení při TV se zohlední při provozu. Skutečné g zasklení a vlastnosti zvoleného stínění se doplní s výběrem výplní.
 
 ## 13. Závěr a dopracování
 
-Zvolená soustava obsahuje šest FCU, 7kW split LG a samostatný 400l zásobník TV. Prostorové vytápění při vodě 40/35 °C a požadavku 20 °C vychází v uvedené zimní bilanci; automatický dohřev zůstává součástí návrhu. Letní odhad odhaluje závislost na stínění a vlhkosti, proto není 25 °C zatím garantováno. Zkušební vnitřní RH 50 % není novým požadavkem investora ani příslibem aktivní regulace vlhkosti.
+Zvolená soustava obsahuje šest FCU, 7kW split LG a samostatný 400l zásobník TV. Prostorové vytápění při vodě 40/35 °C a požadavku 20 °C vychází v uvedené zimní bilanci; automatický dohřev zůstává součástí návrhu. Letní odhad se zvoleným stíněním zahradní strany při zkušební RH 50 % vychází pod výkonem zdroje; výběrové údaje jednotek a skutečné zasklení/stínění se při objednání koordinují. Zkušební vnitřní RH 50 % není novým požadavkem investora ani příslibem aktivní regulace vlhkosti.
 
 Zbývá dopracovat:
 
-1. Potvrdit výkon a příslušenství Thermann při 40/35/20 °C, rozměry, vodní objem a tlakový odpor; doložit předání tepla do horní chodby a WC. Potvrdit skutečný pracovní bod a hluk IVAR.
-2. Upřesnit zasklení a venkovní stínění, letní vlhkost a místní citelné výkony; podle VYT-04 rozhodnout o potřebných letních opatřeních. Roční potřebu energie koordinovat s PENB.
-3. Quantum: potvrdit nabíjecí charakteristiku, objem/odpor výměníku, čidlo LG a řízení 2,5kW patrony; její mechanická zástavba se předpokládá vyhovující. Nastavit priority TV/topení, hygienický režim a dohřev.
-4. Dopracovat konkrétní hydraulické schéma, trasy a dimenze šesti vodních větví a regulaci; výšky, spády a prostupy gravitačního kondenzátu koordinovat podle zvolených tras v kapitole 6.3; upravit servisní mezeru hydroboxu a umístit buffer a expanzi TV. Koordinovat elektro a venkovní hluk.
+1. Potvrdit výkon a příslušenství Thermann při 40/35/20 °C, rozměry, vodní objem a tlakový odpor; zachovat přijatou koncepci otevřeného schodiště a temperování WC. Potvrdit skutečný pracovní bod a hluk IVAR.
+2. Zahrnout vybrané zasklení a účinné venkovní stínění zahradní strany; ověřit dodávané místní výkony a akustické parametry. **TODO: roční potřebu energie převzít z PENB po jeho zpracování.**
+3. **TODO – regulace a provoz TV:** Quantum: potvrdit nabíjecí charakteristiku, objem/odpor výměníku, čidlo LG a řízení 2,5kW patrony; její mechanická zástavba se předpokládá vyhovující. Nastavit priority TV/topení, hygienický režim a dohřev.
+4. Dopracovat konkrétní hydraulické schéma, trasy a dimenze šesti vodních větví a regulaci; výšky, spády a prostupy gravitačního kondenzátu koordinovat podle zvolených tras v kapitole 6.3; hydrobox má nově 220 mm k zásobníku a 51l buffer je osazen pod horním ramenem; umístit expanzi TV. **Elektro:** potvrzeno 3×25 A; navrženy samostatné fáze a omezení dohřevu na 3 kW. Doplnit trasy přívodů, konečné ochrany a řízení proudových priorit podle kap. 11.2. Akustické podmínky dodávky, okna a antivibračního osazení zachovat podle kap. 4.3.
 
 Při zprovoznění se změří průtok při otevřených i zavřených jednotkách a v režimu TV, provedou funkční a těsnostní zkoušky, vyvážení, kontrola kondenzátu a nastavení regulace. Tyto budoucí zkoušky nejsou nyní vydávány za provedené ověření.

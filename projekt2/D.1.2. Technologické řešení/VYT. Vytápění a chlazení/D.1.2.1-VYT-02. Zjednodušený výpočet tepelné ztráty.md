@@ -76,16 +76,16 @@ Plochy otvorů jsou převzaty z konstrukčních otvorů, nikoli z rozměru dveř
 
 ## 5. Kontrola zařízení
 
-Každá přízemní místnost včetně chodby 0.04 má vlastní FCU. Ztráty WC 1.02 a chodby 1.03 se bilančně přidávají k obývacímu pokoji. Toto přiřazení samo neprokazuje předání tepla do prostorů bez těles. Při shodné teplotě všech místností přestupující vzduch jejich ztrátu nepokryje. Koupelna používá Thermann THE-BT400; jeho výkon při 40/35/20 °C není výrobcem doložen.
+Každá přízemní místnost včetně chodby 0.04 má vlastní FCU. Horní chodba 1.03 se bilančně přičítá přízemní chodbě, odkud se podle návrhové koncepce vytápí přirozeným prouděním otevřeným schodištěm. Vnitřní WC 1.02 se temperuje z okolních místností; jeho malá ztráta je připsána obývacímu pokoji. Koupelna používá Thermann THE-BT400; jeho výkon při 40/35/20 °C není výrobcem doložen.
 
 | FCU | Vlastní místnost [W] | Podíl společných prostor [W] | Rozpočtový výkon [W] | Max. katalog 45/40/20 [W] | Voda při ΔT 5 K [l/h] |
 |---|---:|---:|---:|---:|---:|
 | 0.01, SL 600 DC | 617 | 0 | 617 | 3020 | 106 |
 | 0.02, SL 600 DC | 617 | 0 | 617 | 3020 | 106 |
 | 0.03, SL 600 DC | 680 | 0 | 680 | 3020 | 117 |
-| 0.04, SL 600 DC | 584 | 0 | 584 | 3020 | 100 |
+| 0.04, SL 600 DC | 584 | 266 | 850 | 3020 | 146 |
 | 0.05, Thermann THE-BT400 | 186 | 0 | 186 | nedoložen | 32 |
-| 1.01, SL 1000 DC | 1715 | 284 | 1999 | 4320 | 344 |
+| 1.01, SL 1000 DC | 1715 | 18 | 1734 | 4320 | 298 |
 
 Uvedené maximální výkony IVAR jsou referenční při 45/40/20 °C; Thermann se v této tabulce neodhaduje. List IVAR však nedokládá tyto výkony při nejnižších otáčkách. Nelze je poměrově přepočítat podle průtoku vzduchu ani tím prohlásit splnění hlukového cíle. Uvedené průtoky vody jsou orientační potřeby místností při 5 K; obtok musí nadále zajistit minimální průtok zdrojem a při chlazení mohou být potřeby jiné.
 
@@ -111,7 +111,7 @@ Každý řádek mění jen uvedený předpoklad vůči hlavnímu případu; komb
 
 ## 7. Rozsah použití a podklady
 
-Výpočet poskytuje podklad pro rozhodnutí o vytápění a zpřesnění projektu. Nevyčísluje letní chladicí zátěž, roční spotřebu, samostatný bod bivalence ani normovou tepelnou ztrátu místností. Pro konečné potvrzení je třeba ověřit zejména těsnost stavby, tepelné mosty, provedení a návrhové U skladeb, venkovní dveře, zimní čistou účinnost větrání včetně rozvodů v suterénu, výkon FCU při přijatelném hluku a předávání tepla do místností bez těles. Změny rozměrů a skladeb vyžadují přepočet.
+Výpočet poskytuje podklad pro rozhodnutí o vytápění a zpřesnění projektu. Nevyčísluje letní chladicí zátěž, roční spotřebu, samostatný bod bivalence ani normovou tepelnou ztrátu místností. Pro konečné potvrzení je třeba ověřit zejména těsnost stavby, tepelné mosty, provedení a návrhové U skladeb, venkovní dveře, zimní čistou účinnost větrání včetně rozvodů v suterénu, výkon FCU při přijatelném hluku a dodržení zvolené koncepce přirozeného proudění do horní chodby a temperování vnitřního WC. Změny rozměrů a skladeb vyžadují přepočet.
 
 - [ASHRAE – princip ustálené zimní bilance a nevytápěné sousední prostory](https://handbook.ashrae.org/Handbooks/F21/SI/f21_ch17/F21_Ch17_si.aspx).
 - [LG – tabulka výkonů R32 Split, strana 2](https://www.lg.com/content/dam/channel/wcms/hu/business/download/airsolution/2021_THERMA_V_%28AWHP%29_R32_Split_R410A_Split_leaflet_0302_FIN_20211102_223018918_.pdf).
