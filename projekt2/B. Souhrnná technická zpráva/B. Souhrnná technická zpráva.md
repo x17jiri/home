@@ -70,17 +70,26 @@ Nejsou navrhována ani nevznikají žádná ochranná a bezpečnostní pásma.
 
 10) **navrhované parametry stavby – například zastavěná plocha, obestavěný prostor, podlahová plocha podle jednotlivých funkcí (bytů, služeb, administrativy apod.), typ navržené technologie, předpokládané kapacity provozu výroby**
 
-Zastavěná plocha hlavního objemu domu včetně zateplení: **86,20 m²** (obrys 9,16 × 9,41 m, shodně s C.3).
+Zastavěná plocha hlavního objemu domu včetně zateplení je návrhově **86,20 m²** (obrys 9,16 × 9,41 m, shodně s C.3). Pro tuto bilanci se k rozměrům nosného zdiva 8,74 × 8,99 m připočítává na každé straně 200 mm izolace a souhrnně 10 mm vnějšího fasádního souvrství.
 
-Obestavěný prostor: **k přepočtu podle aktualizovaného stavebního řešení**.
+Základní obestavěný prostor hlavního objemu domu podle ČSN 73 4055 je **813,3 m³**, včetně základových konstrukcí a celého suterénu, tedy i jeho části pod terénem.
 
-Součet čistých půdorysných ploch místností podle půdorysů: **184,47 m²**, v tomto členění:
+| Část stavby | Obestavěný prostor [m³] |
+|---|---:|
+| Základové pasy a komínová patka, doplňující základové stěny a základová deska | 39,6 |
+| Spodní stavba – suterén po horní líc nosného stropu | 215,7 |
+| Vrchní stavba včetně zastřešení | 558,0 |
+| Celkem | **813,3** |
+
+Základy jsou započteny skutečným objemem konstrukcí po odečtení vzájemných průniků, nikoli objemem výkopu. Suterén je vymezen vnějším obrysem 9,02 × 9,27 m včetně perimetrické izolace a fasádního souvrství a výškou 2,58 m od horního líce základové desky po horní líc stropu. Vrchní stavba je počítána v návrhovém obrysu 9,16 × 9,41 m od této úrovně po vnější plochy střešní krytiny. Fasádní souvrství je pro obě části uvažováno souhrnnou návrhovou tloušťkou 10 mm vně tepelné izolace. Volně přesahující střešní římsy a komín nad střechou se nezapočítávají; samostatné venkovní schodiště a opěrné stěny nejsou součástí uvedeného hlavního objemu. Nejde o vytápěný objem ani energeticky vztažnou plochu pro PENB; energetické hodnocení samostatně vymezí vytápěná podlaží a nevytápěný suterén.
+
+Součet čistých půdorysných ploch místností podle půdorysů: **184,65 m²**, v tomto členění:
 
 | Podlaží | Plocha místností |
 |---|---:|
 | 1.PP – skladovací prostory a garáž | 62,90 m² |
-| 1.NP – pokoje, koupelna a chodba | 61,17 m² |
-| 2.NP – obytné podkroví | 60,39 m² |
+| 1.NP – pokoje, koupelna a chodba | 61,26 m² |
+| 2.NP – obytné podkroví | 60,49 m² |
 
 Celková hodnota je zaokrouhlena ze součtu nezaokrouhlených ploch místností. Jde o půdorysné plochy uvedené v legendách; nejsou v nich zahrnuty konstrukce stěn ani venkovní schodiště a podesta.
 
@@ -94,11 +103,11 @@ Celková hodnota je zaokrouhlena ze součtu nezaokrouhlených ploch místností.
     \
     **Napojení na zemní plyn** – Není vyžadováno.\
     \
-    **Napojení na veřejný vodovod** – ve dvorní části pozemku za opěrnou zdí probíhá stávající vedení veřejného vodovodu LT DN 100 MM společnosti Vodárenská akciová společnost - divize Boskovice. Pro účely stávající stavby je historicky vybudována vodovodní přípojka, která je nyní ukončena v suterénu stávajícího rodinného domu, jenž je určen k odstranění. Nově je navrženo umístění přípojky v suterénu nového rodinného domu.\
+    **Napojení na veřejný vodovod** – ve dvorní části pozemku za opěrnou zdí probíhá stávající vedení veřejného vodovodu LT DN 100 mm společnosti Vodárenská akciová společnost – divize Boskovice. Pro stávající rodinný dům je historicky vybudována vodovodní přípojka. Zásobování novostavby využije stávající připojení; navazující vedení bude upraveno a přivedeno do místnosti S.04 v 1.PP, kde bude u vstupních dveří umístěna přístupná vodoměrná sestava. Potrubí a vodoměrná sestava budou chráněny proti zamrznutí.\
     \
     **Napojení na splaškovou stoku** - v městské části Lažánky není vybudována veřejná splašková kanalizační stoka. Stávající řešení bylo jímání v žumpě a pravidelné vyvážení. Pro účely novostavby rodinného domu je uvažováno s vybudováním domovní čistírny odpadních vod AS Variocomp 5k s kapacitou pro 5 ekvivalentních obyvatel s tím, že přečištěné vody budou odváděny stávajícící přípojkou do dešťové kanalizační stoky.\
     \
-    **Likvidace dešťových vod** - bude řešena na pozemku stavebníka a to tak, že od dešťových svodů domu bude vedeno zemní trubní vedení v dimenzi DN 125 mm k nově navrhované podzemní, akumulační jímce o užitném objemu 10 m3. Zde zachycené vody budou používány zálivková voda na zahradu. Z akumulační jímky bude přepadem voda odváděna do dešťové kanalizační stoky, která se nachází v komunikaci před domem.\
+    **Likvidace dešťových vod** – vody ze střechy a odvodňovaných zpevněných ploch budou svedeny do podzemní akumulační nádrže o užitném objemu 10 m³ a využívány k zálivce zahrady. Před vstupem do nádrže budou zachycovány hrubé nečistoty a splaveniny. Po naplnění nádrže bude přebytečná voda odváděna bezpečnostním přepadem do stávající dešťové kanalizace přípojkou před domem.\
     \
     Pro pozemek je v tuto chvíli vytažena stávající přípojka dešťové kanalizace, která odvádí dešťové vody zejména od opěrné zdi a svahu na východní a jihovýchodní částí za domem. Předpokládáme napojení na stávající přípojku.\
     \
@@ -106,15 +115,15 @@ Celková hodnota je zaokrouhlena ze součtu nezaokrouhlených ploch místností.
 
 12) **limitní bilance stavby – potřeby a spotřeby medií a hmot, hospodaření se srážkovou vodou, celkové produkované množství, druhy a kategorizace odpadů a emisí apod.,**
 
-Roční množství dešťových vod pro SO 01 = 73 m3/rok
+Roční bilance srážkových vod vychází z půdorysného průmětu střechy včetně přesahů, **9,94 × 9,74 m**, a ze zpevněných ploch podle C.3, celkem **91,61 m²**. Část zpevněných ploch pod přesahy střechy, **1,95 m²**, se podruhé nezapočítává. Pro střechu i zámkovou dlažbu se uvažuje roční odtokový součinitel **0,9**, pro bilanci je ponechán návrhový srážkový úhrn **602 mm/rok**.
 
-Uvažovaná je plocha střechy, zpevněné plochy jsou spádované do travnatých ploch.
+| Odvodňovaná plocha | Plocha [m²] | Odtokový součinitel | Redukovaná plocha [m²] |
+| --- | ---: | ---: | ---: |
+| Střecha včetně přesahů – půdorysný průmět | 96,82 | 0,9 | 87,13 |
+| Zpevněné plochy mimo průmět střechy | 89,66 | 0,9 | 80,69 |
+| Celkem | 186,48 | | 167,83 |
 
-|  | plocha | odtokový součinitel | redukovaná plocha |
-| --- | --- | --- | --- |
-| Střecha+zpevněné plochy | 130 | 1,0 | 130 |
-| srážkový úhrn | 602 mm/rok |  | 0,602 |
-| roční množství dešťových odpadních vod [m³/rok] |  |  | 78.26 |
+Roční přítok před využitím vody je **V = 0,602 × 167,8285 = 101,03 m³/rok**. Výpočet vychází z nezaokrouhlených ploch; bez odtokové redukce odpovídá srážkový objem 112,26 m³/rok. Voda bude akumulována v nádrži 10 m³ a využívána k zálivce. Do dešťové kanalizace odteče pouze přebytek po naplnění nádrže; skutečný roční přepad závisí na rozložení srážek a odběru vody. Roční bilance nenahrazuje výpočet návrhového dešťového průtoku.
 
 Produkované odpady:
 
@@ -149,7 +158,7 @@ Provozem objektu dochází ke vzniku směsného odpadu.
 
 13) **požadavky na kapacity veřejných sítí a komunikačních vedení a elektronického komunikačního zařízení veřejné komunikační sítě**
 
-Požadavek na dostatečnou kapacitu vodovodního řadu (provozovatel VAS Boskovice) pro připojení rodinného domu v množství Qᵣ = 145 m³/rok (Qₕₘₐₓ = Qᵈₘₐₓ x 1,8 = 0,045 m³/h= 0,012 l/s). Požadavek na kapacitu elektrické energie (provozovatel EON) pro připojení rodinného domu v předpokládaném množství do 10MWh/rok.
+Požadovaná roční dodávka pitné vody pro rodinný dům z vodovodního řadu provozovatele VAS Boskovice je Qᵣ = 145 m³/rok. Hydraulické dimenzování přípojky a vnitřního vodovodu vychází z výpočtového průtoku podle připojených zařizovacích předmětů, nikoli z průměrné nebo maximální hodinové spotřeby; řeší je část ZTI. Požadavek na kapacitu elektrické energie (provozovatel EON) pro připojení rodinného domu v předpokládaném množství do 10 MWh/rok.
 
 Nejsou požadavky na kapacity sítí komunikačních vedení a elektronického komunikačního zařízení veřejné komunikační sítě.
 
@@ -177,7 +186,7 @@ Stavba využívá stávající dopravní a technickou infrastrukturu. Limitován
 
 2)  **architektonické řešení – kompozice tvarového řešení, materiálové a barevné řešení**
 
-Rodinný dům SO 01 je podsklepená zděná stavba s přízemím a obytným podkrovím. Hlavní obdélníkový objem má vnější rozměry **9,16 × 9,41 m včetně zateplení a finální fasádní vrstvy**, se zastavěnou plochou **86,20 m²**, shodně s koordinační situací C.3. Rozměry nosného obvodového zdiva jsou 8,75 × 9,00 m. Stavba je založena na výškově odstupňovaných základových pasech. Sedlovou střechu se sklonem přibližně 36° kryje skládaná taška červené barvy; fasáda je navržena bílá se silikonovou omítkou.
+Rodinný dům SO 01 je podsklepená zděná stavba s přízemím a obytným podkrovím. Pro hlavní obdélníkový objem jsou uvažovány návrhové vnější rozměry **9,16 × 9,41 m včetně zateplení a fasádního souvrství**, se zastavěnou plochou **86,20 m²**, shodně s koordinační situací C.3 a bilancí v kapitole B.1 bodu 10. Rozměry nosného obvodového zdiva jsou 8,74 × 8,99 m. Stavba je založena na výškově odstupňovaných základových pasech. Sedlovou střechu se sklonem přibližně 36° kryje skládaná taška červené barvy; fasáda je navržena bílá se silikonovou omítkou.
 
 ## B.3 Základní stavebně technické a technologické řešení
 
@@ -187,7 +196,7 @@ Rodinný dům je navržen jako zděná stavba založená na základových pasech
 
 Rodinný dům bude napojen na elektrickou energii. Elektroměrný pilíř je umístěn na hranici pozemku. Uvnitř objektu budou provedeny zásuvkové a světelné obvody. V rodinném domě bude osazen samostatný domovní rozvaděč a bude proveden hromosvod. Potvrzený hlavní jistič je **3×25 A**. Pro Mitsubishi Electric PUZ-SWM80YAA + ERSF-YM9E se navrhují samostatné třífázové přívody venkovní jednotky a záložního ohřívače hydroboxu; vestavěný dohřev 9 kW (3+6 kW) bude omezen na třífázovou 3kW banku BH1. Samostatná patrona TV má 2,5 kW. Rozdělení fází a řízení proudových priorit se koordinují podle části D.1.2 VYT, kapitoly 11.2, a konečného návrhu ELE.
 
-Zásobování vodou bude zajištěno ze stávající vodovodní přípojky která je přivedená na hranici pozemku. Od hranice pozemku povede chráničkou do místnosti S.04, kde bude ukončena vodoměrnou sestavou umístěnou u vsupních dveří. Potrubí je z materiálu PE100 RC d32x3,0 mm. Vodovodní přípojka má délku 15 m.
+Zásobování pitnou vodou bude zajištěno využitím stávajícího připojení na veřejný vodovod. Navazující vedení z PE100 RC d32×3,0 mm bude upraveno pro novostavbu a přivedeno do místnosti S.04 v 1.PP, kde bude u vstupních dveří umístěna přístupná vodoměrná sestava. Potrubí a vodoměrná sestava budou chráněny proti zamrznutí.
 
 Pro splaškové vody je uvažováno s vybudováním domovní čistírny odpadních vod s kapacitou pro 5 ekvivalentních obyvatel s tím, že přečištěné vody budou odváděny stávajícící přípojkou do dešťové kanalizační stoky.
 
@@ -251,13 +260,13 @@ Pod sloupky vaznic a při hranách schodišťových otvorů jsou navrženy ocelo
 
 Vnitřní schodiště z 1.NP do podkroví je dřevěné, dvouramenné s mezipodestou. Mezipodestu podporuje šest dřevěných sloupků průřezu 120 × 120 mm, vedených od základové desky. Sloupky pod vaznicemi v podkroví mají průřez 160 × 160 mm. Venkovní vstup do 1.NP je přístupný po dřevěném vstupním schodišti s betonovou podestou a zábradlím podle půdorysu a řezů.
 
-Schodiště mezi 1.PP a 1.NP není součástí nynějšího návrhu. Rezervované místo nad S.05 je uzavřeno dřevěnou podlahovou deskou tl. 50 mm. Pod ní je minerální vata tl. 200 mm, λD ≤ 0,038 W/(m·K), a sádrokartonový podhled tl. 12,5 mm, výškově navazující na spodní líc ostatních dokončených stropů suterénu; skladba obsahuje také vzduchové mezery. Toto místo je řešeno samostatnou skladbou SK7 v řezu **D.1.1.2-06 – Řez C–C**.
+Schodiště mezi 1.PP a 1.NP není součástí nynějšího návrhu. Rezervované místo nad S.05 je uzavřeno dřevěnou podlahovou deskou tl. 50 mm. Pod ní je minerální vata tl. 200 mm, λD ≤ 0,040 W/(m·K), a sádrokartonový podhled tl. 12,5 mm, výškově navazující na spodní líc ostatních dokončených stropů suterénu; skladba obsahuje také vzduchové mezery. Toto místo je řešeno samostatnou skladbou SK7 v řezu **D.1.1.2-06 – Řez C–C**.
 
 **Střecha**
 
 Střecha je sedlová se sklonem přibližně 36°, s dřevěným vaznicovým krovem podle výkresu **D.2.3-06 – Krov**. Krokve mají průřez 80 × 200 mm, pozednice 160 × 120 mm a vaznice 180 × 260 mm. Krytinu tvoří skládaná střešní taška v červené barvě.
 
-Skladba střešního pláště SK1 od exteriéru: taška tl. 30 mm, latě 40 × 60 mm s výškou 40 mm, kontralatě 60 × 60 mm, pojistná hydroizolace, MDF záklop tl. 15 mm, krokve s mezikrokevní minerální vatou tl. 200 mm a podkrokevní minerální vata tl. 200 mm, obě s λD ≤ 0,038 W/(m·K), OSB záklop tl. 15 mm, parobrzda, instalační rošt výšky 30 mm a dvojitý sádrokartonový podhled celkové tl. 25 mm. Celková tloušťka minerální izolace je 400 mm. Typ desek, upevnění a souvrství budou koordinovány s požadavky PBŘ.
+Skladba střešního pláště SK1 od exteriéru: taška tl. 30 mm, latě 40 × 60 mm s výškou 40 mm, kontralatě 60 × 60 mm, pojistná hydroizolace, MDF záklop tl. 15 mm, krokve s mezikrokevní minerální vatou tl. 200 mm a podkrokevní minerální vata tl. 200 mm, obě s λD ≤ 0,040 W/(m·K), OSB záklop tl. 15 mm, parobrzda, instalační rošt výšky 30 mm a dvojitý sádrokartonový podhled celkové tl. 25 mm. Celková tloušťka minerální izolace je 400 mm. Typ desek, upevnění a souvrství budou koordinovány s požadavky PBŘ.
 
 Navržen je systémový komín **Schiedel ABSOLUT**. Současné výkresy zachycují předběžné těleso 500 mm ve směru X × 400 mm ve směru Y a průduch Ø 200 mm; tato geometrie není potvrzeným rozměrem zvolené výrobkové sestavy. Konečný průměr, varianta s přívodem spalovacího vzduchu a odpovídající rozměry tělesa, základu a prostupů se zkoordinují po dimenzování spalinové cesty. Montážní návod požaduje odstup nejméně 30 mm od nehořlavých konstrukcí a 50 mm od dřeva, s předepsanou úpravou prostupů. Tyto mezery se posuzují odděleně od odstupů kamen a kouřovodu od hořlavých materiálů. [Schiedel – technický list ABSOLUT](https://www.schiedel.com/downloads/cs-CZ/Projek%C4%8Dn%C3%AD%20podklady/2023-05-technicky-list-absolut-2019%20.pdf), [montážní návod ABSOLUT, 09/2026](https://www.schiedel.com/downloads/cs-CZ/Mont%C3%A1%C5%BEn%C3%AD%20n%C3%A1vody/montazni-navod-absolut-tisk-a3-2026.pdf).
 
@@ -265,8 +274,8 @@ Navržen je systémový komín **Schiedel ABSOLUT**. Současné výkresy zachycu
 
 | Skladba | Vrstvy od horního povrchu směrem dolů |
 |---|---|
-| SK2 – podlaha 2.NP a strop nad 1.NP | Finální povrch 10 mm; cementový potěr 60 mm; kročejová minerální vata 30 mm, λD ≤ 0,037 W/(m·K); MIAKO 210 mm; omítka 15 mm |
-| SK3 – podlaha 1.NP a strop nad 1.PP, mimo SK7 | Finální povrch 10 mm; cementový potěr 60 mm; kročejová minerální vata 30 mm, λD ≤ 0,037 W/(m·K); podlahový polystyren EPS 120 mm, λD ≤ 0,037 W/(m·K); MIAKO 210 mm; omítka 15 mm |
+| SK2 – podlaha 2.NP a strop nad 1.NP | Finální povrch 10 mm; cementový potěr 60 mm; kročejová minerální vata 30 mm, λD ≤ 0,040 W/(m·K); MIAKO 210 mm; omítka 15 mm |
+| SK3 – podlaha 1.NP a strop nad 1.PP, mimo SK7 | Finální povrch 10 mm; cementový potěr 60 mm; kročejová minerální vata 30 mm, λD ≤ 0,040 W/(m·K); podlahový polystyren EPS 120 mm, λD ≤ 0,040 W/(m·K); MIAKO 210 mm; omítka 15 mm |
 | SK4 – podlaha 1.PP | Cementový potěr 65 mm; hydroizolace 5 mm; železobetonová deska 150 mm |
 
 Podlahová skladba 1.NP nad MIAKO má celkovou tloušťku 220 mm, v podkroví 100 mm. Suterénní podlaha není tepelně izolována. Na spodním líci běžných stropů suterénu je navržena omítka tl. 15 mm; podstropní tepelná izolace ani sádrokartonový podhled se zde neuvažují. Výjimkou je samostatná skladba SK7 uvedená výše. Podlahové potěry jsou odděleny od svislých konstrukcí obvodovými dilatačními pásky. Finální povrchy obytných podlaží tvoří keramická dlažba a vinyl; stěny hygienických místností budou opatřeny keramickým obkladem.
@@ -275,7 +284,7 @@ Uvedené hodnoty λD jsou nejvyšší přípustné deklarované tepelné vodivos
 
 **Obvodový plášť a výplně otvorů**
 
-Obvodové stěny obytných podlaží jsou zatepleny fasádní minerální vatou tl. 200 mm, λD ≤ 0,036 W/(m·K), s armovací vrstvou a finální fasádní omítkou tl. 5 mm v bílé barvě. Vnitřní omítka zdiva je uvažována tl. 5 mm. Obvodové konstrukce suterénu a navazující základové konstrukce jsou z vnější strany opatřeny perimetrickou izolací z extrudovaného polystyrenu tl. 100 mm, λD ≤ 0,035 W/(m·K), v rozsahu vyznačeném v půdorysech a řezech. V suterénu se vnitřní omítka stěn nenavrhuje. Skladby SK5 a SK6 jsou uvedeny ve výkresech **D.1.1.2-04 až D.1.1.2-06**.
+Obvodové stěny obytných podlaží jsou zatepleny fasádní minerální vatou tl. 200 mm, λD ≤ 0,040 W/(m·K), s armovací vrstvou a finální fasádní omítkou tl. 5 mm v bílé barvě. Vnitřní omítka zdiva je uvažována tl. 5 mm. Obvodové konstrukce suterénu a navazující základové konstrukce jsou z vnější strany opatřeny perimetrickou izolací z extrudovaného polystyrenu tl. 100 mm, λD ≤ 0,040 W/(m·K), v rozsahu vyznačeném v půdorysech a řezech. V suterénu se vnitřní omítka stěn nenavrhuje. Skladby SK5 a SK6 jsou uvedeny ve výkresech **D.1.1.2-04 až D.1.1.2-06**.
 
 Okna jsou navržena z plastových profilů s izolačním trojsklem. Pro všechna okna uliční fasády se předepisuje **Rw + Ctr ≥ 40 dB za celé zavřené okno včetně rámu**. Dodavatel doloží úplný zápis Rw(C; Ctr) pro skutečné rozměry a způsob otevírání. Připojovací spáry a prostupy musí zachovat akustickou ochranu; běžné větrání obytných prostor zajišťuje mechanická soustava při zavřených oknech. Pro okna je předepsán součinitel prostupu tepla celého okna **Uw ≤ 1,20 W/(m²·K)**; nejde o hodnotu samotného zasklení Ug. Pro předběžné energetické hodnocení se uvažuje Uw = 1,20 W/(m²·K). Solární činitel g a podíl rámu se doloží pro zvolený výrobek; jejich hodnoty tímto požadavkem nejsou určeny. Vstupní dveře budou z plastového profilu, částečně prosklené izolačním trojsklem. Vnitřní dveře a obložkové zárubně budou zvoleny podle požadovaných rozměrů a případných požárních požadavků. Klempířské konstrukce budou z povrchově upraveného pozinkovaného plechu, vnější parapety hliníkové.
 
@@ -297,11 +306,11 @@ Na pozemku je objekt určený k demolici. Na hranici pozemku jsou přivedeny pit
 
 Rodinný dům bude napojen na elektrickou energii. Elektroměrný pilíř je umístěn na hranici pozemku p.č. 105. Uvnitř objektu budou provedeny zásuvkové a světelné obvody. V rodinném domě bude osazen samostatný domovní rozvaděč a bude proveden hromosvod. Potvrzený hlavní jistič je **3×25 A**. Pro Mitsubishi Electric PUZ-SWM80YAA + ERSF-YM9E se navrhují samostatné třífázové přívody venkovní jednotky a záložního ohřívače hydroboxu; vestavěný dohřev 9 kW (3+6 kW) bude omezen na třífázovou 3kW banku BH1. Samostatná patrona TV má 2,5 kW. Rozdělení fází a řízení proudových priorit se koordinují podle části D.1.2 VYT, kapitoly 11.2, a konečného návrhu ELE.
 
-Zásobování vodou bude zajištěno ze stávající vodovodní přípojky která je přivedená na hranici pozemku. Od hranice pozemku povede chráničkou do místnosti S.04, kde bude ukončena vodoměrnou sestavou umístěnou u vsupních dveří. Potrubí je z materiálu PE100 RC d32x3,0 mm. Vodovodní přípojka má délku 15 m.
+Zásobování pitnou vodou bude zajištěno využitím stávajícího připojení na veřejný vodovod. Navazující vedení z PE100 RC d32×3,0 mm bude upraveno pro novostavbu a přivedeno do místnosti S.04 v 1.PP, kde bude u vstupních dveří umístěna přístupná vodoměrná sestava. Potrubí a vodoměrná sestava budou chráněny proti zamrznutí.
 
 Pro splaškové vody je uvažováno s vybudováním domovní čistírny odpadních vod s kapacitou pro 5 ekvivalentních obyvatel (EO) s tím, že přečištěné vody budou odváděny stávajícící přípojkou do dešťové kanalizační stoky.
 
-Dešťová kanalizace bude odvedená pomocí KG potrubí DN125 do podzemní plastové nádrže o objemu 10 m3. Přepad bude řešen napojením do existující dešťové kanalizační stoky, která se nachází v komunikaci před domem.
+Dešťové vody ze střechy a odvodňovaných zpevněných ploch budou po zachycení hrubých nečistot a splavenin svedeny do podzemní akumulační nádrže o užitném objemu 10 m³ pro zálivku zahrady. Po naplnění nádrže bude přebytek odváděn bezpečnostním přepadem do stávající dešťové kanalizace přípojkou před domem.
 
 Vytápění a chlazení objektu zajistí potvrzená splitová sestava **Mitsubishi Electric Ecodan PUZ-SWM80YAA + ERSF-YM9E**, vzduch/voda. Vnitřní rozvod bude napojen na šest fan-coil jednotek. Návrhový teplotní spád vytápění je **40/35 °C** při požadavku 20 °C v místnostech, v koupelně 25 °C, a zimní návrhové venkovní teplotě −15 °C, s ekvitermním snižováním teploty vody; pro chlazení se uvažuje **7/12 °C**. Výkonové pokrytí jednotlivých místností se ověří výpočtem. Pro doplňkové lokální vytápění jsou navržena kamna **HAAS+SOHN PISA RLU na kusové dřevo**, bez teplovodního výměníku, o jmenovitém výkonu Pnom 5,0 kW, v obývacím pokoji v poloze podle půdorysu 2.NP. Spaliny budou odváděny systémovým komínem **Schiedel ABSOLUT**. Kamna budou mít samostatný těsný přívod spalovacího vzduchu z venkovního prostoru. Konečný průměr průduchu a napojení kouřovodu Ø 150 mm se ověří výpočtem spalinové cesty a podle výrobních podkladů; přesné osazení, ochrana podlahy a bezpečné odstupy se zkoordinují s PBŘ a větráním.
 
@@ -319,7 +328,7 @@ Energetické výpočty jsou součástí průkazu energetické náročnosti budov
 
 Obestavěný prostor
 
-SO 01: **k přepočtu podle aktualizovaného stavebního řešení**.
+SO 01: **813,3 m³**, základní obestavěný prostor hlavního objemu včetně základových konstrukcí a suterénu podle ČSN 73 4055; členění a vymezení jsou uvedeny v kapitole B.1 bodu 10.
 
 Výška stavby
 
@@ -339,7 +348,7 @@ SO 01: **86,20 m²**, hlavní objem včetně zateplení.
 
 Podlahová plocha
 
-SO 01: **184,47 m²**, součet čistých půdorysných ploch místností v 1.PP, 1.NP a 2.NP podle kapitoly B.1 bodu 10.
+SO 01: **184,65 m²**, součet čistých půdorysných ploch místností v 1.PP, 1.NP a 2.NP podle kapitoly B.1 bodu 10.
 
 Předpokládaná kapacita počtu osob ve stavbě
 
@@ -377,7 +386,7 @@ Rodinný dům je napojen na vodovod (VAS Boskovice).
 
 **Likvidace splaškových vod:**
 
-V rámci výstavby bude zřízena nově domovní čistírna odpadních vod pro 5 EO s tím, že u této bude zřízena kontrolní šachta. Přečištěné vody budou odtékat do jednotné kanalizační stoky.
+V rámci výstavby bude zřízena nově domovní čistírna odpadních vod pro 5 EO s tím, že u této bude zřízena kontrolní šachta. Přečištěné vody budou odtékat do dešťové kanalizační stoky.
 
 V průběhu výstavby bude pečlivě dbáno na dodržování pracovních postupů tak, aby byl minimalizován vznik vibrací, hluku, prašnosti apod.
 
@@ -431,7 +440,7 @@ Před zájmovým územím probíhá místní zpevněná komunikace s již vybudo
 
 **Doprava v klidu:**
 
-Pro potřeby nového rodinného domu jsou navrženy 2 venkovní parkovací stání na pozemku investora a jedno vnitřní stání pro malé městské vozidlo s délkou do 4.3m. Venkovní zpevněné plochy budou ze zámkové dlažby.
+Pro potřeby nového rodinného domu jsou navrženy 2 venkovní parkovací stání na pozemku investora a jedno vnitřní stání pro vozidlo s délkou do 4,40 m. Venkovní zpevněné plochy budou ze zámkové dlažby.
 
 Skladba zpevněných ploch:
 
@@ -475,7 +484,7 @@ Nebylo vydáno.
 
 Splaškové vody budou čistěny domáci čistírnou odpadních vod a přečištěné vody budou odváděny stávajícící přípojkou do dešťové kanalizační stoky.
 
-Dešťová voda ze střechy bude jímána do podzemní nádrže o kapacitě 10 m3 umístěné na parc.č. 105 a využívaná na zálivku. Přebytečná dešťová voda ze střechy a voda ze zpevněných ploch bude odvedena stávajícící přípojkou do dešťové kanalizační stoky.
+Dešťové vody ze střechy a odvodňovaných zpevněných ploch budou po zachycení hrubých nečistot a splavenin jímány do podzemní akumulační nádrže o užitném objemu 10 m³ na parc. č. 105 a využívány k zálivce. Po naplnění nádrže bude přebytečná voda odváděna bezpečnostním přepadem stávající přípojkou do dešťové kanalizace. Roční přítok před využitím vody je 101,03 m³/rok podle bilance v kapitole B.1 bodu 12; nejde o roční množství přepadu do kanalizace.
 
 ## B.9 Ochrana obyvatelstva
 
@@ -537,7 +546,7 @@ Dodavatel musí zajistit kontrolu práce a údržby stavebních mechanizmů s t
 
 Se všemi odpady bude nakládáno ve smyslu zákona o odpadech č. 541/2020 Sb.
 
-6)  **zásady bezpečnosti a ochrany zdraví při práci na staveništi4),**
+6)  **zásady bezpečnosti a ochrany zdraví při práci na staveništi,**
 
 > Opatření k zajištění bezpečnosti a ochrany zdraví na pracovišti budou určovány zákonem 309/2006 Sb. A jeho prováděcími vyhláškami 591/2006 a 362/2005.
 >
@@ -545,7 +554,7 @@ Se všemi odpady bude nakládáno ve smyslu zákona o odpadech č. 541/2020 Sb.
 
 7)  **bilance zemních prací, požadavky na přísun nebo deponie zemin,**
 
-> Přebytečný výkopek (čistá hlína) bude použit v maximální míře na vlastním pozemku na terénní úpravy, zbývající zemina bude použita na zahradnické účely na předmětném pozemku.
+> Přebytečný výkopek (čistá hlína) bude použit v maximální míře na vlastním pozemku na terénní úpravy, případný přebytek bude odvezen na patřičnou skládku.
 
 8)  **limity pro užití výškové mechanizace**
 

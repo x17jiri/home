@@ -2329,7 +2329,8 @@ the outlet lines. `label_rotation` can set their absolute plan angle;
 the room-0.03 label uses 90° so its top faces left on the drawing.
 These are generic dimensions and geometry.
 Run `python3 fan_coil_preview.py` to generate the isolated sample IFC, a Blender
-3D preview and a Bonsai plan PDF in `projekt2/fan_coil_preview/`.
+3D preview and a Bonsai plan PDF in `cache/fan_coil_preview/`, outside the
+issued project folder.
 The selected `house2.py` fan coils use local **width, depth, height** dimensions,
 in metres. Five IVAR units stand on 80 mm feet; the bathroom Reverso is wall mounted:
 
@@ -3096,13 +3097,29 @@ updates headings and title blocks, and exports PDFs without running Blender.
 It creates a ZIP backup in `/tmp` before modifying files. The old-house
 generator retains its original naming scheme.
 
-The B and ZTI reports also have editable `.md` sources beside their original
-`.docx` files. Edit the Markdown for subsequent report work; the Word originals
-are retained as conversion references and are not synchronized automatically.
+The B and ZTI reports have maintained `.md` sources beside their PDFs. Edit
+the Markdown for subsequent report work. Their superseded Word originals are
+kept in `archive/projekt2-obsolete-2026-11-30/`, preserving the former folder
+structure; they are not synchronized automatically. That archive also contains
+the unrevised A template (with the wrong project name and obsolete quantities),
+the old standalone neighbour previews and the FCU sample. Its `manifest.json`
+records the original paths, archive reasons and SHA-256 checksums. The current A
+report has a maintained Markdown source and PDF in `projekt2/A. Průvodní list/`.
+The electrical report has also been converted to editable Markdown beside its
+drawing files. Its technical assumptions are preserved for review; the findings
+are recorded under "Kontrola zprávy ELE" in `TODO.md`. Its original `.doc` is
+archived outside `projekt2`; a new issued electrical-report PDF will follow the
+technical revision.
 The conversion preserves body text, tables and images, simplifies merged cells,
-and removes the old page-numbered contents. ZTI's WMF equation also has an SVG
-copy under `assets/zti-report/media/`. Technical corrections remain in `TODO.md`;
+and removes the old page-numbered contents. ZTI uses the SVG equation under
+`assets/zti-report/media/`; its original WMF is in the archive. Technical
+corrections remain in `TODO.md`;
 the shared report layout and generated contents still need to be finalized.
+
+`./zip.sh` replaces `projekt2.zip` with the current project folder, including
+PDFs, editable Markdown/SVG sources and supporting assets. Rendering caches,
+isolated equipment previews and hidden temporary files are excluded. Archived
+documents outside `projekt2` are not included.
 
 Edit the heating report in `topeni.md`; publishing copies that source beside
 `D.1.2.1-VYT-01. Technická zpráva.pdf` in the VYT folder. The VZT report's

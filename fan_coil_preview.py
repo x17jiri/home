@@ -41,4 +41,4 @@ def make_preview(directory):
 
 
 if __name__ == "__main__":
-    make_preview(Path(__file__).resolve().parent/"projekt2"/"fan_coil_preview")
+    make_preview(Path(__file__).resolve().parent/"cache"/"fan_coil_preview")

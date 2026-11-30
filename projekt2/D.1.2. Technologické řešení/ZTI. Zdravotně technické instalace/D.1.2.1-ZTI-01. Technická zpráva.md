@@ -10,7 +10,7 @@
 
 ## 1. Všeobecně
 
-Projekt řeší vnitřní rozvody vody a kanalizace. Rodinný dům bude postaven na místě strženého rodinného domu. Spalškové vody jsou odvedeny do lokální ČOV, dešťové vody jsou svedeny do akumulační nádrže a následně vsakovány, přípojka vody je stávající, bude přeloženo měření vody do místnosti v 1.PP. Za vchodové dveře.
+Projekt řeší vnitřní rozvody vody a kanalizace. Rodinný dům bude postaven na místě odstraněného rodinného domu. Splaškové vody budou odvedeny do lokální ČOV. Dešťové vody ze střechy a odvodňovaných zpevněných ploch budou po zachycení hrubých nečistot a splavenin svedeny do akumulační nádrže o užitném objemu 10 m³ a využívány k zálivce zahrady. Po naplnění nádrže bude přebytečná voda odváděna bezpečnostním přepadem do stávající dešťové kanalizace. Přípojka vody je stávající, měření vody bude přemístěno do místnosti S.04 v 1.PP u vstupních dveří.
 
 ## 2. Inženýrské sítě
 
@@ -30,7 +30,7 @@ Zdrojem vody pro objekt je přípojka vody 32 mm.
 
 Vnitřní vodovod je navržen podle ČSN EN 806-1, ČSN EN 806-2, ČSN EN 806-3, ČSN EN 806-4, souvisejících norem a předpisů.
 
-Vnitřní rozvod objektu začíná napojením na vodoměrnou soustavu v místnosti S.04. Pitná voda bude přivedena do koupelny, kde bude dále rozdělena na pitnou a přívod pro ohřívač vody.
+Zásobování využije stávající připojení na veřejný vodovod; navazující vedení z PE100 RC d32×3,0 mm bude upraveno pro novostavbu a přivedeno do místnosti S.04 v 1.PP. Vnitřní rozvod začíná napojením na přístupnou vodoměrnou sestavu u vstupních dveří. Potrubí a vodoměrná sestava budou chráněny proti zamrznutí. Pitná voda bude přivedena do koupelny a rozdělena do rozvodu studené vody a na přívod pro zásobník teplé vody.
 
 Rozvody jsou navrženy v systému flexibilního rozvodu z pětivrstvých PE-X trubek s hliníkovou vrstvou.
 

@@ -28,7 +28,7 @@ Podkladem jsou stavební půdorysy, řezy a skladby konstrukcí, souhrnná techn
 - **D.1.2.2-VZT-02 – Řízené větrání, půdorys 2.NP.**
 - **D.1.2.2-VZT-03 – Řízené větrání, půdorys 1.PP – umístění jednotky.**
 
-Koncepce počítá se čtyřmi obyvateli. Tepelné čerpadlo a pět vodních fan-coilů zajišťují vytápění a chlazení v samostatné profesní části. Fan-coily cirkulují vzduch v místnostech; venkovní vzduch přivádí větrací soustava. Doplňková kamna v podkroví mají samostatný přívod spalovacího vzduchu.
+Koncepce počítá se čtyřmi obyvateli. Tepelné čerpadlo a šest vodních fan-coilů zajišťují vytápění a chlazení v samostatné profesní části. Fan-coily cirkulují vzduch v místnostech; venkovní vzduch přivádí větrací soustava. Doplňková kamna v podkroví mají samostatný přívod spalovacího vzduchu.
 
 V suterénu ani v garáži nebude použito rekuperační větrání. Tyto prostory nejsou připojeny na bytový přívod ani odvod a jejich větrání není předmětem této části. V suterénu je umístěna centrální jednotka a navazující potrubí; suterénní místnosti ani garáž nemají přívodní ani odvodní vyústky.
 
@@ -38,7 +38,7 @@ V suterénu ani v garáži nebude použito rekuperační větrání. Tyto prosto
 |---|---|
 | Počet obyvatel | 4 osoby |
 | Větraná obytná podlaží | 1.NP a 2.NP – podkroví |
-| Vnitřní teplota pro koordinaci s vytápěním | 20 °C v zimě |
+| Vnitřní teplota pro koordinaci s vytápěním | 20 °C, v koupelně 0.05 25 °C v zimě |
 | Vnitřní teplota pro koordinaci s chlazením | 25 °C v létě |
 | Přívod při běžném provozu | 240 m³/h |
 | Odvod při běžném provozu | 240 m³/h |
