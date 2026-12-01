@@ -147,7 +147,7 @@ Požadují se pracovní body **240 m³/h** a **300 m³/h** na přívodu i odvodu
 | Celkový katalogový příkon / vestavěný elektrický dohřev | 1 410 W / 1 200 W |
 | Akustický výkon pláště podle PHI při 261 m³/h | LwA 46,9 dB(A); požadováno akustické oddělení od obytných prostorů |
 | Filtrace přívodu i odvodu | ISO ePM1 50 % podle aktuální specifikace výrobce |
-| Zimní provoz | Rotační výměník, řízený dohřev přiváděného vzduchu; samostatný elektrický předehřev není navržen |
+| Zimní provoz | Rotační výměník bez elektrického dohřevu; samostatný elektrický předehřev není navržen |
 | Letní provoz | Regulace nebo zastavení rotoru podle teplot; bez aktivního chlazení vzduchu v jednotce |
 | Hlavní připojovací hrdla | 4 × Ø 125 mm, horní napojení |
 | Rozměry a hmotnost | 796 × 492 × 759 mm (šířka × hloubka × celková výška), 66 kg |
@@ -190,7 +190,7 @@ Normální provozní režim je průběžné rovnotlaké větrání s přívodem 
 
 Tlačítko v chodbě 0.04 bude bezpotenciálovým impulzním kontaktem připojeno k externímu vstupu regulace IQC, s funkcí Pulse a dobou boostu nastavenou na 20 minut. Automatické spouštění boostu osvětlením, vlhkostí nebo CO₂ se nenavrhuje. Příslušenství Pressure Control IQC se nastaví v režimu CPC pro normální větrání s čistými filtry. Průtoky v normálním i zvýšeném režimu se ověří měřením.
 
-Zimní provoz využívá rotační výměník a vestavěný elektrický dohřev přiváděného vzduchu 1,2 kW podle potřeby. Certifikace PHI pro tento rotor při −15 °C nepožaduje dodatečnou strategii protimrazové ochrany výměníku. Nastavení musí zachovat vyvážené větrání s ohledem na kamna. V létě se zpětné získávání tepla řídí otáčkami nebo zastavením rotoru; automatické noční zvýšení průtoku se nezapíná. Větrací systém nemá vlastní aktivní chlazení; požadovanou letní teplotu řeší část vytápění a chlazení. Energetické hodnocení vychází z parametrů uvedených v kapitole 4 a z reálného použití elektrického dohřevu.
+Zimní provoz využívá rotační výměník; vestavěný elektrický dohřev 1,2 kW je v regulaci deaktivován. Zbývající tepelnou potřebu větrání pokrývá soustava vytápění. Seřízení nízkoteplotních funkcí zachová bezpečnostní ochrany jednotky a požadované tlakové poměry; potrubí a vyústky se navrhnou s ohledem na nižší teplotu přiváděného vzduchu a kondenzaci. Certifikace PHI pro tento rotor při −15 °C nepožaduje dodatečnou strategii protimrazové ochrany výměníku. Nastavení musí zachovat vyvážené větrání s ohledem na kamna. V létě se zpětné získávání tepla řídí otáčkami nebo zastavením rotoru; automatické noční zvýšení průtoku se nezapíná. Větrací systém nemá vlastní aktivní chlazení; požadovanou letní teplotu řeší část vytápění a chlazení. Energetické hodnocení vychází z parametrů uvedených v kapitole 4 a z provozu bez elektrického dohřevu.
 
 ## 8. Kuchyň a doplňková kamna
 
@@ -205,13 +205,13 @@ Navržena jsou kamna **HAAS+SOHN PISA RLU na kusové dřevo** v poloze podle pů
 | Profese | Návaznost |
 |---|---|
 | Stavební a konstrukční část | Prostor a únosné uchycení jednotky, akustické oddělení, servisní přístup, rozvody, prostupy, přestupní otvory a vzduchotěsnost |
-| Elektro | Přívod 230 V, katalogový příkon 1,41 kW, jištění C10 A podle návodu, servisní odpojování, bezpotenciálové tlačítko boostu, Pressure Control IQC a uzavírací klapky |
+| Elektro | Přívod 230 V na L1, elektrický dohřev deaktivován, jištění C10 A podle katalogového provedení, servisní odpojování, bezpotenciálové tlačítko boostu, Pressure Control IQC a uzavírací klapky |
 | ZTI | Jednotka bez standardního kondenzátního připojení; případné odvodnění potrubních tras podle jejich konečného řešení |
 | Vytápění a chlazení | Návrhové průtoky, teploty a skutečné zpětné získávání tepla pro výpočty zátěží |
 | PENB | Shodné vstupní průtoky a režimy, účinnost rekuperace, příkony ventilátorů a případné elektrické ohřívače |
 | PBŘ | Vedení rozvodů, prostupy, přestupní otvory a případné vypnutí při požáru podle samostatného požárního řešení |
 
-Pro elektro je určena jednotka s katalogovým příkonem **1,41 kW při napájení 1 × 230 V / 50 Hz**, včetně vestavěného dohřevu 1,2 kW. Jednotka se dodává s vidlicí; přívod bude uzemněný, přístupný pro odpojení a jištěný podle instalačního návodu **C10 A**, s ověřením návazných ochran v části elektro. Příslušenství a pohony klapek se zahrnou do konečné elektrické bilance. Údaj PHI 0,38 Wh/m³ platí pro certifikační podmínky, nikoli automaticky pro projektovaný odpor 150 Pa na každé cestě. Příkon ventilátorů a roční spotřeba se stanoví z konečných pracovních bodů a provozních režimů; elektrický dohřev se bilancuje samostatně podle potřeby. Samotná výměna vzduchu nevyžaduje přívod pitné vody.
+Pro elektro je určena jednotka s katalogovým příkonem **1,41 kW při napájení 1 × 230 V / 50 Hz**, včetně vestavěného dohřevu 1,2 kW. Jednotka se dodává s vidlicí; přívod bude uzemněný, přístupný pro odpojení a jištěný podle instalačního návodu **C10 A**, s ověřením návazných ochran v části elektro. Elektrický dohřev je pro navržený provoz deaktivován; ventilátory mají katalogový příkon 198 W a proud do 1,6 A. Provozní bilance elektro počítá s tímto nastavením na L1. Příslušenství a pohony klapek se zahrnou do konečné elektrické bilance. Údaj PHI 0,38 Wh/m³ platí pro certifikační podmínky, nikoli automaticky pro projektovaný odpor 150 Pa na každé cestě. Příkon ventilátorů a roční spotřeba se stanoví z konečných pracovních bodů a provozních režimů; elektrický dohřev se v navrženém provozu neuplatňuje. Samotná výměna vzduchu nevyžaduje přívod pitné vody.
 
 ## 10. Montáž, uvedení do provozu a údržba
 

@@ -2,9 +2,9 @@
 
 | Údaj | Hodnota |
 |---|---|
-| Stavba | Novostavba rodinného domu na pozemcích parc. č. 105 a 106, k. ú. Lažánky u Blanska |
+| Stavba | Novostavba rodinného domu na pozemcích parc. č. 105 a 106/1, k. ú. Lažánky u Blanska |
 | Objekt | SO 01 Rodinný dům |
-| Obsah | D1.4 Zařízení silnoproudé elektrotechniky |
+| Obsah | D.1.2.1-ELE-01 – Elektroinstalace, technická zpráva |
 | Stupeň PD | DSP (Dokumentace pro povolení stavby) |
 | Investor | Jiří a Zuzana Bobkovi, Na Kovárně 702/5, 644 00 Brno |
 
@@ -46,20 +46,32 @@ Ochrana před dotykem neživých částí : automatickým odpojením od zdroje s
 
 Stupeň elektrizace bytu “C” (elektřina k vaření a vytápění)
 
-| Položka | Instalovaný příkon |
-|---|---:|
-| Osvětlení | 0,3 kW |
-| Ostatní spotřebiče | 4,0 kW |
-| Ohřev TUV | 2,0 kW |
-| El. vaření | 6,0 kW |
-| Standardní spotřebiče | 4,0 kW |
-| Pi celkem | 16,3 kW |
+### 2.1. Bilance elektrických zatížení
 
-Soudobost beta β 0.8
+Hlavní jistič je **3×25 A**, odpovídající přibližně **17,32 kVA** při rovnoměrném zatížení. Rozhodující je proud jednotlivých fází. Tepelný výkon TČ 8 kW se nezaměňuje za elektrický příkon.
 
-Max. soudobý příkon Pmax: 13,04 kW
+| Spotřebič / skupina | Bilanční zatížení | Rozdělení fází a podklad |
+|---|---:|---|
+| Mitsubishi PUZ-SWM80YAA | ≤5,54 kVA | L1–L3; maximálně 8 A na fázi podle výrobce |
+| ERSF-YM9E, povolený záložní ohřívač BH1 | 3,00 kW | L1–L3; asi 4,33 A na fázi, BH2 6 kW zablokována |
+| Dolní patrona zásobníku QUANTUM | 2,50 kW | L3; 10,87 A, přes stykač |
+| Šest FCU | 0,30 kVA | L1; návrhová rezerva včetně elektrického panelu koupelnové jednotky |
+| HERU 100 T EC-y2, elektrický dohřev vypnut | 0,37 kVA | L1; ventilátory do 1,6 A, příslušenství zahrnuto v ostatní rezervě |
+| Varná deska | 7,00 kW | Návrhová hodnota 2×3,5 kW; L1 a L2, po 15,22 A |
+| Samostatná trouba | 3,50 kW | Návrhová hodnota; L3, 15,22 A |
+| Myčka | 2,30 kW | Návrhová rezerva; L2, 10 A |
+| Pračka | 2,30 kW | Návrhová rezerva; L3, 10 A |
+| Lednice s mrazákem | 0,30 kVA | Návrhová rezerva; L3 |
+| Osvětlení | 0,30 kVA | Návrhová rezerva rozdělená mezi fáze |
+| Obecné kuchyňské zásuvky | 2,30 kVA | L1; návrhová rezerva 10 A, mimo samostatné spotřebičové obvody |
+| Ostatní zásuvky, žaluzie a příslušenství VZT | 1,70 kVA | Zbývající rezerva rozdělená mezi fáze; zahrnuje zahradu a garáž |
+| **Nesoudobý součet návrhových zatížení** | **31,41 kVA** | Pro navržené provozní nastavení a uvedené rezervy |
 
-Výpočtový proud Ip: 19,81 A
+U dosud nevybraných domácích spotřebičů jsou uvedeny návrhové rezervy. U TČ se pro dimenzování ponechává maximální proud výrobce 8 A na fázi; skutečný odběr závisí na požadovaném výkonu. Údaj hydroboxu 3 kW představuje povolený záložní ohřívač BH1, nikoli trvalý provozní odběr.
+
+### 2.2. Rozdělení zatížení a řízení priorit
+
+Ponechává se hlavní jistič **3×25 A**. Rozdělení velkých spotřebičů mezi fáze je uvedeno v tabulce a schématu rozvaděče. Automatické proudové řízení přednostně odkládá patronu TV a následně tepelný zdroj podle kapitoly „Technická zařízení budovy“. Větrání zůstává v provozu bez elektrického dohřevu. Domácí spotřebiče se tímto řízením neodpojují.
 
 Přípojka z RE kabelem : CYKY 4Bx16mm2
 
@@ -71,17 +83,17 @@ Jištění před elektroměrem : 3x25A B/3
 
 Úbytek napětí (při délce přípojky do 50m) do 2%
 
-Ochrana proti přepětí třídy „B+C“ - umístění v rozvaděči RD
+Ochrana proti přepětí: kombinovaný svodič T1+T2 SALTEK FLP-12,5 V/3 S (F001), v rozvaděči RD před rozdělením PEN, zapojení 3+0.
 
 Intenzita osvětlení dle ČSN EN 12464-1 a ČSN 73 43 01
 
 Počty světelných a zásuvkových vývodů dle ČSN 33 21 30 (změna 2 od 1.6.1994)
 
-Rozdělení PEN vodiče : v RD (proudový chránič)
+Rozdělení PEN vodiče: v rozvaděči RD na přípojnici PE a samostatnou přípojnici N, před proudovými chrániči.
 
-Hlavní ochranná přípojnice HEP : ve skříni KT 250 v technické místnosti (koupelna)
+Hlavní uzemňovací přípojnice HEP: v přístupné skříni pod rozvaděčem RD v chodbě 0.04, na chodbové straně koupelnové stěny. Využit vývod základového zemniče dosud označený pro koupelnu.
 
-Zemnič : strojený – pásek FeZn ulož. v základech stavby RD ( délka 80m Rz = 5ohmů)
+Zemnič : strojený – pásek FeZn 30×4 mm ulož. v základech stavby RD ( délka 80m, požadovaný Rz ≤ 5 Ω)
 
 Barevné značení vodičů a žil : dle ČSN IEC 33 01 65 a ČSN IEC 33 01 66
 
@@ -149,19 +161,48 @@ Další spotřebiče (pevně připojené např. koupelnové skříňky) lze v um
 
 ## Technická zařízení budovy
 
-### Odvětrání a klimatizace
+### Řízené větrání
 
 Je navrženo pomocí rekuperace která bude mít vlastní obvod.
 
-### Ohřev TUV a vytápění
+Jednotka **HERU 100 T EC-y2** je umístěna v S.04 v nevytápěném suterénu. Samostatný jednofázový okruh je na L1. Vestavěný elektrický dohřev 1,2 kW je v regulaci deaktivován; pro provozní bilanci se uvažují ventilátory do 1,6 A. Přívod a jeho ochrany se dimenzují podle katalogového provedení jednotky 1,41 kW / 6,9 A. Základní větrání se při odkládání tepelného zdroje zachovává.
 
-Je navrženo tepelným čerpadlem s vlastním obvodem
+### Ohřev TUV, vytápění, chlazení
+
+Vytápění, chlazení a ohřev TV zajišťuje **Mitsubishi PUZ-SWM80YAA + ERSF-YM9E**. Elektrická koordinace zahrnuje samostatné výkonové přívody a proudové řízení priorit:
+
+- Venkovní TČ: samostatný pevný třífázový přívod, maximální proud 8 A na fázi; výchozí jištění podle výrobce 3×16 A.
+- Záložní ohřívač hydroboxu: samostatný třífázový přívod; zapojena pouze banka BH1 3 kW, banka BH2 6 kW zablokována nastavením SW2-3 ON. Výchozí jištění podle výrobce 3×16 A.
+- Jediná dolní patrona TV 2,5 kW: samostatný jednofázový přívod na L3 přes stykač a bezpečnostní termostat. Výstup FTC7 OUT9 ovládá oddělovací relé, nikoli výkon patrony přímo.
+- Šest FCU: společný jednofázový okruh; oddělené řídicí kontakty a sezónní volba podle části VYT. Pasivní 51l buffer nemá elektrický přívod.
+
+Elektronika a čerpadlo hydroboxu se napájí v zapojení S1/S2/S3 podle výrobce; v bilanci se nepřidává další domnělý 9kW nebo 6kW dohřev. Uvedené přívody TČ, hydroboxu a patrony jsou ve schématu rozvaděče samostatnými obvody. Obecná zásuvka u hydroboxu slouží pro servisní použití, nikoli pro jeho výkonový dohřev; obdobně obecná zásuvka u zásobníku nenahrazuje samostatný přívod patrony.
+
+Proudové řízení sleduje True-RMS proud všech tří fází v rozsahu nejméně 0–50 A, s obnovou do 1 s. Při překročení 23 A po 1 s na kterékoli fázi odebere povolení stykače patrony TV. Trvá-li po jejím odložení proud nad 24 A po 2 s, sepne IN4 /TBI.1 1–2 v režimu Demand control = Heat source OFF. Tento vstup odstaví kompresor i záložní ohřívač. Výkonový přívod kompresoru ani elektroniky se proudovým řízením neodpojuje; IN5 se k odlehčení nepoužije.
+
+Zdroj se znovu povolí nejdříve po 10 minutách odstavení a po 120 s stabilní rezervy: měřený proud plus rezervovaných 12,35 A na každé fázi musí zůstat nejvýše 21 A. Patrona TV se povolí teprve při rezervě pro dalších 10,9 A na L3 do 21 A po dobu 120 s. Při poruše řízení se patrona zablokuje a vyhlásí porucha. Ochranné funkce FTC zůstávají zachovány. Podrobný funkční postup a přezkoušení jsou uvedeny v části VYT.
+
+Pračka, myčka, trouba a lednice mají každý vlastní zásuvkový obvod vedený z rozvaděče přes sdruženou stoupací trasu; varná deska má oddělený vícefázový přívod. Tyto zásuvky nejsou součástí obecných zásuvkových smyček místností. Trouba je v půdorysu předběžně přiřazena k poloze varné desky. Jištění, doplňková ochrana a průřezy musí odpovídat délce, uložení, vypínacím podmínkám a požadavkům konkrétního spotřebiče; bilanční proud není automaticky hodnotou jističe obvodu.
 
 ## Hlavní a doplňující pospojování
 
-Dle ČSN 33 2000-4-41 čl. 413.3.1.2 bude provedeno hlavní ochranné pospojování - vzájemně bude propojen ochranný vodič, přípojnice PE v rozvaděčích RD, rozvod potrubí z vodivých materiálů v budově (např. plyn, voda, ÚT) a kovové konstrukční části budovy. Toto propojení bude provedeno vodičem CY 6-25 mm2. HEP ( hlavní ochranná přípojnice umístěná v technické místnosti - v koupelně 1.NP) bude spojena s uzemněním domu vodičem FeZn 8 mm .
+HEP je umístěna v přístupné skříni pod domovním rozvaděčem v chodbě 0.04. Připojí se na společný základový zemnič s využitím již zakresleného vývodu u stěny mezi S.03 a S.04. Zemnicí vývod bude ukončen v přístupném, proti korozi chráněném přechodu na měděný zemnicí vodič Cu 16 mm². HEP se propojí s přípojnicí PE/PEN rozvaděče vodičem Cu 16 mm². Rozdělení PEN se provede v rozvaděči; za místem rozdělení se PE a N znovu nespojují.
 
-Dle ČSN 33 2000-4-41 čl.413.1.6 bude v předepsaných prostorách (koupelny)provedeno doplňující pospojování. Doplňující pospojování zahrnuje všechny neživé části upevněných zařízení současně přístupné dotyku a cizích vodivých částí. Soustava, tvořící pospojování musí být spojena s ochrannými vodiči všech zařízení, včetně zásuvek. Doplňující pospojování bude provedeno vodičem CY 4. V případě plastového potrubí vody je třeba upozornit instalatéra na osazení připojovací svorky na kovové baterie.
+Hlavní ochranné pospojování propojí HEP s cizími vodivými částmi vstupujícími do objektu a s relevantními kovovými konstrukcemi a potrubím vytápění. Pro hlavní větve pospojování se navrhuje Cu 10 mm². Doplňující pospojování koupelny se provede Cu 4 mm² podle ČSN 33 2000-7-701 a skutečného uspořádání současně přístupných neživých a cizích vodivých částí. Ochranné vodiče spotřebičů zůstávají součástí jejich napájecích přívodů. Samostatný kovový předmět na plastovém potrubí se nepovažuje automaticky za cizí vodivou část.
+
+### Provedení základového zemniče
+
+Základový zemnič tvoří uzavřený pásek FeZn 30×4 mm podle výkresu základů. Pásek se ukládá na stojato na distanční podpěry, s obklopením betonem nejméně 50 mm ze všech stran. Při výškovém odskoku základových pasů bude veden souvisle uvnitř betonového průřezu při zachování krytí. Elektrická spojitost se zajistí i přes pracovní spáry; výztuž základů se připojí certifikovanými spojovacími součástmi.
+
+Vývody pro čtyři svody a HEP budou vyvedeny v polohách podle výkresů základů a ochrany před bleskem. Úseky v zemině a přechody beton–zemina–vzduch se provedou s odpovídající trvalou ochranou proti korozi; pro vývody v zemině se použije korozivzdorná ocel V4A Ø 10 mm. Přechody materiálů se provedou vhodnými spojovacími součástmi. HEP a zkušební svorky zůstanou přístupné.
+
+Před betonáží se ověří spojitost, poloha a krytí zemniče a pořídí se fotodokumentace. Před uvedením do provozu se provede měření uzemnění a výchozí revize. Návrhové předpoklady a požadované meze odporu jsou uvedeny níže.
+
+### Ochrana před přepětím
+
+F001 je kombinovaný svodič bleskových proudů a přepětí **SALTEK FLP-12,5 V/3 S**, T1+T2, zapojení **3+0 mezi L1/L2/L3 a PEN před jeho rozdělením**. Impulsní výbojový proud Iimp je 12,5 kA na pól při vlně 10/350 µs, napěťová ochranná hladina Up ≤ 1,5 kV, nejvyšší trvalé provozní napětí Uc = 275 V AC. Svodič je určen pro navrženou třídu LPS III.
+
+Svodič se připojí krátkými přímými vodiči Cu 16 mm²; celková připojovací délka se udrží nejvýše 0,5 m podle zapojení výrobce. Připojení zahrne PE/PEN rozvaděče i návaznost na HEP. Předřazené jištění musí odpovídat návodu výrobce, maximálně 160 A gL/gG; ve schématu přívodu jsou uvažovány nadřazené pojistky 3×50 A. Napájení spotřebičů se vede mimo přívody svodiče, aby se omezila indukční vazba. U koncových přístrojů na dlouhých vedeních se ochrana koordinuje navazujícím stupněm T2/T3 podle ochranné vzdálenosti výrobce. Stav vyjímatelných modulů bude dostupný pro kontrolu.
 
 ## Vnější rozvody
 
@@ -171,7 +212,7 @@ Připojení objektu hlavním domovním vedením kabelem CYKY 4x16 uloženým v z
 
 Střecha objektu: sedlová
 
-Krytina : betonová taška
+Krytina: skládaná střešní taška
 
 Typ LPS : neizolovaný
 
@@ -179,21 +220,21 @@ Hladina ochrany : LPL III
 
 Třída ochrany : LPS III
 
-Použitá metoda : ochranný úhel
+Použitá metoda: mřížová soustava pro plochy střechy; geometrická kontrola ochrany komína metodou valící se koule R = 45 m.
 
-Jímací vedení : hřebenová soustava ALMgSi drát 50mm2 , doplněná tyčovými jímači (anténa , komín).
+Jímací vedení: AlMgSi Ø 8 mm (přibližně 50 mm²), po obvodu střechy a hřebeni s obtokem komína. U komína samostatný oddálený jímač J1 s vrcholem nejméně 2,0 m nad korunou komína. Poloha, rozměry a detail podle D.1.2.2-ELE-05.
 
-Počet svodů: min. 4 ks
+Počet svodů: 4 ks, S1–S4, s přístupnými označenými zkušebními svorkami SZ1–SZ4; napojení na rohové vývody základového zemniče.
 
-Materiál : pozinkované komponenty, v případě měděných okapů použít olověné vložky
+Materiál spojů a podpěr bude vzájemně korozně kompatibilní s vodiči a klempířskými prvky. Pro přechody rozdílných kovů se použijí určené přechodové spojovací součásti. Jímač a vedení u komína budou odděleny od vodivých částí komínového systému; izolované uchycení se nesmí vodivě přemostit. Dostatečná vzdálenost s se dodrží i vůči ostatním vodivým částem a instalacím podle souboru ČSN EN IEC 62305.
 
-Uzemňovací soustava: společná, tvořená zemničem - páskem FeZn 30/4 ulož. nastojato v bet. základu.
+Uzemňovací soustava: společná, tvořená zemničem - páskem FeZn 30×4 mm ulož. nastojato v bet. základu.
 
-Předepsaný zemní odpor: Rzmax 10W - pro svody, společný zemnič Rz = 5W
+Předepsaný zemní odpor: Rz ≤ 10 Ω - pro svody, společný zemnič Rz ≤ 5 Ω
 
 Třída zeminy: 3
 
-Provedení dle ČSN 62 305 část 3 a 33 2000-5-54
+Provedení podle souboru ČSN EN IEC 62305, ČSN 33 2000-5-54 a příslušných částí souboru ČSN EN IEC 62561.
 
 Rezistivita půdy (měrný odpor) : nepřesahuje 200 Ωm (použito pro výpočet).
 

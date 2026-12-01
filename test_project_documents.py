@@ -28,7 +28,7 @@ class ProjectDocumentTests(unittest.TestCase):
 
     def test_document_ids_and_source_paths_are_unique(self):
         drawings=list(DRAWINGS.values())
-        self.assertEqual(len(drawings),33)
+        self.assertEqual(len(drawings),34)
         self.assertEqual(len({d.number for d in drawings}),len(drawings))
         self.assertEqual(len({d.pdf() for d in drawings}),len(drawings))
         for d in drawings:
@@ -36,6 +36,8 @@ class ProjectDocumentTests(unittest.TestCase):
             self.assertEqual(d.svg().stem,d.pdf().stem)
         self.assertEqual(document_path('ground').name,'D.1.1.2-02. Půdorys 1.NP.pdf')
         self.assertEqual(document_path('found').parent.name,'D.2. Základní stavebně konstrukční řešení')
+        self.assertEqual(document_path('hromosvod').name,
+                         'D.1.2.2-ELE-05. Ochrana před bleskem – půdorys střechy.pdf')
 
     def test_new_title_block_numbers_are_separate_from_the_title(self):
         for key in ('ground','kanal_basement','situace_prehled','situace','zastineni'):

@@ -3106,7 +3106,10 @@ the old standalone neighbour previews and the FCU sample. Its `manifest.json`
 records the original paths, archive reasons and SHA-256 checksums. The current A
 report has a maintained Markdown source and PDF in `projekt2/A. Průvodní list/`.
 The electrical report has also been converted to editable Markdown beside its
-drawing files. Its technical assumptions are preserved for review; the findings
+drawing files. Its load inventory and phase checks can be recomputed with
+`.venv-pdf/bin/python electrical_loads.py`; assumptions and manufacturer links
+are in `elektro_zdroje.md`. Four dedicated upper-floor appliance feeds are
+shared by the plan and distribution-board circuit inventory. Remaining findings
 are recorded under "Kontrola zprávy ELE" in `TODO.md`. Its original `.doc` is
 archived outside `projekt2`; a new issued electrical-report PDF will follow the
 technical revision.
@@ -4552,3 +4555,19 @@ current contents in the SVG. This makes the SVG disposable: change `plan.css`
 and regenerate instead of editing `drawings/assets/default.css` or the output
 SVG. A different complete stylesheet can be supplied with
 `stylesheet="path/to/other.css"`.
+
+
+### Lightning-protection roof plan
+
+Run `.venv-pdf/bin/python house2.py hromosvod` for
+`D.1.2.2-ELE-05. Ochrana před bleskem – půdorys střechy.pdf` and its editable
+SVG under the electrical folder's `src/`. The A3 portrait sheet includes the
+roof at 1:100 and a chimney detail at 1:50. It follows current roof/chimney
+geometry and the existing foundation corner leads, with one house only.
+`LIGHTNING_CHIMNEY_AIR_CLEARANCE` and `LIGHTNING_CHIMNEY_TERMINAL_RISE` in
+`house2.py` control the editable chimney arrangement. `lightning_protection.py`
+defines the paths and local geometry checks; results are saved in
+`projekt2/cache/hromosvod_geometry.json`. Design basis and remaining risk,
+separation and anchoring checks are recorded in `elektro_zdroje.md` and `TODO.md`.
+The bathroom foundation lead now supplies HEP below the hallway distribution
+board; `bathroom_grounding_layout()` defines its plan route.

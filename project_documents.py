@@ -71,6 +71,7 @@ _ROWS = (
     ProjectDrawing("elektro_ground", "D.1.2.2-ELE-02", "Elektroinstalace – půdorys 1.NP", ELE, f"{_OLD_ELE}/D1.4.1. Elektro - Půdorys 1.NP.pdf"),
     ProjectDrawing("elektro_upper", "D.1.2.2-ELE-03", "Elektroinstalace – půdorys 2.NP", ELE, f"{_OLD_ELE}/D1.4.2. Elektro - Půdorys podkroví.pdf"),
     ProjectDrawing("rozvadec", "D.1.2.2-ELE-04", "Rozvaděč – jednopólové schéma", ELE, f"{_OLD_ELE}/D1.4.4. Rozvaděč - jednopólové schéma.pdf"),
+    ProjectDrawing("hromosvod", "D.1.2.2-ELE-05", "Ochrana před bleskem – půdorys střechy", ELE, f"{_OLD_ELE}/D1.4.5. Hromosvod.pdf"),
     ProjectDrawing("vetrani_ground", "D.1.2.2-VZT-01", "Řízené větrání – půdorys 1.NP", VZT, f"{_OLD_VZT}/D1.6.1. Řízené větrání - Půdorys 1.NP.pdf"),
     ProjectDrawing("vetrani_upper", "D.1.2.2-VZT-02", "Řízené větrání – půdorys 2.NP", VZT, f"{_OLD_VZT}/D1.6.2. Řízené větrání - Půdorys podkroví.pdf"),
     ProjectDrawing("vetrani_basement", "D.1.2.2-VZT-03", "Řízené větrání – půdorys 1.PP", VZT, f"{_OLD_VZT}/D1.6.3. Řízené větrání - Půdorys suterénu.pdf"),

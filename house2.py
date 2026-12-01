@@ -1,6 +1,7 @@
 """Alternative house: export with `python3 house2.py`; plans plus `pohledy` for all four exterior views."""
 
 from pathlib import Path
+from dataclasses import replace
 from math import floor
 import math
 import json
@@ -28,6 +29,8 @@ from materials import resolve_timber_grade
 from pdf_utils import PDFFolder
 from steel_profiles import heb_profile, heb_section
 from electrical_schematic import Circuit, add_distribution_board
+from electrical_loads import CIRCUIT_PHASES
+from lightning_protection import roof_layout, add_roof_plan, add_chimney_detail
 
 
 HOUSE_WIDTH = 8.74
@@ -298,6 +301,8 @@ CHIMNEY_WALL_CENTER_OFFSET = 0.125 + 0.075
 CHIMNEY_FOOTING_OVERHANG = 0.20
 CHIMNEY_FLUE_DIAMETER = 0.20
 CHIMNEY_ABOVE_ROOF = 1.25
+LIGHTNING_CHIMNEY_AIR_CLEARANCE = 1.20  # Gap from J1/ridge bypass to chimney casing.
+LIGHTNING_CHIMNEY_TERMINAL_RISE = 2.00  # Tip above chimney crown; mast length follows roof height.
 SHOW_PURLIN_SUPPORT_PLANNING_MARKERS = False  # Ground-floor post footprints and stove; ceiling plans always show posts.
 ROOF_EAVE_SETBACK = 0.02
 ROOF_SLOPED_SIDING_BOARD_COUNT = 4
@@ -543,6 +548,7 @@ PDF_ELEKTRO_GROUND = document_path("elektro_ground", PROJECT_DIR)
 PDF_ELEKTRO_UPPER = document_path("elektro_upper", PROJECT_DIR)
 PDF_ELEKTRO_BASEMENT = document_path("elektro_basement", PROJECT_DIR)
 PDF_ROZVADEC = document_path("rozvadec", PROJECT_DIR)
+PDF_HROMOSVOD = document_path("hromosvod", PROJECT_DIR)
 PDF_VYTAPENI_GROUND = document_path("vytapeni_ground", PROJECT_DIR)
 PDF_VYTAPENI_UPPER = document_path("vytapeni_upper", PROJECT_DIR)
 PDF_VETRANI_GROUND = document_path("vetrani_ground", PROJECT_DIR)
@@ -584,14 +590,14 @@ RAFTERS_MIDPOINT = CHIMNEY_CENTER[1]-0.04
 RAFTER_Y_POSITIONS = (
 	0.35,
 	1.35,
-	2.14,
-	2.81,
-	3.81,
+	2.26,
+	2.93,
+	3.93,
 	CHIMNEY_CENTER[1]-0.2-0.05-0.05-0.05 - 0.02,
 	GARDEN_ROOMS_WALL_CENTER_Y+UPPER_BEARING_WALL_THICKNESS/2+0.085,
-	5.48+0.67,
-	5.48+0.67+1,
-	5.48+0.67+1+0.67,
+	5.605+0.67,
+	5.605+0.67+1,
+	5.605+0.67+1+0.67,
 	8.64
 )
 found_chimney_space = False
@@ -630,7 +636,7 @@ roof_xx_cut = CutDefinition(
 roof_yy_cut = CutDefinition(
     start=(HOUSE_WIDTH/2, -1.3),
     end=(HOUSE_WIDTH/2, HOUSE_DEPTH+1),
-    identifier="Y", direction=-1,  # Along the ridge; look towards +X.
+    identifier="Y", direction=1,  # Along the ridge; look towards -X.
 )
 
 
@@ -4076,7 +4082,7 @@ def add_ground_heating_connections(drawing):
 
 
 def bathroom_grounding_layout():
-    """Align the shower bonding detail with a FeZn lead at the shared wall footing."""
+    """Reuse the bathroom foundation lead for HEP below the hallway board."""
     wall = wall_basement_s03_s04
     tangent = (np.asarray(wall.end)-wall.start)/wall.length
     normal = np.array((-tangent[1], tangent[0]))
@@ -4086,8 +4092,13 @@ def bathroom_grounding_layout():
     footing_front_y = ring_y-FOUNDATION_FOOTING_WIDTH/2
     end = (shared_x, footing_front_y-GROUNDING_LEAD_LENGTH)
     shower = sewer_fixture_center(bathroom_shower)
+    hep = sewer_fixture_center(rozvadec)
+    wall_track_y = BATHROOM_PARTITION_Y+DRY_WALL_WIDTH+.10
     return dict(
         bonding_route=(shower, (shared_x, shower[1]), end),
+        hep_route=(end, (shared_x, wall_track_y), (hep[0], wall_track_y), hep),
+        hep=hep,
+        hep_label=(hep[0]-1.25, hep[1]+.65),
         footing_lead=((shared_x, ring_y), end),
         bonding_label=(shared_x+.50, end[1]+.20),
         footing_label=(shared_x-.55, end[1]-.20),
@@ -4325,23 +4336,37 @@ def electrical_room05_layout():
     basin = sewer_fixture_center(bathroom_basin)
     tuv = sewer_fixture_center(bathroom_water_heater)
     hydrobox = sewer_fixture_center(bathroom_hydrobox)
+    # Keep the schematic socket route outside the wall-mounted unit's footprint.
+    # Its fixed heater feed is a separate circuit, not this general socket loop.
+    hydrobox_top = hydrobox[1]+HYDROBOX_SIZE[1]/2+.08
+    hydrobox_bottom = hydrobox[1]-HYDROBOX_SIZE[1]/2-.08
+    hydrobox_bypass_x = hydrobox[0]-HYDROBOX_SIZE[0]/2-.08
     socket_entry, socket_end = (right, top), (left, y1-.55)
     stairway_socket_x = wall_stairway_g.start[0]-wall_stairway_g.body_offset+ELECTRICAL_SOCKET_WALL_OFFSET
     recuperation_upper = (stairway_socket_x, (toilet[1]+basin[1])/2)
     recuperation_lower = (stairway_socket_x, (basin[1]+tuv[1])/2)
+
+    def stair_facing_branch(target):
+        if hydrobox_bottom < target[1] < hydrobox_top:
+            return ((right, hydrobox_top), (stairway_socket_x, hydrobox_top), target)
+        return ((right, target[1]), target)
+
     return dict(
         lighting=(ports["0.05_light"], light_wall_entry, switch, light_turn, light),
         switch=switch, switch_direction="down",
         socket_feed=(ports["0.05_sockets"], socket_entry),
-        socket_perimeter=(socket_entry, (right, bottom), (left, bottom), socket_end),
+        socket_perimeter=(socket_entry, (right, hydrobox_top),
+                          (hydrobox_bypass_x, hydrobox_top),
+                          (hydrobox_bypass_x, hydrobox_bottom),
+                          (right, hydrobox_bottom), (right, bottom), (left, bottom), socket_end),
         socket_branches=(
-            ("recuperation upper", ((right, recuperation_upper[1]), recuperation_upper)),
-            ("recuperation lower", ((right, recuperation_lower[1]), recuperation_lower)),
+            ("recuperation upper", stair_facing_branch(recuperation_upper)),
+            ("recuperation lower", stair_facing_branch(recuperation_lower)),
         ),
         sockets=(
             ("basin", (right, basin[1]), "left", .1125),
             ("TUV", (right, tuv[1]-.25), "left", .1125),
-            ("hydrobox", (right, hydrobox[1]), "left", .1125),
+            ("service socket beside hydrobox", (hydrobox_bypass_x, hydrobox[1]), "left", .1125),
             ("loop end before door", socket_end, "right", .1125),
             ("recuperation between toilet and basin", recuperation_upper, "right", .1125),
             ("recuperation between basin and TUV", recuperation_lower, "right", .1125),
@@ -4581,8 +4606,6 @@ def electrical_upper_living_street_socket_layout():
     turn_y = upper_technical_cross_front_y-offset
     wall_entry = (right, living_room_return_front_y-.20)
     end = (left, living_room_right_wall_front_y-offset)
-    dishwasher = sewer_fixture_center(kitchen_dishwasher)
-    fridge = sewer_fixture_center(kitchen_fridge)
     setback = ELECTRICAL_SOCKET_CORNER_DISTANCE
     front_start, front_end = BWT+setback, kitchen_lower_wall_face_x-setback
     return dict(
@@ -4590,8 +4613,6 @@ def electrical_upper_living_street_socket_layout():
         socket_perimeter=(wall_entry, (right, turn_y), (lower_right, turn_y),
                           (lower_right, bottom), (left, bottom), end),
         sockets=(
-            ("dishwasher", (lower_right, dishwasher[1]), "left", .1125),
-            ("fridge", (lower_right, fridge[1]), "left", .1125),
             *((f"front wall {index+1}", (float(x), bottom), "up", .1125)
               for index, x in enumerate(np.linspace(front_start, front_end, 5))),
             ("corner before VPC", (left, living_room_right_wall_front_y-setback), "right", .1125),
@@ -4607,6 +4628,43 @@ def electrical_upper_cooker_layout():
     cooker = sewer_fixture_center(kitchen_cooker)
     socket = (kitchen_wall_face_x-ELECTRICAL_SOCKET_WALL_OFFSET-.14, cooker[1])
     return dict(route=(origin, diagonal, (socket[0], diagonal[1]), socket), socket=socket)
+
+
+def electrical_upper_appliance_layouts():
+    """Independent socket feeds; the oven is provisionally below the hob.
+
+    Follow parallel tracks rather than joining the general socket loops.
+    Feed endpoints follow the current appliance and wall positions.
+    """
+    origin = electrical_trunk_layout()["up"]
+    wall_offset = ELECTRICAL_SOCKET_WALL_OFFSET
+    cooker = electrical_upper_cooker_layout()
+    dishwasher = sewer_fixture_center(kitchen_dishwasher)
+    fridge = sewer_fixture_center(kitchen_fridge)
+    washer = sewer_fixture_center(upper_washing_machine)
+    west_face = wall_west_u.start[0]-(wall_west_u.body_offset+wall_west_u.thickness)
+    washer_x = west_face-wall_offset
+    kitchen_x = kitchen_lower_wall_face_x-wall_offset
+    turn_y = upper_technical_cross_front_y-wall_offset
+    oven_socket = (cooker["socket"][0], cooker["socket"][1]-.18)
+    oven_track_y = cooker["route"][1][1]-.12
+    return (
+        dict(key="oven", label="Trouba", room=living_room.room_id,
+             route=(origin, (origin[0]-.32, oven_track_y),
+                    (oven_socket[0], oven_track_y), oven_socket),
+             socket=oven_socket, direction="left"),
+        *(dict(key=key, label=label, room=living_room.room_id,
+               route=(origin, (kitchen_x-track, origin[1]-.25-track),
+                      (kitchen_x-track, turn_y), (kitchen_x-track, fixture[1])),
+               socket=(kitchen_x-track, fixture[1]), direction="left")
+          for key, label, fixture, track in (
+              ("dishwasher", "Myčka", dishwasher, .12),
+              ("fridge", "Lednice", fridge, .24))),
+        dict(key="washing-machine", label="Pračka", room=upper_hallway.room_id,
+             route=(origin, (washer_x-.12, origin[1]-.12),
+                    (washer_x-.12, washer[1])),
+             socket=(washer_x-.12, washer[1]), direction="left"),
+    )
 
 
 def electrical_upper_hallway_layout():
@@ -4627,8 +4685,7 @@ def electrical_upper_hallway_layout():
     west_inner_x = wall_west_u.start[0]-(wall_west_u.body_offset+wall_west_u.thickness)
     socket_wall_x = west_inner_x-ELECTRICAL_SOCKET_WALL_OFFSET
     basin = sewer_fixture_center(upper_hallway_basin)
-    washer = sewer_fixture_center(upper_washing_machine)
-    socket_end = (socket_wall_x, min(basin[1], washer[1]))
+    socket_end = (socket_wall_x, basin[1])
     return dict(
         lighting=(origin, wall_entry, door_switch), switch=switch, switch_direction="right",
         lighting_branches=(("stair switch", (light, (switch[0], light[1]), switch)),
@@ -4636,8 +4693,7 @@ def electrical_upper_hallway_layout():
                                                        door_approach, door_switch))),
         extra_switches=(("living-room door", door_switch, "down"),),
         socket_feed=(origin, socket_wall_entry, (socket_wall_x, socket_wall_y), socket_end),
-        sockets=(("basin", (socket_wall_x, basin[1]), "left", .1125),
-                 ("washing machine", (socket_wall_x, washer[1]), "left", .1125)),
+        sockets=(("basin", (socket_wall_x, basin[1]), "left", .1125),),
     )
 
 
@@ -4800,6 +4856,9 @@ def electrical_distribution_circuits():
     room_circuits("Podkroví", upper_toilet_room, electrical_upper_toilet_layout())
     room_circuits("Podkroví", upper_hallway, electrical_upper_hallway_layout())
     circuits.append(Circuit("cooker", "Podkroví", "Sporák", "three_phase", living_room.room_id))
+    for appliance in electrical_upper_appliance_layouts():
+        circuits.append(Circuit(appliance["key"], "Podkroví", appliance["label"],
+                                "socket", appliance["room"]))
 
     basement_lights = {
         "S.01": electrical_basement_s01_light_layout(), "S.02": electrical_basement_s02_light_layout(),
@@ -4817,7 +4876,8 @@ def electrical_distribution_circuits():
         description, room = {"Garage": ("Garáž", "S.03"), "Heat pump": ("Tepelné čerpadlo", "venku")}[name]
         circuits.append(Circuit(f"basement-{name}", "Suterén", description,
                                 "three_phase" if name == "Garage" else "three_phase_appliance", room))
-    return tuple(circuits)
+    return tuple(replace(circuit, phase=CIRCUIT_PHASES.get(circuit.key, ""))
+                 for circuit in circuits)
 
 
 def add_sewer_routes(drawing, routes):
@@ -5094,7 +5154,7 @@ if "found" in sys.argv or "foundation" in sys.argv:
         name="FeZn bathroom lead at room-3 wall",
     )
     drawing1.add_text(
-        bathroom_grounding["footing_label"], "FeZn – koupelna", font_size=2, color="red",
+        bathroom_grounding["footing_label"], "FeZn – HEP", font_size=2, color="red",
         name="Foundation bathroom FeZn lead label",
     )
     # Match the old house's foundation-plan service lines and water sleeve.
@@ -5125,7 +5185,7 @@ if "found" in sys.argv or "foundation" in sys.argv:
         (wall_outline, "Obrys suterénních stěn nad pasy"),
         (ground_wall_outline, "Obrys nosných stěn 1.NP"),
         (chimney_outline, "Obrys komína"),
-        (grounding_ring, "Zemnící pásovina FeZn 30/35"),
+        (grounding_ring, "Zemnící pásovina FeZn 30×4 mm"),
         (footing_step_lines[0], f"Výškový odskok pasů {FOUNDATION_STREET_STEP_DROP*1000:g} mm"),
         (sewer_service, "Splašková kanalizace"),
         (water_service, "Vodovod"),
@@ -7702,6 +7762,39 @@ if "rozvadec" in sys.argv or "elektro" in sys.argv:
         PROJECT_DIR / "rozvadec.svg", pdf=PDF_ROZVADEC, paper="A2", orientation="landscape",
     )
 
+
+if "hromosvod" in sys.argv or "elektro" in sys.argv:
+    lightning_earth_corners = (
+        (float(wall_body_centreline_point(wall_basement_east)[0]),
+         float(wall_body_centreline_point(wall_basement_front)[1])),
+        (float(wall_body_centreline_point(wall_basement_west)[0]),
+         float(wall_body_centreline_point(wall_basement_front)[1])),
+        (float(wall_body_centreline_point(wall_basement_west)[0]),
+         float(wall_body_centreline_point(wall_basement_back)[1])),
+        (float(wall_body_centreline_point(wall_basement_east)[0]),
+         float(wall_body_centreline_point(wall_basement_back)[1])),
+    )
+    lightning_layout = roof_layout(
+        width=HOUSE_WIDTH, depth=HOUSE_DEPTH,
+        roof_bounds=(east_eave_x, -ROOF_GABLE_OVERHANG, west_eave_x, HOUSE_DEPTH+ROOF_GABLE_OVERHANG),
+        ridge_z=roof_tiles_top_z, slope=roof_slope_percent/100,
+        chimney_center=CHIMNEY_CENTER, chimney_size=CHIMNEY_SIZE, chimney_top_z=chimney_top_z,
+        earth_corners=lightning_earth_corners,
+        earth_z=foundation_lowest_footing_bottom_z+.05,
+        facade_offset=FACADE_INSULATION_THICKNESS+FACADE_THICKNESS,
+        chimney_clearance=LIGHTNING_CHIMNEY_AIR_CLEARANCE,
+        terminal_rise=LIGHTNING_CHIMNEY_TERMINAL_RISE,
+    )
+    lightning_plan = add_roof_plan(house, lightning_layout, camera_z=chimney_top_z+3,
+                                   bathroom_lead=bathroom_grounding_layout()["footing_lead"])
+    lightning_detail = add_chimney_detail(house, lightning_layout)
+    lightning_sheet = DrawingSheet(paper="A3", orientation="portrait")
+    lightning_sheet.add(lightning_plan, x=.5, y=.25, title=PDF_HROMOSVOD.stem, crop=False)
+    lightning_sheet.add(lightning_detail, x=.5, y=.70, title="Detail J1 – ochrana komína", tables=False)
+    lightning_sheet.render(PROJECT_DIR / "hromosvod.svg", pdf=PDF_HROMOSVOD)
+    (PROJECT_DIR / "cache" / "hromosvod_geometry.json").write_text(
+        json.dumps(lightning_layout, indent=2), encoding="utf-8")
+
 if "elektro" in sys.argv or "elektro_basement" in sys.argv:
     elektro_basement = add_electrical_plan(
         "elektro_basement", basement, BASEMENT_FLOOR_THICKNESS+1.01, basement_room_floors,
@@ -7782,6 +7875,20 @@ if "elektro" in sys.argv or "elektro_ground" in sys.argv:
         font_size=2, color=ELECTRICAL_BONDING_COLOR,
         name="elektro_ground Shower FeZn connection label",
     )
+    elektro_ground.add_poly_line(
+        bathroom_grounding["hep_route"], style="dashed", color=ELECTRICAL_BONDING_COLOR,
+        line_width=ELECTRICAL_LINE_WIDTH, foreground=True,
+        name="elektro_ground Existing foundation lead to HEP",
+    )
+    elektro_ground.add_poly_line(
+        (bathroom_grounding["hep"], bathroom_grounding["hep_label"]),
+        color="black", line_width=.10, foreground=True,
+        name="elektro_ground HEP label leader",
+    )
+    elektro_ground.add_text(
+        bathroom_grounding["hep_label"], "HEP\npod rozvaděčem", font_size=2,
+        name="elektro_ground HEP below distribution board",
+    )
     add_room_electrical_routes(elektro_ground, "0.01", electrical_room01_layout())
     add_room_electrical_routes(elektro_ground, "0.02", electrical_room02_layout())
     add_room_electrical_routes(elektro_ground, "0.03", electrical_room03_layout())
@@ -7823,6 +7930,7 @@ if "elektro" in sys.argv or "elektro_upper" in sys.argv:
     elektro_upper = add_electrical_plan(
         "elektro_upper", upper, 1.20, upper_room_floors, skip_lights=(living_room.room_id,),
         extra_symbols=(("switch", "Vypínač"), ("d_socket", "Dvojitá zásuvka"),
+                       ("socket", "Samostatná zásuvka spotřebiče"),
                        ("socket3f", "Zásuvka 380V, 3 fáze")),
     )
     add_electrical_trunk_legend(elektro_upper, extra_lines=(
@@ -7863,6 +7971,25 @@ if "elektro" in sys.argv or "elektro_upper" in sys.argv:
         cooker_layout["socket"], "left", color="red", line_width=ELECTRICAL_LINE_WIDTH,
         name="elektro_upper Cooker 380V socket",
     )
+    appliance_circuit_ids = {
+        circuit.key: f"FA{index:02}"
+        for index, circuit in enumerate(electrical_distribution_circuits(), 1)
+    }
+    for appliance in electrical_upper_appliance_layouts():
+        elektro_upper.add_poly_line(
+            appliance["route"], color="blue", line_width=ELECTRICAL_LINE_WIDTH,
+            foreground=True, name=f"elektro_upper Dedicated {appliance['key']} circuit",
+        )
+        elektro_upper.add_socket_symbol(
+            appliance["socket"], appliance["direction"], double=False, radius=.09,
+            line_width=ELECTRICAL_LINE_WIDTH,
+            name=f"elektro_upper Dedicated {appliance['key']} socket",
+        )
+        elektro_upper.add_text(
+            (appliance["socket"][0]-.24, appliance["socket"][1]+.10),
+            appliance_circuit_ids[appliance["key"]], font_size=1.8,
+            name=f"elektro_upper Dedicated {appliance['key']} label",
+        )
     for name, point in living_light_layout["lights"]:
         elektro_upper.add_light_symbol(
             point, color="blue", line_width=ELECTRICAL_LINE_WIDTH,

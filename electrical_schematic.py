@@ -3,6 +3,7 @@
 from dataclasses import dataclass
 from itertools import groupby
 from textwrap import wrap
+from lightning_protection import SPD_MODEL
 
 
 @dataclass(frozen=True)
@@ -14,6 +15,7 @@ class Circuit:
     room: str = ""
     cable: str = "—"
     protection: str = "— A"
+    phase: str = ""
 
 
 def add_distribution_board(house, circuits):
@@ -74,7 +76,9 @@ def add_distribution_board(house, circuits):
             )
         circle(x, 180, f"{identifier} Supply junction")
 
-    def cable_box(x, number, identifier, specification, half_width=7.5):
+    def cable_box(x, number, identifier, specification, half_width=None):
+        if half_width is None:
+            half_width = min(7.5, pitch*.45)
         rectangle(x-half_width, 80, x+half_width, 94, f"{identifier} Cable label")
         for y in (90, 85):
             line(x-half_width, y, x+half_width, y, f"{identifier} Cable label divider", thickness=.13)
@@ -82,7 +86,7 @@ def add_distribution_board(house, circuits):
         text(x, 87.5, identifier, f"{identifier} Cable identifier", size=2)
         text(x, 82.5, specification, f"{identifier} Cable specification", size=1.8)
 
-    text(2, 213, "3~ 400/230 V, 50 Hz   |   Soustava a parametry přívodu: doplnit",
+    text(2, 213, "3~ 400/230 V, 50 Hz   |   TN-C-S; rozdělení PEN v rozvaděči RD",
          "Supply description", size=2.5, align="left")
     text(31, 198, "PŘÍVOD A UZEMNĚNÍ", "Incoming section heading", size=2.3)
     line(3, 193, 59, 193, "Incoming heading underline", thickness=.13)
@@ -102,17 +106,21 @@ def add_distribution_board(house, circuits):
     rectangle(42.5, 158, 47.5, 170, "F001 Surge protective device")
     line(42.5, 160, 47.5, 168, "F001 Varistor symbol")
     line(45, 158, 45, 22, "F001 Protective-earth connection")
-    text(49, 162, "F001\nSvodič přepětí\nTyp: doplnit", "Surge protector specification", size=1.8, align="left")
+    text(49, 162, f"F001\nSALTEK\n{SPD_MODEL.removeprefix('SALTEK ')}\nT1+T2, 3+0\n12,5 kA/pól",
+         "Surge protector specification", size=1.8, align="left")
     rectangle(40, 18, 50, 22, "HEP Main earthing terminal")
     text(45, 26, "HEP", "Main earthing terminal label", size=2.1)
-    text(47, 48, "Zemnicí vodič\n— mm²", "Earthing conductor specification", size=1.8, align="left")
+    text(47, 48, "K HEP v 0.04\nCu 16 mm²", "Earthing conductor specification", size=1.8, align="left")
     line(45, 18, 45, 0, "Foundation earthing connection")
     earth(45, 0)
-    text(45, -9, "Uzemnění\nFeZn: doplnit", "Earth electrode description", size=2)
+    text(45, -9, "Uzemnění\nFeZn 30×4 mm", "Earth electrode description", size=2)
 
     line(55, 112, width-1, 112, "Neutral bar", thickness=.13)
     line(45, 104, width-1, 104, "Protective-earth bar", thickness=.13)
     circle(45, 104, "HEP Protective-earth bar junction")
+    line(45, 112, 55, 112, "PEN split to neutral bar", thickness=.18)
+    circle(45, 112, "PEN split junction")
+    text(43, 119, "PEN", "PEN split label", size=1.8, align="right")
     text(53, 115, "N", "Neutral bar label", size=1.8)
     text(53, 107, "PE", "Protective-earth bar label", size=1.8)
     line(4, 70, width-1, 70, "Distribution-board enclosure boundary", style="dash-dot", thickness=.13)
@@ -122,14 +130,15 @@ def add_distribution_board(house, circuits):
         left, right = (first_x+entries[i][0]*pitch for i in (0, -1))
         text((left+right)/2, 198, f"{group}  ·  {len(entries)} okruhů",
              f"{group} Circuit group heading", size=2.4)
-        line(left-7.5, 193, right+7.5, 193, f"{group} Heading underline", thickness=.13)
+        line(left-pitch*.45, 193, right+pitch*.45, 193, f"{group} Heading underline", thickness=.13)
 
     for index, circuit in enumerate(circuits, 1):
         x = first_x+(index-1)*pitch
         identifier, cable_id = f"FA{index:02}", f"WL{index:02}"
         three_phase = circuit.kind in ("three_phase", "three_phase_appliance")
         switch(x, identifier, poles=3 if three_phase else 1, protective=True)
-        text(x+2, 163, f"{identifier}\n{circuit.protection}\n{'3P' if three_phase else '1P'}",
+        phase_label = f"\n{circuit.phase}" if circuit.phase else ""
+        text(x+2, 163, f"{identifier}\n{circuit.protection}\n{'3P' if three_phase else '1P'}{phase_label}",
              f"{identifier} Protection specification", size=1.9, align="left")
         for dx, y, conductor in ((-2.4, 112, "N"), (2.4, 104, "PE")):
             line(x, 98, x+dx, y, f"{identifier} {conductor} cable conductor", thickness=.13)
