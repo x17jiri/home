@@ -4571,3 +4571,1103 @@ defines the paths and local geometry checks; results are saved in
 separation and anchoring checks are recorded in `elektro_zdroje.md` and `TODO.md`.
 The bathroom foundation lead now supplies HEP below the hallway distribution
 board; `bathroom_grounding_layout()` defines its plan route.
+
+### Isolated HAMOPY calculations
+
+`bash hamopy-sandbox.sh --self-test` runs a harmless NumPy/SciPy isolation probe,
+without downloading or executing HAMOPY. Bubblewrap must be permitted to create
+Linux namespaces; failure stops execution, with no unsandboxed fallback.
+
+Run `bash hamopy-sandbox.sh INPUT_DIRECTORY NEW_OUTPUT_DIRECTORY` with a dedicated
+input directory containing `main.py`, calculation data, and the reviewed
+HAMOPY source package as `hamopy/`. An optional third argument selects a different
+relative script. The output directory must not already exist. With no output
+argument a fresh directory is created under `/tmp`. Scripts write to `/output`.
+
+The launcher mounts the existing `.venv-pdf` Python runtime and system libraries
+read-only, clears the environment, isolates the network/process/IPC namespaces,
+drops capabilities, starts a new session and closes stdin. The real home, project,
+SSH agent, desktop and Docker sockets are absent unless a user explicitly chooses
+an input folder containing private files. Inputs are read-only; only the new
+output directory persists writes. Scratch `/tmp` is private and limited to 256 MiB.
+The launcher uses a locally built seccomp filter to block child process/thread
+creation and namespace changes in the calculation. BLAS is limited to one thread;
+multiprocessing and libraries that require worker threads cannot run in this mode.
+It also applies per-process memory (3 GiB), CPU (600 seconds), file-size (256 MiB)
+and file-descriptor limits, plus a 15-minute wall timeout.
+These are not an aggregate cgroup resource quota. Use a disposable VM if a separate
+kernel security boundary is required. Program output is saved to `run.log`, rather
+than streamed to the host terminal. Treat all generated files as untrusted data.
+
+No package installer runs in the launcher. Download and inspect a pinned source
+revision as data first; do not run its `setup.py`/build hooks on the host.
+
+Run `bash run-hamopy-validation.sh` to repeat the offline numerical benchmark.
+Results go to a fresh `sandbox/hamopy-runs/run.XXXXXX/results/` directory; an
+optional argument chooses a new output directory. No download or installer runs.
+For a plot, run `MPLCONFIGDIR=/tmp/hamopy-validation-mpl /usr/bin/python3 -I
+sandbox/plot-hamopy-validation.py RESULTS_DIRECTORY` (one command).
+The plotting helper reads numeric CSV/JSON and never imports HAMOPY on the host.
+
+Source is pinned to commit `5ed90e804a38b557871d2042203c38e4e78c017e`
+(2019-12-17), archive SHA-256
+`355534de3bff90c8cadd313d793bd6a7c5eb763e06d9353d1b1ef553dd41d808`.
+`sandbox/hamopy-upstream/` is the pristine archive contents. The minimal execution
+copy in `sandbox/hamopy-validation/` has hash verification and a recorded patch,
+`sandbox/hamopy-local.patch`. `sandbox/hamopy-audit.json` records review findings.
+
+The original interpolation-function order was reversed relative to the element
+nodes and derivatives. It fails linear-field reproduction, and the original
+numerics failed to converge on the first benchmark step. The local execution
+copy fixes that order; also replaces plotting imports by equivalent NumPy
+functions and defers the unused Pandas import. Neither the pristine source nor
+the general material/solver equations were rewritten. CSV climate inputs still
+need Pandas and have not been tested in this isolated runtime.
+
+The corrected copy passed **48/48** Claesson temperature/water-content comparisons
+at 7, 30 and 365 days, using EN 15026 Annex B reference values and their published
+tolerances. The benchmark uses its specified water density 1000 kg/m³ and fixed
+293.15 K reference in vapour permeability, rather than generic library defaults.
+A 240-element run with a maximum three-hour step differed from the 120-element,
+six-hour run by at most 0.023 °C and 0.057 kg/m³ at reference points.
+
+References: [Fraunhofer benchmark specification](https://wufi.de/download/EN15026_en.pdf),
+[EN 15026:2023, Annex B reference tables](https://www.scribd.com/document/843481901/BS-EN-15026-2023),
+and [Min et al., 2020, Tables 2/3](https://www.jkiaebs.org/articles/xml/wMEN/).
+The latter paper's original rounded intervals are kept separately: its lower
+moisture bound at 365 days / 0.04 m differs from the standard's reference/band.
+The final comparison uses the standard's Claesson rows, without fitting bounds
+to the simulation. Initial paper comparisons and the final-source audit are
+preserved alongside the final run. This checks one benchmark, not compliance
+with the entire standard, all HAMOPY features, or the actual roof assembly.
+
+### Comparative roof moisture simulation
+
+Run the three roof variants, entirely inside the same offline sandbox:
+
+```bash
+bash run-roof-moisture.sh all
+# Or: current / no_membrane / no_membrane_split
+# Plot a completed results directory without importing HAMOPY on the host:
+.venv-pdf/bin/python -I sandbox/plot-roof-moisture.py sandbox/roof-runs/run.XXXXXX
+```
+
+The editable inputs are `sandbox/roof-input/roof-config.json`, `materials.json`
+and `roof_simulation.py`. The runner refuses an existing output directory.
+Each case produces hourly numeric CSV, a JSON summary and the isolation check.
+The simulation imports only the reviewed, locally corrected HAMOPY copy, after
+verifying its pinned source hashes. This calculation does not change `house2.py`
+or the roof specification.
+
+The variants retain 400 mm total mineral wool: (1) 400 mm outside the 15 mm OSB
+plus an inner sd = 6.45 m membrane; (2) the same without that membrane; (3) 350 mm
+outside and 50 mm inside the OSB, without the membrane. The exterior board is
+15 mm DHF. Current geometry comes from `house2.py` / SK1 in `vrstvy.md`; the
+340 mm total in the older `skladby.md` is not used. The membrane itself is
+represented as a resistance, not a fictional 1 mm heat-storing material.
+
+OSB/3 and DHF sorption curves and humidity-dependent vapour resistance come
+from [EGGER TLBP552, revision 02, July 2022](https://www.egger.com/get_download/589ad5c0-83b2-4329-b03f-127b02fc6721/TL_EGGER_TLBP552_OSB_DHF_material_characteristics_hygrothermal_simulation_cz.pdf).
+The manufacturer's 100% RH sorption values are extrapolated; vapour resistance
+is held constant beyond the measured RH range. These are product proxies until
+the actual boards are selected. Density, conductivity and heat capacity are
+listed in `materials.json`; mineral-wool moisture storage is an estimate.
+
+The weather is the hourly Brno-Turany 2011–2025 TMYx dataset from
+[Climate.OneBuilding](https://www.climate.onebuilding.org/WMO_Region_6_Europe/CZE_Czechia/BK_Jihomoravsky_South_Moravia/CZE_BK_Brno.Turany.117230_TMYx.2011-2025.zip),
+repeated for three years, starting at 20 °C / 70% RH. The site in Lažánky is
+about 22 km away and 180 m higher: this regional typical year is not a local
+moisture-design year. Indoor air is 20 °C in winter, 25 °C in summer and 50% RH,
+with seasonal temperature ramps. The final repeated year is compared, along
+with the change in year-end board moisture between years two and three.
+
+This is a one-dimensional diffusion screen in the insulation field. It assumes
+a shaded, fully ventilated cavity above the underlay (sd = 0.1 m). The interior
+plasterboard, service cavity and surface films are lumped resistances. It does
+not model solar/night-sky radiation, rain storage, leakage, air convection,
+liquid redistribution, ice, rafters or junctions. Reported RH and board water
+content are not calculated liquid condensate quantities or a mould pass/fail
+assessment. In particular, drying over a year does not establish freedom from
+mould. The earlier solver benchmark does not remove these roof-model limits.
+
+Initial roof results (1 December 2026) are in
+`sandbox/roof-runs/run.NK3RBB/`, including `roof-comparison.pdf`, `.svg`, `.png`,
+`comparison.csv` and each case's complete `hourly.csv`. All three baseline
+calculations completed 1,095 days. Third-year results:
+
+| Variant | Peak hourly OSB surface RH | Peak hourly DHF surface RH | Maximum mean OSB water / dry mass |
+| --- | ---: | ---: | ---: |
+| Current, extra membrane | 68.1% | 85.7% | 7.82% |
+| No extra membrane | 68.1% | 86.0% | 7.79% |
+| No membrane, 50 mm wool inside OSB | 68.9% | 86.0% | 7.88% |
+
+Neither board reached 95% RH in these baseline runs. Year-end water contents
+repeated between years two and three, with no calculated accumulation. The
+outer DHF still has several hundred hours above 80% RH at temperatures above
+5 °C; this has not been converted into a mould-growth assessment. Removing
+the membrane leaves it slightly wetter in winter. The small differences in
+OSB peaks do not demonstrate a benefit from either proposed modification.
+
+A separate first-year convergence check doubles the cubic-element mesh and
+reduces the maximum timestep from one hour to 30 minutes. Matching hourly
+results differ by at most 0.86 percentage point RH after the first week
+(2.52 points during initial conditioning). Maximum board-temperature difference
+is 1.01 °C; mean-board water-content difference is at most 0.037 percentage point
+after the first week. Small inter-variant differences in peak RH are therefore
+not a reliable ranking. Details are in `additional-checks.json`, with the
+refined numeric output in `refined/`.
+
+Additional inputs are preserved separately in `sandbox/roof-input-stress/`
+and `sandbox/roof-input-refined/`. Reproduce the checks with new output paths:
+
+```bash
+bash hamopy-sandbox.sh sandbox/roof-input-stress /tmp/roof-stress-NEW stress.py
+bash hamopy-sandbox.sh sandbox/roof-input-refined /tmp/roof-refined-NEW refined.py
+```
+
+The summer sensitivity repeats the split-insulation variant for three years
+with May–September outdoor air 4 °C warmer, maintaining the original hourly
+relative humidities. This is an artificial humid-heat stress, not a local
+weather prediction or a model of solar/rain effects. In the baseline weather,
+the maximum outdoor dew point is approximately 22.9 °C; in this sensitivity it
+is approximately 26.7 °C, with eight hours above the 25 °C cooling setpoint.
+That run also completed 1,095 days. Its peak hourly OSB surface RH is 76.1%,
+maximum mean OSB water content 8.35% of dry mass, and there is no calculated
+year-to-year accumulation. Its outer DHF peaks at 86.0% RH. These remain
+diffusion-screen results, without a mould criterion or solar/rain assessment.
+The dashed fourth series in `roof-comparison.*` shows this sensitivity.
+
+Every case includes `input-provenance.json` with hashes of its dedicated input
+snapshot. `output-checks.json` verifies complete hourly sequences, finite
+outputs and surface RH bounds. To refresh the additional numerical comparisons:
+
+```bash
+/usr/bin/python3 -I sandbox/summarize-roof-checks.py sandbox/roof-runs/run.NK3RBB
+```
+
+Operating-temperature sensitivity: the separate editable input snapshot
+`sandbox/roof-input-operating/` uses **25 °C in winter / 20 °C in summer**, still
+at 50% indoor RH, leaving the official-profile defaults at 20/25 °C. Both the
+winter and summer settings now drive the seasonal schedule; its previous
+hardcoded 20 °C winter value has been removed. The original verified inputs
+are archived in `sandbox/roof-runs/run.NK3RBB/input-snapshots/`, with provenance
+paths pointing to those snapshots. The plotting caption now reads the actual
+temperature/humidity settings from each result.
+
+```bash
+bash run-roof-moisture.sh --inputs sandbox/roof-input-operating all
+# The same artificial +4 °C summer stress, for the split-insulation variant:
+bash hamopy-sandbox.sh sandbox/roof-input-operating /tmp/roof-operating-stress-NEW stress.py
+```
+
+Results for the 25/20 °C case are stored separately in
+`sandbox/roof-runs/operating-25w-20s-20261201/`. To compare its final-year values
+with the original temperature assumptions:
+
+```bash
+/usr/bin/python3 -I sandbox/compare-roof-temperatures.py \
+    sandbox/roof-runs/run.NK3RBB sandbox/roof-runs/operating-25w-20s-20261201
+```
+
+All four 25/20 °C runs completed 1,095 days, and exported winter/summer boundary
+temperatures were checked against 25/20 °C (not just the settings file).
+Third-year hourly peaks at either face of each board:
+
+| Variant | OSB, original 20/25 °C | OSB, operating 25/20 °C | DHF, operating 25/20 °C |
+| --- | ---: | ---: | ---: |
+| Current, extra membrane | 68.1% RH | 79.6% RH | 86.3% RH |
+| No extra membrane | 68.1% RH | 78.5% RH | 88.7% RH |
+| No membrane, 50 mm wool inside OSB | 68.9% RH | 77.9% RH | 89.1% RH |
+
+Maximum mean OSB water contents are respectively 9.22%, 8.62% and 8.52% of dry
+mass. Highest seven-day mean OSB surface RH is respectively 71.2%, 69.9% and
+68.9%. No baseline case reaches 95% RH or shows calculated year-to-year water
+accumulation. The small peak differences between variants should not be used
+as a precise ranking; the previous numerical refinement was at 20/25 °C,
+not repeated for this profile. Removing the membrane makes the outer board
+wetter in winter, while permitting more inward drying during cooling.
+
+At 25/20 °C, the +4 °C summer sensitivity for the split-insulation variant has
+86.8% peak hourly OSB surface RH and 80.4% highest seven-day mean RH; mean OSB
+water content peaks at 9.62% of dry mass. The outer DHF peaks at 89.1% RH.
+It also has no saturation or year-to-year accumulation in this model. However,
+absence of saturation/accumulation is not a mould-safety conclusion: no mould
+model, solar/rain effects, air leaks or local moisture-design year are included.
+
+The new folder contains `roof-comparison.pdf` / `.svg` / `.png`,
+`temperature-comparison.csv` / `.json`, `additional-checks.json` and the four
+complete numeric case outputs. Official report temperatures and the house
+geometry were not changed by this operating-temperature sensitivity.
+
+Retained-membrane / split-insulation comparison uses the separate
+`sandbox/roof-input-membrane-split/` snapshot, at 25 °C winter / 20 °C summer
+and 50% indoor RH. It keeps 400 mm total wool and checks both layer orders
+(outside → inside):
+
+- 350 mm wool → OSB → membrane → 50 mm wool → interior finish;
+- 350 mm wool → OSB → 50 mm wool → membrane → interior finish.
+
+Both use sd = 6.45 m. The first requires an internal membrane layer; it is
+represented as a 0.25 mm resistance-only proxy with negligible numerical
+heat/moisture storage, not a measured hygroscopic paper model. Its equivalent
+mu is sd / thickness = 25,800. The declared sd and thickness come from
+[ISOCELL ÖKO Natur product data](https://www.isocell.com/en/product/airstop-oeko-natur).
+The second retains the equivalent boundary resistance after the inner wool.
+Neither changes the audited HAMOPY library. A 14-day January check with no
+insulation shift compared the explicit layer against the prior boundary
+representation: maximum differences were 0.011 percentage point RH and
+0.0021 °C. Details are in `membrane-layer-check.json`.
+
+```bash
+bash hamopy-sandbox.sh sandbox/roof-input-membrane-split /tmp/roof-under-osb-NEW under_osb.py
+bash hamopy-sandbox.sh sandbox/roof-input-membrane-split /tmp/roof-inside-insulation-NEW inside_insulation.py
+# Corresponding +4 °C summer sensitivities: under_osb_stress.py / inside_insulation_stress.py
+# Existing arrangement in the same hot weather: current_stress.py
+```
+
+Results are in `sandbox/roof-runs/membrane-split-25w20s-20261201/`. The retained
+membrane variants are compared against the prior operating-temperature
+baseline and a new hot-weather reference with the unchanged arrangement:
+
+```bash
+.venv-pdf/bin/python -I sandbox/plot-membrane-split.py \
+    sandbox/roof-runs/membrane-split-25w20s-20261201 \
+    --reference sandbox/roof-runs/operating-25w-20s-20261201
+```
+
+All five full retained-membrane runs completed three years. The 50 mm shift
+gives a modest improvement while retaining the winter DHF protection:
+
+| Arrangement | Typical-year OSB peak RH | Hotter-summer OSB peak RH | Hotter-summer highest 7-day mean OSB RH |
+| --- | ---: | ---: | ---: |
+| Current, all wool outside OSB | 79.6% | 90.1% | 84.8% |
+| 350 mm outside, membrane directly under OSB, 50 mm inside | 78.9% | 88.0% | 82.1% |
+| 350 mm outside, 50 mm inside, membrane below inner wool | 78.9% | 88.0% | 82.0% |
+
+Typical-year DHF peak RH changes from 86.3% to 86.2%; the split variants do not
+show the rise to approximately 89% seen when the membrane was removed. The
+membrane position has a negligible effect on these simulated board results;
+this comparison does not assess air leakage or the construction details of
+the airtight layer. The explicit membrane's two faces stay below 66% RH in
+the typical year and below 69% in the hot sensitivity. Its material water
+content is not modelled, because it is a resistance-only proxy.
+
+In the hot sensitivity, maximum local OSB surface water content decreases
+from 21.4% to 19.4% of dry mass, and maximum mean OSB water content decreases
+from 11.73% to about 11.20%. These are improvements, not a mould-safety result:
+the warm-season seven-day mean surface RH still reaches approximately 82%.
+No case reaches saturation or shows year-to-year accumulation. Previous mesh
+refinement is not repeated for this new layer arrangement; the small
+typical-year difference should not be read as a precise ranking.
+
+`membrane-split-comparison.pdf` has two pages: surface RH, then local surface
+water content. SVG/PNG versions and the complete `comparison.json` / `.csv`
+are alongside it. `output-checks.json` verifies all 26,280 hourly rows per run,
+the actual 25/20 °C temperature schedule, retained 6.45 m membrane resistance,
+400 mm total wool, layer order, input hashes and sandbox checks. This remains
+the same shaded, ventilated, one-dimensional diffusion screen; it does not
+include solar/rain effects, air leaks, ice or a mould-growth model. No house
+geometry or official assembly specification is changed by the comparison.
+
+Further assessment notes (1 December 2026): relative-humidity peaks alone are
+not a mould-growth assessment. The [Finnish mould model](https://research.tuni.fi/buildingphysics/finnish-mould-growth-model/)
+uses hourly temperature/RH, material sensitivity and drying/decline periods;
+its material classes must be chosen explicitly for the actual boards.
+
+The [current EGGER DHF installation guide, TLBP130 rev. 05, page 9](https://www.egger.com/get_download/9d5d316e-3ed0-4718-9a99-42591315b11d/TL_EGGER_TLBP130_DHF_Installation_and_use_guideline_en.pdf?country=DK)
+also says permanent moisture content should not exceed 15% for boards used
+structurally. This is separate from the generic 18% fungal-risk discussion.
+The split-insulation / retained-membrane model has mean DHF water content above
+15% for 1,919 hours (80 days) in the repeated typical year and 2,384 hours
+(99.3 days) in the artificial hotter-summer year. These model estimates do not
+establish a product-limit failure, but the board's structural role, permitted
+duration and actual product selection need to be addressed. The roof-frame
+model explicitly omits a roof diaphragm, so that model alone cannot settle
+whether the sheathing is relied on structurally.
+
+Candidates for further comparisons, not changes to the chosen roof: a
+humidity-variable membrane using its measured sd(RH) curve; a larger inner
+insulation share with both membrane positions checked in winter; insulation
+above DHF to warm that board in winter; and realistic indoor humidity / cooling
+setpoints. [Fraunhofer](https://wufi.de/en/product-development-with-the-help-of-hygrothermal-simulations/)
+describes improved inward drying with humidity-variable membranes;
+[pro clima](https://int.proclima.com/products/internal-sealing/intello/planning-notes)
+also notes that OSB can restrict inward drying. A smart membrane responds to
+local humidity, so a fixed winter/summer switch is not an adequate simulation
+of its behaviour. Airtightness, dry construction and the assumed ventilation
+above the roof underlay remain necessary practical conditions outside this
+diffusion-only model.
+
+Humidity-variable membrane trial (1 December 2026): inputs are in
+`sandbox/roof-input-smart-membrane/`, with 350 mm wool outside the OSB and
+50 mm inside, 25 °C winter / 20 °C summer and 50% indoor RH. Both membrane
+positions are modelled explicitly: directly beneath OSB, and beneath the
+inner 50 mm wool. Typical and artificial +4 °C summer cases each run three
+repeated years, compared with the earlier fixed-sd split-insulation results.
+
+The reference product is [pro clima INTELLO](https://www.proclima.com/products/internal-sealing/intello/technical-specs).
+Its published range alone is insufficient to simulate it. The effective
+sd(RH) curve is approximated from charts 10/11 in the
+[manufacturer's technical study](https://proclima.com/media-download/85/pro%20clima%20study.pdf),
+PDF page 5 / printed page 8. `digitize-intello-curve.py` samples the centre
+of the graph strokes in a Poppler-generated SVG: full-scale graph through
+62% RH, higher-resolution humid-range graph from 64% RH. The two schematic
+graphs differ in the overlap; these are graphical estimates, not the raw
+manufacturer laboratory/WUFI dataset. The dry end is capped at the graph's
+45 m limit and the wet end at the declared 0.25 m minimum. Every-two-percent
+knots use monotone log-sd PCHIP interpolation. Example values: 13.4 m at
+50% mean RH, 6.75 m at 60%, 2.17 m at 70%, 0.82 m at 80%.
+
+The membrane resistance is evaluated from the arithmetic mean of physical RH
+at its two faces and updated in every solver matrix assembly. No calendar-based
+winter/summer switch is used. Both sides are explicit negligible-storage
+membrane elements; the nominal 14 m product value is not held constant.
+`hourly.csv` exports controlling mean RH and effective sd, while the result
+JSON audits the coefficients actually applied inside the copied solver mesh.
+The audited HAMOPY source itself remains unchanged.
+
+Validation: forcing the new controller to a constant 6.45 m reproduced the
+prior two membrane-position pilots to within 0.007 percentage point RH.
+An independently variable pilot changed the physical moisture results and
+applied varying coefficients. `implementation-checks.json` records these
+checks. Three initial diagnostic runs caught an update to the original rather
+than HAMOPY's deep-copied material object; those invalid runs are listed in
+`invalid-pilots-v1.json` and excluded. Corrected `_v2` pilots and full runs use
+the material belonging to the actual solver mesh. A separate first-year
+mesh/timestep refinement uses `sandbox/roof-input-smart-refined/`.
+
+```bash
+bash hamopy-sandbox.sh sandbox/roof-input-smart-membrane /tmp/roof-smart-under-NEW under_osb.py
+bash hamopy-sandbox.sh sandbox/roof-input-smart-membrane /tmp/roof-smart-inside-NEW inside_insulation.py
+# Hot sensitivities: under_osb_stress.py / inside_insulation_stress.py
+.venv-pdf/bin/python -I sandbox/plot-smart-membrane.py \
+    sandbox/roof-runs/smart-membrane-25w20s-20261201 \
+    --reference sandbox/roof-runs/membrane-split-25w20s-20261201
+```
+
+Results are kept in `sandbox/roof-runs/smart-membrane-25w20s-20261201/`.
+`membrane-resistance-curve.*` visualises the digitisation and its overlap
+uncertainty. The final comparison PDF includes board surface RH, surface
+water content and the actual resistance/control histories.
+
+All four smart-membrane cases completed 1,095 days. They show no useful
+reduction in critical summer OSB humidity compared with the fixed 6.45 m
+membrane in the same 350/50 mm arrangement:
+
+| Case | Typical-year OSB peak RH | Hotter-summer OSB peak RH | Hotter-summer highest 7-day mean OSB RH |
+| --- | ---: | ---: | ---: |
+| Fixed 6.45 m, directly below OSB | 78.9% | 88.0% | 82.1% |
+| INTELLO curve, directly below OSB | 78.9% | 88.1% | 82.1% |
+| INTELLO curve, below inner wool | 78.8% | 88.0% | 82.0% |
+
+Differences of a few hundredths of a percentage point are not significant
+relative to model/numerical/curve uncertainty. Typical-year peak mean DHF
+water content improves slightly, from 16.34% to 16.17% / 16.11% of dry mass;
+its surface RH remains approximately 86.1%. This does not resolve the DHF
+structural-use moisture question or establish mould safety.
+
+The recorded effective resistance explains the limited benefit. At 50% indoor
+RH, median summer sd is about 10.3 m / 9.7 m in the typical year and 8.7 m /
+7.4 m in the hotter-summer case (direct-under-OSB / below-inner-wool). These
+are mostly more resistant than the fixed 6.45 m reference. The lowest hourly
+sd in the hot case is 3.84 m / 4.17 m, far from the declared 0.25 m wet-end
+value. Median winter sd is about 15.7 m / 22.9 m in the typical year.
+The material does not simply switch to its most permeable state in summer.
+
+These are results for this graph-derived INTELLO curve, OSB-containing build-up
+and indoor/weather assumptions, not a conclusion that variable membranes
+cannot help other assemblies. Official roof specifications are not changed.
+
+Numerical/output checks for the smart trial are recorded by
+`sandbox/check-smart-membrane.py`. All four 26,280-row runs and the 8,760-row
+refinement have complete finite output, verified 25/20 °C schedules, one
+explicit membrane and 400 mm wool. Hourly sd values reproduce the digitized
+curve at recorded mean face RH; applied-coefficient audits confirm the solver
+actually varied the resistance. Input hashes and sandbox checks pass.
+
+The first-year refinement (double mesh, half maximum timestep, membrane below
+inner wool) changes OSB outer-face RH by up to 1.92 percentage points after
+the first week (2.53 during initial conditioning). Its seven-day running mean
+differs by at most 0.18 point, and the maximum seven-day mean by 0.083 point.
+The maximum effective-sd difference is 0.085 m. Full details are in
+`refinement-check.json`. Consequently, tiny inter-variant differences in peak
+RH are unresolved; the trial does not demonstrate a useful extra summer
+drying margin. It is not a mould-safety assessment or product approval.
+
+Mid-insulation INTELLO experiment (1 December 2026):
+`sandbox/roof-input-smart-midpoint/` implements the separate proposed order,
+outside to inside: DHF 15 mm / mineral wool 200 mm / INTELLO 0.25 mm /
+mineral wool 200 mm / OSB 15 mm / 30 mm service space / 25 mm gypsum.
+The service space and gypsum retain the previous lumped thermal/diffusion
+resistances. There is no second room-side membrane. The official roof model,
+assembly descriptions and drawings are not changed.
+
+The membrane is now explicitly at 215–215.25 mm from the outside DHF face;
+OSB is at 415.25–430.25 mm. All report positions are derived from layer
+boundaries, rather than assuming OSB follows the first three materials.
+Both membrane faces, both board faces and maximum nodal RH are exported.
+The same graph-derived sd(RH) controller, 25/20 °C indoor schedule, 50% RH,
+TMY weather and artificial +4 K May–September sensitivity are used.
+
+Uniform 20 °C / 70% RH initialization followed immediately by January weather
+reaches almost 100% RH at the membrane's room-facing face after approximately
+3.48 hours. A constant-sd diagnostic also reaches this limit. This is a
+starting-condition sensitivity, not a completed annual result or calculated
+condensate quantity. A 50% RH startup diagnostic was stopped after excessive
+time spent on small solver steps and is excluded from conclusions.
+
+Seasonal runs instead start on 1 July, retaining the same initial conditions,
+and request three repeated years; this allows conditioning before the first
+winter. The independent refinement doubles the mesh and halves the maximum
+timestep for one July–June year. These checks do not replace construction
+moisture assessment: starting in summer avoids the abrupt initial winter
+shock but does not demonstrate that winter installation would be safe.
+
+Only the midpoint copies of HAMOPY have a small termination/reporting patch:
+stop the retry loop when its minimum timestep is exhausted, discard the
+last unaccepted trial, and return a completion flag. Accepted integration
+states and constitutive equations are unchanged; updated hashes and the
+patch description are recorded in the input source manifest. Earlier trial
+inputs remain unchanged. Hourly output is saved after every completed month.
+
+```bash
+bash hamopy-sandbox.sh sandbox/roof-input-smart-midpoint /tmp/roof-midpoint-NEW midpoint_summer_start.py
+bash hamopy-sandbox.sh sandbox/roof-input-smart-midpoint /tmp/roof-midpoint-hot-NEW midpoint_summer_start_stress.py
+bash hamopy-sandbox.sh sandbox/roof-input-smart-midpoint-refined /tmp/roof-midpoint-fine-NEW midpoint_summer_start.py
+.venv-pdf/bin/python -I sandbox/plot-midpoint-membrane.py \
+    sandbox/roof-runs/smart-midpoint-25w20s-20261201 \
+    --reference sandbox/roof-runs/smart-membrane-25w20s-20261201
+```
+
+Results and diagnostics are in
+`sandbox/roof-runs/smart-midpoint-25w20s-20261201/`.
+`input-provenance.json` records both numerical input sets and
+`diagnostic-notes.json` distinguishes startup/aborted diagnostics from the
+seasonal runs. `midpoint-membrane-comparison.pdf` compares the board/membrane
+humidities and shows the two membrane faces, temperature and effective sd.
+
+Both seasonal runs completed 1,095 days with 26,280 finite hourly samples
+each. The third year is effectively periodic (board end-year changes below
+4e-10 mass percentage point). Final-year results:
+
+| Layout / weather | OSB peak face RH | DHF peak face RH | Membrane peak face RH |
+| --- | ---: | ---: | ---: |
+| Previous INTELLO below inner 50 mm, typical | 78.8% | 86.1% | 67.4% |
+| INTELLO between 200 + 200 mm, typical | 63.9% | 85.6% | 99.1% |
+| Previous INTELLO below inner 50 mm, +4 K summer | 88.0% | 86.7% | 77.1% |
+| INTELLO between 200 + 200 mm, +4 K summer | 73.3% | 85.7% | 99.7% |
+
+The colder membrane trades improved OSB moisture for a much wetter interface.
+Its room-facing face has maximum 7-day mean RH 90.6%, approximately 1,223–1,228
+hours above 85% RH while warmer than 5 °C, and 30 hours above 95% RH. Its
+winter peak is about 99.1% at 8.8 °C. In the hotter-summer case the exterior
+face reaches 99.7% and has 40 hours above 95% RH. The membrane polymer itself
+is not modelled as timber; these values identify a potential problem at
+adjacent timber/interfaces, not predicted mould on the membrane.
+
+The refined first-year run completed 365 days. Its winter inner-face peak
+is 99.28% versus 99.07% on the coarse mesh, with a 90.58% versus 90.57%
+maximum 7-day mean. The largest instantaneous face-RH discrepancy after
+the first week is 3.63 percentage points on the membrane's exterior face;
+the corresponding maximum 7-day mean discrepancy is 0.10 point. The
+inner-face maximum 7-day discrepancy is 0.29 point. Thus near-saturation
+peaks must not be interpreted to hundredths of a percent or as a reliable
+remaining margin against condensation. `refinement-check.json` records all
+six face comparisons; `comparison.json` includes layer/node/controller and
+isolation checks. All recorded checks pass.
+
+The midpoint arrangement is not demonstrated to improve overall moisture
+safety: it mainly relocates the critical interface. These are diffusion-only
+results with an approximate membrane curve; neither mould growth nor liquid
+condensate amount is calculated.
+
+Summer boundary clarification: the experiments above use outdoor air
+temperature at a shaded, ventilated underlay boundary. They do not predict
+the actual sunny tile, ventilation-cavity or DHF surface temperatures.
+[Fraunhofer's ventilated-roof field study](https://wufi.de/en/wp-content/uploads/sites/11/Guidline_ventilated_pitched_roofs.pdf)
+finds substantially warmer sub-roof surfaces during sunshine, with dependence
+on orientation, ventilation and position between eaves and ridge. Thus these
+outputs must not be presented as a calibrated sun-exposed roof prediction.
+Solar heating, nocturnal radiation and ventilation need a separate boundary
+model; the temperature of the tiles cannot simply be assigned to DHF.
+
+The artificial +4 K summer case keeps outdoor RH unchanged, increasing
+outdoor vapour pressure. It represents hotter and more humid weather,
+not solar heating of the same outdoor air. Pure sensible solar heating
+at unchanged vapour pressure lowers RH. Solar heating can also drive
+moisture out of damp outer boards toward the interior, so it cannot be
+assumed to improve every interior moisture metric without a coupled run.
+The weather input already contains solar radiation and wind data, but
+the current experiments intentionally do not use them in the boundary.
+
+DHF-only vapour-resistance sweep (1 December 2026):
+`sandbox/roof-input-resistance-sweep-410mm/` tests DHF 15 mm / 200 mm
+between-rafter wool / 160 mm under-rafter wool / OSB 15 mm / fixed-sd
+membrane / 50 mm inner wool / existing lumped service space and gypsum.
+Total mineral wool is 410 mm. The user restricted this step to DHF protection;
+no OSB/summer-performance conclusion or membrane-product selection is made.
+The official house geometry and layer specifications are unchanged.
+
+The added membrane resistances are 0, 3, 6.45, 20 and 1,000 m, separate from
+the OSB's humidity-dependent sd of approximately 2.3–3.5 m. The 1,000 m case
+is a diagnostic approaching negligible indoor vapour diffusion, not a
+recommended membrane. Every case uses the same shaded boundary, 25 °C
+winter / 20 °C summer, 50% indoor RH and three repeated weather years.
+The membrane is directly on the room side of the OSB, before the inner
+50 mm insulation. The earlier safe termination/accepted-state patch is
+retained and hashed in the source manifest; no solver equations change.
+
+“No winter problems” is not equated with zero yearly moisture accumulation.
+The comparison reports DHF face RH, local surface water content, temperature,
+duration/longest run of warm humid exposure, mean board water content, and
+the remaining change between repeated years. RH thresholds of 80/85% and
+warm exposure above 5 °C are screening indicators, not universal mould
+pass/fail limits. EGGER's separate 15% moisture condition applies to
+structural use; exceeding it in the model is flagged without declaring a
+product-limit failure from an approximate board proxy alone.
+
+Manufacturer criteria PDFs, source hashes and extracted text are retained in
+`sandbox/roof-runs/resistance-sweep-410mm-20261201/criteria/`. The underlying
+sorption/diffusion data remain the measured EGGER TLBP552 proxy used in the
+earlier comparisons; selected-product performance is not newly established.
+
+```bash
+bash hamopy-sandbox.sh sandbox/roof-input-resistance-sweep-410mm /tmp/roof-dhf-sd20-NEW sd20.py
+# Other entries: sd0.py, sd3.py, sd6_45.py, sd1000.py
+.venv-pdf/bin/python -I sandbox/plot-dhf-resistance.py \
+    sandbox/roof-runs/resistance-sweep-410mm-20261201 \
+    --inputs sandbox/roof-input-resistance-sweep-410mm
+```
+
+The TMY minimum is only −7.8 °C. A separate, reproducible stationary bound in
+`sandbox/check-dhf-cold-spell.py` therefore checks −15 °C outside / 25 °C,
+50% RH inside. It uses the same liquid-water saturation-pressure equation,
+the 410 mm thermal profile, temperature-weighted vapour diffusion resistances,
+OSB's lowest tabulated sd = 2.28 m, DHF sd = 0.18 m and the existing 0.1 m
+underlay. The target is checked at 31 points through DHF. It omits sorption
+storage, ice, air leakage and radiation, and is not a transient cold-spell,
+frost or mould prediction. With outdoor RH 80 / 90 / 95%, avoiding liquid-water
+saturation requires added membrane sd approximately 4.4 / 9.5 / 15.9 m.
+Equality is the saturation boundary, not a design margin. Added sd = 20 m
+(combined OSB + membrane approximately 22.3–23.5 m) is therefore a working
+winter diffusion target for those assumptions, not a final roof approval.
+
+At −15 °C and 90/95% outdoor RH, maintaining every DHF point below 85% RH
+is impossible in this stationary screen even with indoor diffusion blocked:
+the exterior moisture itself prevents it. This illustrates why no single
+interior sd guarantees all-purpose DHF moisture safety. The 85% target also
+does not represent mould growth at −15 °C. Full parameters and numerical
+thresholds are saved in `steady-cold-diffusion-screen.json`.
+
+```bash
+/usr/bin/python3 -I sandbox/check-dhf-cold-spell.py \
+    sandbox/roof-runs/resistance-sweep-410mm-20261201/steady-cold-diffusion-screen.json
+```
+
+Conditioned annual DHF results (third repeated year; winter exposure means
+October–April):
+
+| Added membrane sd | Insulation-facing DHF peak RH | Peak mean DHF water / dry mass | Winter hours inner RH >85% and T >5 °C |
+| ---: | ---: | ---: | ---: |
+| 0 m | 89.07% | 17.82% | 406 |
+| 3 m | 85.36% | 16.63% | 0 |
+| 6.45 m | 84.17% | 16.35% | 0 |
+| 20 m | 83.28% | 16.14% | 0 |
+| 1,000 m, diagnostic | 82.91% | 16.02% | 0 |
+
+At added sd = 20 m the exterior DHF face still peaks at 86.14% RH and has
+33 winter hours above 85% RH while warmer than 5 °C; the longest such spell
+is 11 hours. Neither DHF face has local water content above 18% while warmer
+than 5 °C in this case. No case reaches 95% RH in the transient TMY run,
+including the unprotected case; the separate colder stationary bound is
+therefore needed when selecting a winter target. These screening indicators
+are not a mould-growth assessment.
+
+Increasing resistance from 20 to 1,000 m only reduces peak mean DHF water by
+0.12 percentage point: external weather dominates the residual moisture.
+Mean DHF water remains above 15% for 1,669 hours with 20 m and 1,591 hours
+with 1,000 m. Keeping DHF below 15% at every hour is therefore not achieved
+by interior resistance alone in this shaded model. That strict target is
+reported separately from condensation control, mould indicators and the
+manufacturer's structural-use condition; it does not establish a product
+failure for an as-yet unspecified structural role.
+
+The working **winter diffusion target is added sd ≈20 m**, or combined
+OSB + membrane approximately 23 m, for the assumed 25 °C / 50% RH interior
+and −15 °C cold bound. This is not a finished all-season membrane selection;
+the user reserved the OSB assessment for a later step.
+
+All five transient runs completed 1,095 days and 26,280 finite, consecutive
+hourly samples each. The analysis verifies the 200/160/50 mm insulation
+geometry, membrane placement, 25/20 °C temperature schedule, fixed indoor
+RH and sandbox isolation. DHF end-year changes between years two and three
+are below 1.2e-6 water mass percentage point. `dhf-comparison.json` / `.csv`
+contain the detailed metrics, `input-provenance.json` hashes the inputs, and
+`dhf-resistance-comparison.pdf` shows DHF-only time histories and resistance
+response. No mould index, formal structural moisture approval or all-season
+OSB assessment is claimed.
+
+Fixed 20 m membrane on either OSB face (1 December 2026):
+`sandbox/roof-input-osb-face-20m-410mm/` compares the same 410 mm wool roof
+with the membrane immediately above OSB (exterior/insulation face) and
+immediately below OSB (room face). The exterior-to-interior orders are:
+
+- DHF / 200 + 160 mm wool / membrane / OSB / 50 mm wool / interior finish;
+- DHF / 200 + 160 mm wool / OSB / membrane / 50 mm wool / interior finish.
+
+The fixed membrane has sd = 20 m in both directions; this is not an INTELLO
+humidity-variable run. OSB and membrane surface nodes are derived from actual
+material boundaries, including the 0.25 mm shift in OSB position when the
+membrane is inserted before it. Both membrane faces and maximum nodal RH
+are exported so dry boards cannot hide a wet wool/membrane interface.
+Only accepted states are exported after a convergence stop; a separate
+`failure-profile.json` retains the last accepted full-depth RH/T profile.
+Hourly output is checkpointed monthly. No house geometry or official layer
+description is changed.
+
+The completed prior `resistance-sweep-410mm-20261201/sd20` supplies the exact
+below-OSB typical-weather reference. Three new runs request three years:
+above-OSB typical, above-OSB +4 K summer, below-OSB +4 K summer. The boundary
+and indoor assumptions remain unchanged: 25 °C winter / 20 °C summer,
+50% RH, shaded ventilated roof. The +4 K case heats May–September outdoor
+air at unchanged RH; it represents more humid hot weather, not solar heating.
+
+Numerical checks in `sandbox/roof-input-osb-face-20m-410mm-refined/` double
+the mesh and halve the maximum timestep for the above-OSB cases. They request
+180 typical-weather days and 160 hotter-weather days, beyond the corresponding
+coarse solver-stop times. These short checks investigate near-saturation
+convergence; they do not produce conditioned annual predictions.
+
+```bash
+bash hamopy-sandbox.sh sandbox/roof-input-osb-face-20m-410mm /tmp/roof-face-above-NEW above.py
+bash hamopy-sandbox.sh sandbox/roof-input-osb-face-20m-410mm /tmp/roof-face-above-hot-NEW above_stress.py
+bash hamopy-sandbox.sh sandbox/roof-input-osb-face-20m-410mm /tmp/roof-face-below-hot-NEW below_stress.py
+.venv-pdf/bin/python -I sandbox/plot-osb-face-placement.py \
+    sandbox/roof-runs/osb-face-20m-410mm-20261201 \
+    --reference sandbox/roof-runs/resistance-sweep-410mm-20261201 \
+    --inputs sandbox/roof-input-osb-face-20m-410mm \
+    --refined-inputs sandbox/roof-input-osb-face-20m-410mm-refined
+```
+
+Above-OSB placement reaches the model's near-saturation limit on the membrane's
+exterior/wool-facing face, x = 0.375 m, in the first modeled cooling season.
+The last accepted profile is approximately 100% RH at 20.36 °C on day 169.634
+in typical weather and at 20.22 °C on day 142.592 in the +4 K sensitivity.
+The OSB is on the other side of the membrane and remains much drier at these
+events. A dry OSB result alone would therefore miss the critical interface.
+
+Both numerical refinements reproduce the same near-saturation location:
+day 169.628 at 20.34 °C in typical weather and day 142.579 at 20.17 °C in the
+hotter sensitivity. Differences from coarse stop times are approximately
+10 and 19 minutes respectively. This supports a physical saturation warning
+within this model, rather than a coarse-mesh artefact. The diffusion-only
+solver cannot continue through saturation and does not calculate the ensuing
+liquid water amount. It is not proof of actual condensate volume or a mould
+prediction. These incomplete above-OSB runs are not annual results.
+
+The comparison plots show first-year traces on both sides, using matching
+starting conditions; above-OSB traces stop at their last accepted sample.
+Completed below-OSB third-year metrics are reported separately in
+`comparison.json`. `refinement-check.json` records numerical stop comparisons;
+`input-provenance.json` hashes the main and refined input sets. Profiles before
+solver stops are included in `osb-face-placement-comparison.pdf`.
+
+Below-OSB placement completes all 1,095 requested days in both weather cases;
+each has 26,280 finite consecutive hourly rows with verified geometry, fixed
+20 m resistance, 25/20 °C schedule and 50% RH boundary. Third-year results:
+
+| Below-OSB membrane | Typical weather | +4 K summer sensitivity |
+| --- | ---: | ---: |
+| OSB peak surface RH | 78.79% | 88.03% |
+| OSB highest 7-day mean surface RH | 70.18% | 82.11% |
+| OSB peak local surface water / dry mass | 13.19% | 19.37% |
+| OSB peak mean water / dry mass | 9.22% | 11.47% |
+| OSB exterior-face hours RH >85% and T >5 °C | 0 | 24 |
+| OSB exterior-face hours local water >18% and T >5 °C | 0 | 8 |
+| Membrane highest face RH | 66.06% | 71.29% |
+
+There is no modeled year-on-year water accumulation in the completed
+below-OSB runs. The hotter sensitivity retains summer OSB humidity concerns;
+absence of saturation/accumulation is not a mould-safety result. Between
+these two placements, below OSB is the more promising location within this
+shaded diffusion model. Above OSB mainly transfers the critical interface
+from an absorbent board to the exterior face of a low-storage membrane.
+Solar effects, real ventilation, air leaks, ice and liquid-water redistribution
+remain outside the calculation. Neither a final all-season approval nor a
+condensate quantity is inferred from the incomplete above-OSB cases.
+
+Interpretation of the no-added-membrane DHF result (1 December 2026): the
+17.82% peak mean board moisture and 89.07% peak local RH are not simultaneous.
+The mean moisture peak occurs around +4.98 °C at the inner face; local inner
+moisture there is 18.70%. The 89.07% RH peak occurs around −6.62 °C and
+corresponds to local moisture 20.23%, while the mean board moisture is 17.15%.
+The board mean exceeds 17% for 1,043 hours and 17.5% for 217 hours in the
+conditioned year. These quantities and coincident temperatures are retained
+in `resistance-sweep-410mm-20261201/sd0-peak-context.json`.
+
+The cold RH maximum is not the key biological exposure by itself. More
+relevant are the 406 cumulative hours with inner-face RH >85% and T >5 °C,
+including a longest continuous spell of 61 hours at mean temperature about
+9 °C (range 5.4–12.9 °C). Local inner water exceeds 18% at T >5 °C for
+138 cumulative hours, longest continuous spell 15 hours. The 17.8% mean
+must not be treated as the worst local moisture. Neither 18% water nor 85%
+RH is a universal instantaneous damage threshold.
+
+[VTT's time-dependent wood mould research](https://cris.vtt.fi/en/publications/modelling-the-time-factor-in-the-development-of-mould-fungi-the-e/)
+and the [Finnish mould model](https://research.tuni.fi/buildingphysics/finnish-mould-growth-model/)
+distinguish temperature, cumulative/continuous exposure, material sensitivity
+and drying/decline. Those pine/spruce results are not a DHF product-specific
+growth test. The no-added-membrane assembly is therefore not rejected from
+its two peaks alone, nor demonstrated safe by annual drying. Its mould risk
+needs evaluation with the full hourly history and an appropriate material
+class. The earlier 20 m working target came from the separate sustained
+−15 °C diffusion bound, not a universal rule that 89% RH means failure.
+
+160 mm wool outside DHF experiment (1 December 2026): final user-specified
+order is Sunflex Contact PRO / 160 mm wool / DHF 15 mm / 200 mm wool between
+rafters / OSB 15 mm / 50 mm wool / assumed 25 mm gypsum finish. The 50 mm
+wool fills the service zone; there is no separate empty air gap and no added
+vapour-control membrane. Total wool remains 410 mm. This is a separate
+moisture experiment, not a change to the house geometry or official assembly.
+
+The [official Sunflex Contact PRO sheet](https://www.sunflex.cz/wp-content/uploads/2022/01/TL-Contact-PRO-2018.pdf)
+specifies sd = 0.045 ±0.015 m, water resistance W1 and emissivity 0.05.
+Nominal sd = 0.045 m is used as the outside vapour boundary resistance.
+The reflective/radiative effect is not represented in the existing shaded
+roof boundary. The source PDF and hash are retained in
+`sandbox/roof-runs/exterior-wool-160mm-20261201/manufacturer/`.
+
+Removing the former separate 30 mm air gap changes the lumped interior
+finish to R = 0.20 m²K/W and sd = 0.25 m, assuming 25 mm generic gypsum
+with lambda = 0.25 W/(mK), mu = 10 and room-side Rsi = 0.10 m²K/W. The
+gypsum thickness/properties are assumptions, not a newly selected product.
+Matched controls retain the 160 mm wool inside DHF, with the same Sunflex,
+finish, material properties, climate and 410 mm total wool. This isolates
+relocation of the insulation instead of attributing changed underlay/finish
+parameters to that relocation.
+
+Inputs: `sandbox/roof-input-exterior-wool-160mm/`; refined inputs:
+`sandbox/roof-input-exterior-wool-160mm-refined/`. Coordinates start at the
+outer underlay/wool face. DHF is explicitly at 0.160–0.175 m and OSB at
+0.375–0.390 m; both board inventories and face nodes use derived material
+boundaries. The extra `underlay_inside` node tracks the outer wool surface
+so condensation there cannot be hidden by apparently dry timber boards.
+
+Uniform 20 °C / 70% RH initialization directly into January weather reaches
+near-saturation on the initially warm exterior wool during the first seconds
+of cooldown. A January thermal-profile start also reaches the exterior
+saturation limit. These starts and the early superseded gap assumptions
+are explicitly excluded from the final comparison in `diagnostic-notes.json`.
+A July start with a steady initial thermal profile and 70% RH passes a
+14-day pilot; all seasonal runs then use that start. Subsequent heat/moisture
+transfer remains transient. This conditioning does not establish safety
+during wet winter construction.
+
+Two new-roof and two matched-control runs request three repeated years,
+at 25 °C winter / 20 °C summer, 50% RH. The hotter sensitivity adds 4 K to
+outdoor May–September air temperature at unchanged RH; it is not solar
+heating. Refinements double the mesh and halve the maximum timestep for
+the first 120 days of the new roof in each climate.
+
+```bash
+bash hamopy-sandbox.sh sandbox/roof-input-exterior-wool-160mm /tmp/roof-outside-wool-NEW july.py
+bash hamopy-sandbox.sh sandbox/roof-input-exterior-wool-160mm /tmp/roof-outside-wool-hot-NEW july_stress.py
+# Matched controls: control_july.py / control_july_stress.py
+.venv-pdf/bin/python -I sandbox/plot-exterior-wool.py \
+    sandbox/roof-runs/exterior-wool-160mm-20261201 \
+    --inputs sandbox/roof-input-exterior-wool-160mm \
+    --refined-inputs sandbox/roof-input-exterior-wool-160mm-refined
+```
+
+The new roof's summer-start runs stop in early autumn at near-saturation
+on the cold exterior wool surface immediately beneath Sunflex (x = 0),
+not at DHF or OSB. Typical weather stops at elapsed day 100.212, with that
+surface at 4.35 °C; the hotter sensitivity stops at day 95.006 and 7.17 °C.
+The refined runs reproduce the same location and condition on days 100.214
+and 95.010, approximately 1.8 and 5.5 minutes later respectively. This is
+strong numerical support for a saturation warning within the assumed model,
+not a computed condensate quantity or proof of unacceptable real-roof damage.
+
+At the typical stop, the DHF faces are approximately 14.6–14.8 °C and
+58.8–61.6% RH; OSB faces are approximately 21.8–21.9 °C and 42.2–55.3% RH.
+In the hotter sensitivity the DHF faces are 15.3–15.4 °C and 64.5–67.8% RH.
+Thus a cold underlay/wool saturation warning must not be described as a
+wet-DHF failure. There are no completed annual predictions for the new roof:
+the accepted records cover 2,405 / 2,280 hours from July to early October.
+
+On matching first-year intervals, DHF peak face RH is 71.18% / 73.63% in
+the new roof versus 82.82% / 83.45% in the controls (typical / hotter).
+Peak mean DHF water is 11.13% / 11.08% versus 12.20% / 12.43%. OSB peak
+face RH in the incomplete new-roof intervals is 74.57% / 82.48%. These are
+partial summer/early-autumn values, not verified winter maxima or annual
+moisture limits. They support further investigation of exterior insulation
+but do not establish all-season safety.
+
+The diffusion-only model cannot continue through saturation to calculate
+liquid water accumulation, drainage or subsequent evaporation at the cold
+wool/underlay interface. Whether a small seasonal amount there is acceptable
+is a different question from mould or structural moisture in the warmer DHF.
+It cannot be answered from the stop alone. Source emissivity, real ventilation,
+solar/night-sky radiation, rain, air leakage and ice remain outside this run.
+The new assembly is therefore not automatically rejected for the exterior
+saturation warning and is not approved by the dry-board partial results.
+
+Both matched controls complete 1,095 days with 26,280 finite consecutive
+hourly samples each. Post-processing verifies Sunflex sd, final no-empty-gap
+finish, board/node coordinates, full wool geometry, July initial phase and
+the 25/20 °C indoor schedule in all reported cases. `comparison.json` separates
+completed control-year metrics from incomplete new-roof intervals and includes
+matching first-year comparisons. `refinement-check.json` records saturation
+location and stop-time agreement; `input-provenance.json` hashes the main and
+refined inputs. `exterior-wool-comparison.pdf` shows the first-year traces and
+last accepted full-depth profiles without extrapolating beyond a solver stop.
+
+Surface-condensate quantity extension (2 December 2026): inputs are in
+`sandbox/roof-input-surface-condensate-v2/`; the initial verified prototype
+is retained in `sandbox/roof-input-surface-condensate/`. All HAMOPY imports
+and execution remain inside `hamopy-sandbox.sh`. There are no changes to
+the official house roof or to the audited bulk HAMOPY material equations.
+
+The new local `surface_film.py` adds a non-negative, area-specific retained
+water mass at the outer wool/underlay node. The active-set scheme alternates
+between a dry node with ordinary capillary pressure and zero free liquid,
+and a wet node pinned at Pc = −1 Pa (numerically saturated) with the liquid
+mass as its moisture unknown. The moisture conservation row is retained:
+incoming water is stored, not discarded by clipping RH. The water reservoir
+also stores sensible heat, while the existing latent vapour-energy terms
+remain active. Once the reservoir evaporates to zero, the node becomes dry.
+
+This is a liquid-only surface-reservoir approximation. It does not model
+runoff, capillary liquid penetration into wool, freezing/fusion, ice-dependent
+vapour pressure, solar/night-sky radiation or air leaks. All liquid remains
+at the interface until it evaporates; this is a retained-water scenario,
+not an established drainage or product-retention model. Formation at surface
+temperatures below zero is logged separately and must not be interpreted as
+a validated frost prediction. Gross formed water, gross evaporated water,
+maximum retained water and water remaining at the end of a cycle are separate
+quantities; repeated condensation of the same water can contribute repeatedly
+to the gross total.
+
+The active-set linear system replaces the saturated boundary pressure DOF
+with the reservoir mass DOF. It includes the corresponding sensible enthalpy
+and thermal capacity. No unaccepted state or internal supersaturation is
+silently exported: a problem away from the single supported liquid node
+still terminates the calculation. Water and energy budget residuals are
+audited at each accepted step and across every monthly integration block.
+Monthly numeric state checkpoints support verified restart/refinement.
+
+`validate_film.py` verifies this extension against independent manufactured
+formation and evaporation cases and the original dry solver. The constant
+wet-flux calculation agrees with the analytic rate to approximately 0.134%;
+the 10 g/m² evaporation test dries in 1,081 s versus approximately 1,069 s
+analytically, within its 30 s maximum step. The final dry-field RH agrees with
+the original solver to approximately 2.4e-11 percentage point in that case.
+Test mass-balance errors are below 1e-7 kg/m². These are numerical verification
+cases, not a validation of the complete roof against measured performance.
+V2 only avoids unnecessary sparse-matrix format conversion in dry steps;
+its independently repeated verification also passes.
+
+The 110-day pilot continues beyond the old October saturation stop. It
+retains at most 0.955 g/m² in that initial interval, with about 2.509 g/m²
+formed and 1.982 g/m² evaporated by day 110. Its global water-balance error
+is approximately −8.8e-9 kg/m². This is a partial pilot, not the annual
+quantity; the final annual values are recorded separately.
+
+The new roof layout and assumptions remain the final Sunflex / 160 mm wool /
+DHF / 200 mm wool / OSB / 50 mm wool / gypsum experiment, including the
+absence of a separate empty service gap, sd = 0.045 m, 25/20 °C indoors and
+50% RH. Full runs use July–June cycles and export numeric terminal states
+for repeated-year checks. The manufacturer tolerance, actual weather and
+roof boundary conditions remain physical uncertainties beyond solver budget
+closure. Outputs are in `sandbox/roof-runs/surface-condensate-20261202/`.
+
+[Fraunhofer's November 2026 condensate-runoff guidance](https://wufi.de/download/guideline/Guideline_Risk_of_interstitial_condensate_runoff_20261111.pdf)
+distinguishes transient retained condensate from Glaser accumulation and
+assesses retention according to the adjacent insulation, surface and slope.
+It does not justify treating any universal gram-per-square-metre limit as
+a complete moisture-safety approval for this prototype.
+
+The annual calculation initially stalled at a February wet/dry transition.
+Tracing the accepted and rejected steps showed a numerical boundary-node
+problem, rather than a new interior condensation location. V3/V4 active-set
+changes alone did not resolve it. V5 supplies the analytic derivative of
+the storage actually used by `Mesh.system_conserv`: that function linearly
+interpolates log(-Pc) and temperature at quadrature points, whereas the
+ordinary HAMOPY capacity matrix assumes a different interpolation. The
+conserved storage, quadrature and material laws themselves are unchanged.
+An independent ten-direction finite-difference check spanning Pc = −1 to
+−1e8 Pa gives maximum relative derivative errors of 9.21e-10 (moisture) and
+1.91e-10 (energy). The manufactured condensation, evaporation and dry-limit
+checks also pass with V5. The previously stalled February–June interval
+then completes with mass closure 7.3e-11 kg/m². Failed diagnostic runs are
+retained separately; they are not reported as physical roof failures.
+
+Final numerical inputs are in `sandbox/roof-input-surface-condensate-v5/`.
+Execute them only through the existing sandbox, e.g.:
+
+```bash
+bash hamopy-sandbox.sh sandbox/roof-input-surface-condensate-v5 /tmp/roof-film-validation validate_film.py
+bash hamopy-sandbox.sh sandbox/roof-input-surface-condensate-v5 /tmp/roof-storage-validation validate_storage.py
+bash hamopy-sandbox.sh sandbox/roof-input-surface-condensate-v5 /tmp/roof-film-annual main.py
+```
+
+Each output directory must be new. No HAMOPY import or execution takes
+place on the host. The analysis/plotting helper only reads numeric outputs:
+
+```bash
+.venv-pdf/bin/python -I sandbox/analyze-surface-condensate.py sandbox/roof-runs/surface-condensate-20261202
+```
+
+`hotter_y1` is a completed full first July–June cycle, using V2 with the
+same conservation equations and accepted-step residual checks. It peaks
+at 2.682 g/m² retained water, forms and evaporates 11.481 g/m² over the
+year, and ends without retained surface liquid. About 1.660 g/m² of the
+gross formation occurs below zero; the model treats this as liquid water
+equivalent and does not resolve frost. `typical_y1_v5` is the full first
+typical-weather cycle with the corrected derivative. All annual values,
+water-balance errors and wet durations are exported to `results.json` and
+`summary.csv`; the plots and assumptions are in
+`surface-condensate-results.pdf`.
+
+Separate November refinements double the mesh and reduce the maximum time
+step to 1,800 s, restarting from interpolated coarse October-end fields.
+Their maximum retained quantities are 2.186 g/m² (typical) and 2.753 g/m²
+(hotter). A second hot July–November interval, restarted from the first
+year's terminal fields, peaks at 2.666 g/m². This 153-day repeat checks the
+effect of initial moisture on the peak season; it is not a full second
+annual cycle or a long-term equilibrium proof. `sensitivity-checks.json`
+records these checks separately. The early failed `typical_y1` and its
+restart diagnostics are excluded from the final annual plots.
+
+The completed V5 typical-weather year retains at most 2.131 g/m² at one
+time, forms and evaporates 6.528 g/m² over the year, and ends with zero
+retained surface water. Its annual water-balance error is 5.39e-10 kg/m².
+About 1.425 g/m² (21.8%) of the gross formation occurs below zero and
+therefore has the same frost-interpretation limitation. November refinement
+increases the typical peak by 2.58%; the hotter peak increases by 2.66%.
+The refined peak estimates are thus about 2.2–2.8 g/m², or approximately
+2–3 ml/m², under the stated assumptions. They are numerical screening
+quantities, not a validated moisture-safety limit or roof approval.
+
+### DHF thickness and 40 mm exterior insulation experiment (2 December 2026)
+
+The user confirmed that the moved insulation is **outside the DHF**, to warm
+the board. The experimental input template is
+`sandbox/roof-input-dhf-40mm-20mm/`; separate immutable case snapshots and
+outputs are in `sandbox/roof-runs/dhf-40mm-20mm-20261202/`.
+
+The four combinations are 15/20 mm DHF, each with 0/40 mm mineral wool
+outside it. These are comparisons with the current house-model assembly:
+200 mm between rafters, 200 mm below rafters, 15 mm OSB and the existing
+inner vapour membrane. The exterior-wool variants move 40 mm from below
+rafters, leaving 160 mm there. All retain 400 mm total wool, with no wool
+on the room side of OSB. They do not reuse the previous 410 mm wool / 50 mm
+inner-wool experimental geometry. This is a simulation-only study; the
+house model and official assemblies are unchanged.
+
+The existing fixed-sd membrane proxy is 6.45 m. The outer underlay uses the
+selected Sunflex Contact PRO's nominal sd = 0.045 m in **all** new cases;
+the older current-house baseline used an assumed 0.1 m and is therefore
+not substituted for the new matched control. The original current-house
+interior finish stays at lumped R = 0.38 m²K/W and sd = 0.28 m, representing
+the 30 mm service cavity, 25 mm plasterboard and internal surface film.
+The DHF thickness changes while its density, sorption, vapour-resistance
+curve, conductivity and heat capacity remain the same EGGER proxy. Thus a
+20 mm board has one third more dry mass and storage at a given moisture
+percentage, but also one third more vapour resistance at a given RH. This
+is not an assumption that extra mass simply dilutes equilibrium moisture.
+
+Typical weather and the existing +4 K May–September/same-RH sensitivity
+are checked separately at 25 °C winter / 20 °C summer and 50% indoor RH.
+Two July–June years are requested, with second-year metrics and changes
+from the first reported explicitly. The exact-storage-derivative surface
+reservoir solver from V5 is unchanged; only the roof-layer constructor is
+generalized to insert exterior wool and subtract its thickness from the
+under-rafter zone. All eight cases use the same solver, including controls
+without exterior wool, and retain its per-step/global conservation checks.
+
+As before, the shaded ventilated-roof screen excludes solar/night-sky
+radiation, leaks, liquid redistribution and ice. Condensate remains at the
+underlay until evaporation; water transfer through wool to DHF is not
+included. A complete roof moisture or mould assessment is not inferred.
+
+The initial two-year jobs were deliberately stopped at accepted monthly
+checkpoints and continued in shorter segments to stay within the unchanged
+600 CPU-second sandbox limit. `segments/<case>/prefix` preserves those
+initial logs/checkpoints. `year1_tail` completes the first year; `year2_a`
+and `year2_b` cover July–December and January–June of the second year.
+`sandbox/dhf-study-segments.py` prepares numeric restart inputs and assembles
+the consecutive accepted output. The interrupted prefix has logged monthly
+water-budget closure, while full per-step audit summaries are retained for
+all complete restart segments, including the whole second year. The final
+combined output is explicitly marked as an assembly of restart segments.
+
+Reproduce a segment in a **new** output directory through the sandbox:
+
+```bash
+bash hamopy-sandbox.sh sandbox/roof-runs/dhf-40mm-20mm-20261202/segments/outer40_typical/year2_a_input /tmp/roof-outer40-NEW main.py
+.venv-pdf/bin/python -I sandbox/analyze-dhf-thickness-insulation.py sandbox/roof-runs/dhf-40mm-20mm-20261202
+```
+
+The host-side analysis imports no HAMOPY code. It verifies case geometry,
+weather/setpoints, complete hourly samples, source isolation and water
+budgets, then exports mean/local board moisture, RH/temperature exposure,
+stored water per area, annual condensate and cycle-to-cycle differences.
+
+The separate stdlib-only `sandbox/check-dhf-insulation-cold-spell.py` checks
+the same variants in a steady −15 °C / 25 °C, 50% RH interior diffusion
+bound, with outdoor RH 80/90/95%, the low tabulated OSB sd = 2.28 m and DHF
+mu = 12. It uses liquid-water saturation pressure and no sorption or ice;
+uncapped RH above 100% indicates a breakdown of the dry-state assumption,
+not a computed physical supersaturated state or condensate mass. Its output
+is `steady-cold-diffusion-screen.json`. This diagnostic is kept separate
+from the transient typical year, whose minimum outdoor temperature is
+approximately −7.8 °C.
+
+All eight two-year cases completed through their restart segments, with
+17,520 finite consecutive hourly rows per case and identical exported
+climates/setpoints across each four-case comparison. Second-year results
+(typical / hotter-summer sensitivity; moisture is water as % of dry mass):
+
+| Variant | Peak mean DHF moisture | Peak DHF face RH | Cumulative days mean DHF moisture >15% |
+| --- | ---: | ---: | ---: |
+| 15 mm DHF, no exterior wool | 16.72 / 17.07% | 89.77 / 90.05% | 76.9 / 106.7 |
+| 15 mm DHF, 40 mm exterior wool | 12.78 / 13.42% | 80.20 / 80.76% | 0 / 0 |
+| 20 mm DHF, no exterior wool | 16.17 / 16.52% | 89.50 / 89.77% | 69.2 / 85.3 |
+| 20 mm DHF, 40 mm exterior wool | 12.58 / 12.99% | 80.30 / 80.91% | 0 / 0 |
+
+The 40 mm move produces a much larger reduction than changing DHF thickness.
+Thicker DHF buffers the mean-moisture peak by about 0.55 percentage point
+without exterior wool, but barely changes its maximum face RH. It contains
+more total sorbed water: in typical weather the peak is 1.99 kg/m² for the
+20 mm control versus 1.54 kg/m² for 15 mm. This is moisture held in the
+board, not free liquid condensate. Neither reference threshold alone is a
+structural-failure or mould criterion.
+
+Second-year free condensate at the outer underlay stays below 0.283 g/m²
+at any time across all cases, with zero retained at year-end. The 15 mm
+DHF / 40 mm exterior-wool case has no free condensate in typical weather
+and a 0.078 g/m² peak in the hotter sensitivity. The 20 mm / 40 mm case
+peaks at 0.033 / 0.282 g/m². Liquid routing through insulation remains
+excluded, rather than demonstrated impossible.
+
+The exterior-wool variants also reduce OSB surface RH, but the hotter-summer
+peaks remain 87.79% / 87.17% for 15/20 mm DHF respectively. No all-season
+mould-safety approval follows. End-year mean-moisture changes between the
+two cycles are below 0.000159 percentage point for either board, without a
+modeled increase. The maximum absolute combined two-year water-budget
+closure error is 6.32e-9 kg/m².
+
+The four typical-weather December periods were independently rerun with
+doubled mesh and maximum 1,800 s timestep, restarting from interpolated
+coarse second-year November-end fields. December DHF mean-moisture peak
+differences are below 0.0111 percentage point and face-RH peak differences
+below 0.138 point. These are December numerical checks, not fully refined
+annual cycles; the 20 mm control's annual mean-moisture peak occurs in
+January. Full values are in `refinement-checks.json`.
+
+`dhf-insulation-comparison.pdf` has DHF, OSB, condensate and summary pages,
+with PNG/SVG versions alongside it. `comparison.json` / `.csv` record the
+metrics, exposure durations and stability checks. `input-provenance.json`
+hashes the original, restart and refinement input snapshots. No official
+house geometry, roof height or assembly specification was changed.
