@@ -5671,3 +5671,519 @@ with PNG/SVG versions alongside it. `comparison.json` / `.csv` record the
 metrics, exposure durations and stability checks. `input-provenance.json`
 hashes the original, restart and refinement input snapshots. No official
 house geometry, roof height or assembly specification was changed.
+
+### Pavatex 30 mm outside DHF, sd20 and 40 mm inner wool (2 December 2026)
+
+The requested outside-to-inside order is Sunflex Contact PRO / 30 mm
+Pavatex / 15 mm DHF / 200 mm between-rafter wool / 140 mm under-rafter wool /
+15 mm OSB / fixed sd = 20 m membrane / 40 mm wool / gypsum. The model's
+25 mm gypsum thickness is retained, without an extra empty service cavity.
+Mineral wool totals 380 mm, plus the 30 mm wood-fibre board. Indoor climate
+remains 25 °C winter / 20 °C summer at 50% RH. The official house geometry
+and assembly specifications remain unchanged.
+
+The user's [DEK item 3010504180](https://www.dek.cz/produkty/detail/3010504180-pavatex-isolair-multi-30mm-610x1880-pd)
+now displays the title ISOLAIR 30 mm, despite retaining MULTI in its URL.
+Its density is 200 kg/m³, declared conductivity 0.044 W/(m K), and mu = 3.
+The matching [manufacturer ISOLAIR sheet](https://www.pavatex.de/fileadmin/produkt/Produktinformationen/Pavatex/PI_ISOLAIR.pdf)
+also gives cp = 2100 J/(kg K). The [Czech MULTI declaration](https://pavatex.cz/wp-content/uploads/2022/11/DoP_CZ_Isolair-Multi.pdf)
+distinguishes the 30–35 mm grade (lambda 0.044, compression class 200 kPa)
+from thicker/lighter variants. The new simulation therefore does not use
+the newer 40 mm MULTI's 160 kg/m³ density or 0.043 conductivity.
+
+Product-specific sorption and liquid-transport curves were not located.
+The primary **explicit proxy** is the mean water/dry-mass sorption curve in
+[Slimani et al. (2019), Applied Sciences 9, 2359, Table 1](https://www.mdpi.com/2076-3417/9/11/2359),
+measured on a different 146 kg/m³ wood-fibre insulation. Its mass-based
+curve is applied at the product density 200 kg/m³; only the 100% RH endpoint
+is linearly extrapolated from 93–97% RH. A second sensitivity uses the
+existing measured EGGER DHF fibreboard mass curve at the same Pavatex
+density, mu, lambda and cp. Neither is measured ISOLAIR sorption data, and
+the two curves are not validated upper/lower bounds. Pavatex moisture
+percentages must be identified as proxy-dependent estimates.
+
+Manufacturer PDFs, the open-access paper, extracted text, source data and
+hashes are retained in `sandbox/roof-runs/pavatex-30mm-20261202/sources/`.
+No downloaded code is executed on the host. The separately editable template
+is `sandbox/roof-input-pavatex-30mm/`, with dedicated input snapshots for
+the two sorption proxies and typical/+4 K summer climates. The underlying
+audited HAMOPY copy and V5 surface-reservoir solver are unchanged.
+
+The driver explicitly inserts the Pavatex before DHF, models the fixed-sd
+membrane immediately on the room side of OSB, then inserts 40 mm wool.
+The numerical membrane is 0.25 mm with mu = 80,000, so sd = 20 m; this
+negligible-storage numerical thickness does not select a membrane product.
+Reported nodes are at both faces of Pavatex, DHF, OSB and the inner membrane.
+The gypsum and indoor surface remain lumped as R = 0.20 m²K/W and
+sd = 0.25 m. The outer Sunflex boundary remains sd = 0.045 m.
+
+`sandbox/pavatex-study-segments.py` prepares and assembles four consecutive
+half-year sandbox segments per case, preserving numeric terminal states
+without changing the existing sandbox limits. Two July–June cycles are
+requested; the second year and its change from the first are assessed.
+Every segment retains per-step and global water/energy-budget checks.
+
+```bash
+# Reproduce a stored half-year segment in a NEW output directory:
+bash hamopy-sandbox.sh sandbox/roof-runs/pavatex-30mm-20261202/segments/slimani_typical/p0_input /tmp/roof-pavatex-NEW main.py
+.venv-pdf/bin/python -I sandbox/analyze-pavatex-roof.py sandbox/roof-runs/pavatex-30mm-20261202
+```
+
+The host-side analysis only reads numeric outputs. The existing shaded
+1D screen still excludes solar/night-sky radiation, rain and air leakage,
+ice, liquid redistribution and 2D roof/wall details. Condensate, if any,
+is retained at the outer underlay until evaporation; no liquid routing
+into Pavatex or DHF is calculated. No EGGER structural-use moisture limit
+is automatically applied to the different Pavatex product.
+
+One geometry conflict was explicitly reported while the simulation ran:
+with unchanged rafters and wall plates, 140 mm below-rafter insulation
+puts the OSB upper edge approximately 18 mm above the ring-beam top at
+the inside wall face (the lower edge is approximately 0.5 mm below it).
+The exact requested diffusion experiment is still simulated, but adopting
+it would need a junction detail to meet the previous OSB-to-ring-beam
+requirement. This experiment does not silently change the house geometry.
+
+All four two-year cases completed as four complete half-year segments per
+case. Each assembled case contains 17,520 finite consecutive hourly rows;
+exact layer order, node positions, setpoints, weather consistency and
+water-budget closure are checked by the host-only analysis. Second-year
+results, with moisture as water / dry board mass:
+
+| Pavatex sorption proxy / weather | Pavatex peak mean moisture / peak face RH | DHF peak mean moisture / peak face RH | OSB peak mean moisture / peak face RH | Outer free condensate |
+| --- | ---: | ---: | ---: | ---: |
+| Research wood fibre / typical | 14.09% / 89.53% | 13.18% / 77.92% | 9.14% / 75.86% | 0 g/m² |
+| Research wood fibre / hotter | 14.38% / 89.99% | 13.70% / 79.35% | 11.47% / 86.65% | 0 g/m² |
+| Alternative fibreboard / typical | 15.40% / 88.59% | 13.13% / 77.74% | 9.14% / 75.96% | 0 g/m² |
+| Alternative fibreboard / hotter | 15.76% / 89.00% | 13.64% / 79.09% | 11.48% / 86.72% | 0 g/m² |
+
+No modeled free condensate forms at the outer Sunflex membrane in either
+year. The second-year inner sd20 membrane reaches approximately 63.3% RH
+in typical weather and 71.6% in the hotter sensitivity. Average DHF moisture
+never exceeds 15%. All three boards' end-year changes between cycles are
+below 0.000783 percentage point. Maximum absolute two-year water-budget
+closure error across cases is 1.424e-8 kg/m².
+
+The Pavatex outer face remains the most humid wood-based surface. It has
+160–208 cumulative hours above 85% RH while warmer than 5 °C, depending on
+weather/proxy. This is a screening indicator, not a mould prediction or
+an automatic product failure. Summer OSB face RH still approaches 87% in
+the hotter case. Neither a generic DHF 15% criterion nor annual stability
+establishes Pavatex product acceptability or complete roof moisture safety.
+
+The first-year December / typical and August / hotter periods were rerun
+with doubled mesh and maximum 1,800 s timestep, restarting from the
+preceding coarse month. Board mean-moisture peak changes are below 0.0099
+percentage point. Peak face-RH changes are below 0.132 point except for
+the hotter-summer OSB outer-face peak, which rises by 0.822 point. These
+are two one-month resolution checks, not fully refined annual runs.
+
+`pavatex-roof-results.pdf` has time histories for all three boards,
+membrane RH/free condensate and a summary/input page; PNG/SVG versions
+are alongside it. `comparison.json` includes warm/humid exposure durations,
+local and mean water contents, annual film totals, stability and budget
+checks. `summary.csv`, `refinement-checks.json`, the source archive and
+`input-provenance.json` preserve the numerical evidence and input hashes.
+
+
+Pavatex humidity / mould follow-up (2 December 2026): the official SOPREMA
+Pavatex Neubau & Sanierung brochure, printed page 9, reproduces general
+Holzbau Deutschland guidance warning about prolonged or regularly repeated
+surface moisture / local RH above 75%, with temperature also governing
+mould growth. This is general wood/wood-based-material guidance, not an
+ISOLAIR-specific 75% rejection criterion. The ISOLAIR product sheet lists
+roof-underlay applications and temporary weather exposure, but no
+product-specific 90% RH acceptance limit or mould sensitivity class was
+found in the reviewed manufacturer documents. Weather resistance alone
+does not establish mould immunity.
+
+A host-side data-only screen is saved as
+`sandbox/roof-runs/pavatex-30mm-20261202/mould-threshold-screen.json`.
+It checks the existing second-year hourly Pavatex face temperature and RH
+against the generic VTT sensitive-material initiation threshold
+`max(80, -0.00267*T**3 + 0.160*T**2 - 3.13*T + 100)` below 20 degrees C,
+and 80% above, within the 0–50 degrees C growth range. This is only an
+initiation-condition screen: it does not calculate growth, drying decline,
+a mould index, or a product-specific pass/fail.
+
+The 88.6–90.0% outer-face RH maxima occur at approximately +1.96 degrees C,
+where the generic critical RH is approximately 94.5%. However, warmer
+periods also occur: near 11.9 degrees C, outer-face RH reaches 88.2–89.6%,
+above the generic approximately 80.9% initiation threshold. Across the four
+cases the outer face exceeds the temperature-dependent threshold for
+275–428 cumulative hours in year two; the longest continuous interval is
+92–94 hours. The inner face has zero such hours. Thus the cold RH peak is
+not by itself evidence of mould, but the complete history cannot be
+cleared using peak RH, zero condensate, or stable annual moisture alone.
+The model uses proxy Pavatex sorption data and excludes radiative roof
+boundary effects; these remain relevant limitations.
+
+Sources:
+- https://www.soprema.de/fileadmin/user_upload/40_Broschueren/Broschuere_PAVATEX_Neubau_und_Sanierung.pdf
+- https://www.pavatex.de/fileadmin/produkt/Produktinformationen/Pavatex/PI_ISOLAIR.pdf
+- https://research.tuni.fi/buildingphysics/finnish-mould-growth-model/
+- https://journals.sagepub.com/doi/full/10.1177/1744259121995221
+
+
+### 28 mm timber / no boarding, two membranes and Fermacell experiment (3 December 2026)
+
+The user requested (outside to inside): outer diffusion-open membrane,
+optional 28 mm solid timber boarding, 200 + 200 mm mineral wool, inner
+membrane directly below all wool, 30 mm installation cavity, and three
+10 mm Fermacell gypsum-fibre boards. This is a separate experiment; no
+house geometry or official assembly specification is changed. The outer
+membrane is the recent Sunflex Contact PRO proxy, sd = 0.045 m. The inner
+membrane is the recent fixed sd = 20 m assumption, explicitly stated to
+the user. There is no DHF, OSB or additional exterior insulation.
+
+Inputs are in `sandbox/roof-input-timber-fermacell/` and immutable case /
+phase snapshots in `sandbox/roof-runs/timber-fermacell-20261203/`. The
+sandbox-only driver is `sandbox/roof-timber-fermacell.py`;
+`sandbox/timber-fermacell-segments.py` prepares half-year snapshots and
+assembles exact numeric state continuations. All HAMOPY execution remains
+inside the unchanged `hamopy-sandbox.sh` isolation and resource limits.
+
+Fermacell manufacturer data: lambda 0.32 W/(m K), mu 13, density 1150 kg/m3,
+cp 1100 J/(kg K). Thus three boards have sd = 0.39 m and R = 0.09375 m2K/W.
+The 30 mm unventilated high-emissivity cavity uses R = 0.16 m2K/W and
+sd = 0.03 m. As in earlier roof screens, the room finish is represented by
+massless equivalent thermal/vapour boundary resistances: R = 0.35375
+including Rsi = 0.10, sd = 0.42 m, in series with the inner membrane.
+Fermacell sorption/heat storage, paint, joint adhesives and lath bridges
+are NOT simulated; no Fermacell moisture prediction is claimed.
+
+Generic spruce boarding uses density 460 kg/m3, lambda 0.13 W/(m K),
+cp 1600 J/(kg K). The USDA Wood Handbook equation 4-5, evaluated at 20 C,
+provides a generic equilibrium sorption curve, with no hysteresis or
+liquid transport. Timber mu = 20 and mu = 50 are separate sensitivity
+cases (sd 0.56 / 1.40 m), from published wet/dry reference values; these
+are not a fitted humidity-dependent curve or measured selected-board data.
+Board joints and their airflow/diffusion effects are not simulated.
+`sources.json` records sources, values and formula coefficients.
+
+Initial trials using the previous outer-only condensate reservoir stop
+when the wool face of the inner membrane approaches saturation in summer.
+These rejected trials are retained as `pilot` / `pilot2` and excluded from
+annual results. The accepted `sandbox/two-surface-films.py` extends the
+same conserved mass/heat equations to two independently wet/dry boundary
+reservoirs. Condensate stays at each membrane until re-evaporation; no
+runoff, transfer into wood/wool or ice is calculated. `solver-checks.json`
+records exact agreement with the previous dry-branch solver over the
+first 72 hours and a 14-day wetting/re-evaporation check. This is internal
+verification, not external validation of a complete roof model.
+
+Three typical-weather cases completed two full July–June years each,
+52,560 consecutive finite hourly rows in total. Indoor temperature remains
+25 C in winter / 20 C in summer with seasonal ramps and constant 50% RH;
+Brno-Turany TMYx 2011–2025 is repeated. Second-year results:
+
+| Variant | Peak mean timber moisture | Peak cold-face RH | Peak outer condensate | Peak condensate on wool side of inner membrane |
+| --- | ---: | ---: | ---: | ---: |
+| No boarding | not applicable | 99.67% | 0 g/m2 | 1.22 g/m2 |
+| 28 mm timber, mu 20 | 16.36% | 91.60% | 0 g/m2 | 6.19 g/m2 |
+| 28 mm timber, mu 50 | 15.39% | 93.57% | 0 g/m2 | 7.59 g/m2 |
+
+Timber mean moisture never exceeds 20%, but the outermost timber surface
+locally reaches 21.72 / 23.03% moisture. Peak outer RH occurs near +8.3 C;
+generic sensitive-material initiation screening finds 441 / 706 favourable
+hours (longest continuous 78 / 80 hours). This is not a mould index or an
+automatic material failure. The no-boarding insulation-field run does not
+assess the actual timber rafters that remain in the roof.
+
+Annual gross inner condensate formation is 1.46 / 36.25 / 48.43 g/m2 for
+no-board / mu20 / mu50. Almost all evaporates again; June-end retained
+inner water is respectively 0 / 0.151 / 0.775 g/m2. Do not equate gross
+formation with maximum simultaneous storage, or claim every case is dry
+at year-end. Total end-cycle water changes from year one to two are near
+zero, -0.000613 g/m2 and -0.374 g/m2; no increasing total inventory is seen.
+The mu50 mean timber end-cycle change is -0.00312 percentage point.
+Maximum absolute all-years mass-balance error is 4.01e-9 kg/m2; maximum
+monthly energy closure error is 0.00227 J/m2.
+
+Doubled mesh / maximum 1800 s timestep checks of first-year July and
+December for mu50 complete. Mean timber peak changes by -0.00383 and
+-0.01027 percentage point; July inner-film peak increases by 0.356 g/m2
+(about 4.3%). These are month-only checks, not fully refined annual runs.
+`refinement-checks.json` preserves the details.
+
+Additional +4 K May–September/same-RH exploratory runs are NOT part of the
+annual comparison. In the mu50 case, an interior wool node reaches near
+saturation at about +20.84 C after 51.59 days; the two-boundary-reservoir
+solver cannot quantify distributed bulk condensate and stops without
+exporting an unaccepted trial. Other hotter cases complete only the first
+half-year and are not continued to annual results. `hotter-diagnostics.json`
+records these incomplete diagnostics. No hot-year pass/fail is inferred.
+
+The transient weather minimum is only -7.8 C. The independent stdlib-only
+`sandbox/check-timber-cold-bound.py` therefore checks a steady -15 C outside /
+25 C, 50% RH inside profile at outdoor RH 80/90/95%, using temperature-
+weighted sd and the same layer resistances. The no-board dry profile remains
+below saturation. Timber mu20 exceeds saturation at 90/95% outdoor RH
+(the 90% case is only marginal); mu50 exceeds it in all three humidity
+cases. This stationary diagnostic omits sorption buffering and time to
+steady state. Uncapped RH above 100% is a dry-state breakdown indicator,
+not physical supersaturated air, computed condensate mass or proof that a
+short cold spell produces damage. Full values are saved in
+`steady-cold-diffusion-screen.json`.
+
+All runs remain 1D insulation-field screens with no solar/night-sky
+radiation, rain, air leakage, board-joint convection, ice, bulk liquid
+redistribution, 2D rafters or product-specific mould-growth calculation.
+Stable typical-year moisture is not a complete roof-safety demonstration.
+
+`timber-fermacell-results.pdf` has five pages of time histories, annual
+results, inputs, limitations and cold/hot diagnostics. PNGs are alongside;
+editable SVG plots are in its `src/` directory. `comparison.json`,
+`summary.csv`, `cycle-stability.json`, `input-provenance.json`, source data,
+accepted monthly states and conservation audits preserve the evidence.
+The own host-side analysis imports no HAMOPY code:
+
+```bash
+.venv-pdf/bin/python -I sandbox/analyze-timber-fermacell.py sandbox/roof-runs/timber-fermacell-20261203
+/usr/bin/python3 -I sandbox/check-timber-cold-bound.py sandbox/roof-runs/timber-fermacell-20261203/steady-cold-diffusion-screen.json
+# Reproduce an isolated segment in a NEW output directory:
+bash hamopy-sandbox.sh sandbox/roof-runs/timber-fermacell-20261203/segments/timber50_typical/p0_input /tmp/roof-timber-NEW main.py
+```
+
+Sources:
+- https://www.fermacell.com/cz-cs/produkty/steny/sadrovlaknite-desky
+- https://www.dek.cz/produkty/detail/3630453350-fermacell-10-deska-2000x1250x10mm-60ks-pal
+- https://www.egger.com/get_download/03914b22-7290-4c5f-979a-977e06d0337a/Brochure_Timber_2017.pdf?country=DK
+- https://www.fpl.fs.usda.gov/documnts/fplgtr/fplgtr282/fpl_gtr282.pdf
+- https://www.sunflex.cz/folie-sunflex/sunflex-contact-pro/
+- https://cdn.standards.iteh.ai/samples/40968/eef030b005bd4146b90cddaf78c64f06/ISO-6946-2007.pdf
+
+
+### Move 40 mm wool inside the roof vapour membrane (3 December 2026)
+
+The user accepts a 25% timber-moisture screening threshold and requested:
+outer membrane / 28 mm timber / 200 mm between-rafter wool / 160 mm
+under-rafter wool / 40 mm service zone filled with wool / 3x10 mm Fermacell.
+The inner membrane is retained immediately BELOW the 160 mm wool and ABOVE
+the 40 mm service wool, as explicitly stated to the user. It retains the
+recent fixed sd = 20 m assumption; the outer Sunflex remains sd = 0.045 m.
+The total wool remains 400 mm. There is no empty service cavity in the new
+assembly. This updates experimental simulation inputs only; no house
+geometry or official assembly specification is changed.
+
+The 40 mm service wool now has explicit heat/moisture storage, rather than
+being a lumped boundary resistance. The computational layers are timber
+0.028 m / wool 0.200 m / wool 0.160 m / resistance-only membrane 0.00025 m /
+wool 0.040 m. Both membrane faces and the service-wool inner face are
+reported. The negligible-storage numerical foil has mu = 80000, sd = 20 m.
+Only Fermacell remains an equivalent thermal/vapour boundary: R = 0.09375
+m2K/W, sd = 0.39 m, plus Rsi = 0.10. No Fermacell storage is simulated.
+Timber/basic properties, generic USDA sorption, wool parameters, Brno TMY,
+25 C winter / 20 C summer and 50% indoor RH are retained from the control.
+Both constant timber mu = 20 / 50 and typical / +4 K May-September,
+unchanged-RH weather are tested. The latter is a warmer AND more humid
+sensitivity, not solar heating.
+
+The initial `sandbox/roof-runs/timber-inner40-20261203/` two-reservoir trials
+are development diagnostics, excluded from final annual tables. The hotter
+mu50 run stops after 18.52 days because an additional wool node saturates.
+To calculate water quantities rather than stop there, the final experiment
+uses `sandbox/nodal-condensate.py`: the same mass/heat-conserving active-set
+equations, with immobile free-liquid storage allowed at each computational
+node. No capillary redistribution, drainage, gravity, rain or ice is added.
+Outer-surface, inner-membrane-node, bulk, and combined interior inventories
+are separately exported. Combined interior water EXCLUDES the outer
+surface and includes the inner membrane plus all other internal free water.
+Its peak is evaluated simultaneously; individual regional peaks are not
+added together. The liquid vector is passed unchanged through monthly and
+half-year restart states.
+
+The driver `sandbox/roof-timber-inner40-nodal.py` and helper
+`sandbox/timber-inner40-nodal-segments.py` execute only inside the unchanged
+`hamopy-sandbox.sh` isolation/resource limits. Final immutable inputs,
+complete outputs and numeric restarts are under
+`sandbox/roof-runs/timber-inner40-nodal-20261203/`.
+The trusted host-side analysis imports no HAMOPY code.
+
+The extended solver agrees exactly with the previous dry branch over the
+first 72 hours. Its original-geometry 14-day condensate peak differs by
+0.19%; additional temporary active nodes change adaptive timestep/rejection
+sequences after wet transitions, so complete hourly histories are not
+claimed identical. The hotter 31-day pilot continues through the former
+bulk-saturation limit and conserves water/energy. `solver-checks.json`
+records the actual differences and audits. This is branch/conservation
+verification, not external validation of a complete hygrothermal model.
+
+Four cases complete two July-June years each: 70,080 finite consecutive
+hourly records. Second-year results follow. Timber maximum is checked at
+ALL boarding mesh nodes over accepted solver steps; the 25% screen is not
+implemented as a physical clamp, and no universal biological-durability
+claim is inferred from it.
+
+| Case | Peak mean wood moisture | Peak any-node wood moisture | Peak interior free water g/m2 | Annual gross interior formation g/m2 | June-end interior water g/m2 |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| timber20_typical | 16.36% | 21.72% | 5.09 | 25.76 | 0.00 |
+| timber50_typical | 15.39% | 23.03% | 6.43 | 36.29 | 0.00 |
+| timber20_hotter | 16.38% | 21.73% | 14.88 | 213.09 | 9.36 |
+| timber50_hotter | 15.40% | 23.03% | 21.16 | 232.28 | 9.49 |
+
+In typical weather, peak interior water falls from 6.186 to 5.089 g/m2 for
+mu20 (-17.74%) and 7.585 to 6.432 g/m2 for mu50 (-15.20%). Annual gross
+formation falls from 36.248 to 25.755 g/m2 (-28.95%) and from 48.434 to
+36.293 g/m2 (-25.07%). At the previous critical August event, the inner
+membrane is 0.85 / 0.93 K warmer. Brief saturation and condensate still occur.
+The boarding mean-moisture changes relative to the old layout are under
+0.002 percentage point, and no boarding mesh node exceeds 25% in any case.
+There is no modeled free liquid at the wood nodes or beneath the outer
+membrane. The physical rafters and laths remain excluded from this 1D
+insulation-field section.
+
+Typical-weather cases end June with zero retained liquid. Hotter cases
+retain about 9.36 / 9.49 g/m2 then, during the ongoing warm season, but dry
+during winter. Total inventory changes from the first to second year are
+negative in all cases; their absolute values are below 0.373 g/m2. Thus no
+increasing total annual inventory is seen over these two cycles. Gross
+formation is not annual accumulation: repeated evaporation/condensation
+and vapour transfer between wet nodes can be counted more than once.
+
+The original-geometry typical controls come from the complete previous
+`timber-fermacell-20261203` runs (400 mm wool outside the membrane, 30 mm
+empty inner cavity). The previous hotter annual controls were incomplete;
+no annual before/after percentage is claimed for hotter weather.
+
+The doubled-mesh / maximum 1800 s timestep checks cover hotter July and
+typical December, for mu50. July combined-water peak changes from 31.781
+to 32.339 g/m2 (+1.76%); local allocation is less resolved, with the small
+bulk peak changing from 0.009 to 0.149 g/m2. Report combined water for the
+comparison, without claiming precise individual-droplet locations.
+December mean wood peak changes by -0.0103 percentage point, and maximum
+local wood moisture rises from 23.035 to 23.181%, remaining below the
+requested screen. These are month-only checks, not fully refined annual
+runs. `refinement-checks.json` preserves the details.
+
+Maximum absolute second-year monthly mass-closure error is 1.046e-09 kg/m2;
+maximum monthly energy-closure error is 0.003306 J/m2.
+
+Remaining scope: shaded 1D vapour/heat transfer with immobile liquid storage;
+no solar/night-sky radiation, rain, air leakage, liquid routing, ice,
+board-joint airflow, 2D rafters/laths or mould-growth prediction. The weather
+minimum is only -7.8 C. The model extension is not independently validated
+as a complete roof model, and the 25% reporting threshold does not establish
+product-specific durability.
+
+`timber-inner40-results.pdf` contains time histories, before/after tables,
+wood-moisture screens, inputs and limitations. PNG figures are alongside;
+editable SVG plots are in `src/`. `comparison.json`, `summary.csv`,
+`input-provenance.json`, `sources.json`, full hourly data, adaptive-step
+moisture maxima and conservation/restart audits preserve the evidence.
+
+```bash
+.venv-pdf/bin/python -I sandbox/analyze-timber-inner40.py sandbox/roof-runs/timber-inner40-nodal-20261203
+# Reproduce one isolated segment in a NEW output directory:
+bash hamopy-sandbox.sh sandbox/roof-runs/timber-inner40-nodal-20261203/segments/timber50_typical/p0_input /tmp/roof-inner40-NEW main.py
+```
+
+
+INTELLO in the timber / 40 mm inner-wool roof (3 December 2026):
+`sandbox/roof-timber-inner40-intello.py` replaces only the fixed inner sd20 m
+membrane of the preceding nodal-liquid experiment with the existing
+humidity-variable INTELLO curve. Outside to inside: Sunflex Contact PRO
+sd0.045 m / 28 mm spruce proxy / 200 + 160 mm wool / INTELLO / 40 mm wool /
+3x10 mm Fermacell. The whole 400 mm wool thickness is explicit. Fermacell
+remains an equivalent boundary resistance without its own heat/moisture
+storage. Indoor conditions remain 25 C winter / 20 C summer and 50% RH.
+No official house geometry, drawings or assembly specifications are changed.
+
+The sd(RH) data are the graph-derived approximation already documented in
+`roof-input-smart-membrane/smart-membrane-curve.json`: monotone log-sd PCHIP
+through manufacturer charts 10/11, not a laboratory/WUFI dataset. Arithmetic
+mean physical RH at both membrane faces controls a uniform membrane
+resistance, updated at every nonlinear matrix assembly on the actual copied
+solver mesh. There is no calendar switch or assumption of sd0.25 m throughout
+summer. All calculations execute in the unchanged isolated HAMOPY sandbox.
+
+A 72-hour constant-sd20 override reproduces ALL original pilot hourly
+outputs exactly. Enabling humidity control changes membrane RH by up to
+4.43 percentage points in that pilot and applies varying coefficients.
+`implementation-checks.json` and `numerical-checks.json` retain the evidence.
+The upstream-code integrity manifest and isolation probes pass.
+
+Four independent cases complete two July-June years, assembled from four
+consecutive half-years with exact PC/T and all nodal-liquid restart states.
+`timber-inner40-intello-segments.py` prepares and verifies these segments.
+There are 70,080 finite consecutive hourly rows in total. The matched fixed
+controls are the complete `timber-inner40-nodal-20261203` runs, with identical
+weather, geometry, material proxies, finish and indoor schedules.
+Second-year results:
+
+| Case | Fixed peak liquid g/m2 | INTELLO peak liquid g/m2 | Fixed gross formation g/m2/year | INTELLO gross formation g/m2/year | INTELLO peak mean wood | INTELLO peak local wood |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| timber20_typical | 5.089 | 0.000 | 25.755 | 0.000 | 16.30% | 21.71% |
+| timber50_typical | 6.432 | 0.000 | 36.293 | 0.000 | 15.25% | 23.01% |
+| timber20_hotter | 14.883 | 1.518 | 213.093 | 2.574 | 16.31% | 21.71% |
+| timber50_hotter | 21.157 | 0.686 | 232.279 | 0.703 | 15.20% | 23.00% |
+
+Liquid is simultaneous combined interior free-water storage; gross formation
+may count repeated condensation/evaporation, not annual accumulation.
+INTELLO removes modeled liquid in typical weather. Hotter-weather peak
+reductions are 89.8% (mu20) and 96.8% (mu50); gross annual formation falls
+from 213.09 / 232.28 to 2.57 / 0.70 g/m2. Hotter still means +4 K during
+May-September with unchanged RH: warmer AND more humid, not solar heating.
+
+There is no winter liquid, no liquid at the wood nodes or beneath the outer
+underlay, and zero accepted-step hours above the requested 25% wood screen.
+The ordinary-year maximum local timber moisture is about 23.01%. Timber
+moisture changes little relative to the fixed membrane. All cases end June
+with zero liquid, and total water inventory falls slightly between years:
+absolute cycle changes are below 0.178 g/m2. These two cycles show no growing
+annual inventory; they do not establish universal long-term durability.
+
+Effective sd in December-February has a median of 22.7-23.2 m. June-August
+medians are 6.1-9.1 m, but during the critical humid events it falls to
+0.25-0.254 m. This event-dependent opening is what the old OSB-containing
+experiment did not achieve.
+
+Additional winter check: for each membrane, its own preceding December
+state after six conditioning months starts a January run. Set 336
+half-hour-stamped hourly weather observations to -15 C, retaining their
+RH; interpolation gives a 335-hour plateau and ramps at the two edges.
+Indoor conditions are 25 C / 50% RH. Neither case produces liquid. Maximum
+local wood moisture is 20.56% fixed / 20.54% INTELLO. This is a separate
+cold-spell sensitivity, not a replacement annual weather file or a freezing
+physics model. Actual input weather and boundary histories are retained.
+
+Double-mesh / maximum 1800 s checks:
+- Hot August, mu20: peak interior water 1.537 -> 1.897 g/m2; local wood
+  maximum 15.810 -> 15.830%. The small remaining liquid quantity is not
+  precise to hundredths of a gram; the large comparison improvement is robust.
+- Typical December, mu50: no liquid on either mesh; local wood maximum
+  23.011 -> 23.158%, still below the requested screen.
+These are one-month refinements from identical preceding coarse-mesh states,
+not fully refined annual runs. Maximum absolute second-year monthly mass
+closure is 7.573e-10 kg/m2 and energy closure 0.002819 J/m2.
+
+Earlier failure: the OSB/DHF roof kept summer INTELLO resistance around
+7-10 m at median and never below roughly 3.8-4.2 m, versus a 6.45 m fixed
+reference. It therefore did not provide extra useful summer drying while
+OSB remained in the inward drying path. The separate midpoint experiment
+placed INTELLO between 200 + 200 mm wool, making it cold enough for winter
+RH around 99%. The present roof has no OSB/DHF and leaves only 40 mm wool
+on the room side. These are different assemblies and moisture conditions.
+Inner-membrane changes also could not remove the old outer DHF's exposure
+to the outdoor humidity cycle.
+
+Scope remains a comparative 1D insulation-field screen with immobile nodal
+liquid. No 2D rafters/laths, rain, leaks, airflow, solar/night-sky radiation,
+ice, capillary flow, drainage or mould-growth prediction. The requested
+25% screen is not a product-specific biological/structural acceptance rule.
+The manufacturer curve is approximated from a drawing; actual membrane
+kinetics/hysteresis are not simulated. Fermacell moisture is not predicted.
+
+Results: `sandbox/roof-runs/timber-inner40-intello-20261203/`, including
+`timber-intello-results.pdf` (four pages), PNG previews, editable SVGs in
+`src/`, `comparison.json`, `summary.csv`, complete hourly data and solver
+states. `numerical-checks.json` records pilots/refinements/cold spell;
+`execution-input-provenance.json` hashes every base and actual restart input,
+plus analysis sources. `sources.json` preserves material/curve references.
+
+```bash
+/usr/bin/python3 -I sandbox/check-timber-intello.py
+.venv-pdf/bin/python -I sandbox/analyze-timber-intello.py
+# Reproduce one segment in a NEW output folder:
+bash hamopy-sandbox.sh sandbox/roof-runs/timber-inner40-intello-20261203/segments/timber50_typical/p0_input /tmp/roof-intello-NEW main.py
+```

@@ -4,6 +4,8 @@ Stav kontroly: **27. 11. 2026**.
 
 Interní pracovní seznam konkrétních zjištění z kontroly dokumentace. Není součástí vydávané projektové dokumentace ani úplným seznamem povinných příloh. Obecný seznam pro přípravu podání je v [checklist.md](checklist.md). „Nenalezeno v balíku“ neznamená, že podklad neexistuje u investora nebo projektanta.
 
+Odložené změny řešení po předání podkladů specialistům jsou vedeny samostatně v [Plánovaných změnách domu](planovane_zmeny.md). První položkou je budoucí změna střechy s INTELLO a sádrovláknitým podhledem; zatím ji nezapracovávat do vydávané dokumentace.
+
 ## Chybějící nebo rozpracované části
 
 - [ ] **A – identifikace samostatných specialistů a zeměměřiče.** Aktuální průvodní list pro RD Lažánky je vytvořen v Markdownu a PDF s údaji shodnými s aktuální B a C. Jména zpracovatelů PBŘ a PENB a autorizovaného zeměměřického inženýra zůstávají na žádost investora nevyplněna. Před vydáním kompletní dokumentace doplnit jejich identifikaci a příslušná oprávnění. Původní DOC s chybným názvem a starými parametry je zálohován v `archive/projekt2-obsolete-2026-11-30/A. Průvodní list/`.
