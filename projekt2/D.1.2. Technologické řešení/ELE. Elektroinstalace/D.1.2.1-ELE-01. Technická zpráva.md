@@ -165,7 +165,7 @@ Další spotřebiče (pevně připojené např. koupelnové skříňky) lze v um
 
 Je navrženo pomocí rekuperace která bude mít vlastní obvod.
 
-Jednotka **HERU 100 T EC-y2** je umístěna v S.04 v nevytápěném suterénu. Samostatný jednofázový okruh je na L1. Vestavěný elektrický dohřev 1,2 kW je v regulaci deaktivován; pro provozní bilanci se uvažují ventilátory do 1,6 A. Přívod a jeho ochrany se dimenzují podle katalogového provedení jednotky 1,41 kW / 6,9 A. Základní větrání se při odkládání tepelného zdroje zachovává.
+Jednotka **HERU 100 T EC-y2** je umístěna v S.04 v nevytápěném suterénu. Samostatný jednofázový okruh je na L1; jednotka se dodanou vidlicí připojí do vyhrazené přístupné zásuvky u skříně jednotky. Tato zásuvka není součástí společného zásuvkového obvodu suterénu. Vestavěný elektrický dohřev 1,2 kW je v regulaci deaktivován; pro provozní bilanci se uvažují ventilátory do 1,6 A. Přívod a jeho ochrany se dimenzují podle katalogového provedení jednotky 1,41 kW / 6,9 A. Základní větrání se při odkládání tepelného zdroje zachovává.
 
 ### Ohřev TUV, vytápění, chlazení
 
@@ -176,7 +176,7 @@ Vytápění, chlazení a ohřev TV zajišťuje **Mitsubishi PUZ-SWM80YAA + ERSF-
 - Jediná dolní patrona TV 2,5 kW: samostatný jednofázový přívod na L3 přes stykač a bezpečnostní termostat. Výstup FTC7 OUT9 ovládá oddělovací relé, nikoli výkon patrony přímo.
 - Šest FCU: společný jednofázový okruh; oddělené řídicí kontakty a sezónní volba podle části VYT. Pasivní 51l buffer nemá elektrický přívod.
 
-Elektronika a čerpadlo hydroboxu se napájí v zapojení S1/S2/S3 podle výrobce; v bilanci se nepřidává další domnělý 9kW nebo 6kW dohřev. Uvedené přívody TČ, hydroboxu a patrony jsou ve schématu rozvaděče samostatnými obvody. Obecná zásuvka u hydroboxu slouží pro servisní použití, nikoli pro jeho výkonový dohřev; obdobně obecná zásuvka u zásobníku nenahrazuje samostatný přívod patrony.
+Elektronika a čerpadlo hydroboxu se napájí v zapojení S1/S2/S3 podle výrobce; v bilanci se nepřidává další domnělý 9kW nebo 6kW dohřev. Uvedené přívody TČ, hydroboxu a patrony jsou ve schématu rozvaděče samostatnými obvody. Obecný zásuvkový obvod koupelny napájí pouze dvojzásuvku u umyvadla a dvojzásuvku u dveří. Hydrobox ani patrona zásobníku se do tohoto obvodu nepřipojují; používají popsané samostatné přívody. FCU mají vlastní společný okruh a HERU vlastní zásuvku v S.04. Pasivní buffer nevyžaduje napájení.
 
 Proudové řízení sleduje True-RMS proud všech tří fází v rozsahu nejméně 0–50 A, s obnovou do 1 s. Při překročení 23 A po 1 s na kterékoli fázi odebere povolení stykače patrony TV. Trvá-li po jejím odložení proud nad 24 A po 2 s, sepne IN4 /TBI.1 1–2 v režimu Demand control = Heat source OFF. Tento vstup odstaví kompresor i záložní ohřívač. Výkonový přívod kompresoru ani elektroniky se proudovým řízením neodpojuje; IN5 se k odlehčení nepoužije.
 

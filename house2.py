@@ -50,7 +50,7 @@ GARDEN_ROOMS_WALL_COLOR = "#ffffff"
 GARDEN_PARTITION_THICKNESS = GARDEN_ROOMS_WALL_THICKNESS
 DRY_WALL_WIDTH = 0.10
 FACADE_INSULATION_THICKNESS = 0.20
-EXTERIOR_XPS_INSULATION_THICKNESS = 0.10
+EXTERIOR_XPS_INSULATION_THICKNESS = 0.12
 FACADE_THICKNESS = 0.005
 GARDEN_ROOMS_DEPTH = 3.23  # Clear depth, from the divider's garden face to the back wall's inner face.
 GARDEN_ROOMS_WALL_CENTER_Y = (
@@ -574,6 +574,7 @@ ELECTRICAL_OUTPUT_PORT_CLOCKS = {
     "outside_light": 2.5, "stair_landing_light": 3.0,
     "0.05_sockets": 5.0, "0.05_light": 6.0, "0.03_sockets": 8.3, "0.03_light": 8.65,
     "fan_coils": 9.0,
+    "hydrobox_backup": 6.7, "dhw_booster": 7.1,
 }
 WATER_WALL_CLEARANCE = 0.10  # Plan centreline distance from the room-facing wall surface.
 WATER_HOT_ROUTE_OFFSET = 0.10  # Hot water is drawn farther into the room than cold water.
@@ -4327,9 +4328,9 @@ def electrical_room04_layout():
 
 
 def electrical_room05_layout():
-    """Bathroom sockets, two stair-facing branches, and the existing switched light."""
-    x0, y0, x1, y1 = Polygon(koupelna.outline).bounds
-    left, bottom = x0+ELECTRICAL_SOCKET_WALL_OFFSET, y0+ELECTRICAL_SOCKET_WALL_OFFSET
+    """Basin and door sockets; equipment uses independent dedicated feeds."""
+    x0, _, x1, y1 = Polygon(koupelna.outline).bounds
+    left = x0+ELECTRICAL_SOCKET_WALL_OFFSET
     right, top = x1-ELECTRICAL_SOCKET_WALL_OFFSET, y1-ELECTRICAL_SOCKET_WALL_OFFSET
     ports = electrical_board_ports()
     opening = bathroom_door.FillsVoids[0].RelatingOpeningElement
@@ -4338,44 +4339,22 @@ def electrical_room05_layout():
     light = electrical_room_centres((koupelna,))[0][koupelna.room_id]
     light_wall_entry = (ports["0.05_light"][0], top)
     light_turn = (light[0], top)
-    toilet = sewer_fixture_center(bathroom_toilet)
     basin = sewer_fixture_center(bathroom_basin)
-    tuv = sewer_fixture_center(bathroom_water_heater)
-    hydrobox = sewer_fixture_center(bathroom_hydrobox)
-    # Keep the schematic socket route outside the wall-mounted unit's footprint.
-    # Its fixed heater feed is a separate circuit, not this general socket loop.
-    hydrobox_top = hydrobox[1]+HYDROBOX_SIZE[1]/2+.08
-    hydrobox_bottom = hydrobox[1]-HYDROBOX_SIZE[1]/2-.08
-    hydrobox_bypass_x = hydrobox[0]-HYDROBOX_SIZE[0]/2-.08
-    socket_entry, socket_end = (right, top), (left, y1-.55)
-    stairway_socket_x = wall_stairway_g.start[0]-wall_stairway_g.body_offset+ELECTRICAL_SOCKET_WALL_OFFSET
-    recuperation_upper = (stairway_socket_x, (toilet[1]+basin[1])/2)
-    recuperation_lower = (stairway_socket_x, (basin[1]+tuv[1])/2)
-
-    def stair_facing_branch(target):
-        if hydrobox_bottom < target[1] < hydrobox_top:
-            return ((right, hydrobox_top), (stairway_socket_x, hydrobox_top), target)
-        return ((right, target[1]), target)
+    # Short T-shaped route near the door; no unused circuit around the heaters.
+    # Keep this top run between the separate hydrobox and tank feed lanes.
+    socket_entry, socket_end = (right, top-.10), (left, y1-.55)
 
     return dict(
         lighting=(ports["0.05_light"], light_wall_entry, switch, light_turn, light),
         switch=switch, switch_direction="down",
         socket_feed=(ports["0.05_sockets"], socket_entry),
-        socket_perimeter=(socket_entry, (right, hydrobox_top),
-                          (hydrobox_bypass_x, hydrobox_top),
-                          (hydrobox_bypass_x, hydrobox_bottom),
-                          (right, hydrobox_bottom), (right, bottom), (left, bottom), socket_end),
+        socket_perimeter=(socket_entry, (left, socket_entry[1]), socket_end),
         socket_branches=(
-            ("recuperation upper", stair_facing_branch(recuperation_upper)),
-            ("recuperation lower", stair_facing_branch(recuperation_lower)),
+            ("basin", (socket_entry, (right, basin[1]))),
         ),
         sockets=(
             ("basin", (right, basin[1]), "left", .1125),
-            ("TUV", (right, tuv[1]-.25), "left", .1125),
-            ("service socket beside hydrobox", (hydrobox_bypass_x, hydrobox[1]), "left", .1125),
             ("loop end before door", socket_end, "right", .1125),
-            ("recuperation between toilet and basin", recuperation_upper, "right", .1125),
-            ("recuperation between basin and TUV", recuperation_lower, "right", .1125),
         ),
     )
 
@@ -4545,12 +4524,59 @@ def electrical_basement_three_phase_layout():
     origin = electrical_trunk_layout()["down"]
     garage = (basement_rooms_by_id["S.03"].bounds[2]-ELECTRICAL_SOCKET_WALL_OFFSET, origin[1])
     pump = sewer_fixture_center(heat_pump)
-    # The down-facing socket's semicircle sits at the heat pump's centre Y.
-    pump_socket = (origin[0], pump[1]+.225+.1125)
+    # Follow the east wall and enter the actual unit at its rear casing face.
+    # Offset from the garage feed so two independent circuits remain visible.
+    east, front, _, _ = basement_rooms_by_id["S.03"].bounds
+    wall_x = east+ELECTRICAL_SOCKET_WALL_OFFSET
+    wall_y = front+ELECTRICAL_SOCKET_WALL_OFFSET
+    pump_connection = (pump[0], pump[1]+HEAT_PUMP_SIZE[1]/2)
+    pump_route = (origin, (origin[0], origin[1]-.15),
+                  (wall_x, origin[1]-.15), (wall_x, wall_y),
+                  (pump_connection[0], wall_y), pump_connection)
     return (
         ("Garage", (origin, garage), garage, "left"),
-        ("Heat pump", (origin, pump_socket), pump_socket, "down"),
+        ("Heat pump", pump_route, pump_connection, "down"),
     )
+
+
+def electrical_ground_equipment_layouts():
+    """Independent fixed heater feeds, separate from the basin/door sockets."""
+    ports = electrical_board_ports()
+    _, _, _, top = Polygon(koupelna.outline).bounds
+    hx, hy = sewer_fixture_center(bathroom_hydrobox)
+    tx, ty = sewer_fixture_center(bathroom_water_heater)
+    # Connect near the garden end of the hydrobox's front casing face.
+    hydrobox_end = (hx-HYDROBOX_SIZE[0]/2, hy+HYDROBOX_SIZE[1]*.35)
+    tank_end = (tx-DHW_TANK_SIZE[0]/2, ty)
+    feeds = []
+    for key, port_name, end, entry_y, clearance, color, label in (
+        ("hydrobox-backup", "hydrobox_backup", hydrobox_end, top-.12, .20, "red", "Hydrobox 400 V 3~"),
+        ("dhw-booster", "dhw_booster", tank_end, top-.26, .10, "blue", "TV 230 V"),
+    ):
+        port = ports[port_name]
+        track_x = end[0]-clearance
+        label_position = ((hx, hy+HYDROBOX_SIZE[1]*.35) if key == "hydrobox-backup"
+                          else (tx, ty+DHW_TANK_SIZE[1]*.35))
+        feeds.append(dict(key=key, kind="fixed", color=color,
+            route=(port, (port[0], entry_y), (track_x, entry_y),
+                   (track_x, end[1]), end),
+            label=label, compact_label=True,
+            label_position=label_position, alignment="center"))
+    return tuple(feeds)
+
+
+def electrical_basement_ventilation_layout():
+    """Dedicated HERU socket beside the casing, outside its service opening."""
+    origin = electrical_trunk_layout()["down"]
+    _, vy = sewer_fixture_center(basement_recuperation)
+    # The unit is rotated: catalogue width runs along plan Y.
+    wall_x = basement_rooms_by_id["S.04"].bounds[2]-ELECTRICAL_SOCKET_WALL_OFFSET
+    socket = (wall_x, vy+RECUPERATION_SIZE[0]/2+.16)
+    return dict(key="ventilation", kind="socket", color="blue", direction="left",
+                route=(origin, (origin[0]+.12, origin[1]-.12),
+                       (wall_x, origin[1]-.12), socket),
+                label="HERU 230 V", label_position=(socket[0]-.12,socket[1]+.17),
+                alignment="right")
 
 
 def electrical_upper_living_light_layout():
@@ -4876,7 +4902,7 @@ def electrical_distribution_circuits():
     circuits.extend((
         Circuit("basement-sockets", "Suterén", "Celý suterén", "socket", "S.01–S.05"),
         Circuit("garden-socket", "Suterén", "Zahrada", "socket", "venku"),
-        Circuit("ventilation", "Suterén", "HERU 100 T EC-y2", "appliance", "S.04"),
+        Circuit("ventilation", "Suterén", "HERU 100 T EC-y2", "socket", "S.04"),
     ))
     for name, _, _, _ in electrical_basement_three_phase_layout():
         description, room = {"Garage": ("Garáž", "S.03"), "Heat pump": ("Tepelné čerpadlo", "venku")}[name]
@@ -4884,6 +4910,31 @@ def electrical_distribution_circuits():
                                 "three_phase" if name == "Garage" else "three_phase_appliance", room))
     return tuple(replace(circuit, phase=CIRCUIT_PHASES.get(circuit.key, ""))
                  for circuit in circuits)
+
+
+def electrical_circuit_ids():
+    """Keep equipment tags in the plans identical to the board schedule."""
+    return {circuit.key: f"FA{index:02}"
+            for index, circuit in enumerate(electrical_distribution_circuits(), 1)}
+
+
+def add_electrical_equipment_feed(drawing, layout):
+    identifier = electrical_circuit_ids()[layout["key"]]
+    prefix = f"{drawing.name} Dedicated {layout['key']} {identifier}"
+    drawing.add_poly_line(layout["route"], color=layout["color"],
+        line_width=ELECTRICAL_LINE_WIDTH, foreground=True, name=f"{prefix} feed")
+    end = layout["route"][-1]
+    if layout["kind"] == "socket":
+        drawing.add_socket_symbol(end, layout["direction"], double=False, radius=.09,
+            line_width=ELECTRICAL_LINE_WIDTH, name=f"{prefix} socket")
+    else:
+        drawing.add_poly_line(tuple((end[0]+dx,end[1]+dy) for dx,dy in
+            ((-.06,-.06),(.06,-.06),(.06,.06),(-.06,.06),(-.06,-.06))),
+            line_width=ELECTRICAL_LINE_WIDTH, foreground=True, name=f"{prefix} fixed connection")
+    label = identifier if layout.get("compact_label") else f"{identifier}\n{layout['label']}"
+    drawing.add_text(layout["label_position"], label,
+        font_size=1.8 if layout.get("compact_label") else 1.6,
+        alignment=layout.get("alignment", "left"), name=f"{prefix} label")
 
 
 def add_sewer_routes(drawing, routes):
@@ -7839,26 +7890,28 @@ if "elektro" in sys.argv or "elektro_basement" in sys.argv:
     )
     for name, route, socket, direction in electrical_basement_three_phase_layout():
         is_heat_pump = name == "Heat pump"
+        if is_heat_pump:
+            pump = sewer_fixture_center(heat_pump)
+            add_electrical_equipment_feed(elektro_basement, dict(
+                key="basement-Heat pump", kind="fixed", color="red", route=route,
+                label="TČ 400 V 3~", alignment="left",
+                label_position=(pump[0]+HEAT_PUMP_SIZE[0]/2+.12, pump[1]),
+            ))
+            continue
         elektro_basement.add_poly_line(
             route, color="red", line_width=ELECTRICAL_LINE_WIDTH,
-            foreground=True, name=f"elektro_basement {name} {'400V fixed supply' if is_heat_pump else 'three-phase cable'}",
+            foreground=True, name=f"elektro_basement {name} three-phase cable",
         )
-        if is_heat_pump:
-            elektro_basement.add_poly_line(
-                tuple((socket[0]+dx, socket[1]+dy) for dx,dy in
-                      ((-.06,-.06),(.06,-.06),(.06,.06),(-.06,.06),(-.06,-.06))),
-                line_width=ELECTRICAL_LINE_WIDTH, foreground=True,
-                name="elektro_basement Heat pump fixed connection",
-            )
-            elektro_basement.add_text(
-                (socket[0]+.16, socket[1]), "TČ 400 V 3~", font_size=2, alignment="left",
-                name="elektro_basement Heat pump three-phase fixed supply label",
-            )
-            continue
         elektro_basement.add_socket_symbol(
             socket, direction, color="red", line_width=ELECTRICAL_LINE_WIDTH,
             name=f"elektro_basement {name} 380V socket",
         )
+    add_electrical_equipment_feed(elektro_basement, electrical_basement_ventilation_layout())
+    equipment_circuits = electrical_circuit_ids()
+    elektro_basement.add_notes([
+        f"{equipment_circuits['ventilation']}: samostatná zásuvka 230 V pro HERU; elektrický dohřev jednotky deaktivován.",
+        f"{equipment_circuits['basement-Heat pump']}: samostatný pevný přívod 400 V k venkovní jednotce TČ. Čtvereček označuje pevné připojení.",
+    ])
     elektro_basement.render(PROJECT_DIR / "elektro_basement.svg", pdf=PDF_ELEKTRO_BASEMENT)
 
 if "elektro" in sys.argv or "elektro_ground" in sys.argv:
@@ -7870,6 +7923,7 @@ if "elektro" in sys.argv or "elektro_ground" in sys.argv:
         {"color": ELECTRICAL_LIGHT_CIRCUIT_COLOR, "line_width": ELECTRICAL_LINE_WIDTH,
          "description": "Světelný okruh"},
         {"color": "blue", "line_width": ELECTRICAL_LINE_WIDTH, "description": "Zásuvkový okruh"},
+        {"color": "red", "line_width": ELECTRICAL_LINE_WIDTH, "description": "Třífázový přívod hydroboxu"},
         {"color": ELECTRICAL_FAN_COIL_CIRCUIT_COLOR, "line_width": ELECTRICAL_LINE_WIDTH,
          "description": "Okruh Fancoily"},
         {"color": ELECTRICAL_BONDING_COLOR, "style": "dashed", "line_width": ELECTRICAL_LINE_WIDTH,
@@ -7935,6 +7989,13 @@ if "elektro" in sys.argv or "elektro_ground" in sys.argv:
         color="blue", line_width=ELECTRICAL_LINE_WIDTH,
         name="elektro_ground Outside entrance landing light",
     )
+    for equipment_feed in electrical_ground_equipment_layouts():
+        add_electrical_equipment_feed(elektro_ground, equipment_feed)
+    equipment_circuits = electrical_circuit_ids()
+    elektro_ground.add_notes([
+        f"{equipment_circuits['hydrobox-backup']}: samostatný pevný přívod hydroboxu 400 V, dohřev omezen na 3 kW. {equipment_circuits['dhw-booster']}: samostatný přívod patrony TV 230 V / 2,5 kW přes stykač v rozvaděči.",
+        "Čtvereček označuje pevné připojení. Okolní zásuvky koupelny patří do obecného zásuvkového obvodu, nikoli do těchto přívodů.",
+    ])
     elektro_ground.render(PROJECT_DIR / "elektro_ground.svg", pdf=PDF_ELEKTRO_GROUND)
 
 if "elektro" in sys.argv or "elektro_upper" in sys.argv:
@@ -7982,10 +8043,7 @@ if "elektro" in sys.argv or "elektro_upper" in sys.argv:
         cooker_layout["socket"], "left", color="red", line_width=ELECTRICAL_LINE_WIDTH,
         name="elektro_upper Cooker 380V socket",
     )
-    appliance_circuit_ids = {
-        circuit.key: f"FA{index:02}"
-        for index, circuit in enumerate(electrical_distribution_circuits(), 1)
-    }
+    appliance_circuit_ids = electrical_circuit_ids()
     for appliance in electrical_upper_appliance_layouts():
         elektro_upper.add_poly_line(
             appliance["route"], color="blue", line_width=ELECTRICAL_LINE_WIDTH,

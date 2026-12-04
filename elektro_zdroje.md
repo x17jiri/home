@@ -2,6 +2,16 @@
 
 Tento soubor není součástí vydávané technické zprávy. Aktualizace 1. 12. 2026.
 
+## Koordinace půdorysných přívodů – 4. 12. 2026
+
+- Přívod venkovního Mitsubishi přesunut k aktuální poloze jednotky u východního uličního rohu. Trasa sleduje východní stěnu suterénu a končí na zadní hraně skříně; poloha se odvozuje ze skutečného obalu jednotky.
+- Přízemí: vlastní pevné přívody hydroboxu BH1 (400 V) a jediné dolní patrony TV (230 V, 2,5 kW). Obecný koupelnový okruh následně zjednodušen na dvojzásuvku u umyvadla a u dveří; čtyři dřívější zásuvky u zařízení a na schodišťové straně byly odstraněny. Hydrobox má výkonový přívod BH1 a napájení elektroniky/čerpadla přes venkovní jednotku S1/S2/S3; patrona TV vlastní přívod a FCU společný okruh. Pasivní buffer přívod nepotřebuje. Čísla FA jsou společná s rozvaděčem.
+- Suterén: vlastní přístupná zásuvka HERU u skříně v S.04, mimo obecný suterénní zásuvkový obvod. [Östberg – HERU 100 T EC](https://fsp.ostberg.com/products/4984/heru-100-t-ec/?lang=en) výslovně uvádí dodání s vidlicí; schéma rozvaděče proto tento okruh zobrazuje jako zásuvkový. Deaktivace elektrického dohřevu a bilanční hodnoty se nemění.
+- Inventář zůstává 35 obvodů: všechny tři doplněné půdorysné přívody již měly vlastní řádky rozvaděče. Nejde o nové duplicitní okruhy.
+- Řídicí vazby lze popsat samostatným zapojovacím schématem a označit jejich trasy a koncové body v půdorysech. Měření proudů, řízení priorit, oddělovací relé a stykače patří do schématu rozvaděče; vazby na FTC a ostatní koncová zařízení musí být dohledatelné i mimo rozvaděč. Funkční zadání je v ELE a VYT-05; konkrétní zapojení není touto úpravou výkonových tras doplněno.
+
+**Odložení detailů řízení – pokyn investora 4. 12. 2026:** podrobná schémata, volba přístrojů a rozkreslení řídicích kabelů včetně proudových priorit se dopracují ve fázi provádění. Pro povolení se zachovává popis funkce a energetické předpoklady v ELE/VYT, zejména omezení BH1 na 3 kW a odkládání zátěží při hlavním jističi 3×25 A; systém se ze záměru nevypouští. Jde o výklad rozsahu přílohy č. 1, D.1.2 [vyhlášky 131/2024 Sb.](https://www.zakonyprolidi.cz/cs/2024-131), která požaduje základní technologický popis a schematické rozmístění zařízení. Podrobná prováděcí dokumentace rodinného domu je oddělena v § 7 odst. 2 / příloze č. 9. Výkresy svorek, relé a jednotlivých signálových vodičů zde nepovažujeme za samostatný nedostatek povolovacího stupně.
+
 ## Proudová bilance
 
 Výpočet bez regenerace IFC: `.venv-pdf/bin/python electrical_loads.py`.
@@ -48,6 +58,28 @@ Kromě řádku se všemi maximy příklady obsahují společně osvětlení 0,30
 Samostatné obvody trouby, myčky, lednice a pračky navazují na společnou kabelovou stoupačku, nikoli na obecné zásuvkové smyčky. Obecné zásuvky myčky, lednice a pračky byly nahrazeny samostatnými vývody. Předpokládané výkonové přívody TČ, hydroboxu a patrony byly ve schématu již dříve; přesné jištění, ochrany, kabely a řídicí zapojení jsou stále k dopracování podle TODO ELE-2/ELE-3.
 
 Hydrobox má půdorys X 5,560–5,920 m, Y 1,195–1,725 m. Původní obecná zásuvková trasa na X 5,890 m procházela jeho půdorysem. Nová trasa obchází jednotku z pokojové strany s odstupem 80 mm, servisní zásuvka je na této obchozí trase. Také odbočka na druhou stranu schodišťové stěny jednotku obchází. Je to kontrola koordinace kresby; nenahrazuje určení koupelnových zón a montážních výšek.
+
+## Koupelna – podklady k bezpečnostní kontrole, 4. 12. 2026
+
+Potvrzeno investorem: pevné panely a zavírací dveře sprchového koutu. Zbývá výška panelů a dveří, poloha a výška pevných výtoků/hlavice a případná ruční hadice. Půdorysné odstupy obalů z IFC jsou FCU–sprcha přibližně 223 mm, zásobník–sprcha 145 mm a hydrobox–sprcha 540 mm; **nejde o normové bezpečné vzdálenosti ani průkaz vyhovění**. Výškový obal hydroboxu je 1,36–2,16 m nad hotovou podlahou. Výšky zásuvek dosud nejsou stanoveny jednotlivě; obecná věta o zásuvkách 400 mm ve zprávě neurčuje vhodné osazení u umyvadla.
+
+- [ČAS – náhled ČSN 33 2000-7-701 ed. 3:2025](https://csnonlinefirmy.agentura-cas.cz/html_nahledy/33/521575/521575_nahled.htm): české převzetí HD 60364-7-701:2024, souběh s edicí 2 do 6. 12. 2027; ověřit úplné znění, opravy a národní podmínky.
+- [IEC 60364-7-701:2019 – veřejný náhled SIST](https://preview.sist.si/sist-preview/23637/b686a82d669541109302676be8ecd23b/IEC-60364-7-701-2019.pdf): 701.3.4 zahrnuje integrované dveře do pevné přepážky, při posuzování se uvažují zavřené. Podle 701.30.101 může být nutné posoudit dosah za přepážkou v půdorysu i výškově, pokud je nižší než příslušná zóna; pouhý údaj „uzavřený kout“ neuzavírá kontrolu. 701.415.1.101 řeší doplňkovou ochranu RCD ≤30 mA, 701.531.2.101 její kompatibilitu se zatížením. Podklad IEC není samostatným průkazem splnění českých dodatků.
+- [ČAS / TNK 22 – ruční sprchová hadice, 16. 7. 2026](https://dap.agenturacas.gov.cz/PPV/Detail?guid=114f6642-a260-44b6-9500-95b8dc7e8da2): pro aktuální edici 3/Opr.1 musí být důsledky používání odnímatelné hadice vyhodnoceny v protokolu vnějších vlivů. Nestačí automaticky převzít půdorysný kruh od ilustračního symbolu.
+- [Reverso Bath – výrobní montážní návod MIU.REBATH.013.21](https://www.zymbo.eu/_files/ugd/660ecb_13dda927951c44368263ff006b3bb4d6.pdf): potvrzuje IPX4; před konečným posouzením osazení použít návod skutečně dodávané verze (návrh odkazuje na MIU.REBATH.015.22). Samotné IPX4 není obecné povolení k instalaci v libovolné zóně.
+
+**Dohledané krytí zařízení – 4. 12. 2026:**
+
+- Reverso Bath BT400: **IPX4**, doloženo výše uvedeným výrobním návodem. Hodnota sama nepotvrzuje libovolnou polohu v koupelně.
+- Dražice TJ 6/4" – 2,5 kW v zásobníku Quantum: **IP44**, výslovně v tabulce 1 na str. 6 [aktuálně odkazovaného návodu výrobce](https://lang.dzd.cz/en/component/phocadownload/category/140-en-140-topna-jednotka-tj-6-4?download=1437:manual-tj-6-4-screw-mounted-heating-unit). Krytí se vztahuje na sestavenou elektrickou topnou jednotku s krytem a přívodem; nejde o krytí celého pasivního zásobníku. Návod požaduje správné uzavření krytu a orientaci kabelové průchodky dolů. Starší podklady s IP45 se nepoužívají pro zvýšení deklarovaného krytí současně zvolené verze.
+- ERSF-YM9E: **IPX0 uvádějí produktové katalogy, výrobní potvrzení pro přesnou evropskou variantu se nepodařilo dohledat**. [Cebeo – produktová data pro EAN 5051467014647](https://www.cebeo.be/catalog/nl-be/products/mitsubishi-electric-warmtepomp-ecodan-hydro-box-split-ersf-ym9e-bh%3D9-expansievat-omkeerbaar-7812010) výslovně uvádí IPX0; stejný údaj je v katalozích Sonepar a Clim+. Jde o předběžnou katalogovou informaci, nikoli nově potvrzený výrobní údaj. Prověřený servisní návod Mitsubishi OCH815C a výrobní produktový list pro PUZ-SWM80YAA / ERSF-YM9E hodnotu IP neuvádějí v dostupném textu. Nezaměňovat údaje jiného provedení ERSF-NM6E za potvrzení ERSF-YM9E. Hydrobox nelze ve zprávě označit IPX4.
+- Pro světlo, vypínač a obě zásuvky není vybrán konkrétní výrobek, proto jejich skutečné krytí zatím nelze potvrdit. Výběr naváže na zóny a konkrétní expozici vodě.
+
+**Další koordinační údaj z návodu Dražice:** verze 2 a 2,5 kW jsou podle str. 5 dodávány s 2,5m kabelem a vidlicí. Samostatný obvod FA14 a řízení stykačem zůstávají potřebné; konečné zakončení přizpůsobit dodanému přívodu (např. samostatná řízená zásuvka, pokud je přípustná v daném místě). Z nynějšího schématického čtverečku nelze dovozovat povolení k odstranění vidlice nebo změně výrobku. Zásuvka by náležela FA14, nikoli obecnému koupelnovému okruhu.
+
+Při kontrole zahrnout také umývací prostor podle ČSN 33 2130, výšky přístrojů a ochranné pospojování podle skutečných cizích vodivých částí. Zatím nebyla změněna dispozice ani prohlášena za bezpečnostně ověřenou.
+
+Rozvaděč je výslovně doplněn do TODO jako ELE-9: kontrola základního přívodu, hlavního vypínače, ochranných vodičů/PEN, SPD a koncepce nadproudových/proudových ochran. Podrobné schéma relé a proudových priorit zůstává prováděcím detailem odloženým dle ELE-2.
 
 ## Doporučení k uzemnění a LPS
 

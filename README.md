@@ -1138,6 +1138,18 @@ adding another physical unit upstairs. `vytapeni` generates both heating plans.
 Run `python3 house2.py elektro` for all three electrical plans and the
 distribution-board schematic, or select
 `elektro_ground`, `elektro_upper`, and `elektro_basement` individually.
+
+The equipment feeds in `elektro_ground` and `elektro_basement` use
+`electrical_circuit_ids()` to match the board's FA numbers. The hydrobox backup
+heater and DHW element have independent fixed feeds; HERU has a dedicated
+single socket in S.04. The general bathroom circuit serves only the double
+sockets at the basin and door; the former heater and stair-facing sockets
+and their redundant wiring have been removed. The outdoor
+heat-pump feed follows the east wall and ends at the unit's actual rear face,
+so changing its placement also moves the connection. Regenerate just these
+plans and the board with
+`.venv-pdf/bin/python house2.py elektro_ground elektro_basement rozvadec`.
+
 Their SVGs are in `projekt2/`; PDFs use
 `projekt2/D.1.2. Technologické řešení/ELE. Elektroinstalace/`, numbered basement 01,
 ground 02, upper 03 and distribution board 04. Blue circle-with-X light symbols sit near room/area
