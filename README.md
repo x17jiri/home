@@ -3111,8 +3111,8 @@ drawing files. Its load inventory and phase checks can be recomputed with
 are in `elektro_zdroje.md`. Four dedicated upper-floor appliance feeds are
 shared by the plan and distribution-board circuit inventory. Remaining findings
 are recorded under "Kontrola zprávy ELE" in `TODO.md`. Its original `.doc` is
-archived outside `projekt2`; a new issued electrical-report PDF will follow the
-technical revision.
+archived outside `projekt2`; the revised electrical-report PDF is generated
+from the maintained Markdown source beside it using `pdf_utils.markdown_to_pdf`.
 The conversion preserves body text, tables and images, simplifies merged cells,
 and removes the old page-numbered contents. ZTI uses the SVG equation under
 `assets/zti-report/media/`; its original WMF is in the archive. Technical
@@ -4564,11 +4564,19 @@ Run `.venv-pdf/bin/python house2.py hromosvod` for
 SVG under the electrical folder's `src/`. The A3 portrait sheet includes the
 roof at 1:100 and a chimney detail at 1:50. It follows current roof/chimney
 geometry and the existing foundation corner leads, with one house only.
+J1 is 500 mm from the chimney casing on insulating chimney-mounted supports,
+with its tip 1,300 mm above the completed head. A fifth conductor runs directly
+down the east roof slope and façade, using the existing east-side foundation
+exit aligned with the garden-room divider. `lightning_side_earth_connection()`
+shares this exit with `found`; the longitudinal offset is below grade.
 `LIGHTNING_CHIMNEY_AIR_CLEARANCE` and `LIGHTNING_CHIMNEY_TERMINAL_RISE` in
 `house2.py` control the editable chimney arrangement. `lightning_protection.py`
 defines the paths and local geometry checks; results are saved in
 `projekt2/cache/hromosvod_geometry.json`. Design basis and remaining risk,
 separation and anchoring checks are recorded in `elektro_zdroje.md` and `TODO.md`.
+The saved conservative full-current screen is retained; the adopted 500 mm
+arrangement requires a network separation calculation and suitable insulating
+supports. The separate resistor sensitivity study is not a compliance check.
 The bathroom foundation lead now supplies HEP below the hallway distribution
 board; `bathroom_grounding_layout()` defines its plan route.
 

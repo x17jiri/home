@@ -301,8 +301,8 @@ CHIMNEY_WALL_CENTER_OFFSET = 0.125 + 0.075
 CHIMNEY_FOOTING_OVERHANG = 0.20
 CHIMNEY_FLUE_DIAMETER = 0.20
 CHIMNEY_ABOVE_ROOF = 1.25
-LIGHTNING_CHIMNEY_AIR_CLEARANCE = 1.20  # Gap from J1/ridge bypass to chimney casing.
-LIGHTNING_CHIMNEY_TERMINAL_RISE = 2.00  # Tip above chimney crown; mast length follows roof height.
+LIGHTNING_CHIMNEY_AIR_CLEARANCE = 0.50  # Casing to J1; chimney-mounted insulating supports.
+LIGHTNING_CHIMNEY_TERMINAL_RISE = 1.30  # Tip above completed head; mast length follows roof height.
 SHOW_PURLIN_SUPPORT_PLANNING_MARKERS = False  # Ground-floor post footprints and stove; ceiling plans always show posts.
 ROOF_EAVE_SETBACK = 0.02
 ROOF_SLOPED_SIDING_BOARD_COUNT = 4
@@ -4081,6 +4081,12 @@ def add_ground_heating_connections(drawing):
     )
 
 
+def lightning_side_earth_connection():
+    """Existing east-side FeZn exit, shared by foundation and lightning plans."""
+    return (float(wall_body_centreline_point(wall_basement_east)[0]),
+            float(wall_body_centreline_point(wall_basement_garden_rooms)[1]))
+
+
 def bathroom_grounding_layout():
     """Reuse the bathroom foundation lead for HEP below the hallway board."""
     wall = wall_basement_s03_s04
@@ -5142,6 +5148,10 @@ if "found" in sys.argv or "foundation" in sys.argv:
             (float(x+sign*lead_offset), float(divider_centre[1])),
             style="dashed", color="red", name=f"FeZn {side} garden-room wall lead",
         )
+        if side == "east":
+            s5_x, s5_y = lightning_side_earth_connection()
+            drawing1.add_text((s5_x-.9, s5_y+.30), "Vývod S5 / SZ5", font_size=2,
+                              color="red", name="Foundation east lightning S5 earth exit")
     garden_mid_x = float((grounding_min[0]+grounding_max[0])/2)
     drawing1.add_line(
         (garden_mid_x, float(grounding_max[1])),
@@ -7784,6 +7794,7 @@ if "hromosvod" in sys.argv or "elektro" in sys.argv:
         facade_offset=FACADE_INSULATION_THICKNESS+FACADE_THICKNESS,
         chimney_clearance=LIGHTNING_CHIMNEY_AIR_CLEARANCE,
         terminal_rise=LIGHTNING_CHIMNEY_TERMINAL_RISE,
+        direct_earth_connection=lightning_side_earth_connection(),
     )
     lightning_plan = add_roof_plan(house, lightning_layout, camera_z=chimney_top_z+3,
                                    bathroom_lead=bathroom_grounding_layout()["footing_lead"])

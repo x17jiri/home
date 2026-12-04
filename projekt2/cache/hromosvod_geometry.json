@@ -19,13 +19,13 @@
   ],
   "chimney_top_z": 9.39515660079953,
   "terminal": [
-    2.92,
+    3.62,
     4.969999999999999
   ],
-  "terminal_tip_z": 11.39515660079953,
-  "terminal_length": 4.302104377104377,
-  "chimney_clearance": 1.2,
-  "terminal_rise": 2.0,
+  "terminal_tip_z": 10.69515660079953,
+  "terminal_length": 3.0941919191919194,
+  "chimney_clearance": 0.5,
+  "terminal_rise": 1.3,
   "ridge_route": [
     [
       4.37,
@@ -33,19 +33,19 @@
     ],
     [
       4.37,
-      3.5699999999999985
+      4.269999999999999
     ],
     [
-      2.92,
-      3.5699999999999985
+      3.62,
+      4.269999999999999
     ],
     [
-      2.92,
-      6.369999999999999
+      3.62,
+      5.669999999999999
     ],
     [
       4.37,
-      6.369999999999999
+      5.669999999999999
     ],
     [
       4.37,
@@ -108,10 +108,58 @@
   ],
   "earth_z": -3.6800000000000006,
   "coverage_reference_z": -3.6800000000000006,
-  "protection_radius": 1.893671484569925,
-  "furthest_chimney": 1.7117242768623693,
-  "air_separation_bound": 1.054276725345338,
-  "local_chimney_air_gap_pass": true,
-  "max_mesh_width": 7.931960596742438,
+  "protection_radius": 1.2570681561602832,
+  "furthest_chimney": 1.019803902718557,
+  "air_separation_bound": 0.9779602270288398,
+  "local_chimney_air_gap_pass": false,
+  "separation_check_status": "network_calculation_required",
+  "direct_downconductor": {
+    "roof": [
+      [
+        3.62,
+        4.969999999999999
+      ],
+      [
+        -0.6,
+        4.969999999999999
+      ]
+    ],
+    "facade": [
+      [
+        -0.6,
+        4.969999999999999
+      ],
+      [
+        -0.28500000000000003,
+        4.969999999999999
+      ]
+    ],
+    "test_point": [
+      -0.28500000000000003,
+      4.969999999999999
+    ],
+    "earth": [
+      0.12,
+      5.369999999999999
+    ],
+    "earth_route": [
+      [
+        -0.28500000000000003,
+        4.969999999999999
+      ],
+      [
+        -0.28500000000000003,
+        5.369999999999999
+      ],
+      [
+        0.12,
+        5.369999999999999
+      ]
+    ]
+  },
+  "direct_full_current_air_separation_bound": 0.7058805330843151,
+  "downconductor_count": 5,
+  "mounting": "chimney_insulating_supports",
+  "max_mesh_width": 7.067105079963667,
   "max_mesh_length": 9.74
 }

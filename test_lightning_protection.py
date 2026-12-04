@@ -1,4 +1,5 @@
 import unittest
+from math import hypot
 
 from shapely.geometry import LineString, Point, box
 
@@ -67,6 +68,32 @@ class LightningGeometryTests(unittest.TestCase):
         self.assertAlmostEqual(deeper['air_separation_bound']-layout['air_separation_bound'],.04)
         close=example_layout(chimney_clearance=.5)
         self.assertFalse(close['local_chimney_air_gap_pass'])
+
+    def test_chimney_mounted_layout_covers_crown_and_uses_existing_side_exit(self):
+        layout=example_layout(chimney_clearance=.5,terminal_rise=1.3,
+                              direct_earth_connection=(.12,5.37))
+        route=layout['direct_downconductor']
+        self.assertEqual(layout['downconductor_count'],5)
+        self.assertEqual(route['roof'][0],layout['terminal'])
+        self.assertEqual(route['roof'][0][1],route['roof'][1][1])
+        self.assertEqual(route['earth'],(.12,5.37))
+        self.assertEqual(route['earth_route'][-1],route['earth'])
+        # Stay outside the wall until reaching the existing side exit.
+        self.assertEqual(route['earth_route'][1],(route['test_point'][0],5.37))
+        self.assertAlmostEqual(route['roof'][0][0],3.62)
+        self.assertLess(layout['furthest_chimney'],layout['protection_radius'])
+        self.assertLess(hypot(1.1,.3),layout['protection_radius'])
+        self.assertEqual(layout['mounting'],'chimney_insulating_supports')
+        self.assertEqual(layout['separation_check_status'],'network_calculation_required')
+        self.assertFalse(layout['local_chimney_air_gap_pass'])
+        self.assertGreater(layout['direct_full_current_air_separation_bound'],.5)
+        self.assertLess(layout['direct_full_current_air_separation_bound'],
+                        layout['air_separation_bound'])
+
+    def test_direct_earth_connection_must_use_the_east_ring_segment(self):
+        for earth in ((8.62,5.37),(.12,12)):
+            with self.assertRaisesRegex(ValueError,'east-side'):
+                example_layout(direct_earth_connection=earth)
 
     def test_invalid_inputs_are_rejected(self):
         for changes in (dict(terminal_rise=0),dict(chimney_clearance=0),dict(chimney_center=(4.37,.1))):

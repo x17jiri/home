@@ -31,7 +31,8 @@ def chimney_protection_radius(height, radius=45., *, protected_height=0.):
 
 def roof_layout(*, width, depth, roof_bounds, ridge_z, slope, chimney_center,
                 chimney_size, chimney_top_z, earth_corners, earth_z,
-                facade_offset=.205, chimney_clearance=1.2, terminal_rise=2.):
+                facade_offset=.205, chimney_clearance=1.2, terminal_rise=2.,
+                direct_earth_connection=None):
     x0, y0, x1, y1 = roof_bounds
     cx, cy = chimney_center
     hx, hy = (v/2 for v in chimney_size)
@@ -66,6 +67,24 @@ def roof_layout(*, width, depth, roof_bounds, ridge_z, slope, chimney_center,
         facade_path = roof_z(x)-earth_z+hypot(x-test[0],y-test[1])+hypot(test[0]-ground[0],test[1]-ground[1])
         path_lengths.append(terminal_length+along_ridge+down_slope+facade_path)
     air_separation_bound = .04*max(path_lengths)
+    # Optional fifth down conductor. Use an existing side foundation exit;
+    # its short longitudinal offset is taken up below grade, not on the roof.
+    direct_route = None
+    direct_path_length = None
+    if direct_earth_connection is not None:
+        gx, gy = direct_earth_connection
+        if not (abs(gx-earth_corners[0][0]) < 1e-8
+                and earth_corners[0][1] <= gy <= earth_corners[3][1]):
+            raise ValueError("Direct down conductor requires an east-side foundation exit")
+        eave = (x0, cy)
+        test = (-outside, cy)
+        direct_route = dict(roof=(terminal, eave), facade=(eave, test),
+                            test_point=test, earth=(gx, gy),
+                            earth_route=(test, (test[0], gy), (gx, gy)))
+        direct_path_length = (terminal_length
+                              +abs(bypass_x-x0)*sqrt(1+slope*slope)
+                              +roof_z(x0)-earth_z
+                              +abs(x0-test[0])+abs(test[0]-gx)+abs(cy-gy))
     # Use an underground reference plane, not an imaginary plane at the crown.
     # This is a sufficient local check assuming terrain nowhere falls below it.
     radius = chimney_protection_radius(tip_z-earth_z,
@@ -84,6 +103,15 @@ def roof_layout(*, width, depth, roof_bounds, ridge_z, slope, chimney_center,
                 protection_radius=radius, furthest_chimney=furthest_chimney,
                 air_separation_bound=air_separation_bound,
                 local_chimney_air_gap_pass=chimney_clearance >= air_separation_bound,
+                # This old full-current screen deliberately remains conservative.
+                # The resistor sensitivity study is NOT a compliance calculation.
+                separation_check_status=('network_calculation_required' if direct_route
+                                         else 'conservative_full_current_screen'),
+                direct_downconductor=direct_route,
+                direct_full_current_air_separation_bound=(.04*direct_path_length
+                    if direct_path_length is not None else None),
+                downconductor_count=5 if direct_route else 4,
+                mounting='chimney_insulating_supports' if direct_route else 'independent',
                 max_mesh_width=max(bypass_x-x0,x1-bypass_x)*sqrt(1+slope*slope),
                 max_mesh_length=y1-y0)
 
@@ -115,6 +143,21 @@ def add_roof_plan(house, layout, *, camera_z, bathroom_lead):
     drawing.add_line((tx-.17,ty),(tx+.17,ty),color=CONDUCTOR_COLOR,line_width=.2)
     drawing.add_line((tx,ty-.17),(tx,ty+.17),color=CONDUCTOR_COLOR,line_width=.2)
     drawing.add_text((tx-.30,ty+.40),'J1',font_size=2.5,color=LABEL_COLOR)
+    direct=layout['direct_downconductor']
+    if direct:
+        drawing.add_poly_line((*direct['roof'], direct['test_point']),
+            color=CONDUCTOR_COLOR,line_width=.30,name='Lightning direct down conductor S5')
+        drawing.add_poly_line(direct['earth_route'],style='dash-dot',
+            color=EARTH_COLOR,line_width=.18,name='Lightning existing side earth connection SZ5')
+        for radius in (.11,.065):
+            drawing.add_circle(direct['test_point'],radius,color=CONDUCTOR_COLOR,
+                               name='Lightning test joint SZ5')
+        drawing.add_text((x0-.45,cy+.35),'S5 / SZ5',font_size=2,color=LABEL_COLOR)
+        drawing.add_text(((tx+x0)/2,cy-.30),'Přímá trasa od J1',font_size=2,color=LABEL_COLOR)
+        # Two schematic insulating brackets, the same mounting as the detail.
+        for y in (cy-.10,cy+.10):
+            drawing.add_line((tx,y),(cx-hx,y),color='#777777',line_width=.16,
+                             name='Lightning chimney insulating support plan')
     # Leaders show the material without placing text on the conductor.
     drawing.add_poly_line(((w/2,y1-.7),(w/2+.5,y1-1.25),(w/2+1.8,y1-1.25)),
                           color=LABEL_COLOR,line_width=.12)
@@ -147,11 +190,23 @@ def add_roof_plan(house, layout, *, camera_z, bathroom_lead):
         dict(color=EARTH_COLOR,style='dash-dot',line_width=.18,description='Zemnič FeZn 30×4 mm (průmět)'),
         dict(color='#555555',line_width=.20,description='Obrys střechy'),
     ])
+    chimney_note = (f'J1: uchycení na komín izolačními podpěrami; odstup {layout["chimney_clearance"]*1000:g} mm od pláště. '
+                    f'Vrchol min. {layout["terminal_rise"]*1000:g} mm nad dokončenou hlavicí. Detail dole.'
+                    if direct else f'J1: samostatný oddálený jímač; vrchol min. {layout["terminal_rise"]*1000:g} mm nad korunou komína. Detail dole.')
+    down_notes = ([
+        'S1–S5: pět svodů; SZ1–SZ5: přístupné označené zkušební svorky.',
+        'S5 přímo od J1 po východní střešní rovině a fasádě na boční vývod FeZn v ose stěny zahradních pokojů; podélný posun pod terénem.',
+        'S1–S4 na rohové vývody téhož základového zemniče; provedení dle výkresu základů.',
+        '500 mm je odstup od pláště, nikoli stanovené s. Izolační podpěry dle ČSN EN IEC 62561-8 dimenzovat podle výpočtu s pro propojenou síť; zahrnout kovové části komína a střechy.',
+        'Uchycení dvěma výškově oddělenými izolačními konzolami; únosnost komína, kotev a tyče pro zatížení větrem dle systému výrobce.',
+    ] if direct else [
+        'S1–S4: čtyři svody po fasádě. SZ1–SZ4: přístupné označené zkušební svorky.',
+        'Připojení na rohové vývody společného základového zemniče; provedení dle výkresu základů.',
+    ])
     drawing.add_notes([
         'LPS III; střešní soustava po obvodu a hřebeni, obtok komína. Největší oka jsou menší než 15×15 m.',
-        'J1: samostatný oddálený jímač; vrchol nejméně 2,0 m nad korunou komína. Detail dole.',
-        'S1–S4: čtyři svody po fasádě. SZ1–SZ4: přístupné zkušební svorky, označené číslem svodu.',
-        'Připojení na stávající rohové vývody společného základového zemniče; provedení dle výkresu základů.',
+        chimney_note,
+        *down_notes,
         'HEP pod rozvaděčem v 0.04; využit vývod dosud označený pro koupelnu.',
         'Vodivé části střechy a instalace řešit při dodržení dostatečné vzdálenosti s; izolované uchycení J1 nesmí být přemostěno.',
         'Zachovat odstup svodů od vedení a venkovní jednotky TČ. Spoje a přechody materiálů chránit proti korozi.',
@@ -177,6 +232,19 @@ def add_chimney_detail(house, layout):
     drawing.add_circle((tx,tip),.045,color=CONDUCTOR_COLOR)
     drawing.add_text((tx-.2,tip+.25),'J1',font_size=2.2,color=LABEL_COLOR)
     drawing.add_text((cx,top-.25),'Komín',font_size=2)
+    if layout['direct_downconductor']:
+        # Schematic elevations; exact bracket spacing follows the mounting system.
+        for z in (top-.30,top-1.0):
+            drawing.add_line((tx,z),(cx-hx,z),color='#777777',line_width=.45,
+                             name='Lightning chimney insulating bracket')
+            drawing.add_line((cx-hx,z-.08),(cx-hx,z+.08),line_width=.30,
+                             name='Lightning chimney bracket anchorage')
+        drawing.add_poly_line(((tx,top-.65),(tx-.4,top-.85),(xmin,top-.85)),
+                             color=LABEL_COLOR,line_width=.12)
+        drawing.add_text((tx-.15,top-1.15),'Izolační podpěry',font_size=1.8,color=LABEL_COLOR)
+        drawing.add_line((tx,roof_z(tx)),(xmin,roof_z(xmin)),
+                         color=CONDUCTOR_COLOR,line_width=.35,name='Lightning detail direct route S5')
+        drawing.add_text((xmin+.15,roof_z(xmin)+.25),'S5',font_size=1.9,color=LABEL_COLOR)
     drawing.add_dimension((cx+hx,top),(cx+hx,tip),offset=-.65,name='J1 rise above chimney')
     drawing.add_dimension((tx,roof_z(tx)),(cx-hx,roof_z(tx)),offset=-.35,
                           name='J1 air clearance from chimney')

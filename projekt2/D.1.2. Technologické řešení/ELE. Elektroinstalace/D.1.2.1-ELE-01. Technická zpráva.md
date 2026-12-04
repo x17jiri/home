@@ -194,7 +194,7 @@ Hlavní ochranné pospojování propojí HEP s cizími vodivými částmi vstupu
 
 Základový zemnič tvoří uzavřený pásek FeZn 30×4 mm podle výkresu základů. Pásek se ukládá na stojato na distanční podpěry, s obklopením betonem nejméně 50 mm ze všech stran. Při výškovém odskoku základových pasů bude veden souvisle uvnitř betonového průřezu při zachování krytí. Elektrická spojitost se zajistí i přes pracovní spáry; výztuž základů se připojí certifikovanými spojovacími součástmi.
 
-Vývody pro čtyři svody a HEP budou vyvedeny v polohách podle výkresů základů a ochrany před bleskem. Úseky v zemině a přechody beton–zemina–vzduch se provedou s odpovídající trvalou ochranou proti korozi; pro vývody v zemině se použije korozivzdorná ocel V4A Ø 10 mm. Přechody materiálů se provedou vhodnými spojovacími součástmi. HEP a zkušební svorky zůstanou přístupné.
+Vývody pro pět svodů a HEP budou vyvedeny v polohách podle výkresů základů a ochrany před bleskem. S1–S4 se připojí na rohové vývody; S5 využije boční vývod na východní straně v ose stěny zahradních pokojů. Podélný posun mezi osou S5 a tímto vývodem se provede pod terénem. Úseky v zemině a přechody beton–zemina–vzduch se provedou s odpovídající trvalou ochranou proti korozi; pro vývody v zemině se použije korozivzdorná ocel V4A Ø 10 mm. Přechody materiálů se provedou vhodnými spojovacími součástmi. HEP a zkušební svorky zůstanou přístupné.
 
 Před betonáží se ověří spojitost, poloha a krytí zemniče a pořídí se fotodokumentace. Před uvedením do provozu se provede měření uzemnění a výchozí revize. Návrhové předpoklady a požadované meze odporu jsou uvedeny níže.
 
@@ -214,7 +214,7 @@ Střecha objektu: sedlová
 
 Krytina: skládaná střešní taška
 
-Typ LPS : neizolovaný
+Typ LPS: střešní soustava s místně oddáleným jímačem u komína na izolačních podpěrách.
 
 Hladina ochrany : LPL III
 
@@ -222,11 +222,13 @@ Třída ochrany : LPS III
 
 Použitá metoda: mřížová soustava pro plochy střechy; geometrická kontrola ochrany komína metodou valící se koule R = 45 m.
 
-Jímací vedení: AlMgSi Ø 8 mm (přibližně 50 mm²), po obvodu střechy a hřebeni s obtokem komína. U komína samostatný oddálený jímač J1 s vrcholem nejméně 2,0 m nad korunou komína. Poloha, rozměry a detail podle D.1.2.2-ELE-05.
+Jímací vedení: AlMgSi Ø 8 mm (přibližně 50 mm²), po obvodu střechy a hřebeni s obtokem komína. Jímač J1 je umístěn **500 mm od východního pláště komína**, na dvou výškově oddělených izolačních konzolách kotvených ke komínovému tělesu. Vrchol jímače bude **nejméně 1 300 mm nad nejvyšší částí dokončené komínové hlavice**, včetně krycí desky nebo případné stříšky. Délka od místní střešní krytiny je při modelované výšce hlavice přibližně 3,09 m; převýšení se zachová i při změně ukončení komína. Poloha, rozměry a detail podle D.1.2.2-ELE-05.
 
-Počet svodů: 4 ks, S1–S4, s přístupnými označenými zkušebními svorkami SZ1–SZ4; napojení na rohové vývody základového zemniče.
+Počet svodů: **5 ks, S1–S5**, s přístupnými označenými zkušebními svorkami SZ1–SZ5. Z uzlu u paty J1 povede přímé vedení po východní střešní rovině k okapu a dále svod S5 po fasádě na boční vývod společného základového zemniče. Obvodové a hřebenové propojení i čtyři rohové svody S1–S4 zůstávají součástí soustavy. S5 se v místě okapu vodivě propojí s obvodovým jímacím vedením určenou svorkou.
 
 Materiál spojů a podpěr bude vzájemně korozně kompatibilní s vodiči a klempířskými prvky. Pro přechody rozdílných kovů se použijí určené přechodové spojovací součásti. Jímač a vedení u komína budou odděleny od vodivých částí komínového systému; izolované uchycení se nesmí vodivě přemostit. Dostatečná vzdálenost s se dodrží i vůči ostatním vodivým částem a instalacím podle souboru ČSN EN IEC 62305.
+
+Izolační podpěry budou systémové, podle ČSN EN IEC 62561-8. Jejich účinná izolační délka a provedení se určí z výpočtu dostatečné vzdálenosti s pro skutečnou propojenou jímací soustavu a pět svodů. **Odstup 500 mm od pláště není automaticky požadovanou ani ověřenou hodnotou s.** U GFK podpěr se zohlední koeficient výrobce (např. km = 0,7); celková délka držáku se nezaměňuje za účinnou izolační délku. Posouzení zahrne výztuž, krycí desku, oplechování, kotvení a ostatní vodivé části komína i přilehlé střechy. Keramické těleso samo nenahrazuje elektrickou izolaci podpěr. Únosnost komína, kotev, konzol a jímače pro zatížení větrem musí odpovídat zvolené systémové sestavě; upevnění nesmí zasáhnout komínovou vložku ani omezit její dilataci.
 
 Uzemňovací soustava: společná, tvořená zemničem - páskem FeZn 30×4 mm ulož. nastojato v bet. základu.
 

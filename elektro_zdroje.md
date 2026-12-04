@@ -71,7 +71,9 @@ Sjednocen pásek a odporové meze; rozložení základového zemniče a jeho vý
 
 Regenerace: `.venv-pdf/bin/python house2.py hromosvod`. Výstup D.1.2.2-ELE-05, A3 na výšku, střecha 1:100 a detail komína 1:50. Podkladové rozměry a výšky bere z modelu; obsahuje pouze nový dům. Referenční projekt z ledna 2022 měl dům a garáž a obsahuje současně starší ČSN 34 1390 a ČSN EN 62305-3. Z něj byla převzata jen konvence barev/označení, nikoli pevný úhel 77° nebo mezery 190/380 mm.
 
-Nová soustava má obvodové a hřebenové vedení AlMgSi Ø 8 mm, obtok komína a čtyři svody k existujícím rohovým vývodům. J1 je samostatný oddálený jímač mimo komínové těleso, vrchol 2 m nad korunou. Plánová mezera od pláště komína je 1,2 m; při této poloze potřebuje jímač asi 4,30 m od střešní krytiny. **Není to prostá 2m tyč položená na střeše.** Uchycení/stožár musí být určeny pro skutečnou délku a vítr; žádný konkrétní kotevní systém zde zatím není ověřen.
+**Aktuální zvolené provedení od 4. 12. 2026:** pět svodů, J1 na izolačních konzolách na komíně, odstup od východního pláště 500 mm, vrchol nejméně 1 300 mm nad dokončenou hlavicí. S5 vede přímo po východní střešní rovině a fasádě na již zakreslený boční vývod FeZn v ose stěny zahradních pokojů. Čtyři rohové svody a dosavadní střešní propojení se zachovávají. Výkres základů označuje tento vývod S5 / SZ5. Technická zpráva a výkres obsahují požadavky na izolaci a únosnost uchycení; normový síťový výpočet s ani konkrétní kotevní sestava tím nejsou doloženy.
+
+**Historie – původní návrh do 4. 12. 2026:** obvodové a hřebenové vedení AlMgSi Ø 8 mm, obtok komína a čtyři rohové svody. J1 byl samostatný oddálený jímač, 2 m nad korunou, 1,2 m od pláště, asi 4,30 m od krytiny. Následující hodnoty 1,894 / 1,712 m a 1,054 m patří tomuto původnímu návrhu; aktuální rozměry a výsledky jsou v závěru tohoto dokumentu a v regenerovaném geometrickém souboru.
 
 LPS III je převzatá návrhová třída. Geometrie střechy používá oka menší než 15×15 m. Místní kontrola koruny používá R = 45 m a společnou referenční rovinu z = −3,68 m (výška zemniče v nejnižším základu). **Oprava 1. 12. 2026:** původní dosah 13,27 m chybně považoval rovinu koruny komína za souvislou plochu, o kterou se koule zastaví. Pro samostatný jímač je dosah ve výšce koruny `sqrt(2 R H − H²) − sqrt(2 R h − h²)`, kde H i h jsou nad společnou nízkou rovinou. Aktuální H = 15,075 m a h = 13,075 m dávají **1,894 m**, nejvzdálenější roh koruny je asi **1,712 m**, takže stávající návrh lokální kontrolou projde i po opravě. Neuvažuje se příznivé stínění domem; předpokládá se, že okolní terén v oblasti dosažitelné koulí neklesá pod referenční rovinu. Nejde o úplnou 3D kontrolu terénu a střechy.
 
@@ -104,3 +106,28 @@ Podklady:
 - [DEHN – projektování jímací soustavy a dostatečných vzdáleností](https://www.dehn.cz/cs/prehled-softwarovych-modulu).
 - [DEHN – základový zemnič, krytí a materiálové přechody](https://www.dehn.cz/sites/default/files/media/files/DS162-zakladovy-zemnic-CZ.pdf).
 - [SALTEK – montážní návod C14111](https://www.saltek.eu/files/repository/C14111.PDF), schéma TN-C, připojovací délky a předjištění.
+
+## Varianta přímého svodu od J1 a uchycení na komín – 4. 12. 2026
+
+Stavebník zvolil doplnění vedení z uzlu u paty J1 přímo po bližší (východní) střešní rovině k okapu a dále po fasádě na společný základový FeZn zemnič. Stávající střešní propojení zůstává. Zvolený východní boční vývod je v ose stěny zahradních pokojů, přibližně 0,40 m podélně od průmětu osy komína; tento posun se provede pod terénem. Varianta je zapracována do zdrojů výkresů hromosvodu a základů a do technické zprávy ELE.
+
+`lightning_chimney_options.py` vytváří `cache/lightning_chimney_options_20261204.json`. Používá geometrii posledního výkresu LPS, včetně snímku a hashe vstupu. Nový samostatný přímý svod má od výšky koruny k nejnižšímu zemniči trasu asi 16,0 m; samostatný plnoproudový vzduchový odhad je tedy asi 0,64 m.
+
+Pro předběžné porovnání propojených sítí skript navíc řeší **odporovou síť s odpory úměrnými délkám vodičů**, společnou ideální úrovní zemniče a proudem vloženým u paty J1. Společný úsek tyče po korunu nese plný proud. Pro boční mezeru 0,40–0,50 m vychází orientační vzduchová hodnota u koruny přibližně 0,33–0,34 m se čtyřmi svody a 0,24–0,25 m s přímým pátým svodem. Tyto hodnoty jsou **citlivostní srovnání, nikoliv doložená požadovaná vzdálenost podle ČSN EN 62305**. Výpočet neobsahuje vzájemné indukčnosti, přechodové děje, rozdíly potenciálů zemniče ani skutečnou polohu a pospojování oceli v komínu. Konzervativní původní kontrola se tím nenahrazuje. Zkontrolována bilance proudu, uzlové rovnice a energetická bilance odporové sítě.
+
+Stávající místní geometrická metoda s koulí R = 45 m dává pro tyč 0,40 / 0,50 m od pláště minimum vrcholu 0,943 / 1,047 m nad modelovanou korunou. S hypotetickým přesahem krycí desky 100 mm na každou stranu vychází 1,072 / 1,175 m; výška desky zde není přidána. Jde o geometrická minima bez montážní rezervy, s dosavadní společnou nízkou referenční rovinou. Prostor pro konečné kovové ukončení a nejvyšší bod komína bude nutné převzít ze skutečné sestavy.
+
+Mechanické upevnění na komín je možné řešit systémovými izolačními vzpěrami, s ověřením kotev a zatížení větrem. **Vzduchová hodnota s se nerovná délce vzpěry.** DEHNiso používá km = 0,7: pro s = 0,40 / 0,50 m je potřeba alespoň 0,571 / 0,714 m účinné izolační délky, navíc s ohledem na koncové kovové díly a skutečné vzdálenosti. Například nominální 530mm držák má izolační délku 445 mm, tj. ekvivalent asi 0,312 m vzduchu. Výšku vrcholu přepočítat podle skutečně zvoleného bočního odsazení, přesahů a ukončení komína.
+
+Zdroje: [DEHN – princip uzlové analýzy](https://blitzplaner.dehn.de/en-EN/calculation-separation-distance-using-nodal-analysis), [DEHNiso – km, celkové a účinné izolační délky](https://www.dehn-international.com/cs-CZ/store/f/295531/distan-n-dr-ky-dehniso-7f114bc6). Výztuž komína, kovové ukončení, oplechování a trasu svodu je nutné řešit jako jednu sestavu; výpočtové zmenšení odstupu není souhlas s vypuštěním výztuže.
+
+### Zapracované provedení – 4. 12. 2026
+
+- Odstup J1 od pláště 0,500 m; vrchol nejméně 1,300 m nad nejvyšší částí dokončené hlavice. V aktuálním modelu je délka od krytiny 3,094 m. Při vyšším ukončení komína musí růst i vrchol jímače.
+- J1 je uchycen ke komínu dvěma výškově oddělenými izolačními konzolami. Jejich zakreslení je dispoziční schéma, nikoli výběr konkrétního výrobku, prokázání izolace nebo statické posouzení.
+- Nový S5 vede přímo od paty J1 k východnímu okapu, kde se připojí k obvodovému vedení, a po fasádě na společný zemnič. Použije stávající východní boční vývod v ose stěny zahradních pokojů; podélný posun 0,400 m je pod terénem vně stěny. Poloha vývodu je společná pro půdorys základů a výkres LPS.
+- R45: dosah ve výšce koruny 1,257 m, potřebný dosah k nejvzdálenějšímu rohu tělesa 1,020 m. Vyhoví i půdorysný přesah hlavice 100 mm na každou stranu (potřeba 1,140 m), bez přidané výšky hlavice. Nejde o kompletní prostorovou kontrolu všech prvků.
+- Původní celotrasový plnoproudový screening ukládá s = 0,978 m a **pro 500 mm nevyhovuje**. Nová přímá trasa od vrcholu k zemniči včetně přizpůsobení bočnímu vývodu má plnoproudový odhad 0,706 m. Ani ten nepotvrzuje 500 mm. Geometrický výstup proto výslovně ukládá `network_calculation_required`; citlivostní odporová studie se nepoužívá k udělení vyhovujícího normového výsledku.
+- Zpráva a poznámky výkresu požadují dimenzování izolačních podpěr podle výpočtu s pro skutečnou síť a koordinaci kovových částí komína/střechy. K realizaci zbývá tento výpočet a výběr odpovídající kotevní sestavy. Úprava z 1,20 m na 0,50 m tento úkol neuzavírá.
+
+Regenerovány pouze výkresy `hromosvod`, `found` (včetně zdrojových SVG u PDF) a zpráva ELE. Jednotkové kontroly zahrnují R45, trasu pátého svodu, napojení na správný vývod a zachování nevyhovujícího plnoproudového screeningu.
