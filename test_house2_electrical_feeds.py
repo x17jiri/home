@@ -55,10 +55,12 @@ class ElectricalEquipmentFeedTests(unittest.TestCase):
             if key == "hydrobox-backup":
                 placement = ifcopenshell.util.placement.get_local_placement(unit.ObjectPlacement)
                 local_end = np.linalg.inv(placement) @ np.array((*end, placement[2, 3], 1.))
-                self.assertAlmostEqual(local_end[0], -width/2)
-                self.assertLess(abs(local_end[1]), v["HYDROBOX_SIZE"][1]/2)
-                # The cabinet faces the garden in this layout.
-                self.assertGreater(end[1], y)
+                self.assertAlmostEqual(local_end[1], -v["HYDROBOX_SIZE"][1]/2)
+                self.assertGreater(local_end[0], 0.)  # Side connection near the supporting wall.
+                self.assertLess(local_end[0], width/2)
+                route = feeds[key]["route"]
+                self.assertLess(route[1][1], route[0][1]-.20)
+                self.assertAlmostEqual(route[1][0], route[0][0])
             else:
                 self.assertAlmostEqual(end[0], x-width/2)
                 self.assertAlmostEqual(end[1], y)
@@ -69,13 +71,23 @@ class ElectricalEquipmentFeedTests(unittest.TestCase):
             for feed in feeds.values():
                 self.assertGreater(LineString(feed["route"]).distance(Point(socket[1])), .10)
 
-    def test_bathroom_keeps_only_basin_and_door_sockets_connected(self):
+    def test_bathroom_keeps_only_basin_socket_with_orthogonal_feed(self):
         layout = self.v["electrical_room05_layout"]()
-        self.assertEqual({s[0] for s in layout["sockets"]}, {"basin", "loop end before door"})
+        self.assertEqual({s[0] for s in layout["sockets"]}, {"basin"})
         routes = [LineString(layout[key]) for key in ("socket_feed", "socket_perimeter")]
-        routes.extend(LineString(points) for _, points in layout["socket_branches"])
         for _, point, _, _ in layout["sockets"]:
             self.assertLess(min(route.distance(Point(point)) for route in routes), 1e-8)
+        feed = layout["socket_feed"]
+        self.assertGreater(feed[1][0], feed[0][0])
+        self.assertLess(feed[2][1], feed[1][1])
+        for start, end in zip(feed, feed[1:]):
+            self.assertTrue(abs(start[0]-end[0]) < 1e-8 or abs(start[1]-end[1]) < 1e-8)
+        self.assertLess(routes[0].distance(routes[1]), 1e-8)
+
+    def test_bathroom_light_does_not_follow_the_hep_lead(self):
+        light = LineString(self.v["electrical_room05_layout"]()["lighting"])
+        hep = LineString(self.v["bathroom_grounding_layout"]()["hep_route"])
+        self.assertLess(light.intersection(hep).length, 1e-8)
 
     def test_heru_socket_is_separate_and_clear_of_casing(self):
         v = self.v

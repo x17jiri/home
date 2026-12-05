@@ -3960,8 +3960,10 @@ def water_basement_layout():
 
 
 def water_riser_positions():
-    """Cold/hot risers shared by the ground and upper water plans."""
-    cold = (BATHROOM_RIGHT_X-WATER_WALL_CLEARANCE, BATHROOM_PARTITION_Y-WATER_WALL_CLEARANCE)
+    """Shared risers at the street-facing back wall of the upstairs WC."""
+    # Anchor to the upper room, independently of the movable bathroom below.
+    cold = (BATHROOM_RIGHT_X-WATER_WALL_CLEARANCE,
+            upper_technical_cross_back_y+WATER_WALL_CLEARANCE)
     hot = (cold[0]-WATER_HOT_ROUTE_OFFSET, cold[1])
     return cold, hot
 
@@ -4006,7 +4008,7 @@ def add_plumbing_plan(name, storey, cut_height, room_floors, *, room_positions=N
 
 
 def add_hallway_fan_coil_projection(drawing, *, color="#6FB9D6"):
-    """Keep the under-stairs FCU and the buffer above the TUV visible in plan."""
+    """Keep the under-stairs FCU visible in plan."""
     for name, (x, y), half_depth, half_width in (
         ("Hallway FCU", hallway_fan_coil_center, FAN_COIL_SIZE[1]/2, FAN_COIL_SIZE[0]/2),
     ):
@@ -4019,7 +4021,6 @@ def add_hallway_fan_coil_projection(drawing, *, color="#6FB9D6"):
             outline, style="dashed", color=color, line_width=.25, foreground=True,
             name=f"{drawing.name} {name} below stair flight - projected outline",
         )
-    add_heating_buffer_projection(drawing, color=color)
 
 
 def add_heating_buffer_projection(drawing, *, color="#6FB9D6"):
@@ -4387,7 +4388,7 @@ def electrical_room04_layout():
 
 
 def electrical_room05_layout():
-    """Basin and door sockets; equipment uses independent dedicated feeds."""
+    """One basin socket, with an orthogonal feed and separate light/HEP tracks."""
     x0, _, x1, y1 = Polygon(koupelna.outline).bounds
     left = x0+ELECTRICAL_SOCKET_WALL_OFFSET
     right, top = x1-ELECTRICAL_SOCKET_WALL_OFFSET, y1-ELECTRICAL_SOCKET_WALL_OFFSET
@@ -4396,24 +4397,24 @@ def electrical_room05_layout():
     door_right = float(ifcopenshell.util.placement.get_local_placement(opening.ObjectPlacement)[0, 3])+BATHROOM_DOOR_OPENING_WIDTH
     switch = (door_right+.38, top)
     light = electrical_room_centres((koupelna,))[0][koupelna.room_id]
-    light_wall_entry = (ports["0.05_light"][0], top)
+    # The HEP lead follows the board centre; keep the light cable beside it.
+    light_track_x = ports["0.05_light"][0]-.12
+    light_wall_entry = (light_track_x, top)
     light_turn = (light[0], top)
     basin = sewer_fixture_center(bathroom_basin)
-    # Short T-shaped route near the door; no unused circuit around the heaters.
-    # Keep this top run between the separate hydrobox and tank feed lanes.
-    socket_entry, socket_end = (left, top), (door_right+.13, top)
+    socket_track_y = top-.12  # Separate the blue run from the pink switch cable.
+    socket_entry = (left, socket_track_y)
+    basin_socket = (left, basin[1])
+    socket_port = ports["0.05_sockets"]
 
     return dict(
-        lighting=(ports["0.05_light"], light_wall_entry, switch, light_turn, light),
+        lighting=(ports["0.05_light"], (light_track_x, ports["0.05_light"][1]),
+                  light_wall_entry, switch, light_turn, light),
         switch=switch, switch_direction="down",
-        socket_feed=(ports["0.05_sockets"], socket_entry),
-        socket_perimeter=(socket_entry, socket_end),
-        socket_branches=(
-            ("basin", (socket_entry, (left, basin[1]))),
-        ),
+        socket_feed=(socket_port, (right, socket_port[1]), (right, socket_track_y), socket_entry),
+        socket_perimeter=(socket_entry, basin_socket),
         sockets=(
-            ("basin", (left, basin[1]), "right", .1125),
-            ("loop end before door", socket_end, "down", .1125),
+            ("basin", basin_socket, "right", .1125),
         ),
     )
 
@@ -4599,13 +4600,12 @@ def electrical_basement_three_phase_layout():
 
 
 def electrical_ground_equipment_layouts():
-    """Independent fixed heater feeds, separate from the basin/door sockets."""
+    """Independent fixed heater feeds, separate from the basin socket."""
     ports = electrical_board_ports()
     tx, ty = sewer_fixture_center(bathroom_water_heater)
     top = hallway_board_center[1]-ROZVADEC_SIZE[1]/2+.10
-    # Follow the actual cabinet rotation to its garden-facing front casing.
-    hydrobox_end = hydrobox_plan_point(-HYDROBOX_SIZE[0]/2, HYDROBOX_SIZE[1]*.35)
-    hydrobox_approach = hydrobox_plan_point(-HYDROBOX_SIZE[0]/2-.20, HYDROBOX_SIZE[1]*.35)
+    # Show the connection on the cabinet side near its supporting short wall.
+    hydrobox_end = hydrobox_plan_point(HYDROBOX_SIZE[0]*.25, -HYDROBOX_SIZE[1]/2)
     tank_end = (tx-DHW_TANK_SIZE[0]/2, ty)
     feeds = []
     for key, port_name, end, entry_y, clearance, color, label in (
@@ -4614,12 +4614,10 @@ def electrical_ground_equipment_layouts():
     ):
         port = ports[port_name]
         track_x = end[0]-clearance
-        label_position = (hydrobox_plan_point(0., HYDROBOX_SIZE[1]*.35) if key == "hydrobox-backup"
+        label_position = (hydrobox_plan_point(HYDROBOX_SIZE[0]*.25, -HYDROBOX_SIZE[1]*.30) if key == "hydrobox-backup"
                           else (tx, ty+DHW_TANK_SIZE[1]*.35))
         if key == "hydrobox-backup":
-            track_x = min(x for x, _ in hydrobox_plan_outline())-.20
-            route = (port, (port[0], entry_y), (track_x, entry_y),
-                     (track_x, hydrobox_approach[1]), hydrobox_approach, end)
+            route = (port, (port[0], end[1]), end)
         else:
             route = (port, (port[0], entry_y), (track_x, entry_y),
                      (track_x, end[1]), end)
@@ -7666,7 +7664,7 @@ if "vetrani" in sys.argv or "vetrani_basement" in sys.argv:
 
 
 if "vetrani" in sys.argv or "vetrani_ground" in sys.argv:
-    vetrani_ground = add_plumbing_plan("vetrani_ground", ground, 2.0, ground_room_floors)
+    vetrani_ground = add_plumbing_plan("vetrani_ground", ground, 2.25B, ground_room_floors)
     for room in (pokoj1, pokoj2):
         x0, _, x1, garden_y = Polygon(room.outline).bounds
         west_of_center = (x0+x1)/2 < HOUSE_WIDTH/2
@@ -7770,6 +7768,7 @@ if "vytapeni" in sys.argv or "vytapeni_ground" in sys.argv:
     vytapeni_ground.include_element(heat_pump)
     add_ground_heating_connections(vytapeni_ground)
     add_hallway_fan_coil_projection(vytapeni_ground, color="#ff8000")
+    add_heating_buffer_projection(vytapeni_ground, color="#ff8000")
     heating_equipment = (*ground_fan_coils, bathroom_fan_coil, hallway_fan_coil, heat_pump,
                          bathroom_hydrobox, bathroom_water_heater, heating_buffer)
     vytapeni_ground.render(
@@ -7845,7 +7844,7 @@ if "kanal" in sys.argv or "kanal_ground" in sys.argv:
                               BATHROOM_PARTITION_Y-BATHROOM_TOILET_SIDE_CLEARANCE-.55/2),
         },
     )
-    add_heating_buffer_projection(kanal_ground)
+    add_hallway_fan_coil_projection(kanal_ground)
     add_sewer_routes(kanal_ground, sewer_layout["ground_routes"])
     add_sewer_pipe_labels(kanal_ground, sewer_layout["ground_routes"], sewer_layout["ground_pipe_labels"], at_start=True)
     # Riser arrows show continuation away from the circle, not water flow.
@@ -7903,19 +7902,30 @@ if "voda" in sys.argv or "voda_basement" in sys.argv:
 
 
 if "voda" in sys.argv or "voda_ground" in sys.argv:
-    voda_ground = add_plumbing_plan("voda_ground", ground, 2.0, ground_room_floors)
+    voda_ground = add_plumbing_plan(
+        "voda_ground", ground, 2.25, ground_room_floors,
+        room_positions={
+            chodba.room_id: ((GROUND_STAIR_LEFT_X+HOUSE_WIDTH-BWT)/2-.30,
+                            ENTRANCE_OPENING_AT+.23),
+            koupelna.room_id: (BATHROOM_RIGHT_X-.65-.60,
+                              BATHROOM_PARTITION_Y-BATHROOM_TOILET_SIDE_CLEARANCE-.55/2),
+        },
+    )
+    add_hallway_fan_coil_projection(voda_ground)
     voda_ground.add_line_legend([
         {"style": "solid", "color": "red", "line_width": WATER_LINE_WIDTH,
          "description": "teplá"},
         {"style": "solid", "color": "blue", "line_width": WATER_LINE_WIDTH,
          "description": "studená"},
     ])
-    water_bathroom_bottom_left = (BATHROOM_LEFT_X+WATER_WALL_CLEARANCE, BWT+WATER_WALL_CLEARANCE)
+    water_temporary_kitchen_x = sewer_plan_layout()["temporary_kitchen"][0]
+    water_bathroom_bottom_left = (water_temporary_kitchen_x, BWT+WATER_WALL_CLEARANCE)
     water_bathroom_bottom_right, water_ground_supply = water_basement_layout()
     water_bathroom_top_right, hot_water_top_right = water_riser_positions()
     voda_ground.add_poly_line(
         [water_bathroom_bottom_left, water_bathroom_bottom_right, water_bathroom_top_right],
-        color="blue", line_width=WATER_LINE_WIDTH, name="Ground bathroom cold water route",
+        color="blue", line_width=WATER_LINE_WIDTH, foreground=True,
+        name="Ground bathroom cold water route",
     )
     voda_ground.add_change_floor_symbol(
         *water_ground_supply, "from down", color="black", line_width=WATER_LINE_WIDTH,
@@ -7925,17 +7935,50 @@ if "voda" in sys.argv or "voda_ground" in sys.argv:
         *water_bathroom_top_right, "to up", color="black", line_width=WATER_LINE_WIDTH,
         name="Ground water to upper floor",
     )
-    hot_water_bottom_left = (water_bathroom_bottom_left[0]+WATER_HOT_ROUTE_OFFSET,
+    hot_water_bottom_left = (water_temporary_kitchen_x,
                              water_bathroom_bottom_left[1]+WATER_HOT_ROUTE_OFFSET)
     hot_water_bottom_right = (water_bathroom_bottom_right[0]-WATER_HOT_ROUTE_OFFSET,
                               water_bathroom_bottom_right[1]+WATER_HOT_ROUTE_OFFSET)
     voda_ground.add_poly_line(
         [hot_water_bottom_left, hot_water_bottom_right, hot_water_top_right],
-        color="red", line_width=WATER_LINE_WIDTH, name="Ground bathroom hot water route",
+        color="red", line_width=WATER_LINE_WIDTH, foreground=True,
+        name="Ground bathroom hot water route",
     )
     voda_ground.add_change_floor_symbol(
         *hot_water_top_right, "to up", color="black", line_width=WATER_LINE_WIDTH,
         name="Ground hot water to upper floor",
+    )
+    # Separate plan connections on the lower rim of the actual round tank.
+    # This shows domestic cold supply / hot distribution, not its heating coil.
+    water_tank_x, water_tank_y = sewer_fixture_center(bathroom_water_heater)
+    water_tank_radius = DHW_TANK_SIZE[0]/2
+    water_tank_connections = {}
+    for kind, color, start, radial_x in (
+        ("cold", "blue", water_bathroom_top_right, .65),
+        ("hot", "red", hot_water_top_right, .15),
+    ):
+        end = (water_tank_x+water_tank_radius*radial_x,
+               water_tank_y-water_tank_radius*math.sqrt(1-radial_x**2))
+        water_tank_connections[kind] = end
+        # Tee off the passing vertical run without doubling back from the riser.
+        points = ((start[0], end[1]), end)
+        voda_ground.add_poly_line(
+            points, color=color, line_width=WATER_LINE_WIDTH, foreground=True,
+            name=f"Ground {kind} water TUV connection",
+        )
+    for kind, color, point in (
+        ("cold", "blue", water_bathroom_bottom_left),
+        ("hot", "red", hot_water_bottom_left),
+    ):
+        voda_ground.add_poly_line(
+            ((point[0], point[1]-.03), (point[0], point[1]+.03)),
+            color=color, line_width=WATER_LINE_WIDTH, foreground=True,
+            name=f"Temporary kitchen capped {kind} water connection",
+        )
+    voda_ground.add_text(
+        (water_temporary_kitchen_x-.10, hot_water_bottom_left[1]+.40),
+        "Příprava kuchyně\nSV + TV", alignment="right", font_size=1.8,
+        name="Temporary kitchen water preparation label",
     )
     voda_ground.render(PROJECT_DIR / "voda_ground.svg", pdf=PDF_VODA_GROUND)
 
@@ -7992,7 +8035,8 @@ if "voda" in sys.argv or "voda_upper" in sys.argv:
     )
     for name, color, points in water_upper_routes:
         voda_upper.add_poly_line(
-            points, color=color, line_width=WATER_LINE_WIDTH, name=f"Upper {name}",
+            points, color=color, line_width=WATER_LINE_WIDTH, foreground=True,
+            name=f"Upper {name}",
         )
     for name, point in (("cold", water_upper_cold_riser), ("hot", water_upper_hot_riser)):
         voda_upper.add_change_floor_symbol(
@@ -8101,9 +8145,10 @@ if "elektro" in sys.argv or "elektro_basement" in sys.argv:
 
 if "elektro" in sys.argv or "elektro_ground" in sys.argv:
     elektro_ground = add_electrical_plan(
-        "elektro_ground", ground, 2.0, ground_room_floors,
+        "elektro_ground", ground, 2.25, ground_room_floors,
         extra_symbols=(("d_socket", "Dvojitá zásuvka"), ("switch", "Vypínač")),
     )
+    add_hallway_fan_coil_projection(elektro_ground)
     add_electrical_trunk_legend(elektro_ground, extra_lines=(
         {"color": ELECTRICAL_LIGHT_CIRCUIT_COLOR, "line_width": ELECTRICAL_LINE_WIDTH,
          "description": "Světelný okruh"},
