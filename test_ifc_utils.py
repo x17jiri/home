@@ -5320,6 +5320,27 @@ class HouseTests(unittest.TestCase):
                 "Dining table",
             )
 
+    def test_cylindrical_furniture_has_round_body_and_labelled_plan(self):
+        house = House("Round tank")
+        ground = house.storey("Ground", elevation=.25)
+        tank = ground.furniture(
+            "Tank", kind="USERDEFINED", size=(.710, .710, 1.670),
+            center=(2, 3), start_height=.03, shape="cylinder",
+        )
+        body = ifcopenshell.util.representation.get_representation(tank, "Model", "Body", "MODEL_VIEW")
+        solid = body.Items[0]
+        self.assertTrue(solid.SweptArea.is_a("IfcCircleProfileDef"))
+        self.assertAlmostEqual(solid.SweptArea.Radius, .355)
+        self.assertAlmostEqual(solid.Depth, 1.670)
+        plan = ifcopenshell.util.representation.get_representation(tank, "Plan", "Body", "PLAN_VIEW")
+        points = np.asarray(plan.Items[0].Points.CoordList)
+        np.testing.assert_allclose(np.linalg.norm(points, axis=1), .355)
+        np.testing.assert_allclose(points[0], points[-1])
+        self.assertTrue(tank.is_a("IfcFurniture"))
+        self.assertEqual(house._furniture_label_specs[-1].product, tank)
+        with self.assertRaisesRegex(ValueError, "width and depth must be equal"):
+            ground.furniture("Oval", kind="USERDEFINED", size=(1, 2, 1), center=(0, 0), shape="cylinder")
+
     def test_validates_furniture_and_marks_custom_kinds(self) -> None:
         house = House("My house")
         ground = house.storey("Ground floor", elevation=0)

@@ -8,6 +8,8 @@ import sys
 import unittest
 from unittest.mock import patch
 
+import ifcopenshell.util.placement
+import numpy as np
 from shapely.geometry import LineString, Point
 
 from ifc_utils import House
@@ -50,9 +52,16 @@ class ElectricalEquipmentFeedTests(unittest.TestCase):
         ):
             x, y = v["sewer_fixture_center"](unit)
             end = feeds[key]["route"][-1]
-            self.assertAlmostEqual(end[0], x-width/2)
-            self.assertAlmostEqual(end[1], y+(v["HYDROBOX_SIZE"][1]*.35
-                                             if key == "hydrobox-backup" else 0))
+            if key == "hydrobox-backup":
+                placement = ifcopenshell.util.placement.get_local_placement(unit.ObjectPlacement)
+                local_end = np.linalg.inv(placement) @ np.array((*end, placement[2, 3], 1.))
+                self.assertAlmostEqual(local_end[0], -width/2)
+                self.assertLess(abs(local_end[1]), v["HYDROBOX_SIZE"][1]/2)
+                # The cabinet faces the garden in this layout.
+                self.assertGreater(end[1], y)
+            else:
+                self.assertAlmostEqual(end[0], x-width/2)
+                self.assertAlmostEqual(end[1], y)
         starts = [f["route"][0] for f in feeds.values()]
         self.assertEqual(len(set(starts)), 2)
         self.assertNotIn(v["electrical_board_ports"]()["0.05_sockets"], starts)

@@ -1,110 +1,111 @@
 <?xml version="1.0" encoding="utf-8" ?>
 <svg xmlns="http://www.w3.org/2000/svg" xmlns:ev="http://www.w3.org/2001/xml-events" xmlns:ifc="http://www.ifcopenshell.org/ns" xmlns:xlink="http://www.w3.org/1999/xlink" baseProfile="full" data-scale="1:100" height="130.0mm" id="root" version="1.1" viewBox="0 0 130.0 130.0" width="130.0mm">
   <defs/>
-  <line class="GlobalId-1gqsx9uv9FZBBP$yUjqA06 IfcAnnotation PredefinedType-LINEWORK stair-landing dashed" x1="84.0" x2="106.30000305175781" y1="107.55000305175781" y2="107.55000305175781"/>
-  <line class="GlobalId-1gqsx9uv9FZBBP$yUjqA06 IfcAnnotation PredefinedType-LINEWORK stair-landing dashed" x1="106.30000305175781" x2="106.30000305175781" y1="107.55000305175781" y2="97.05000305175781"/>
-  <line class="GlobalId-1gqsx9uv9FZBBP$yUjqA06 IfcAnnotation PredefinedType-LINEWORK stair-landing dashed" x1="106.30000305175781" x2="84.0" y1="97.05000305175781" y2="97.05000305175781"/>
-  <line class="GlobalId-1gqsx9uv9FZBBP$yUjqA06 IfcAnnotation PredefinedType-LINEWORK stair-landing dashed" x1="84.0" x2="84.0" y1="97.05000305175781" y2="107.55000305175781"/>
-  <path class="GlobalId-1E3bxJN$b7zAT6eHH$O3XM IfcAnnotation PredefinedType-FILLAREA drawing-line solid drawing-line-color-ff0000 heating-connection-arrow drawing-foreground" d="M 79.19889450073242 91.45092964172363 L 78.2011079788208 92.94906854629517 L 52.18040704727173 75.82461833953857 L 42.05599069595337 68.85193824768066 L 37.651052474975586 65.64245223999023 L 35.68981647491455 64.14764881134033 L 34.71036911010742 65.41283130645752 L 32.47499942779541 60.339999198913574 L 37.77114391326904 61.45914077758789 L 36.791696548461914 62.72432327270508 L 38.39491367340088 63.94990921020508 L 44.27851915359497 68.22024345397949 L 50.98611116409302 72.8473711013794 L 79.19889450073242 91.45092964172363"/>
-  <line class="GlobalId-2x3AE_Gs5FhvOWZkH$Ppm_ IfcAnnotation PredefinedType-LINEWORK door-overhead" x1="73.45000457763672" x2="80.95000457763672" y1="70.3499984741211" y2="70.3499984741211"/>
-  <line class="GlobalId-2x3AE_Gs5FhvOWZkH$Ppm_ IfcAnnotation PredefinedType-LINEWORK door-overhead" x1="73.45000457763672" x2="80.95000457763672" y1="69.34999084472656" y2="69.34999084472656"/>
-  <line class="GlobalId-3c5w4olXX7L8Ozg4pyb6Ic IfcAnnotation PredefinedType-LINEWORK chimney-flue" x1="66.0" x2="65.98078918457031" y1="60.25" y2="60.05491256713867"/>
-  <line class="GlobalId-3c5w4olXX7L8Ozg4pyb6Ic IfcAnnotation PredefinedType-LINEWORK chimney-flue" x1="65.98078918457031" x2="65.92388153076172" y1="60.05491256713867" y2="59.86731719970703"/>
-  <line class="GlobalId-3c5w4olXX7L8Ozg4pyb6Ic IfcAnnotation PredefinedType-LINEWORK chimney-flue" x1="65.92388153076172" x2="65.83146667480469" y1="59.86731719970703" y2="59.694427490234375"/>
-  <line class="GlobalId-3c5w4olXX7L8Ozg4pyb6Ic IfcAnnotation PredefinedType-LINEWORK chimney-flue" x1="65.83146667480469" x2="65.70710754394531" y1="59.694427490234375" y2="59.54289245605469"/>
-  <line class="GlobalId-3c5w4olXX7L8Ozg4pyb6Ic IfcAnnotation PredefinedType-LINEWORK chimney-flue" x1="65.70710754394531" x2="65.55557250976562" y1="59.54289245605469" y2="59.41852951049805"/>
-  <line class="GlobalId-3c5w4olXX7L8Ozg4pyb6Ic IfcAnnotation PredefinedType-LINEWORK chimney-flue" x1="65.55557250976562" x2="65.38268280029297" y1="59.41852951049805" y2="59.32611846923828"/>
-  <line class="GlobalId-3c5w4olXX7L8Ozg4pyb6Ic IfcAnnotation PredefinedType-LINEWORK chimney-flue" x1="65.38268280029297" x2="65.1950912475586" y1="59.32611846923828" y2="59.26921463012695"/>
-  <line class="GlobalId-3c5w4olXX7L8Ozg4pyb6Ic IfcAnnotation PredefinedType-LINEWORK chimney-flue" x1="65.1950912475586" x2="65.0" y1="59.26921463012695" y2="59.25"/>
-  <line class="GlobalId-3c5w4olXX7L8Ozg4pyb6Ic IfcAnnotation PredefinedType-LINEWORK chimney-flue" x1="65.0" x2="64.8049087524414" y1="59.25" y2="59.26921463012695"/>
-  <line class="GlobalId-3c5w4olXX7L8Ozg4pyb6Ic IfcAnnotation PredefinedType-LINEWORK chimney-flue" x1="64.8049087524414" x2="64.61731719970703" y1="59.26921463012695" y2="59.32611846923828"/>
-  <line class="GlobalId-3c5w4olXX7L8Ozg4pyb6Ic IfcAnnotation PredefinedType-LINEWORK chimney-flue" x1="64.61731719970703" x2="64.44442749023438" y1="59.32611846923828" y2="59.41852951049805"/>
-  <line class="GlobalId-3c5w4olXX7L8Ozg4pyb6Ic IfcAnnotation PredefinedType-LINEWORK chimney-flue" x1="64.44442749023438" x2="64.29289245605469" y1="59.41852951049805" y2="59.54289245605469"/>
-  <line class="GlobalId-3c5w4olXX7L8Ozg4pyb6Ic IfcAnnotation PredefinedType-LINEWORK chimney-flue" x1="64.29289245605469" x2="64.16853332519531" y1="59.54289245605469" y2="59.694427490234375"/>
-  <line class="GlobalId-3c5w4olXX7L8Ozg4pyb6Ic IfcAnnotation PredefinedType-LINEWORK chimney-flue" x1="64.16853332519531" x2="64.07611846923828" y1="59.694427490234375" y2="59.86731719970703"/>
-  <line class="GlobalId-3c5w4olXX7L8Ozg4pyb6Ic IfcAnnotation PredefinedType-LINEWORK chimney-flue" x1="64.07611846923828" x2="64.01921081542969" y1="59.86731719970703" y2="60.05491256713867"/>
-  <line class="GlobalId-3c5w4olXX7L8Ozg4pyb6Ic IfcAnnotation PredefinedType-LINEWORK chimney-flue" x1="64.01921081542969" x2="64.0" y1="60.05491256713867" y2="60.25"/>
-  <line class="GlobalId-3c5w4olXX7L8Ozg4pyb6Ic IfcAnnotation PredefinedType-LINEWORK chimney-flue" x1="64.0" x2="64.01921081542969" y1="60.25" y2="60.445091247558594"/>
-  <line class="GlobalId-3c5w4olXX7L8Ozg4pyb6Ic IfcAnnotation PredefinedType-LINEWORK chimney-flue" x1="64.01921081542969" x2="64.07611846923828" y1="60.445091247558594" y2="60.632686614990234"/>
-  <line class="GlobalId-3c5w4olXX7L8Ozg4pyb6Ic IfcAnnotation PredefinedType-LINEWORK chimney-flue" x1="64.07611846923828" x2="64.16853332519531" y1="60.632686614990234" y2="60.805572509765625"/>
-  <line class="GlobalId-3c5w4olXX7L8Ozg4pyb6Ic IfcAnnotation PredefinedType-LINEWORK chimney-flue" x1="64.16853332519531" x2="64.29289245605469" y1="60.805572509765625" y2="60.95710754394531"/>
-  <line class="GlobalId-3c5w4olXX7L8Ozg4pyb6Ic IfcAnnotation PredefinedType-LINEWORK chimney-flue" x1="64.29289245605469" x2="64.44442749023438" y1="60.95710754394531" y2="61.08147048950195"/>
-  <line class="GlobalId-3c5w4olXX7L8Ozg4pyb6Ic IfcAnnotation PredefinedType-LINEWORK chimney-flue" x1="64.44442749023438" x2="64.61731719970703" y1="61.08147048950195" y2="61.17388153076172"/>
-  <line class="GlobalId-3c5w4olXX7L8Ozg4pyb6Ic IfcAnnotation PredefinedType-LINEWORK chimney-flue" x1="64.61731719970703" x2="64.8049087524414" y1="61.17388153076172" y2="61.23078918457031"/>
-  <line class="GlobalId-3c5w4olXX7L8Ozg4pyb6Ic IfcAnnotation PredefinedType-LINEWORK chimney-flue" x1="64.8049087524414" x2="65.0" y1="61.23078918457031" y2="61.25"/>
-  <line class="GlobalId-3c5w4olXX7L8Ozg4pyb6Ic IfcAnnotation PredefinedType-LINEWORK chimney-flue" x1="65.0" x2="65.1950912475586" y1="61.25" y2="61.23078918457031"/>
-  <line class="GlobalId-3c5w4olXX7L8Ozg4pyb6Ic IfcAnnotation PredefinedType-LINEWORK chimney-flue" x1="65.1950912475586" x2="65.38268280029297" y1="61.23078918457031" y2="61.17388153076172"/>
-  <line class="GlobalId-3c5w4olXX7L8Ozg4pyb6Ic IfcAnnotation PredefinedType-LINEWORK chimney-flue" x1="65.38268280029297" x2="65.55557250976562" y1="61.17388153076172" y2="61.08147048950195"/>
-  <line class="GlobalId-3c5w4olXX7L8Ozg4pyb6Ic IfcAnnotation PredefinedType-LINEWORK chimney-flue" x1="65.55557250976562" x2="65.70710754394531" y1="61.08147048950195" y2="60.95710754394531"/>
-  <line class="GlobalId-3c5w4olXX7L8Ozg4pyb6Ic IfcAnnotation PredefinedType-LINEWORK chimney-flue" x1="65.70710754394531" x2="65.83146667480469" y1="60.95710754394531" y2="60.805572509765625"/>
-  <line class="GlobalId-3c5w4olXX7L8Ozg4pyb6Ic IfcAnnotation PredefinedType-LINEWORK chimney-flue" x1="65.83146667480469" x2="65.92388153076172" y1="60.805572509765625" y2="60.632686614990234"/>
-  <line class="GlobalId-3c5w4olXX7L8Ozg4pyb6Ic IfcAnnotation PredefinedType-LINEWORK chimney-flue" x1="65.92388153076172" x2="65.98078918457031" y1="60.632686614990234" y2="60.445091247558594"/>
-  <line class="GlobalId-3c5w4olXX7L8Ozg4pyb6Ic IfcAnnotation PredefinedType-LINEWORK chimney-flue" x1="65.98078918457031" x2="66.0" y1="60.445091247558594" y2="60.25"/>
-  <line class="GlobalId-1jHOFdhHr7rgWhK0oTYTi7 IfcAnnotation PredefinedType-LINEWORK drawing-line dashed drawing-line-color-ff8000 drawing-line-width-0p25 drawing-foreground" x1="76.9000015258789" x2="80.5" y1="97.99999237060547" y2="97.99999237060547"/>
-  <line class="GlobalId-1jHOFdhHr7rgWhK0oTYTi7 IfcAnnotation PredefinedType-LINEWORK drawing-line dashed drawing-line-color-ff8000 drawing-line-width-0p25 drawing-foreground" x1="80.5" x2="80.5" y1="97.99999237060547" y2="92.70000457763672"/>
-  <line class="GlobalId-1jHOFdhHr7rgWhK0oTYTi7 IfcAnnotation PredefinedType-LINEWORK drawing-line dashed drawing-line-color-ff8000 drawing-line-width-0p25 drawing-foreground" x1="80.5" x2="76.9000015258789" y1="92.70000457763672" y2="92.70000457763672"/>
-  <line class="GlobalId-1jHOFdhHr7rgWhK0oTYTi7 IfcAnnotation PredefinedType-LINEWORK drawing-line dashed drawing-line-color-ff8000 drawing-line-width-0p25 drawing-foreground" x1="76.9000015258789" x2="76.9000015258789" y1="92.70000457763672" y2="97.99999237060547"/>
-  <line class="GlobalId-3fxgEddGPEUQm8lOHShNgz IfcAnnotation PredefinedType-LINEWORK stair dashed" x1="94.80000305175781" x2="94.80000305175781" y1="78.14999389648438" y2="97.05000305175781"/>
-  <line class="GlobalId-3fxgEddGPEUQm8lOHShNgz IfcAnnotation PredefinedType-LINEWORK stair dashed" x1="94.80000305175781" x2="106.30000305175781" y1="97.05000305175781" y2="97.05000305175781"/>
-  <line class="GlobalId-3fxgEddGPEUQm8lOHShNgz IfcAnnotation PredefinedType-LINEWORK stair dashed" x1="106.30000305175781" x2="106.30000305175781" y1="97.05000305175781" y2="78.14999389648438"/>
-  <line class="GlobalId-3fxgEddGPEUQm8lOHShNgz IfcAnnotation PredefinedType-LINEWORK stair dashed" x1="106.30000305175781" x2="94.80000305175781" y1="78.14999389648438" y2="78.14999389648438"/>
-  <line class="GlobalId-3fxgEddGPEUQm8lOHShNgz IfcAnnotation PredefinedType-LINEWORK stair dashed" x1="94.80000305175781" x2="106.30000305175781" y1="80.8499984741211" y2="80.8499984741211"/>
-  <line class="GlobalId-3fxgEddGPEUQm8lOHShNgz IfcAnnotation PredefinedType-LINEWORK stair dashed" x1="94.80000305175781" x2="106.30000305175781" y1="83.54999542236328" y2="83.54999542236328"/>
-  <line class="GlobalId-3fxgEddGPEUQm8lOHShNgz IfcAnnotation PredefinedType-LINEWORK stair dashed" x1="94.80000305175781" x2="106.30000305175781" y1="86.25" y2="86.25"/>
-  <line class="GlobalId-3fxgEddGPEUQm8lOHShNgz IfcAnnotation PredefinedType-LINEWORK stair dashed" x1="94.80000305175781" x2="106.30000305175781" y1="88.95000457763672" y2="88.94999694824219"/>
-  <line class="GlobalId-3fxgEddGPEUQm8lOHShNgz IfcAnnotation PredefinedType-LINEWORK stair dashed" x1="94.80000305175781" x2="106.30000305175781" y1="91.6500015258789" y2="91.6500015258789"/>
-  <line class="GlobalId-3fxgEddGPEUQm8lOHShNgz IfcAnnotation PredefinedType-LINEWORK stair dashed" x1="94.80000305175781" x2="106.30000305175781" y1="94.34999084472656" y2="94.34999084472656"/>
-  <line class="GlobalId-0PtZsDumT7cRHWJsYVatiA IfcAnnotation PredefinedType-LINEWORK opening-mask-source" x1="41.5" x2="62.96428680419922" y1="57.75" y2="57.75"/>
-  <line class="GlobalId-0PtZsDumT7cRHWJsYVatiA IfcAnnotation PredefinedType-LINEWORK opening-mask-source" x1="41.5" x2="67.25" y1="54.75" y2="54.75"/>
-  <path class="GlobalId-198KsD2p57OhTQyfb38sU1 IfcAnnotation PredefinedType-FILLAREA chimney-flue-fill" d="M 64.16852951049805 59.69442844390869 L 64.07611846923828 59.8673152923584 L 64.01921272277832 60.05491256713867 L 64.00000095367432 60.250000953674316 L 64.01921272277832 60.44508934020996 L 64.07611846923828 60.632686614990234 L 64.16852951049805 60.80557346343994 L 64.292893409729 60.95710754394531 L 65.707106590271 59.54289436340332 L 65.55557250976562 59.41853046417236 L 65.38268566131592 59.3261194229126 L 65.19508838653564 59.26921367645264 L 65.0 59.25000190734863 L 64.80491161346436 59.26921367645264 L 64.61731433868408 59.3261194229126 L 64.44442749023438 59.41853046417236 L 64.292893409729 59.54289436340332 L 64.16852951049805 59.69442844390869"/>
-  <line class="GlobalId-0qrOHzf013G8Eg1DmigLN_ IfcAnnotation PredefinedType-LINEWORK stair dashed" x1="94.0" x2="94.0" y1="97.05000305175781" y2="78.1500015258789"/>
-  <line class="GlobalId-0qrOHzf013G8Eg1DmigLN_ IfcAnnotation PredefinedType-LINEWORK stair dashed" x1="94.0" x2="84.0" y1="78.1500015258789" y2="78.14999389648438"/>
-  <line class="GlobalId-0qrOHzf013G8Eg1DmigLN_ IfcAnnotation PredefinedType-LINEWORK stair dashed" x1="84.0" x2="84.0" y1="78.14999389648438" y2="97.05000305175781"/>
-  <line class="GlobalId-0qrOHzf013G8Eg1DmigLN_ IfcAnnotation PredefinedType-LINEWORK stair dashed" x1="84.0" x2="94.0" y1="97.05000305175781" y2="97.05000305175781"/>
-  <line class="GlobalId-0qrOHzf013G8Eg1DmigLN_ IfcAnnotation PredefinedType-LINEWORK stair dashed" x1="94.0" x2="84.0" y1="94.34999084472656" y2="94.34999084472656"/>
-  <line class="GlobalId-0qrOHzf013G8Eg1DmigLN_ IfcAnnotation PredefinedType-LINEWORK stair dashed" x1="94.0" x2="84.0" y1="91.6500015258789" y2="91.6500015258789"/>
-  <line class="GlobalId-0qrOHzf013G8Eg1DmigLN_ IfcAnnotation PredefinedType-LINEWORK stair dashed" x1="94.0" x2="84.0" y1="88.95000457763672" y2="88.95000457763672"/>
-  <line class="GlobalId-0qrOHzf013G8Eg1DmigLN_ IfcAnnotation PredefinedType-LINEWORK stair dashed" x1="94.0" x2="84.0" y1="86.25" y2="86.25"/>
-  <line class="GlobalId-0qrOHzf013G8Eg1DmigLN_ IfcAnnotation PredefinedType-LINEWORK stair dashed" x1="94.0" x2="84.0" y1="83.54999542236328" y2="83.54999542236328"/>
-  <line class="GlobalId-0qrOHzf013G8Eg1DmigLN_ IfcAnnotation PredefinedType-LINEWORK stair dashed" x1="94.0" x2="84.0" y1="80.8499984741211" y2="80.8499984741211"/>
-  <line class="GlobalId-2DyPGgRA92hPHl$DCO6LX6 IfcAnnotation PredefinedType-LINEWORK door-overhead" x1="79.0" x2="88.5" y1="57.75" y2="57.75"/>
-  <line class="GlobalId-2DyPGgRA92hPHl$DCO6LX6 IfcAnnotation PredefinedType-LINEWORK door-overhead" x1="79.0" x2="88.5" y1="54.75" y2="54.75"/>
-  <text dominant-baseline="middle" style="font-size: 0;" text-anchor="middle" transform="translate(77.5, 86.84999084472656) rotate(-0.0)">
-    <tspan class="GlobalId-2FAfNuc4j22PPGJOBiBH5E IfcAnnotation PredefinedType-TEXT furniture-label small" dy="0em" x="0" y="0">Myčka</tspan>
+  <line class="GlobalId-1Ew16mTcn4JBVGQw9NhzZO IfcAnnotation PredefinedType-LINEWORK chimney-flue" x1="66.0" x2="65.98078918457031" y1="60.25" y2="60.05491256713867"/>
+  <line class="GlobalId-1Ew16mTcn4JBVGQw9NhzZO IfcAnnotation PredefinedType-LINEWORK chimney-flue" x1="65.98078918457031" x2="65.92388153076172" y1="60.05491256713867" y2="59.86731719970703"/>
+  <line class="GlobalId-1Ew16mTcn4JBVGQw9NhzZO IfcAnnotation PredefinedType-LINEWORK chimney-flue" x1="65.92388153076172" x2="65.83146667480469" y1="59.86731719970703" y2="59.694427490234375"/>
+  <line class="GlobalId-1Ew16mTcn4JBVGQw9NhzZO IfcAnnotation PredefinedType-LINEWORK chimney-flue" x1="65.83146667480469" x2="65.70710754394531" y1="59.694427490234375" y2="59.54289245605469"/>
+  <line class="GlobalId-1Ew16mTcn4JBVGQw9NhzZO IfcAnnotation PredefinedType-LINEWORK chimney-flue" x1="65.70710754394531" x2="65.55557250976562" y1="59.54289245605469" y2="59.41852951049805"/>
+  <line class="GlobalId-1Ew16mTcn4JBVGQw9NhzZO IfcAnnotation PredefinedType-LINEWORK chimney-flue" x1="65.55557250976562" x2="65.38268280029297" y1="59.41852951049805" y2="59.32611846923828"/>
+  <line class="GlobalId-1Ew16mTcn4JBVGQw9NhzZO IfcAnnotation PredefinedType-LINEWORK chimney-flue" x1="65.38268280029297" x2="65.1950912475586" y1="59.32611846923828" y2="59.26921463012695"/>
+  <line class="GlobalId-1Ew16mTcn4JBVGQw9NhzZO IfcAnnotation PredefinedType-LINEWORK chimney-flue" x1="65.1950912475586" x2="65.0" y1="59.26921463012695" y2="59.25"/>
+  <line class="GlobalId-1Ew16mTcn4JBVGQw9NhzZO IfcAnnotation PredefinedType-LINEWORK chimney-flue" x1="65.0" x2="64.8049087524414" y1="59.25" y2="59.26921463012695"/>
+  <line class="GlobalId-1Ew16mTcn4JBVGQw9NhzZO IfcAnnotation PredefinedType-LINEWORK chimney-flue" x1="64.8049087524414" x2="64.61731719970703" y1="59.26921463012695" y2="59.32611846923828"/>
+  <line class="GlobalId-1Ew16mTcn4JBVGQw9NhzZO IfcAnnotation PredefinedType-LINEWORK chimney-flue" x1="64.61731719970703" x2="64.44442749023438" y1="59.32611846923828" y2="59.41852951049805"/>
+  <line class="GlobalId-1Ew16mTcn4JBVGQw9NhzZO IfcAnnotation PredefinedType-LINEWORK chimney-flue" x1="64.44442749023438" x2="64.29289245605469" y1="59.41852951049805" y2="59.54289245605469"/>
+  <line class="GlobalId-1Ew16mTcn4JBVGQw9NhzZO IfcAnnotation PredefinedType-LINEWORK chimney-flue" x1="64.29289245605469" x2="64.16853332519531" y1="59.54289245605469" y2="59.694427490234375"/>
+  <line class="GlobalId-1Ew16mTcn4JBVGQw9NhzZO IfcAnnotation PredefinedType-LINEWORK chimney-flue" x1="64.16853332519531" x2="64.07611846923828" y1="59.694427490234375" y2="59.86731719970703"/>
+  <line class="GlobalId-1Ew16mTcn4JBVGQw9NhzZO IfcAnnotation PredefinedType-LINEWORK chimney-flue" x1="64.07611846923828" x2="64.01921081542969" y1="59.86731719970703" y2="60.05491256713867"/>
+  <line class="GlobalId-1Ew16mTcn4JBVGQw9NhzZO IfcAnnotation PredefinedType-LINEWORK chimney-flue" x1="64.01921081542969" x2="64.0" y1="60.05491256713867" y2="60.25"/>
+  <line class="GlobalId-1Ew16mTcn4JBVGQw9NhzZO IfcAnnotation PredefinedType-LINEWORK chimney-flue" x1="64.0" x2="64.01921081542969" y1="60.25" y2="60.445091247558594"/>
+  <line class="GlobalId-1Ew16mTcn4JBVGQw9NhzZO IfcAnnotation PredefinedType-LINEWORK chimney-flue" x1="64.01921081542969" x2="64.07611846923828" y1="60.445091247558594" y2="60.632686614990234"/>
+  <line class="GlobalId-1Ew16mTcn4JBVGQw9NhzZO IfcAnnotation PredefinedType-LINEWORK chimney-flue" x1="64.07611846923828" x2="64.16853332519531" y1="60.632686614990234" y2="60.805572509765625"/>
+  <line class="GlobalId-1Ew16mTcn4JBVGQw9NhzZO IfcAnnotation PredefinedType-LINEWORK chimney-flue" x1="64.16853332519531" x2="64.29289245605469" y1="60.805572509765625" y2="60.95710754394531"/>
+  <line class="GlobalId-1Ew16mTcn4JBVGQw9NhzZO IfcAnnotation PredefinedType-LINEWORK chimney-flue" x1="64.29289245605469" x2="64.44442749023438" y1="60.95710754394531" y2="61.08147048950195"/>
+  <line class="GlobalId-1Ew16mTcn4JBVGQw9NhzZO IfcAnnotation PredefinedType-LINEWORK chimney-flue" x1="64.44442749023438" x2="64.61731719970703" y1="61.08147048950195" y2="61.17388153076172"/>
+  <line class="GlobalId-1Ew16mTcn4JBVGQw9NhzZO IfcAnnotation PredefinedType-LINEWORK chimney-flue" x1="64.61731719970703" x2="64.8049087524414" y1="61.17388153076172" y2="61.23078918457031"/>
+  <line class="GlobalId-1Ew16mTcn4JBVGQw9NhzZO IfcAnnotation PredefinedType-LINEWORK chimney-flue" x1="64.8049087524414" x2="65.0" y1="61.23078918457031" y2="61.25"/>
+  <line class="GlobalId-1Ew16mTcn4JBVGQw9NhzZO IfcAnnotation PredefinedType-LINEWORK chimney-flue" x1="65.0" x2="65.1950912475586" y1="61.25" y2="61.23078918457031"/>
+  <line class="GlobalId-1Ew16mTcn4JBVGQw9NhzZO IfcAnnotation PredefinedType-LINEWORK chimney-flue" x1="65.1950912475586" x2="65.38268280029297" y1="61.23078918457031" y2="61.17388153076172"/>
+  <line class="GlobalId-1Ew16mTcn4JBVGQw9NhzZO IfcAnnotation PredefinedType-LINEWORK chimney-flue" x1="65.38268280029297" x2="65.55557250976562" y1="61.17388153076172" y2="61.08147048950195"/>
+  <line class="GlobalId-1Ew16mTcn4JBVGQw9NhzZO IfcAnnotation PredefinedType-LINEWORK chimney-flue" x1="65.55557250976562" x2="65.70710754394531" y1="61.08147048950195" y2="60.95710754394531"/>
+  <line class="GlobalId-1Ew16mTcn4JBVGQw9NhzZO IfcAnnotation PredefinedType-LINEWORK chimney-flue" x1="65.70710754394531" x2="65.83146667480469" y1="60.95710754394531" y2="60.805572509765625"/>
+  <line class="GlobalId-1Ew16mTcn4JBVGQw9NhzZO IfcAnnotation PredefinedType-LINEWORK chimney-flue" x1="65.83146667480469" x2="65.92388153076172" y1="60.805572509765625" y2="60.632686614990234"/>
+  <line class="GlobalId-1Ew16mTcn4JBVGQw9NhzZO IfcAnnotation PredefinedType-LINEWORK chimney-flue" x1="65.92388153076172" x2="65.98078918457031" y1="60.632686614990234" y2="60.445091247558594"/>
+  <line class="GlobalId-1Ew16mTcn4JBVGQw9NhzZO IfcAnnotation PredefinedType-LINEWORK chimney-flue" x1="65.98078918457031" x2="66.0" y1="60.445091247558594" y2="60.25"/>
+  <line class="GlobalId-29AWhZmpz3SRIsmfAxQMao IfcAnnotation PredefinedType-LINEWORK door-overhead" x1="79.0" x2="88.5" y1="57.75" y2="57.75"/>
+  <line class="GlobalId-29AWhZmpz3SRIsmfAxQMao IfcAnnotation PredefinedType-LINEWORK door-overhead" x1="79.0" x2="88.5" y1="54.75" y2="54.75"/>
+  <line class="GlobalId-11T_1T_NH6zBBnbW2TeTbJ IfcAnnotation PredefinedType-LINEWORK drawing-line dashed drawing-line-color-ff8000 drawing-line-width-0p25 drawing-foreground" x1="73.85000610351562" x2="79.1500015258789" y1="77.55000305175781" y2="77.55000305175781"/>
+  <line class="GlobalId-11T_1T_NH6zBBnbW2TeTbJ IfcAnnotation PredefinedType-LINEWORK drawing-line dashed drawing-line-color-ff8000 drawing-line-width-0p25 drawing-foreground" x1="79.1500015258789" x2="79.1500015258789" y1="77.55000305175781" y2="73.94999694824219"/>
+  <line class="GlobalId-11T_1T_NH6zBBnbW2TeTbJ IfcAnnotation PredefinedType-LINEWORK drawing-line dashed drawing-line-color-ff8000 drawing-line-width-0p25 drawing-foreground" x1="79.1500015258789" x2="73.85000610351562" y1="73.94999694824219" y2="73.94999694824219"/>
+  <line class="GlobalId-11T_1T_NH6zBBnbW2TeTbJ IfcAnnotation PredefinedType-LINEWORK drawing-line dashed drawing-line-color-ff8000 drawing-line-width-0p25 drawing-foreground" x1="73.85000610351562" x2="73.85000610351562" y1="73.94999694824219" y2="77.55000305175781"/>
+  <path class="GlobalId-2Vi7dC2L19of3QbxfxFIuD IfcAnnotation PredefinedType-FILLAREA chimney-flue-fill" d="M 64.16852951049805 59.69442844390869 L 64.07611846923828 59.8673152923584 L 64.01921272277832 60.05491256713867 L 64.00000095367432 60.250000953674316 L 64.01921272277832 60.44508934020996 L 64.07611846923828 60.632686614990234 L 64.16852951049805 60.80557346343994 L 64.292893409729 60.95710754394531 L 65.707106590271 59.54289436340332 L 65.55557250976562 59.41853046417236 L 65.38268566131592 59.3261194229126 L 65.19508838653564 59.26921367645264 L 65.0 59.25000190734863 L 64.80491161346436 59.26921367645264 L 64.61731433868408 59.3261194229126 L 64.44442749023438 59.41853046417236 L 64.292893409729 59.54289436340332 L 64.16852951049805 59.69442844390869"/>
+  <line class="GlobalId-0uNVvzAg91BRRxQyfCbIbr IfcAnnotation PredefinedType-LINEWORK stair dashed" x1="94.80000305175781" x2="94.80000305175781" y1="78.14999389648438" y2="97.05000305175781"/>
+  <line class="GlobalId-0uNVvzAg91BRRxQyfCbIbr IfcAnnotation PredefinedType-LINEWORK stair dashed" x1="94.80000305175781" x2="106.30000305175781" y1="97.05000305175781" y2="97.05000305175781"/>
+  <line class="GlobalId-0uNVvzAg91BRRxQyfCbIbr IfcAnnotation PredefinedType-LINEWORK stair dashed" x1="106.30000305175781" x2="106.30000305175781" y1="97.05000305175781" y2="78.14999389648438"/>
+  <line class="GlobalId-0uNVvzAg91BRRxQyfCbIbr IfcAnnotation PredefinedType-LINEWORK stair dashed" x1="106.30000305175781" x2="94.80000305175781" y1="78.14999389648438" y2="78.14999389648438"/>
+  <line class="GlobalId-0uNVvzAg91BRRxQyfCbIbr IfcAnnotation PredefinedType-LINEWORK stair dashed" x1="94.80000305175781" x2="106.30000305175781" y1="80.8499984741211" y2="80.8499984741211"/>
+  <line class="GlobalId-0uNVvzAg91BRRxQyfCbIbr IfcAnnotation PredefinedType-LINEWORK stair dashed" x1="94.80000305175781" x2="106.30000305175781" y1="83.54999542236328" y2="83.54999542236328"/>
+  <line class="GlobalId-0uNVvzAg91BRRxQyfCbIbr IfcAnnotation PredefinedType-LINEWORK stair dashed" x1="94.80000305175781" x2="106.30000305175781" y1="86.25" y2="86.25"/>
+  <line class="GlobalId-0uNVvzAg91BRRxQyfCbIbr IfcAnnotation PredefinedType-LINEWORK stair dashed" x1="94.80000305175781" x2="106.30000305175781" y1="88.95000457763672" y2="88.94999694824219"/>
+  <line class="GlobalId-0uNVvzAg91BRRxQyfCbIbr IfcAnnotation PredefinedType-LINEWORK stair dashed" x1="94.80000305175781" x2="106.30000305175781" y1="91.6500015258789" y2="91.6500015258789"/>
+  <line class="GlobalId-0uNVvzAg91BRRxQyfCbIbr IfcAnnotation PredefinedType-LINEWORK stair dashed" x1="94.80000305175781" x2="106.30000305175781" y1="94.34999084472656" y2="94.34999084472656"/>
+  <line class="GlobalId-0A8uPJJEL7385VKerYrlQP IfcAnnotation PredefinedType-LINEWORK door-overhead" x1="73.45000457763672" x2="80.95000457763672" y1="70.3499984741211" y2="70.3499984741211"/>
+  <line class="GlobalId-0A8uPJJEL7385VKerYrlQP IfcAnnotation PredefinedType-LINEWORK door-overhead" x1="73.45000457763672" x2="80.95000457763672" y1="69.34999084472656" y2="69.34999084472656"/>
+  <path class="GlobalId-3M4TgylLf32RHM_1P9B6oz IfcAnnotation PredefinedType-FILLAREA drawing-line solid drawing-line-color-ff0000 heating-connection-arrow drawing-foreground" d="M 36.08593225479126 63.69133472442627 L 35.423598289489746 65.1478099822998 L 32.47499942779541 60.339999198913574 L 37.493391036987305 60.596327781677246 L 36.83105707168579 62.05280303955078 L 37.13024377822876 62.18888282775879 L 37.73080110549927 62.446627616882324 L 38.34994077682495 62.69296646118164 L 38.98694038391113 62.92835235595703 L 39.64106798171997 63.15324783325195 L 40.31158208847046 63.368120193481445 L 40.9977388381958 63.57346534729004 L 41.69878959655762 63.769798278808594 L 43.14258098602295 64.13747787475586 L 44.63698148727417 64.47544574737549 L 46.17605209350586 64.78811264038086 L 49.36472177505493 65.35574913024902 L 58.5576868057251 66.7952823638916 L 61.9214391708374 67.38927841186523 L 63.58410835266113 67.72135257720947 L 65.22675514221191 68.0835485458374 L 66.84401512145996 68.48098754882812 L 68.43052864074707 68.91889095306396 L 69.21058177947998 69.1546630859375 L 69.98093605041504 69.40255165100098 L 70.74091911315918 69.66323852539062 L 71.48985385894775 69.93740558624268 L 72.22705364227295 70.2257490158081 L 72.95182704925537 70.52897930145264 L 73.66347789764404 70.84780693054199 L 74.36128616333008 71.18294715881348 L 75.04452705383301 71.53512954711914 L 75.71245193481445 71.90507411956787 L 76.3642930984497 72.29351758956909 L 76.9926929473877 72.69683837890625 L 76.00730419158936 74.20315980911255 L 75.4175615310669 73.82442951202393 L 74.81590270996094 73.46590995788574 L 74.19636249542236 73.12277317047119 L 73.55955600738525 72.79454231262207 L 72.90614128112793 72.48073101043701 L 72.23677158355713 72.18085765838623 L 71.55212879180908 71.8944263458252 L 70.8528995513916 71.62094116210938 L 70.13978958129883 71.35989427566528 L 69.41350936889648 71.11077785491943 L 68.67475986480713 70.87306499481201 L 67.92427062988281 70.6462287902832 L 66.39093399047852 70.22303342819214 L 64.8192834854126 69.83682155609131 L 63.2150936126709 69.48312282562256 L 61.58411502838135 69.15738582611084 L 58.264708518981934 68.57127666473389 L 49.07052040100098 67.13154315948486 L 45.83428382873535 66.55537128448486 L 44.26048517227173 66.23563289642334 L 42.72325038909912 65.8879566192627 L 41.22776985168457 65.50707817077637 L 40.4973030090332 65.30250549316406 L 39.779207706451416 65.08759021759033 L 39.074130058288574 64.86163139343262 L 38.38271379470825 64.62390899658203 L 37.70561218261719 64.37369346618652 L 37.0434832572937 64.11023616790771 L 36.39699935913086 63.8327693939209 L 36.08593225479126 63.69133472442627"/>
+  <line class="GlobalId-1m$G2AfaD4Lv7GyNVvF$Dv IfcAnnotation PredefinedType-LINEWORK stair dashed" x1="94.0" x2="94.0" y1="97.05000305175781" y2="78.1500015258789"/>
+  <line class="GlobalId-1m$G2AfaD4Lv7GyNVvF$Dv IfcAnnotation PredefinedType-LINEWORK stair dashed" x1="94.0" x2="84.0" y1="78.1500015258789" y2="78.14999389648438"/>
+  <line class="GlobalId-1m$G2AfaD4Lv7GyNVvF$Dv IfcAnnotation PredefinedType-LINEWORK stair dashed" x1="84.0" x2="84.0" y1="78.14999389648438" y2="97.05000305175781"/>
+  <line class="GlobalId-1m$G2AfaD4Lv7GyNVvF$Dv IfcAnnotation PredefinedType-LINEWORK stair dashed" x1="84.0" x2="94.0" y1="97.05000305175781" y2="97.05000305175781"/>
+  <line class="GlobalId-1m$G2AfaD4Lv7GyNVvF$Dv IfcAnnotation PredefinedType-LINEWORK stair dashed" x1="94.0" x2="84.0" y1="94.34999084472656" y2="94.34999084472656"/>
+  <line class="GlobalId-1m$G2AfaD4Lv7GyNVvF$Dv IfcAnnotation PredefinedType-LINEWORK stair dashed" x1="94.0" x2="84.0" y1="91.6500015258789" y2="91.6500015258789"/>
+  <line class="GlobalId-1m$G2AfaD4Lv7GyNVvF$Dv IfcAnnotation PredefinedType-LINEWORK stair dashed" x1="94.0" x2="84.0" y1="88.95000457763672" y2="88.95000457763672"/>
+  <line class="GlobalId-1m$G2AfaD4Lv7GyNVvF$Dv IfcAnnotation PredefinedType-LINEWORK stair dashed" x1="94.0" x2="84.0" y1="86.25" y2="86.25"/>
+  <line class="GlobalId-1m$G2AfaD4Lv7GyNVvF$Dv IfcAnnotation PredefinedType-LINEWORK stair dashed" x1="94.0" x2="84.0" y1="83.54999542236328" y2="83.54999542236328"/>
+  <line class="GlobalId-1m$G2AfaD4Lv7GyNVvF$Dv IfcAnnotation PredefinedType-LINEWORK stair dashed" x1="94.0" x2="84.0" y1="80.8499984741211" y2="80.8499984741211"/>
+  <line class="GlobalId-0J9pYOYVDCew4QmNKvTS9Z IfcAnnotation PredefinedType-LINEWORK opening-mask-source" x1="41.5" x2="62.96428680419922" y1="57.75" y2="57.75"/>
+  <line class="GlobalId-0J9pYOYVDCew4QmNKvTS9Z IfcAnnotation PredefinedType-LINEWORK opening-mask-source" x1="41.5" x2="67.25" y1="54.75" y2="54.75"/>
+  <line class="GlobalId-0IM4QCsyv2iBnbkxexPBmX IfcAnnotation PredefinedType-LINEWORK stair-landing dashed" x1="84.0" x2="106.30000305175781" y1="107.55000305175781" y2="107.55000305175781"/>
+  <line class="GlobalId-0IM4QCsyv2iBnbkxexPBmX IfcAnnotation PredefinedType-LINEWORK stair-landing dashed" x1="106.30000305175781" x2="106.30000305175781" y1="107.55000305175781" y2="97.05000305175781"/>
+  <line class="GlobalId-0IM4QCsyv2iBnbkxexPBmX IfcAnnotation PredefinedType-LINEWORK stair-landing dashed" x1="106.30000305175781" x2="84.0" y1="97.05000305175781" y2="97.05000305175781"/>
+  <line class="GlobalId-0IM4QCsyv2iBnbkxexPBmX IfcAnnotation PredefinedType-LINEWORK stair-landing dashed" x1="84.0" x2="84.0" y1="97.05000305175781" y2="107.55000305175781"/>
+  <line class="GlobalId-37ynj2Hv5CFB$vlajCXKyi IfcAnnotation PredefinedType-LINEWORK drawing-line solid drawing-line-color-ff8000 drawing-line-width-0p1 drawing-foreground" x1="73.85000610351562" x2="62.5" y1="77.55000305175781" y2="85.25"/>
+  <text dominant-baseline="middle" style="font-size: 0;" text-anchor="middle" transform="translate(32.474998474121094, 58.30149841308594) rotate(-0.0)">
+    <tspan class="GlobalId-2rZ9D6RQDDmPGRS0Sthh2H IfcAnnotation PredefinedType-TEXT furniture-label small" dy="0em" x="0" y="0">FCU</tspan>
   </text>
-  <text dominant-baseline="middle" style="font-size: 0;" text-anchor="middle" transform="translate(62.20000457763672, 54.249996185302734) rotate(-0.0)">
-    <tspan class="GlobalId-0n4ElugoH8ShaLWXL2lNAC IfcAnnotation PredefinedType-TEXT furniture-label small" dy="0em" x="0" y="0">Kamna</tspan>
+  <text class="GlobalId-0iJPcDLr1AawYzXtiwwcNs IfcAnnotation PredefinedType-TEXT drawing-text drawing-text-size-1p7 drawing-text-color-ff8000" dominant-baseline="middle" text-anchor="middle" transform="translate(59.5, 87.75) rotate(-0.0)">
+    <tspan class="GlobalId-0iJPcDLr1AawYzXtiwwcNs IfcAnnotation PredefinedType-TEXT drawing-text drawing-text-size-1p7 drawing-text-color-ff8000" dy="0em" x="0" y="0">Hydrobox</tspan>
+    <tspan class="GlobalId-0iJPcDLr1AawYzXtiwwcNs IfcAnnotation PredefinedType-TEXT drawing-text drawing-text-size-1p7 drawing-text-color-ff8000" dy="1em" x="0" y="0">(1.NP)</tspan>
   </text>
   <text dominant-baseline="middle" style="font-size: 0;" text-anchor="middle" transform="translate(68.20000457763672, 69.44999694824219) rotate(-0.0)">
-    <tspan class="GlobalId-13yuA_iOvAsvyoWY9QWlHb IfcAnnotation PredefinedType-TEXT furniture-label small" dy="0em" x="0" y="0">Sporák</tspan>
+    <tspan class="GlobalId-3bSV05CTL5$RgmbZ0hBrza IfcAnnotation PredefinedType-TEXT furniture-label small" dy="0em" x="0" y="0">Sporák</tspan>
   </text>
-  <text class="GlobalId-1O9rmvFHD7iBgw2WNNaKIu IfcAnnotation PredefinedType-TEXT furniture-label small" dominant-baseline="middle" text-anchor="middle" transform="translate(52.35000228881836, 104.04999542236328) rotate(-0.0)">
-    <tspan class="GlobalId-1O9rmvFHD7iBgw2WNNaKIu IfcAnnotation PredefinedType-TEXT furniture-label small" dy="0em" x="0" y="0">Kuch.</tspan>
-    <tspan class="GlobalId-1O9rmvFHD7iBgw2WNNaKIu IfcAnnotation PredefinedType-TEXT furniture-label small" dy="1em" x="0" y="0">Linka</tspan>
+  <text dominant-baseline="middle" style="font-size: 0;" text-anchor="middle" transform="translate(77.5, 86.84999084472656) rotate(-0.0)">
+    <tspan class="GlobalId-1hnK5f_111Xux_xF1S0fp9 IfcAnnotation PredefinedType-TEXT furniture-label small" dy="0em" x="0" y="0">Myčka</tspan>
+  </text>
+  <text dominant-baseline="middle" style="font-size: 0;" text-anchor="middle" transform="translate(62.20000457763672, 54.249996185302734) rotate(-0.0)">
+    <tspan class="GlobalId-1AG_jZAaf20PGhu52QHQyH IfcAnnotation PredefinedType-TEXT furniture-label small" dy="0em" x="0" y="0">Kamna</tspan>
   </text>
   <text dominant-baseline="middle" style="font-size: 0;" text-anchor="middle" transform="translate(56.30000305175781, 39.94999694824219) rotate(-0.0)">
-    <tspan class="GlobalId-2A2xMCyO11_P2ODJQ4v4Ww IfcAnnotation PredefinedType-TEXT room-annotation room-identifier" dy="0em" x="0" y="0">1.01</tspan>
+    <tspan class="GlobalId-1YGGxYOY5D4BCo0OoYGu7e IfcAnnotation PredefinedType-TEXT room-annotation room-identifier" dy="0em" x="0" y="0">1.01</tspan>
+  </text>
+  <text class="GlobalId-2NR5SFdXz41giT73K1A_vM IfcAnnotation PredefinedType-TEXT furniture-label small" dominant-baseline="middle" text-anchor="middle" transform="translate(52.35000228881836, 104.04999542236328) rotate(-0.0)">
+    <tspan class="GlobalId-2NR5SFdXz41giT73K1A_vM IfcAnnotation PredefinedType-TEXT furniture-label small" dy="0em" x="0" y="0">Kuch.</tspan>
+    <tspan class="GlobalId-2NR5SFdXz41giT73K1A_vM IfcAnnotation PredefinedType-TEXT furniture-label small" dy="1em" x="0" y="0">Linka</tspan>
   </text>
   <text dominant-baseline="middle" style="font-size: 0;" text-anchor="middle" transform="translate(77.69999694824219, 72.3499984741211) rotate(-0.0)">
-    <tspan class="GlobalId-2svmeDrovF49bAcrZFFBwX IfcAnnotation PredefinedType-TEXT room-annotation room-identifier" dy="0em" x="0" y="0">1.02</tspan>
+    <tspan class="GlobalId-1vOV5BYZD9OgxnxLikcsR6 IfcAnnotation PredefinedType-TEXT room-annotation room-identifier" dy="0em" x="0" y="0">1.02</tspan>
   </text>
   <text dominant-baseline="middle" style="font-size: 0;" text-anchor="middle" transform="translate(89.50000762939453, 67.05000305175781) rotate(-0.0)">
-    <tspan class="GlobalId-28UUR2fb52dgWeSvYWivZW IfcAnnotation PredefinedType-TEXT room-annotation room-identifier" dy="0em" x="0" y="0">1.03</tspan>
+    <tspan class="GlobalId-3hp3FSMtHFJfFXuXaxhN5Y IfcAnnotation PredefinedType-TEXT room-annotation room-identifier" dy="0em" x="0" y="0">1.03</tspan>
   </text>
   <text dominant-baseline="middle" style="font-size: 0;" text-anchor="middle" transform="translate(68.20000457763672, 78.0) rotate(-0.0)">
-    <tspan class="GlobalId-2pDHxNUuX3peW0IqZQgAXn IfcAnnotation PredefinedType-TEXT furniture-label small" dy="0em" x="0" y="0">Dřez</tspan>
+    <tspan class="GlobalId-10yxQxLFv7DwRMfNv6Q9aN IfcAnnotation PredefinedType-TEXT furniture-label small" dy="0em" x="0" y="0">Dřez</tspan>
   </text>
   <text dominant-baseline="middle" style="font-size: 0;" text-anchor="middle" transform="translate(77.5, 95.05000305175781) rotate(-0.0)">
-    <tspan class="GlobalId-0LXbEDDJ11YP9h4tnaMHgk IfcAnnotation PredefinedType-TEXT furniture-label small" dy="0em" x="0" y="0">Lednice</tspan>
+    <tspan class="GlobalId-2wRH1fRqzB_gM7czSpivKL IfcAnnotation PredefinedType-TEXT furniture-label small" dy="0em" x="0" y="0">Lednice</tspan>
   </text>
   <text dominant-baseline="middle" style="font-size: 0;" text-anchor="middle" transform="translate(99.30000305175781, 71.79999542236328) rotate(-0.0)">
-    <tspan class="GlobalId-0zmnGkr3PFiviNbWUra1Wr IfcAnnotation PredefinedType-TEXT furniture-label small" dy="0em" x="0" y="0">Pračka</tspan>
-  </text>
-  <text class="GlobalId-2of94AJPP9hg5Z$r1o0Pgy IfcAnnotation PredefinedType-TEXT drawing-text drawing-text-size-1p7 drawing-text-color-ff8000" dominant-baseline="middle" text-anchor="middle" transform="translate(78.69999694824219, 95.3499984741211) rotate(-0.0)">
-    <tspan class="GlobalId-2of94AJPP9hg5Z$r1o0Pgy IfcAnnotation PredefinedType-TEXT drawing-text drawing-text-size-1p7 drawing-text-color-ff8000" dy="0em" x="0" y="0">Hydrobox</tspan>
-    <tspan class="GlobalId-2of94AJPP9hg5Z$r1o0Pgy IfcAnnotation PredefinedType-TEXT drawing-text drawing-text-size-1p7 drawing-text-color-ff8000" dy="1em" x="0" y="0">(1.NP)</tspan>
-  </text>
-  <text dominant-baseline="middle" style="font-size: 0;" text-anchor="middle" transform="translate(32.474998474121094, 58.30149841308594) rotate(-0.0)">
-    <tspan class="GlobalId-10lQJ14q9AGg$05QU8Xq0_ IfcAnnotation PredefinedType-TEXT furniture-label small" dy="0em" x="0" y="0">FCU</tspan>
+    <tspan class="GlobalId-3UkaMTB49EPhy08nE6qZg0 IfcAnnotation PredefinedType-TEXT furniture-label small" dy="0em" x="0" y="0">Pračka</tspan>
   </text>
 </svg>

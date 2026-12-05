@@ -78,20 +78,23 @@ BATHROOM_RIGHT_X = STAIRWAY_WALL_X-MID_WALL_THICKNESS
 STAIRWAY_OPENING_START_Y = BWT+3.255 + 0.05
 HALLWAY_OPENING_LENGTH = GARDEN_ROOMS_WALL_Y-STAIRWAY_OPENING_START_Y
 STAIRWAY_OPENING_FRONT_Y = STAIRWAY_OPENING_START_Y
-BATHROOM_PARTITION_Y = STAIRWAY_OPENING_FRONT_Y-DRY_WALL_WIDTH
-BATHROOM_DEPTH = BATHROOM_PARTITION_Y-FRONT_WALL_THICKNESS
-BATHROOM_TOILET_ZONE_DEPTH = 1.00
-BATHROOM_BASIN_ZONE_DEPTH = 0.80
-BATHROOM_BASIN_HALLWAY_EDGE_CLEARANCE = 1.00  # Inner hallway wall face to nearest basin edge.
-BATHROOM_BASIN_ALONG_WALL_WIDTH = .60  # Current basin_large asset, rotated -90 degrees.
-BATHROOM_TUV_ZONE_DEPTH = 0.80
-BATHROOM_TUV_STAIRWAY_CLEARANCE = 0.10
-BATHROOM_TUV_REFERENCE_DIAMETER = 0.70  # Retain the established fixture centre.
+BATHROOM_DEPTH = 1.75  # Clear depth between the street wall and the bathroom face of the SDK.
+BATHROOM_PARTITION_Y = FRONT_WALL_THICKNESS+BATHROOM_DEPTH
+BATHROOM_TOILET_SIDE_CLEARANCE = .125  # Casing to the hallway partition, with the WC facing east.
+BATHROOM_BASIN_SIDE_CLEARANCE = .15
 DHW_TANK_SIZE = (0.710, 0.710, 1.670)  # QUANTUM Q7-400-WWM, including insulation.
+DHW_TANK_BOTTOM_ABOVE_FLOOR = .03
 BATHROOM_HYDROBOX_WALL_GAP = 0.05
-BATHROOM_HYDROBOX_TANK_CLEARANCE = .20  # ERSF needs 150 mm; preserve the former along-wall centre.
+HALLWAY_DHW_POCKET_DEPTH = 1.00  # Clear distance between the two SDK wall faces.
+HALLWAY_DHW_TANK_STAIRWAY_CLEARANCE = .05
+HALLWAY_DHW_TANK_BATHROOM_CLEARANCE = .05
+SHOW_HALLWAY_HYDROBOX_SERVICE_SPACE = False  # Hide the planning overlay; retain the clearance issue in TODO.md.
 HYDROBOX_SIZE = (.360, .530, .800)  # Mitsubishi ERSF-YM9E: depth X, width along the wall Y, height.
-HYDROBOX_BOTTOM_ABOVE_FLOOR = 1.36  # At least 500 mm service clearance above the 850 mm basin.
+HYDROBOX_ROTATION = -90  # Local front (-X) faces the garden (+Y).
+HYDROBOX_BOTTOM_ABOVE_FLOOR = 1.36
+HALLWAY_HYDROBOX_WALL_LENGTH = .90
+HALLWAY_HYDROBOX_WALL_STREET_Y = BATHROOM_PARTITION_Y+DRY_WALL_WIDTH+HALLWAY_DHW_POCKET_DEPTH
+HALLWAY_HYDROBOX_WALL_LEFT_X = BATHROOM_RIGHT_X-HALLWAY_HYDROBOX_WALL_LENGTH
 RECUPERATION_SIZE = (.796, .492, .759)  # HERU 100 T EC-y2: width, depth, overall height.
 RECUPERATION_WALL_CLEARANCE = .05
 RECUPERATION_OPENING_CLEARANCE = .20
@@ -138,11 +141,14 @@ HALLWAY_FAN_COIL_WALL_END_CLEARANCE = 0.0  # Casing end aligned with the hallway
 HEATING_BUFFER_DIAMETER = .480  # Regulus PS 50 ZC, 51 l, including insulation.
 HEATING_BUFFER_HEIGHT = .579
 HEATING_BUFFER_WALL_GAP = .020  # Mounting allowance; total projection reserved at 500 mm.
-HEATING_BUFFER_BOTTOM_ABOVE_FLOOR = .20
+HEATING_BUFFER_DHW_CLEARANCE = .10  # Clear vertical gap above the TUV casing.
+HEATING_BUFFER_BOTTOM_ABOVE_FLOOR = (
+    DHW_TANK_BOTTOM_ABOVE_FLOOR+DHW_TANK_SIZE[2]+HEATING_BUFFER_DHW_CLEARANCE
+)
 LIVING_ROOM_FAN_COIL_WALL_GAP = .01
 # Bathroom placement references, independent of casing size.
 BATHROOM_FAN_COIL_CENTER_WALL_OFFSET = .020+BATHROOM_FAN_COIL_SIZE[1]/2
-BATHROOM_FAN_COIL_CENTER_DOOR_WALL_OFFSET = 1.700
+BATHROOM_FAN_COIL_DOOR_WALL_CLEARANCE = .080  # Manufacturer's minimum clearance at the casing end.
 
 ZAKLADACI_MALTA = 0.02
 GROUND_WALL_BASE_COURSE_HEIGHT = ZAKLADACI_MALTA + 0.125
@@ -303,7 +309,8 @@ CHIMNEY_FLUE_DIAMETER = 0.20
 CHIMNEY_ABOVE_ROOF = 1.25
 LIGHTNING_CHIMNEY_AIR_CLEARANCE = 0.50  # Casing to J1; chimney-mounted insulating supports.
 LIGHTNING_CHIMNEY_TERMINAL_RISE = 1.30  # Tip above completed head; mast length follows roof height.
-SHOW_PURLIN_SUPPORT_PLANNING_MARKERS = False  # Ground-floor post footprints and stove; ceiling plans always show posts.
+SHOW_PURLIN_SUPPORT_PLANNING_MARKERS = False  # Ground-floor post footprints; ceiling plans always show posts.
+SHOW_STOVE_PLANNING_MARKER = False  # Independent projection of the upstairs stove into the ground-floor plan.
 ROOF_EAVE_SETBACK = 0.02
 ROOF_SLOPED_SIDING_BOARD_COUNT = 4
 ROOF_WOOD_SIDING_COLOR = "#f2d08b"
@@ -489,6 +496,8 @@ UPPER_TOILET_DOOR_OPENING_WIDTH = 0.8
 UPPER_TOILET_DOOR_SIDE_CLEARANCE = 0.05  # From the vertical living-room wall's toilet face.
 THIRD_ROOM_DOOR_GARDEN_CLEARANCE = 0.05  # Garden-room wall's street face to the nearest opening jamb.
 BATHROOM_DOOR_SIDE_CLEARANCE = 0.05
+BATHROOM_DOOR_WIDTH = 0.70
+BATHROOM_DOOR_OPENING_WIDTH = BATHROOM_DOOR_WIDTH+0.10
 ENTRANCE_OPENING_AT = 4.0 - 0.005 + 0.025  # absolute y position
 GARDEN_WINDOW_WIDTH = 1.25
 ROOM_WINDOW_WIDTH = 1.50
@@ -504,12 +513,12 @@ UPPER_FRONT_WINDOW_EAST_CLEARANCE = 2.255
 UPPER_WINDOW_SILL_HEIGHT = ZAKLADACI_MALTA+8*UPPER_MASONRY_COURSE_HEIGHT
 UPPER_WINDOW_TOP_HEIGHT = ZAKLADACI_MALTA+19*UPPER_MASONRY_COURSE_HEIGHT
 UPPER_WINDOW_HEIGHT = UPPER_WINDOW_TOP_HEIGHT-UPPER_WINDOW_SILL_HEIGHT
-BATHROOM_WINDOW_WIDTH = 0.75
-BATHROOM_WINDOW_SILL_HEIGHT = GROUND_WALL_BASE_COURSE_HEIGHT+1.75
+BATHROOM_WINDOW_WIDTH = 0.625
+BATHROOM_WINDOW_SILL_HEIGHT = GROUND_WALL_BASE_COURSE_HEIGHT+1.875
 BATHROOM_WINDOW_HEIGHT = GROUND_WINDOW_TOP_HEIGHT-BATHROOM_WINDOW_SILL_HEIGHT
 BATHROOM_WINDOW_STAIRWAY_CLEARANCE = 0.38  # Inside stairway wall face to the opening jamb.
 UPPER_BASIN_SIZE = (0.60, 0.5)
-BATHROOM_WINDOW_CENTER_X = 5.0 + 0.5 - 0.005
+BATHROOM_WINDOW_CENTER_X = 5.0 + 0.5 + 0.125/2.0 - 0.005
 
 from project_documents import ARCHITECTURE, ELE, VYT, VZT, ZTI, document_path, expand_drawing_targets
 
@@ -1043,6 +1052,13 @@ wall_bathroom_partition_g = ground.wall(
     wall_type=dry_wall, height=ground_floor_height,
 )
 wall_bathroom_partition_g.Name = "Hallway - bathroom SDK wall"
+wall_hallway_hydrobox_g = ground.wall(
+    (HALLWAY_HYDROBOX_WALL_LEFT_X, HALLWAY_HYDROBOX_WALL_STREET_Y+DRY_WALL_WIDTH/2),
+    (BATHROOM_RIGHT_X, HALLWAY_HYDROBOX_WALL_STREET_Y+DRY_WALL_WIDTH/2),
+    wall_type=dry_wall, height=ground_floor_height,
+)
+wall_hallway_hydrobox_g.Name = "Hallway - reinforced SDK hydrobox support wall"
+wall_hallway_hydrobox_g.Description = "SDK 100 mm se zesíleným rámem a podkladem pro zavěšení hydroboxu a akumulační nádoby 51 l"
 stairway_opening = wall_stairway_g.add_opening(
     name="Hallway - stairway opening",
     at=STAIRWAY_OPENING_FRONT_Y-wall_stairway_g.start[1],
@@ -1100,13 +1116,13 @@ pokoj3_door = wall_third_room_top_g.add_door(
 bathroom_door = wall_bathroom_partition_g.add_door(
     name="Koupelna door",
     at=BATHROOM_DOOR_SIDE_CLEARANCE,
-    opening_width=ROOM_DOOR_OPENING_WIDTH,
-    width=ROOM_DOOR_WIDTH,
+    opening_width=BATHROOM_DOOR_OPENING_WIDTH,
+    width=BATHROOM_DOOR_WIDTH,
     height=ROOM_DOOR_HEIGHT,
     clear_height=ROOM_DOOR_CLEAR_HEIGHT,
     sill_height=0,
     operation="SINGLE_SWING_LEFT",
-    reverse_swing=True,
+    reverse_swing=False,  # Open into the hallway, keeping the small bathroom clear.
 )
 ground_load_bearing_walls = (
     wall_front_g, wall_west_g, wall_back_g, wall_east_g, wall_garden_rooms_g, wall_third_room_g,
@@ -1140,7 +1156,8 @@ basement_wall_corners = []
 basement_wall_footprints = []
 basement_source_walls = tuple(
     wall for wall in ground.walls
-    if wall not in (wall_third_room_return_g, wall_third_room_top_g, wall_bathroom_partition_g)
+    if wall not in (wall_third_room_return_g, wall_third_room_top_g,
+                    wall_bathroom_partition_g, wall_hallway_hydrobox_g)
 )
 for source in basement_source_walls:
     wall_type = basement_wall_type
@@ -1535,6 +1552,10 @@ for wall_start_y, wall_end_y in (
         hallway_outline = hallway_outline.difference(box(
             BATHROOM_RIGHT_X, wall_start_y, STAIRWAY_WALL_X, wall_end_y,
         ))
+hallway_outline = hallway_outline.difference(box(
+    HALLWAY_HYDROBOX_WALL_LEFT_X, HALLWAY_HYDROBOX_WALL_STREET_Y,
+    BATHROOM_RIGHT_X, HALLWAY_HYDROBOX_WALL_STREET_Y+DRY_WALL_WIDTH,
+))
 koupelna = ground.floor_layer(
     "Koupelna", room_id="0.05",
     outline=(
@@ -1587,8 +1608,12 @@ def add_ground_room_annotations(drawing, *, include_legend=True):
         position = Polygon(room.outline).representative_point().coords[0]
         position = (position[0]+offset_x, position[1]+offset_y)
         if room == chodba:
-            position = (position[0]+1.0, position[1]-0.1)
-        elif room == pokoj3 or room == koupelna:
+            position = ((GROUND_STAIR_LEFT_X+HOUSE_WIDTH-BWT)/2-.30,
+                        ENTRANCE_OPENING_AT+.03+.20)
+        elif room == koupelna:
+            position = (BATHROOM_RIGHT_X-.65-.60,
+                        BATHROOM_PARTITION_Y-BATHROOM_TOILET_SIDE_CLEARANCE-.55/2)
+        elif room == pokoj3:
             position = (position[0]-0.5, position[1])
         drawing.add_room_annotation(
             position, identifier=room.room_id, description=room.Name, area=room.area,
@@ -1629,67 +1654,68 @@ for room, wall, room_normal in (
     ))
 ground_fan_coils = tuple(ground_fan_coils)
 
-# Hallway-facing cabinet beside the bathroom door, on the bathroom SDK wall.
+# Keep the board as the garden-side reference for the hallway equipment.
+hallway_board_center = (
+    BATHROOM_RIGHT_X-ROZVADEC_SIZE[0]/2,
+    STAIRWAY_OPENING_FRONT_Y+ROZVADEC_WALL_GAP+ROZVADEC_SIZE[1]/2,
+)
 rozvadec = ground.furniture(
     "Rozvaděč", kind="USERDEFINED", size=ROZVADEC_SIZE, color="#ffffff",
-    center=(wall_bathroom_partition_g.start[0]+BATHROOM_DOOR_SIDE_CLEARANCE
-            +ROOM_DOOR_OPENING_WIDTH+ROZVADEC_WALL_GAP+ROZVADEC_SIZE[0]/2+0.15,
-            wall_bathroom_partition_g.start[1]+wall_bathroom_partition_g.body_offset
-            +wall_bathroom_partition_g.thickness+ROZVADEC_WALL_GAP+ROZVADEC_SIZE[1]/2),
+    center=hallway_board_center,
     start_height=GROUND_FLOOR_THICKNESS+ROZVADEC_BOTTOM_ABOVE_FLOOR,
 )
 
-# Stairway-wall fixtures: WC, basin, remaining hydrobox zone, then TUV at the street end.
+# Compact bathroom: WC against the stairway wall, shower below it,
+# and the basin against the street wall on the room-3 side.
 bathroom_right_x = BATHROOM_RIGHT_X
-bathroom_toilet_center_y = BATHROOM_PARTITION_Y-BATHROOM_TOILET_ZONE_DEPTH/2
-bathroom_basin_center_y = (BATHROOM_PARTITION_Y-BATHROOM_BASIN_HALLWAY_EDGE_CLEARANCE
-                           -BATHROOM_BASIN_ALONG_WALL_WIDTH/2)
-bathroom_tuv_center_y = FRONT_WALL_THICKNESS+BATHROOM_TUV_ZONE_DEPTH/2
-bathroom_hydrobox_zone_start_y = FRONT_WALL_THICKNESS+BATHROOM_TUV_ZONE_DEPTH
-bathroom_hydrobox_zone_end_y = BATHROOM_PARTITION_Y-BATHROOM_TOILET_ZONE_DEPTH-BATHROOM_BASIN_ZONE_DEPTH
-bathroom_hydrobox_zone_depth = bathroom_hydrobox_zone_end_y-bathroom_hydrobox_zone_start_y
-if bathroom_hydrobox_zone_depth <= 0:
-    raise ValueError("Bathroom must leave space for the hydrobox between the basin and TUV zones")
+bathroom_toilet_center_y = BATHROOM_PARTITION_Y-BATHROOM_TOILET_SIDE_CLEARANCE-.55/2
 bathroom_toilet = ground.asset(
     "WC", asset="toilet_with_cistern",
-    center=(bathroom_right_x-0.53/2-0.2, bathroom_toilet_center_y),
+    center=(bathroom_right_x-.65/2, bathroom_toilet_center_y),
     start_height=GROUND_FLOOR_THICKNESS,
     rotation=-90,
 )
 bathroom_basin = ground.asset(
     "Umyvadlo", asset="basin_large",
-    center=(bathroom_right_x-0.55/2-0.1, bathroom_basin_center_y),
+    center=(BATHROOM_LEFT_X+BATHROOM_BASIN_SIDE_CLEARANCE+.60/2,
+            FRONT_WALL_THICKNESS+.55/2),
     start_height=GROUND_FLOOR_THICKNESS+0.85-0.25,
-    rotation=-90,
+    rotation=180,  # Back against the street wall, bowl facing into the room.
 )
 bathroom_shower = ground.asset(
-    "Sprcha", asset="shower_90x90", label="Sprcha",
-    center=(BATHROOM_LEFT_X+0.55, FRONT_WALL_THICKNESS+0.55),
+    "Sprcha", asset="shower_90x90", label="Sprcha", label_rotation=0,
+    center=(BATHROOM_RIGHT_X-.90/2, FRONT_WALL_THICKNESS+.90/2),
     start_height=GROUND_FLOOR_THICKNESS+0.03,
-    rotation=180,
+    rotation=270,  # Drain in the street/stairway-wall corner (bottom right in plan).
 )
-bathroom_services_center_x = bathroom_right_x-BATHROOM_TUV_STAIRWAY_CLEARANCE-BATHROOM_TUV_REFERENCE_DIAMETER/2
+# Hallway tank: use its actual circular footprint, with service fittings facing east.
+bathroom_services_center_x = BATHROOM_RIGHT_X-HALLWAY_DHW_TANK_STAIRWAY_CLEARANCE-DHW_TANK_SIZE[0]/2
+bathroom_tuv_center_y = (
+    BATHROOM_PARTITION_Y+DRY_WALL_WIDTH+HALLWAY_DHW_TANK_BATHROOM_CLEARANCE+DHW_TANK_SIZE[1]/2
+)
 bathroom_water_heater = ground.furniture(
     "Zásobník\nTUV", kind="USERDEFINED",
-    size=DHW_TANK_SIZE,
+    size=DHW_TANK_SIZE, shape="cylinder",
     center=(bathroom_services_center_x, bathroom_tuv_center_y),
-    start_height=GROUND_FLOOR_THICKNESS+0.03,
+    start_height=GROUND_FLOOR_THICKNESS+DHW_TANK_BOTTOM_ABOVE_FLOOR,
     color="#ffffff",
 )
 bathroom_water_heater.Description = "QUANTUM Q7-400-WWM, 400 l, výměník 4.7 m², statická ztráta 66 W, třída B"
+# Mount on the new reinforced support wall; front faces +Y toward the garden.
 bathroom_hydrobox_center = (
-    bathroom_right_x-BATHROOM_HYDROBOX_WALL_GAP-HYDROBOX_SIZE[0]/2,
-    bathroom_tuv_center_y+DHW_TANK_SIZE[1]/2+BATHROOM_HYDROBOX_TANK_CLEARANCE+HYDROBOX_SIZE[1]/2,
+    HALLWAY_HYDROBOX_WALL_LEFT_X+HALLWAY_HYDROBOX_WALL_LENGTH/2,
+    HALLWAY_HYDROBOX_WALL_STREET_Y+DRY_WALL_WIDTH+BATHROOM_HYDROBOX_WALL_GAP+HYDROBOX_SIZE[0]/2,
 )
 bathroom_hydrobox = ground.furniture(
-    "Hydro-\nbox", kind="USERDEFINED", size=HYDROBOX_SIZE, color="#ffffff",
+    "Hydro-\nbox", kind="USERDEFINED", size=HYDROBOX_SIZE, color="#ffffff", label_rotation=0,
     center=bathroom_hydrobox_center,
+    rotation=HYDROBOX_ROTATION,
     start_height=GROUND_FLOOR_THICKNESS+HYDROBOX_BOTTOM_ABOVE_FLOOR,
 )
 bathroom_hydrobox.Description = "Mitsubishi Electric ERSF-YM9E; heating/cooling, 10 l expansion; 9 kW three-phase backup limited to 3 kW"
 bathroom_fan_coil_center = (
     BATHROOM_LEFT_X+BATHROOM_FAN_COIL_CENTER_WALL_OFFSET,
-    BATHROOM_PARTITION_Y-BATHROOM_FAN_COIL_CENTER_DOOR_WALL_OFFSET,
+    BATHROOM_PARTITION_Y-BATHROOM_FAN_COIL_DOOR_WALL_CLEARANCE-BATHROOM_FAN_COIL_SIZE[0]/2,
 )
 bathroom_fan_coil = ground.fan_coil(
     "Fan coil 0.05 bathroom", center=bathroom_fan_coil_center, size=BATHROOM_FAN_COIL_SIZE,
@@ -1712,14 +1738,15 @@ hallway_fan_coil = ground.fan_coil(
     console_foot_height=FAN_COIL_FOOT_HEIGHT,
 )
 hallway_fan_coil.Description = "IVAR.SL DC 600, under the upper stair flight"
-# Centre the buffer in the clear wall strip between the landing post and the FCU.
+# Hang above the TUV on the pocket side of the short support wall, with the
+# left casing edge aligned with the wall end.
 heating_buffer_center = (
-    STAIRWAY_WALL_X+HEATING_BUFFER_WALL_GAP+HEATING_BUFFER_DIAMETER/2,
-    (STAIR_LANDING_END_Y+hallway_fan_coil_center[1]-FAN_COIL_SIZE[0]/2)/2,
+    HALLWAY_HYDROBOX_WALL_LEFT_X+HEATING_BUFFER_DIAMETER/2,
+    HALLWAY_HYDROBOX_WALL_STREET_Y-HEATING_BUFFER_WALL_GAP-HEATING_BUFFER_DIAMETER/2,
 )
 heating_buffer = ground.furniture(
     "Akumulační\nnádoba 51 l", kind="USERDEFINED",
-    size=(HEATING_BUFFER_DIAMETER, HEATING_BUFFER_DIAMETER, HEATING_BUFFER_HEIGHT),
+    size=(HEATING_BUFFER_DIAMETER, HEATING_BUFFER_DIAMETER, HEATING_BUFFER_HEIGHT), shape="cylinder",
     center=heating_buffer_center,
     start_height=GROUND_FLOOR_THICKNESS+HEATING_BUFFER_BOTTOM_ABOVE_FLOOR,
     color="#ffffff", label="51 l",
@@ -3815,6 +3842,23 @@ def sewer_fixture_center(fixture):
     return tuple(float(v) for v in (points.min(axis=0)+points.max(axis=0))/2)
 
 
+def hydrobox_plan_point(depth, width):
+    """Transform a point from the cabinet's local depth/width axes into plan."""
+    placement = ifcopenshell.util.placement.get_local_placement(bathroom_hydrobox.ObjectPlacement)
+    point = placement @ np.array((depth, width, 0., 1.))
+    return tuple(float(v) for v in point[:2])
+
+
+def hydrobox_plan_outline(*, front_clearance=0., side_clearance=0.):
+    """Cabinet footprint, optionally extended for front and side service access."""
+    back, front = HYDROBOX_SIZE[0]/2, -HYDROBOX_SIZE[0]/2-front_clearance
+    half_width = HYDROBOX_SIZE[1]/2+side_clearance
+    return tuple(hydrobox_plan_point(d, w) for d, w in (
+        (back, -half_width), (back, half_width),
+        (front, half_width), (front, -half_width), (back, -half_width),
+    ))
+
+
 def dishwasher_plan_connection():
     """Keep the connection inside the appliance and clear of the purlin post."""
     x, y = sewer_fixture_center(kitchen_dishwasher)
@@ -3958,10 +4002,9 @@ def add_plumbing_plan(name, storey, cut_height, room_floors, *, room_positions=N
 
 
 def add_hallway_fan_coil_projection(drawing, *, color="#6FB9D6"):
-    """Keep under-stairs equipment legible above the stair plan symbol."""
+    """Keep the under-stairs FCU and the buffer above the TUV visible in plan."""
     for name, (x, y), half_depth, half_width in (
         ("Hallway FCU", hallway_fan_coil_center, FAN_COIL_SIZE[1]/2, FAN_COIL_SIZE[0]/2),
-        ("Heating buffer", heating_buffer_center, HEATING_BUFFER_DIAMETER/2, HEATING_BUFFER_DIAMETER/2),
     ):
         outline = [
             (x-half_depth, y-half_width), (x+half_depth, y-half_width),
@@ -3972,6 +4015,14 @@ def add_hallway_fan_coil_projection(drawing, *, color="#6FB9D6"):
             outline, style="dashed", color=color, line_width=.25, foreground=True,
             name=f"{drawing.name} {name} below stair flight - projected outline",
         )
+    x, y = heating_buffer_center
+    radius = HEATING_BUFFER_DIAMETER/2
+    outline = [(x+radius*math.cos(2*math.pi*i/64), y+radius*math.sin(2*math.pi*i/64))
+               for i in range(65)]
+    drawing.add_poly_line(
+        outline, style="dashed", color=color, line_width=.25, foreground=True,
+        name=f"{drawing.name} Heating buffer above TUV - projected outline",
+    )
 
 def equipment_plan_stylesheet(drawing, equipment):
     """Reuse architectural styles with orange equipment and optional heating arrows."""
@@ -4039,13 +4090,13 @@ def add_heating_connection_arrow(drawing, start, control1, control2, end, *, nam
 
 def add_ground_heating_connections(drawing):
     """Show connectivity from the hydrobox, without prescribing pipe routes."""
-    start = np.array(sewer_fixture_center(bathroom_hydrobox))+(0., HYDROBOX_SIZE[1]/2+.05)
+    start = np.array(hydrobox_plan_point(-HYDROBOX_SIZE[0]/2-.05, 0.))
     for unit, control_offset, approach_offset in (
-        (ground_fan_coils[0], (.2, 1.), (-1., -.6)),
+        (ground_fan_coils[0], (-2.2, .9), (-.8, -.4)),
         (ground_fan_coils[1], (1.4, 1.5), (1.3, -.6)),
         (ground_fan_coils[2], (-1.3, .35), (.6, .8)),
         (bathroom_fan_coil, (-1.2, 1.1), (0., -.6)),
-        (hallway_fan_coil, (1.2, .2), (.7, -.4)),
+        (hallway_fan_coil, (.8, 0.), (.35, .45)),
     ):
         placement = ifcopenshell.util.placement.get_local_placement(unit.ObjectPlacement)
         depth = ifcopenshell.util.element.get_pset(unit, "BBIM_FanCoil", "Depth")
@@ -4062,10 +4113,9 @@ def add_ground_heating_connections(drawing):
             name=f"Hydrobox connection to {unit.Name}",
         )
 
-    hydrobox = np.array(sewer_fixture_center(bathroom_hydrobox))
     pump = np.array(sewer_fixture_center(heat_pump))
     pump_start = pump+(HEAT_PUMP_SIZE[0]/2+.05, 0.)
-    hydrobox_inlet = hydrobox+(0., -HYDROBOX_SIZE[1]/2-.12)
+    hydrobox_inlet = np.array(hydrobox_plan_point(0., -HYDROBOX_SIZE[1]/2))
     add_heating_connection_arrow(
         drawing, pump_start, pump_start+(.45, -.05),
         hydrobox_inlet+(-.1, -.5), hydrobox_inlet,
@@ -4073,8 +4123,8 @@ def add_ground_heating_connections(drawing):
     )
 
     tuv = np.array(sewer_fixture_center(bathroom_water_heater))
-    tuv_start = hydrobox+(HYDROBOX_SIZE[0]/2+.05, 0.)
-    tuv_end = tuv+(DHW_TANK_SIZE[0]/2+.12, 0.)
+    tuv_start = np.array(hydrobox_plan_point(0., HYDROBOX_SIZE[1]/2+.05))
+    tuv_end = tuv+(DHW_TANK_SIZE[0]/2, 0.)
     # Bow into the stairway, then return left toward the tank's right edge.
     add_heating_connection_arrow(
         drawing, tuv_start, tuv_start+(1.3, 0.), tuv_end+(1.3, 0.), tuv_end,
@@ -4334,27 +4384,27 @@ def electrical_room05_layout():
     right, top = x1-ELECTRICAL_SOCKET_WALL_OFFSET, y1-ELECTRICAL_SOCKET_WALL_OFFSET
     ports = electrical_board_ports()
     opening = bathroom_door.FillsVoids[0].RelatingOpeningElement
-    door_right = float(ifcopenshell.util.placement.get_local_placement(opening.ObjectPlacement)[0, 3])+ROOM_DOOR_OPENING_WIDTH
-    switch = (door_right+.20, top)
+    door_right = float(ifcopenshell.util.placement.get_local_placement(opening.ObjectPlacement)[0, 3])+BATHROOM_DOOR_OPENING_WIDTH
+    switch = (door_right+.38, top)
     light = electrical_room_centres((koupelna,))[0][koupelna.room_id]
     light_wall_entry = (ports["0.05_light"][0], top)
     light_turn = (light[0], top)
     basin = sewer_fixture_center(bathroom_basin)
     # Short T-shaped route near the door; no unused circuit around the heaters.
     # Keep this top run between the separate hydrobox and tank feed lanes.
-    socket_entry, socket_end = (right, top-.10), (left, y1-.55)
+    socket_entry, socket_end = (left, top), (door_right+.13, top)
 
     return dict(
         lighting=(ports["0.05_light"], light_wall_entry, switch, light_turn, light),
         switch=switch, switch_direction="down",
         socket_feed=(ports["0.05_sockets"], socket_entry),
-        socket_perimeter=(socket_entry, (left, socket_entry[1]), socket_end),
+        socket_perimeter=(socket_entry, socket_end),
         socket_branches=(
-            ("basin", (socket_entry, (right, basin[1]))),
+            ("basin", (socket_entry, (left, basin[1]))),
         ),
         sockets=(
-            ("basin", (right, basin[1]), "left", .1125),
-            ("loop end before door", socket_end, "right", .1125),
+            ("basin", (left, basin[1]), "right", .1125),
+            ("loop end before door", socket_end, "down", .1125),
         ),
     )
 
@@ -4542,11 +4592,11 @@ def electrical_basement_three_phase_layout():
 def electrical_ground_equipment_layouts():
     """Independent fixed heater feeds, separate from the basin/door sockets."""
     ports = electrical_board_ports()
-    _, _, _, top = Polygon(koupelna.outline).bounds
-    hx, hy = sewer_fixture_center(bathroom_hydrobox)
     tx, ty = sewer_fixture_center(bathroom_water_heater)
-    # Connect near the garden end of the hydrobox's front casing face.
-    hydrobox_end = (hx-HYDROBOX_SIZE[0]/2, hy+HYDROBOX_SIZE[1]*.35)
+    top = hallway_board_center[1]-ROZVADEC_SIZE[1]/2+.10
+    # Follow the actual cabinet rotation to its garden-facing front casing.
+    hydrobox_end = hydrobox_plan_point(-HYDROBOX_SIZE[0]/2, HYDROBOX_SIZE[1]*.35)
+    hydrobox_approach = hydrobox_plan_point(-HYDROBOX_SIZE[0]/2-.20, HYDROBOX_SIZE[1]*.35)
     tank_end = (tx-DHW_TANK_SIZE[0]/2, ty)
     feeds = []
     for key, port_name, end, entry_y, clearance, color, label in (
@@ -4555,11 +4605,17 @@ def electrical_ground_equipment_layouts():
     ):
         port = ports[port_name]
         track_x = end[0]-clearance
-        label_position = ((hx, hy+HYDROBOX_SIZE[1]*.35) if key == "hydrobox-backup"
+        label_position = (hydrobox_plan_point(0., HYDROBOX_SIZE[1]*.35) if key == "hydrobox-backup"
                           else (tx, ty+DHW_TANK_SIZE[1]*.35))
+        if key == "hydrobox-backup":
+            track_x = min(x for x, _ in hydrobox_plan_outline())-.20
+            route = (port, (port[0], entry_y), (track_x, entry_y),
+                     (track_x, hydrobox_approach[1]), hydrobox_approach, end)
+        else:
+            route = (port, (port[0], entry_y), (track_x, entry_y),
+                     (track_x, end[1]), end)
         feeds.append(dict(key=key, kind="fixed", color=color,
-            route=(port, (port[0], entry_y), (track_x, entry_y),
-                   (track_x, end[1]), end),
+            route=route,
             label=label, compact_label=True,
             label_position=label_position, alignment="center"))
     return tuple(feeds)
@@ -5453,7 +5509,7 @@ if "ground" in sys.argv:
         highlight=True,
     )
     drawing1.add_opening_dimension(
-        bathroom_door, offset=0.4, finished_floor_height=GROUND_FLOOR_THICKNESS,
+        bathroom_door, offset=1.05, finished_floor_height=GROUND_FLOOR_THICKNESS,
     )
     drawing1.add_opening_dimension(
         bathroom_left_opening,
@@ -5542,9 +5598,9 @@ if "ground" in sys.argv:
         (BATHROOM_LEFT_X, bathroom_window_x0, "Bathroom window to room 3 wall"),
         (bathroom_window_x1, BATHROOM_RIGHT_X, "Bathroom window to stairway wall"),
     ):
-        # Keep the values readable over the shower and hot-water tank labels.
+        # Show these as window clearances outside the facade, clear of the shower.
         drawing1.add_dimension(
-            (x0, FRONT_WALL_THICKNESS), (x1, FRONT_WALL_THICKNESS), offset=0.4, name=name,
+            (x0, FRONT_WALL_THICKNESS), (x1, FRONT_WALL_THICKNESS), offset=-0.7, name=name,
             highlight=True,
         )
     # Clear width and depth of Pokoj 3's narrowed garden-side end.
@@ -5578,10 +5634,30 @@ if "ground" in sys.argv:
         end=(BATHROOM_LEFT_X+1.7, BATHROOM_PARTITION_Y+DRY_WALL_WIDTH),
         name="Hallway clear depth",
     )
+    tank_x, tank_y = sewer_fixture_center(bathroom_water_heater)
     drawing1.add_dimension(
-        start=(BATHROOM_LEFT_X, BWT+1.0),
-        end=(BATHROOM_RIGHT_X, BWT+1.0),
-        name="Bathroom clear width",
+        (BATHROOM_LEFT_X, tank_y), (tank_x-DHW_TANK_SIZE[0]/2, tank_y),
+        offset=1.09, highlight=True, name="Hallway passage beside hot-water tank",
+    )
+    drawing1.add_dimension(
+        (HALLWAY_HYDROBOX_WALL_LEFT_X-.10, BATHROOM_PARTITION_Y+DRY_WALL_WIDTH),
+        (HALLWAY_HYDROBOX_WALL_LEFT_X-.10, HALLWAY_HYDROBOX_WALL_STREET_Y),
+        highlight=True, name="Hot-water tank pocket clear depth",
+    )
+    if SHOW_HALLWAY_HYDROBOX_SERVICE_SPACE:
+        service_color = "#b36b00"
+        drawing1.add_poly_line(
+            hydrobox_plan_outline(front_clearance=.50, side_clearance=.15),
+            style="dashed", color=service_color, name="Hydrobox service space planning envelope",
+        )
+        drawing1.add_text(
+            hydrobox_plan_point(-HYDROBOX_SIZE[0]/2-.25, 0.), "Servis",
+            color=service_color, font_size=1.4, alignment="center", name="Hydrobox service space planning label",
+        )
+    drawing1.add_dimension(
+        start=(BATHROOM_LEFT_X, FRONT_WALL_THICKNESS+.70),
+        end=(BATHROOM_RIGHT_X, FRONT_WALL_THICKNESS+.70),
+        name="Bathroom clear width", highlight=True,
     )
 
     drawing1.add_chimney_annotation(chimney)
@@ -5590,15 +5666,18 @@ if "ground" in sys.argv:
         end=(BATHROOM_RIGHT_X, chimney.center[1]),
         name="Ground chimney clearance to stairway wall",
     )
+    room3_opening_placement = ifcopenshell.util.placement.get_local_placement(
+        bathroom_left_opening.ObjectPlacement,
+    )
+    room3_opening_street_y = float(room3_opening_placement[1, 3])
     drawing1.add_dimension(
         start=(chimney.center[0]+chimney.width/2, chimney.center[1]-chimney.depth/2),
-        end=(chimney.center[0]+chimney.width/2,
-             wall_bathroom_partition_g.start[1]+wall_bathroom_partition_g.body_offset
-             +wall_bathroom_partition_g.thickness),
-        offset=-0.2, name="Ground chimney clearance to bathroom drywall",
+        end=(chimney.center[0]+chimney.width/2, room3_opening_street_y),
+        offset=-0.2, name="Ground chimney walking clearance to Pokoj 3 wall opening",
     )
     if SHOW_PURLIN_SUPPORT_PLANNING_MARKERS:
         add_purlin_support_planning_markers(drawing1)
+    if SHOW_STOVE_PLANNING_MARKER:
         # Project the upstairs stove for planning, following its actual rotation.
         stove_placement = ifcopenshell.util.placement.get_local_placement(kamna.ObjectPlacement)
         stove_corners = [
@@ -7599,7 +7678,15 @@ if "vetrani" in sys.argv or "vetrani_upper" in sys.argv:
 
 
 if "vytapeni" in sys.argv or "vytapeni_ground" in sys.argv:
-    vytapeni_ground = add_plumbing_plan("vytapeni_ground", ground, 2.0, ground_room_floors)
+    vytapeni_ground = add_plumbing_plan(
+        "vytapeni_ground", ground, 2.0, ground_room_floors,
+        room_positions={
+            chodba.room_id: ((GROUND_STAIR_LEFT_X+HOUSE_WIDTH-BWT)/2-.30,
+                            ENTRANCE_OPENING_AT+.23),
+            koupelna.room_id: (BATHROOM_RIGHT_X-.65-.60,
+                              BATHROOM_PARTITION_Y-BATHROOM_TOILET_SIDE_CLEARANCE-.55/2),
+        },
+    )
     vytapeni_ground.include_element(heat_pump)
     add_ground_heating_connections(vytapeni_ground)
     add_hallway_fan_coil_projection(vytapeni_ground, color="#ff8000")
@@ -7622,21 +7709,23 @@ if "vytapeni" in sys.argv or "vytapeni_upper" in sys.argv:
     )
     # Dashed projection of the downstairs hydrobox, without another 3D unit.
     hydrobox = np.array(sewer_fixture_center(bathroom_hydrobox))
-    half_width, half_depth = HYDROBOX_SIZE[0]/2, HYDROBOX_SIZE[1]/2
-    hydrobox_outline = [tuple(hydrobox+offset) for offset in (
-        (-half_width, -half_depth), (half_width, -half_depth),
-        (half_width, half_depth), (-half_width, half_depth),
-        (-half_width, -half_depth),
-    )]
+    hydrobox_outline = hydrobox_plan_outline()
     vytapeni_upper.add_poly_line(
         hydrobox_outline, style="dashed", color="#ff8000", line_width=.25,
         foreground=True, name="Ground hydrobox dashed projection on upper plan",
     )
+    # Keep the projected downstairs label out of the upstairs WC symbol.
+    hydrobox_projection_label = hydrobox+(-1.7, -1.2)
+    vytapeni_upper.add_poly_line(
+        (hydrobox_outline[0], tuple(hydrobox_projection_label+(.30, .25))),
+        color="#ff8000", line_width=.10, foreground=True,
+        name="Ground hydrobox projection label leader on upper plan",
+    )
     vytapeni_upper.add_text(
-        tuple(hydrobox), "Hydrobox\n(1.NP)", font_size=1.7, color="#ff8000",
+        tuple(hydrobox_projection_label), "Hydrobox\n(1.NP)", font_size=1.7, color="#ff8000",
         name="Ground hydrobox projection label on upper plan",
     )
-    start = hydrobox+(0., HYDROBOX_SIZE[1]/2+.05)
+    start = np.array(hydrobox_plan_point(-HYDROBOX_SIZE[0]/2-.05, 0.))
     end = np.array(upper_fan_coil_center)-(0., LIVING_ROOM_FAN_COIL_SIZE[1]/2+.12)
     add_heating_connection_arrow(
         vytapeni_upper, start, start+(-1.2, .8), end+(.9, -.8), end,

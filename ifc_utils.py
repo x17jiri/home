@@ -20598,6 +20598,7 @@ class Storey:
         rotation: Number = 0,
         start_height: Number = 0,
         label: str | None = None,
+        label_rotation: Number | None = None,
     ) -> ifcopenshell.entity_instance:
         """Place a plan-ready object from :attr:`House.assets`.
 
@@ -20612,6 +20613,8 @@ class Storey:
         places the bottom of the object above this storey's elevation.
         Supplying ``label`` adds centred text to plan drawings and makes the
         label available to :meth:`Drawing.add_furniture_label` in elevations.
+        ``label_rotation`` overrides the absolute plan text angle without
+        rotating the asset or its elevation labels.
         Plan text is kept readable independently of the object's rotation.
         """
         object_name = _name(name, "name")
@@ -20756,6 +20759,7 @@ class Storey:
                 width=max_x - min_x,
                 depth=max_y - min_y,
                 height=max_z - min_z,
+                label_rotation=label_rotation,
             )
         return occurrence
 
@@ -20769,6 +20773,7 @@ class Storey:
         width: float,
         depth: float,
         height: float,
+        label_rotation: Number | None = None,
     ) -> ifcopenshell.entity_instance:
         """Create the plan label and register it for optional elevation use."""
         model = self.house.model
@@ -20777,6 +20782,12 @@ class Storey:
         # footprint. Keep the original object axes for elevation projections.
         if label_placement[0, 0] < -1e-9:
             label_placement[:3, :2] *= -1
+        label_width, label_depth = width, depth
+        if label_rotation is not None:
+            angle = radians(_number(label_rotation, "label_rotation"))
+            label_placement[:2, :2] = ((cos(angle), -sin(angle)), (sin(angle), cos(angle)))
+            relative_axes = label_placement[:2, :2].T @ placement[:2, :2]
+            label_width, label_depth = np.abs(relative_axes) @ np.array((width, depth))
         annotation = ifcopenshell.api.root.create_entity(
             model,
             ifc_class="IfcAnnotation",
@@ -20803,7 +20814,7 @@ class Storey:
             text,
             literal_origin,
             "RIGHT",
-            model.createIfcPlanarExtent(width, depth),
+            model.createIfcPlanarExtent(float(label_width), float(label_depth)),
             "center",
         )
         label_representation = model.createIfcShapeRepresentation(
@@ -21033,16 +21044,21 @@ class Storey:
         color: str | None = None,
         transparency: Number = 0,
         label: str | None = None,
+        shape: Literal["box", "cylinder"] = "box",
+        label_rotation: Number | None = None,
     ) -> ifcopenshell.entity_instance:
-        """Add a semantic piece of furniture represented by a simple box.
+        """Add labelled furniture with a box or vertical cylindrical body.
 
         ``size`` is ``(width, depth, height)`` in the furniture's local axes.
+        With ``shape="cylinder"``, width and depth must be equal and specify
+        the diameter; both the body and plan footprint are round.
         ``center`` locates the middle of the box in plan, ``rotation`` is
         counter-clockwise in degrees from global X, and ``start_height`` is
         measured above this storey's elevation.  The plan representation is a
-        dashed rectangle with ``label`` centred inside; when omitted, the
+        dashed footprint with ``label`` centred inside; when omitted, the
         furniture name is used as the label. Plan text stays readable even
-        when the furniture is turned through 180 degrees. Use
+        when the furniture is turned through 180 degrees. ``label_rotation``
+        overrides its absolute plan angle independently of the body. Use
         :meth:`Drawing.add_furniture_label` to place a camera-facing copy in
         a selected elevation drawing.
         """
@@ -21061,6 +21077,9 @@ class Storey:
         height = _number(height, "size height")
         if width <= 0 or depth <= 0 or height <= 0:
             raise ValueError("size dimensions must be greater than zero")
+        shape = _enum(shape, "shape", {"BOX", "CYLINDER"}).lower()
+        if shape == "cylinder" and abs(width-depth) > 1e-9:
+            raise ValueError("cylinder furniture width and depth must be equal")
         center_x, center_y = _point(center, "center")
         rotation = _number(rotation, "rotation")
         start_height = _number(start_height, "start_height")
@@ -21112,12 +21131,21 @@ class Storey:
             (half_width, half_depth),
             (-half_width, half_depth),
         ]
-        body = ifcopenshell.api.geometry.add_slab_representation(
-            model,
-            context=self.house._body_context,
-            depth=height,
-            polyline=footprint,
-        )
+        if shape == "cylinder":
+            footprint = [(half_width*cos(2*pi*i/64), half_width*sin(2*pi*i/64))
+                         for i in range(64)]
+            profile = model.createIfcCircleProfileDef("AREA", f"{furniture_name} Profile", None, half_width)
+            body = ifcopenshell.api.geometry.add_profile_representation(
+                model, context=self.house._body_context, profile=profile,
+                depth=height, cardinal_point=None,
+            )
+        else:
+            body = ifcopenshell.api.geometry.add_slab_representation(
+                model,
+                context=self.house._body_context,
+                depth=height,
+                polyline=footprint,
+            )
         ifcopenshell.api.geometry.assign_representation(
             model,
             product=furniture,
@@ -21149,6 +21177,7 @@ class Storey:
             width=width,
             depth=depth,
             height=height,
+            label_rotation=label_rotation,
         )
         return furniture
 
