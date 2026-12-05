@@ -590,6 +590,8 @@ WATER_HOT_ROUTE_OFFSET = 0.10  # Hot water is drawn farther into the room than c
 WATER_BASEMENT_RISER_OFFSET_Y = 0.50  # From the drawn bottom-right corner towards the garden.
 WATER_LINE_WIDTH = 0.30  # Printed millimetres.
 SEWER_WALL_CLEARANCE = 0.10  # Plan centreline distance from the room-facing wall surface.
+SEWER_GROUND_FRONT_WALL_CLEARANCE = .05
+SEWER_TEMP_KITCHEN_WALL_CLEARANCE = .10  # Capped preparation just inside room 3.
 DISHWASHER_PIPE_POST_CLEARANCE = 0.05  # Shared water/sewer route left of the west post.
 SEWER_LINE_WIDTH = 0.30  # Printed millimetres.
 SECTION_OUTLINE_WIDTH = 0.3
@@ -3888,19 +3890,22 @@ def sewer_plan_layout():
     west_wall_face_x = wall_west_u.start[0]-(wall_west_u.body_offset+wall_west_u.thickness)
     west_run_x = west_wall_face_x-clearance
     hallway_turn_y = STAIR_UPPER_END_Y-clearance  # Along the street side, outside room 1.03.
-    bathroom_drop = (bathroom_run_x, (toilet[1]+basin[1])/2)
+    bathroom_drop = (bathroom_run_x, toilet[1])
+    ground_front_y = FRONT_WALL_THICKNESS+SEWER_GROUND_FRONT_WALL_CLEARANCE
+    room3_wall_face_x = wall_third_room_g.start[0]-(
+        wall_third_room_g.body_offset+wall_third_room_g.thickness
+    )
+    temporary_kitchen = (room3_wall_face_x-SEWER_TEMP_KITCHEN_WALL_CLEARANCE, ground_front_y)
+    # Drain circle in the shower_90x90 library asset; transform with its rotation.
+    shower_placement = ifcopenshell.util.placement.get_local_placement(bathroom_shower.ObjectPlacement)
+    shower_drain = tuple(float(v) for v in (shower_placement @ np.array((.775, .775, 0., 1.)))[:2])
     # Keep the collectors clear of the unchanged basement front wall.
     bathroom_corner = (bathroom_run_x, BWT+clearance)
-    shower_corner = (BATHROOM_LEFT_X, BWT)
-    basement_x0, basement_y0, _, _ = basement_rooms_by_id["S.04"].bounds
-    shower_shift = max(basement_x0+clearance-shower_corner[0],
-                       basement_y0+clearance-shower_corner[1])
-    shower_drop = tuple(value+shower_shift for value in shower_corner)
     outlet = bathroom_corner
     return dict(
         upper_drop=upper_drop, roof_vent=roof_vent,
         bathroom_drop=bathroom_drop, bathroom_corner=bathroom_corner,
-        shower_drop=shower_drop, outlet=outlet,
+        shower_drain=shower_drain, temporary_kitchen=temporary_kitchen, outlet=outlet,
         upper_routes=(
             ("Kitchen sink branch", (sink, (kitchen_run_x, sink[1]))),
             ("Dishwasher branch", (dishwasher, (dishwasher[0], bathroom_street_y))),
@@ -3916,15 +3921,15 @@ def sewer_plan_layout():
                                            (bathroom_run_x, hallway_turn_y), upper_drop)),
         ),
         ground_routes=(
-            ("Shower to basement", (shower_corner, shower_drop)),
+            ("Front wall collector", (temporary_kitchen, (bathroom_run_x, ground_front_y))),
+            ("Shower branch", (shower_drain, (shower_drain[0], ground_front_y))),
             ("Toilet branch", (toilet, (bathroom_run_x, toilet[1]))),
-            ("Basin branch", (basin, (bathroom_run_x, basin[1]))),
+            ("Basin branch", (basin, (basin[0], ground_front_y))),
             ("Bathroom to basement", ((bathroom_run_x, max(toilet[1], basin[1], upper_drop[1])),
-                                      (bathroom_run_x, min(toilet[1], basin[1])))),
+                                      (bathroom_run_x, ground_front_y))),
         ),
         basement_routes=(
             ("Basement collector to down", (bathroom_drop, outlet)),
-            ("Shower collector", (shower_drop, (shower_drop[0], bathroom_corner[1]), bathroom_corner)),
         ),
         # Route, segment index, nominal diameter, one-time text offset (metres).
         # Fixture offsets are from the connection point; basement offsets are
@@ -3937,13 +3942,12 @@ def sewer_plan_layout():
             ("Upper washing machine branch", 0, 50, (0, .20)),
         ),
         ground_pipe_labels=(
-            ("Shower to basement", 0, 50, (.48, .30)),
+            ("Shower branch", 0, 50, (-.35, .50)),
             ("Toilet branch", 0, 100, (0, .20)),
-            ("Basin branch", 0, 50, (0, -.15)),
+            ("Basin branch", 0, 50, (0, .50)),
         ),
         basement_pipe_labels=(
-            ("Shower collector", 1, 50, (0, .14)),
-            ("Basement collector to down", 0, 100, (-.35, .05)),
+            ("Basement collector to down", 0, 100, (-.45, .50)),
         ),
     )
 
@@ -4015,6 +4019,11 @@ def add_hallway_fan_coil_projection(drawing, *, color="#6FB9D6"):
             outline, style="dashed", color=color, line_width=.25, foreground=True,
             name=f"{drawing.name} {name} below stair flight - projected outline",
         )
+    add_heating_buffer_projection(drawing, color=color)
+
+
+def add_heating_buffer_projection(drawing, *, color="#6FB9D6"):
+    """Show the round buffer above the TUV, including above the plan cut."""
     x, y = heating_buffer_center
     radius = HEATING_BUFFER_DIAMETER/2
     outline = [(x+radius*math.cos(2*math.pi*i/64), y+radius*math.sin(2*math.pi*i/64))
@@ -5413,7 +5422,7 @@ if "ground" in sys.argv:
         "ground",
         x=HOUSE_WIDTH/2,
         y=HOUSE_DEPTH/2,
-        z=2.0,
+        z=2.25,
         radius=6.5,
         storeys=[ground],
         right_panel_width=60,
@@ -5671,9 +5680,9 @@ if "ground" in sys.argv:
     )
     room3_opening_street_y = float(room3_opening_placement[1, 3])
     drawing1.add_dimension(
-        start=(chimney.center[0]+chimney.width/2, chimney.center[1]-chimney.depth/2),
-        end=(chimney.center[0]+chimney.width/2, room3_opening_street_y),
-        offset=-0.2, name="Ground chimney walking clearance to Pokoj 3 wall opening",
+        start=(chimney.center[0]-chimney.width/2, chimney.center[1]-chimney.depth/2),
+        end=(chimney.center[0]-chimney.width/2, room3_opening_street_y),
+        offset=0.3, name="Ground chimney walking clearance to Pokoj 3 wall opening",
     )
     if SHOW_PURLIN_SUPPORT_PLANNING_MARKERS:
         add_purlin_support_planning_markers(drawing1)
@@ -7346,11 +7355,38 @@ if "kanal" in sys.argv or "kanal_schematic" in sys.argv:
     sewer_schematic_stack_x = (sewer_schematic_line_start+sewer_schematic_line_end)/2
     sewer_schematic_stack_bottom = sewer_schematic_basement_ceiling-0.10
     sewer_schematic_stack_top = sewer_schematic_roof_height+0.30
-    sewer_schematic_shower_x = sewer_schematic_stack_x+4.0
+    # Spread the ground-floor symbols to the right for legibility. Their X
+    # spacing is schematic; the collector's fall uses the actual plan run.
+    sewer_schematic_ground_plan = sewer_plan_layout()
+    sewer_schematic_ground_toilet_x = sewer_schematic_stack_x+.8
+    sewer_schematic_shower_x = sewer_schematic_stack_x+1.9
+    sewer_schematic_ground_basin_x = sewer_schematic_stack_x+3.1
+    sewer_schematic_ground_kitchen_x = sewer_schematic_stack_x+4.5
+    sewer_schematic_ground_branch_slope = 0.03
+    sewer_schematic_ground_run = math.dist(
+        sewer_schematic_ground_plan["upper_drop"], sewer_schematic_ground_plan["bathroom_drop"],
+    )
+    sewer_schematic_ground_wc_connection_z = (
+        -.10-sewer_schematic_ground_run*sewer_schematic_ground_branch_slope
+    )
+    # Centre the 45-degree offset between the finished floors, then continue
+    # vertically through the WC/greywater junctions and the basement ceiling.
+    sewer_schematic_ground_offset_mid_z = sewer_schematic_upper_floor/2
+    sewer_schematic_ground_offset_drop = sewer_schematic_ground_toilet_x-sewer_schematic_stack_x
+    sewer_schematic_ground_branch_z = (
+        sewer_schematic_ground_offset_mid_z+sewer_schematic_ground_offset_drop/2
+    )
+    sewer_schematic_ground_offset_end_z = (
+        sewer_schematic_ground_offset_mid_z-sewer_schematic_ground_offset_drop/2
+    )
+    sewer_schematic_ground_toilet_symbol_x = sewer_schematic_ground_toilet_x-.35
     sewer_schematic_basement_slope = 0.03
-    sewer_schematic_merge_x = (sewer_schematic_stack_x+sewer_schematic_shower_x)/2
+    sewer_schematic_basement_run = math.dist(
+        sewer_schematic_ground_plan["bathroom_drop"], sewer_schematic_ground_plan["outlet"],
+    )
+    sewer_schematic_merge_x = sewer_schematic_ground_toilet_x-sewer_schematic_basement_run
     sewer_schematic_merge_z = (sewer_schematic_stack_bottom
-                               -(sewer_schematic_merge_x-sewer_schematic_stack_x)*sewer_schematic_basement_slope)
+                               -sewer_schematic_basement_run*sewer_schematic_basement_slope)
     sewer_schematic_outlet_z = sewer_schematic_basement_floor-0.50
     sewer_schematic_bottom = min(sewer_schematic_outlet_z, *(height for _, height in sewer_schematic_levels))
     sewer_schematic_top = sewer_schematic_stack_top+0.60
@@ -7379,7 +7415,7 @@ if "kanal" in sys.argv or "kanal_schematic" in sys.argv:
             alignment="left", font_size=2.5, name=f"Schematic {label} height label",
         )
     sewer_schematic.add_line(
-        (sewer_schematic_stack_x, sewer_schematic_stack_bottom),
+        (sewer_schematic_stack_x, sewer_schematic_ground_branch_z),
         (sewer_schematic_stack_x, sewer_schematic_stack_top),
         color="orange", line_width=SEWER_LINE_WIDTH, name="Schematic DN100 stack",
     )
@@ -7388,7 +7424,7 @@ if "kanal" in sys.argv or "kanal_schematic" in sys.argv:
         identifier="Odvětrání", name="Schematic roof vent",
     )
     sewer_schematic.add_text(
-        (sewer_schematic_stack_x-0.6, sewer_schematic_ground_ceiling/2),
+        (sewer_schematic_stack_x-0.6, sewer_schematic_ground_branch_z+.20),
         "DN100", font_size=2.5, name="Schematic DN100 label",
     )
     sewer_schematic_branch_start_z = sewer_schematic_ground_ceiling-0.10
@@ -7484,30 +7520,73 @@ if "kanal" in sys.argv or "kanal_schematic" in sys.argv:
             (fixture_x, outlet_z), color="orange", line_width=SEWER_LINE_WIDTH,
             name=name,
         )
-    # Join both fixtures in the floor build-up, before the shared ceiling penetration.
-    sewer_schematic_ground_branch_z = -0.10
-    sewer_schematic_ground_branch_slope = 0.03
+    # All ground fixtures join the right-going collector in the floor
+    # build-up; its only basement penetration is at the WC connection.
+    sewer_schematic_ground_front_y = sewer_schematic_ground_plan["temporary_kitchen"][1]
+    sewer_schematic_ground_greywater_run = (
+        abs(sewer_schematic_ground_plan["bathroom_drop"][1]-sewer_schematic_ground_front_y)
+        +abs(sewer_schematic_ground_plan["bathroom_drop"][0]
+             -sewer_schematic_ground_plan["temporary_kitchen"][0])
+    )
+    def ground_schematic_connection_z(x):
+        if x <= sewer_schematic_ground_toilet_x:
+            return sewer_schematic_ground_wc_connection_z
+        # Beyond the WC the shower/basin/kitchen drain back left to its drop.
+        fraction = (x-sewer_schematic_ground_toilet_x)/(
+            sewer_schematic_ground_kitchen_x-sewer_schematic_ground_toilet_x
+        )
+        return sewer_schematic_ground_wc_connection_z+fraction*(
+            sewer_schematic_ground_greywater_run*sewer_schematic_ground_branch_slope
+        )
+
+    sewer_schematic.add_line(
+        (sewer_schematic_stack_x, sewer_schematic_ground_branch_z),
+        (sewer_schematic_ground_toilet_x, sewer_schematic_ground_offset_end_z),
+        color="orange", line_width=SEWER_LINE_WIDTH, name="Ground incoming 45 degree offset",
+    )
+    sewer_schematic.add_line(
+        (sewer_schematic_ground_toilet_x, sewer_schematic_ground_offset_end_z),
+        (sewer_schematic_ground_toilet_x, sewer_schematic_ground_wc_connection_z),
+        color="orange", line_width=SEWER_LINE_WIDTH, name="Ground incoming vertical to WC junction",
+    )
+    sewer_schematic.add_line(
+        (sewer_schematic_ground_toilet_x, sewer_schematic_ground_wc_connection_z),
+        (sewer_schematic_ground_kitchen_x,
+         ground_schematic_connection_z(sewer_schematic_ground_kitchen_x)),
+        color="orange", line_width=SEWER_LINE_WIDTH, name="Ground greywater collector to WC drop",
+    )
     sewer_schematic.add_toilet(
-        x=sewer_schematic_stack_x-0.5, z=0.20, name="Schematic ground toilet",
+        x=sewer_schematic_ground_toilet_symbol_x, z=0.20, name="Schematic ground toilet",
+    )
+    # Draw the WC beside the stack so the continuing vertical does not pass
+    # through its bowl. Its short branch falls towards the stack.
+    sewer_schematic.add_line(
+        (sewer_schematic_ground_toilet_symbol_x, .20),
+        (sewer_schematic_ground_toilet_x,
+         .20-(sewer_schematic_ground_toilet_x-sewer_schematic_ground_toilet_symbol_x)
+         *sewer_schematic_ground_branch_slope),
+        color="orange", line_width=SEWER_LINE_WIDTH, name="Ground toilet branch to stack",
     )
     sewer_schematic.add_basin(
-        x=sewer_schematic_stack_x+0.5, z=0.65,
+        x=sewer_schematic_ground_basin_x, z=0.65,
         outlet_length=0.10, name="Schematic ground basin",
     )
-    for direction, outlet_z, name in (
-        (-1, 0.20, "Ground toilet"),
-        (1, 0.65-0.10, "Ground basin"),
+    for fixture_x, outlet_z, name in (
+        (sewer_schematic_ground_basin_x, 0.65-0.10, "Ground basin"),
+        (sewer_schematic_ground_kitchen_x, 0.65, "Ground temporary kitchen preparation"),
     ):
-        fixture_x = sewer_schematic_stack_x+direction*0.5
-        branch_z = sewer_schematic_ground_branch_z+0.5*sewer_schematic_ground_branch_slope
         sewer_schematic.add_line(
-            (sewer_schematic_stack_x, sewer_schematic_ground_branch_z), (fixture_x, branch_z),
-            color="orange", line_width=SEWER_LINE_WIDTH, name=f"{name} horizontal branch",
-        )
-        sewer_schematic.add_line(
-            (fixture_x, branch_z), (fixture_x, outlet_z),
+            (fixture_x, ground_schematic_connection_z(fixture_x)), (fixture_x, outlet_z),
             color="orange", line_width=SEWER_LINE_WIDTH, name=f"{name} vertical connection",
         )
+    sewer_schematic.add_line(
+        (sewer_schematic_ground_kitchen_x-.10, .65), (sewer_schematic_ground_kitchen_x+.10, .65),
+        color="black", name="Ground temporary kitchen capped connection",
+    )
+    sewer_schematic.add_text(
+        (sewer_schematic_ground_kitchen_x, 1.05), "Příprava\nkuchyně", font_size=2.0,
+        name="Ground temporary kitchen preparation label",
+    )
     sewer_schematic_shower_z = 0.03
     sewer_schematic_shower_width = 0.90
     # Centre the tray and its drain at the specified horizontal offset.
@@ -7518,18 +7597,19 @@ if "kanal" in sys.argv or "kanal_schematic" in sys.argv:
     )
     sewer_schematic.add_line(
         (sewer_schematic_shower_x, sewer_schematic_shower_z),
-        (sewer_schematic_shower_x, sewer_schematic_stack_bottom),
-        color="orange", line_width=SEWER_LINE_WIDTH, name="Ground shower down to basement",
+        (sewer_schematic_shower_x, ground_schematic_connection_z(sewer_schematic_shower_x)),
+        color="orange", line_width=SEWER_LINE_WIDTH, name="Ground shower to shared collector",
     )
-    for start_x, name in (
-        (sewer_schematic_stack_x, "WC and basin basement collector"),
-        (sewer_schematic_shower_x, "Shower basement collector"),
-    ):
-        sewer_schematic.add_line(
-            (start_x, sewer_schematic_stack_bottom),
-            (sewer_schematic_merge_x, sewer_schematic_merge_z),
-            color="orange", line_width=SEWER_LINE_WIDTH, name=name,
-        )
+    sewer_schematic.add_line(
+        (sewer_schematic_ground_toilet_x, sewer_schematic_ground_wc_connection_z),
+        (sewer_schematic_ground_toilet_x, sewer_schematic_stack_bottom),
+        color="orange", line_width=SEWER_LINE_WIDTH, name="Ground shared WC drop to basement",
+    )
+    sewer_schematic.add_line(
+        (sewer_schematic_ground_toilet_x, sewer_schematic_stack_bottom),
+        (sewer_schematic_merge_x, sewer_schematic_merge_z),
+        color="orange", line_width=SEWER_LINE_WIDTH, name="Shared basement collector",
+    )
     sewer_schematic.add_line(
         (sewer_schematic_merge_x, sewer_schematic_merge_z),
         (sewer_schematic_merge_x, sewer_schematic_outlet_z),
@@ -7541,13 +7621,13 @@ if "kanal" in sys.argv or "kanal_schematic" in sys.argv:
         ("Toilet", 100, (sewer_schematic_stack_x-0.5, sewer_schematic_left_start_z-0.45)),
         ("Dishwasher", 50, (sewer_schematic_dishwasher_x-0.25, sewer_schematic_upper_floor+0.05)),
         ("Sink", 50, (sewer_schematic_stack_x-2.05, sewer_schematic_upper_floor+0.30)),
-        ("Ground toilet", 100, (sewer_schematic_stack_x-0.9, -0.20)),
-        ("Ground basin", 50, (sewer_schematic_stack_x+0.85, 0.30)),
-        ("Ground shower", 50, (sewer_schematic_shower_x-0.35, -0.20)),
-        ("WC and basin basement collector", 100,
-         ((sewer_schematic_stack_x+sewer_schematic_merge_x)/2, sewer_schematic_merge_z-0.25)),
-        ("Shower basement collector", 50,
-         ((sewer_schematic_shower_x+sewer_schematic_merge_x)/2, sewer_schematic_merge_z-0.25)),
+        ("Ground toilet", 100,
+         ((sewer_schematic_stack_x+sewer_schematic_ground_toilet_x)/2-.20, -0.30)),
+        ("Ground basin", 50, (sewer_schematic_ground_basin_x+.35, 0.30)),
+        ("Ground temporary kitchen", 50, (sewer_schematic_ground_kitchen_x+.35, 0.30)),
+        ("Ground shower", 50, (sewer_schematic_shower_x-.35, -0.25)),
+        ("Shared basement collector", 100,
+         ((sewer_schematic_ground_toilet_x+sewer_schematic_merge_x)/2, sewer_schematic_merge_z-0.25)),
         ("Combined basement outlet", 160,
          (sewer_schematic_merge_x+0.45, (sewer_schematic_merge_z+sewer_schematic_outlet_z)/2)),
     ):
@@ -7756,13 +7836,30 @@ if "kanal" in sys.argv or "kanal_upper" in sys.argv:
     kanal_upper.render(PROJECT_DIR / "kanal_upper.svg", pdf=PDF_KANAL_UPPER)
 
 if "kanal" in sys.argv or "kanal_ground" in sys.argv:
-    kanal_ground = add_plumbing_plan("kanal_ground", ground, 2.0, ground_room_floors)
+    kanal_ground = add_plumbing_plan(
+        "kanal_ground", ground, 2.25, ground_room_floors,
+        room_positions={
+            chodba.room_id: ((GROUND_STAIR_LEFT_X+HOUSE_WIDTH-BWT)/2-.30,
+                            ENTRANCE_OPENING_AT+.23),
+            koupelna.room_id: (BATHROOM_RIGHT_X-.65-.60,
+                              BATHROOM_PARTITION_Y-BATHROOM_TOILET_SIDE_CLEARANCE-.55/2),
+        },
+    )
+    add_heating_buffer_projection(kanal_ground)
     add_sewer_routes(kanal_ground, sewer_layout["ground_routes"])
     add_sewer_pipe_labels(kanal_ground, sewer_layout["ground_routes"], sewer_layout["ground_pipe_labels"], at_start=True)
     # Riser arrows show continuation away from the circle, not water flow.
     add_sewer_floor_change(kanal_ground, sewer_layout["upper_drop"], "to up", "From upper floor")
-    add_sewer_floor_change(kanal_ground, sewer_layout["shower_drop"], "to down", "Shower down to basement")
     add_sewer_floor_change(kanal_ground, sewer_layout["bathroom_drop"], "to down", "Bathroom down to basement")
+    kitchen_x, kitchen_y = sewer_layout["temporary_kitchen"]
+    kanal_ground.add_poly_line(
+        ((kitchen_x, kitchen_y-.06), (kitchen_x, kitchen_y+.06)),
+        color="orange", line_width=SEWER_LINE_WIDTH, name="Temporary kitchen capped waste connection",
+    )
+    kanal_ground.add_text(
+        (kitchen_x-.10, kitchen_y+.32), "Příprava kuchyně\nDN50", alignment="right", font_size=1.8,
+        color="orange", name="Temporary kitchen waste preparation label",
+    )
     kanal_ground.render(PROJECT_DIR / "kanal_ground.svg", pdf=PDF_KANAL_GROUND)
 
 if "kanal" in sys.argv or "kanal_basement" in sys.argv:
@@ -7771,7 +7868,6 @@ if "kanal" in sys.argv or "kanal_basement" in sys.argv:
     )
     add_sewer_routes(kanal_basement, sewer_layout["basement_routes"])
     add_sewer_pipe_labels(kanal_basement, sewer_layout["basement_routes"], sewer_layout["basement_pipe_labels"])
-    add_sewer_floor_change(kanal_basement, sewer_layout["shower_drop"], "to up", "Shower from ground floor")
     add_sewer_floor_change(kanal_basement, sewer_layout["bathroom_drop"], "to up", "Bathroom from ground floor")
     add_sewer_floor_change(kanal_basement, sewer_layout["outlet"], "to down", "Drain down")
     outlet_x, outlet_y = sewer_layout["outlet"]
