@@ -95,6 +95,17 @@ class LightningGeometryTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError,'east-side'):
                 example_layout(direct_earth_connection=earth)
 
+    def test_large_standard_spacer_envelope_preserves_crown_coverage(self):
+        layout=example_layout(chimney_clearance=1.0,terminal_rise=1.8,
+                              direct_earth_connection=(.12,5.37))
+        # Include 100 mm head overhang; a wider stand-off needs a taller rod.
+        self.assertLess(hypot(1.0+.5+.1,.2+.1),layout['protection_radius'])
+        self.assertLess(layout['terminal_length'],4.1)
+        self.assertEqual(layout['separation_check_status'],'network_calculation_required')
+        # Product rating alone is no complete design proof; this checks only
+        # that a <=0.9 m equivalent-air HVI option has a credible length envelope.
+        self.assertLess(layout['direct_full_current_air_separation_bound'],.9)
+
     def test_invalid_inputs_are_rejected(self):
         for changes in (dict(terminal_rise=0),dict(chimney_clearance=0),dict(chimney_center=(4.37,.1))):
             with self.assertRaises(ValueError):

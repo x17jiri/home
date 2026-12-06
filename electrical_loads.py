@@ -11,9 +11,19 @@ import json
 from math import sqrt
 
 
-# Shared with the distribution-board drawing. Other final circuits remain
-# outside this assignment until their phases are chosen.
+# Shared with the distribution-board drawing. Preserve the agreed appliance
+# assignments and distribute the remaining room circuits across all three phases.
 CIRCUIT_PHASES = {
+    "0.01-light": "L1", "0.01-sockets": "L2",
+    "0.02-light": "L2", "0.02-sockets": "L3",
+    "0.03-light": "L3", "0.03-sockets": "L1",
+    "0.04-light": "L1", "0.05-light": "L2", "0.05-sockets": "L2",
+    "entrance-light": "L3", "stairs-light": "L2",
+    "1.01-light": "L3", "living-garden-sockets": "L2",
+    "1.02-light": "L1", "1.03-light": "L2", "1.03-sockets": "L2",
+    "S.01-light": "L1", "S.02-light": "L2", "S.03-light": "L3",
+    "S.04-light": "L2", "S.05-light": "L1",
+    "basement-sockets": "L1", "garden-socket": "L2", "basement-Garage": "L1–L3",
     "basement-Heat pump": "L1–L3",
     "hydrobox-backup": "L1–L3",
     "dhw-booster": "L3",

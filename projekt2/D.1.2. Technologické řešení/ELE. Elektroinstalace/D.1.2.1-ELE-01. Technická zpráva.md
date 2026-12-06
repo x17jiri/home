@@ -10,41 +10,33 @@
 
 ## 1. Úvodní údaje
 
-Projekt řeší návrh silnoproudých rozvodů, trubkování pro slaboproud, hromosvod a uzemnění novostavby rodinného domu investora (stavebníka) v lokalitě obce LAŽÁNKY. RD je řešen jako jednobytový, dvoupodlažní. Nový domek bude postaven v místě původního po demolici.
+Projekt řeší silnoproudé rozvody, přípravu tras pro slaboproud, ochranu před bleskem a uzemnění novostavby rodinného domu v Lažánkách. Jednobytový dům má jedno podzemní a dvě nadzemní podlaží. Bude postaven v místě původního domu po jeho odstranění.
 
-Projekt je vypracován jako dokumentace pro povolení stavby. Přípojka NN bude kabelem uloženým v zemi ze stávajícího elektroměrného pilíře, který se nachází na hranici pozemku.
+Projekt je vypracován jako dokumentace pro povolení stavby. Přívod do RD bude veden kabelem uloženým v zemi ze stávajícího elektroměrného pilíře na hranici pozemku.
 
 ### Projektové podklady
 
-- Stavební výkresy 1:100.
-
+- Stavební dispozice a výkresy domu.
 - Požadavky investora.
-
-- Požadavky profese topení.
+- Návrh vytápění, chlazení, přípravy teplé vody a řízeného větrání.
 
 ### Rozsah projektovaného zařízení
 
-- rozvody pro osvětlení , zásuvky, zařízení kuchyně
+- Rozvody osvětlení, zásuvek a samostatné spotřebičové obvody.
+- Napájení tepelného čerpadla, dohřevu hydroboxu, patrony TV, FCU a větrací jednotky.
+- Rozvaděč RD, ochranné pospojování a ochrana před přepětím.
+- Základový zemnič a vnější ochrana před bleskem.
+- Trubkování pro slaboproud (TV, datové rozvody).
 
-- sam. jištěný přívod pro pračku, myčku a el. trouby
-
-- uzemnění
-
-- trubkování pro slaboproud (TV, NET)
-
-- připojení tepelného čerpadla
-
-Vytápění objektu a ohřev teplé užitkové vody bude tepelným čerpadlem - viz část vytápění.
+Součástí této části dokumentace jsou půdorysy elektroinstalace D.1.2.2-ELE-01 až ELE-03, jednopólové schéma rozvaděče D.1.2.2-ELE-04 a výkres ochrany před bleskem D.1.2.2-ELE-05. Podrobné montážní a řídicí zapojení se dopracuje při přípravě provádění podle funkčního zadání této zprávy a části VYT.
 
 ## 2. Základní technické údaje
 
-Rozvodná soustava : 3 NPE stř. 50Hz, 400V/TN-C-S
+Napájení: 3~ 50 Hz, 230/400 V; přívod v síti TN-C, za rozdělením PEN rozvody TN-S (celkové uspořádání TN-C-S).
 
-Ochrana před dotykem živých částí : kryty , izolací
+Základní ochrana: izolace živých částí, přepážky a kryty.
 
-Ochrana před dotykem neživých částí : automatickým odpojením od zdroje s použitím proudového chrániče a doplňujícím pospojováním
-
-Stupeň elektrizace bytu “C” (elektřina k vaření a vytápění)
+Ochrana při poruše: automatické odpojení od zdroje a ochranné pospojování. Doplňková ochrana: proudové chrániče podle druhu obvodu a požadavků příslušných prostorů.
 
 ### 2.1. Bilance elektrických zatížení
 
@@ -73,97 +65,90 @@ U dosud nevybraných domácích spotřebičů jsou uvedeny návrhové rezervy. U
 
 Ponechává se hlavní jistič **3×25 A**. Rozdělení velkých spotřebičů mezi fáze je uvedeno v tabulce a schématu rozvaděče. Automatické proudové řízení přednostně odkládá patronu TV a následně tepelný zdroj podle kapitoly „Technická zařízení budovy“. Větrání zůstává v provozu bez elektrického dohřevu. Domácí spotřebiče se tímto řízením neodpojují.
 
-Přípojka z RE kabelem : CYKY 4Bx16mm2
+### 2.3. Jištění a kabelové vývody rozvaděče
 
-Vývod HDO : CYKY 3Ox1,5 do RD
+Před elektroměrem je hlavní jistič B25/3P (3×25 A). Rozvaděč RD má hlavní vypínač QM01 63 A/3P a přívod CYKY-J 4×16 mm²; PEN se rozdělí před proudovými chrániči. Světelné obvody mají jištění B10 a kabel CYKY-J 3×1,5 mm², běžné zásuvkové obvody B16 a CYKY-J 3×2,5 mm². Pro dlouhý společný zásuvkový rozvod suterénu je navržen průřez 3×4 mm². Konkrétní vývody, fáze a ochrany stanoví jednopólové schéma D.1.2.2-ELE-04.
 
-Jištění v přípojkové skříni poj. PHN 00 - 3x50A (před rozvaděčem RE)
+Každý koncový obvod má vlastní ochranu 30 mA. Použijí se jističochrániče typu A; pro FCU, HERU a pračku typu F. Venkovní TČ má samostatný jistič C16/3P a chránič FI35 40 A/4P, typ B, 30 mA. Před tento vývod se nevkládá společný chránič typu A/AC. N každého vývodu prochází vlastním chráničem a za chrániči se nespojuje s jinými N ani s PE; PE se nespíná. Jističe a jističochrániče mají vypínací schopnost nejméně 10 kA. Při provádění se ověří uložení a skutečné délky kabelů, úbytky napětí, zkratové a vypínací podmínky; rozvaděč bude mít nejméně 25 % prostorové rezervy.
 
-Jištění před elektroměrem : 3x25A B/3
+Přívod z RE: CYKY-J 4×16 mm².
 
-Úbytek napětí (při délce přípojky do 50m) do 2%
+Vývod HDO: CYKY-O 3×1,5 mm² do RD.
+
+Předpokládané jištění v přípojkové skříni před RE: pojistky PHN 00 3×50 A.
+
+Jištění před elektroměrem: B25/3P (3×25 A).
+
+Pro přívod z RE se uvažuje délka nejvýše 50 m a návrhový úbytek napětí nejvýše 2 %. Skutečná délka a celkový úbytek včetně koncových obvodů se ověří při provádění.
 
 Ochrana proti přepětí: kombinovaný svodič T1+T2 SALTEK FLP-12,5 V/3 S (F001), v rozvaděči RD před rozdělením PEN, zapojení 3+0.
 
-Intenzita osvětlení dle ČSN EN 12464-1 a ČSN 73 43 01
+Návrhové hodnoty osvětlení jsou uvedeny níže; rozmístění a volba svítidel navazují na dispozici a užívání místností.
 
-Počty světelných a zásuvkových vývodů dle ČSN 33 21 30 (změna 2 od 1.6.1994)
+Počty světelných a zásuvkových vývodů dle ČSN 33 2130 ed. 4
 
 Rozdělení PEN vodiče: v rozvaděči RD na přípojnici PE a samostatnou přípojnici N, před proudovými chrániči.
 
-Hlavní uzemňovací přípojnice HEP: v přístupné skříni pod rozvaděčem RD v chodbě 0.04, na chodbové straně koupelnové stěny. Využit vývod základového zemniče dosud označený pro koupelnu.
+Hlavní uzemňovací přípojnice HEP: v přístupné skříni pod rozvaděčem RD v chodbě 0.04, s připojením na vývod základového zemniče u stěny mezi S.03 a S.04.
 
-Zemnič : strojený – pásek FeZn 30×4 mm ulož. v základech stavby RD ( délka 80m, požadovaný Rz ≤ 5 Ω)
+Zemnič: základový pásek FeZn 30×4 mm podle výkresu základů; předpokládané množství 80 m, požadovaný Rz ≤ 5 Ω.
 
-Barevné značení vodičů a žil : dle ČSN IEC 33 01 65 a ČSN IEC 33 01 66
+Značení vodičů a svorek: podle ČSN EN IEC 60445 ed. 6 včetně platných změn.
 
-Vnější vlivy : dle ČSN 33 2000-5-51 ed.3 jsou vlivy působící na el. zařízení považovány za normální – viz dále . V koupelnách bude instalace provedena dle ČSN 33 2000 7-701 dle zón (krytí přístrojů , umístění , pospojování vodičem CY 4mm2).
+### 2.4. Vnější vlivy a výběr zařízení
 
-### Vnější vlivy dle ČSN 33 2000-5-51ed.3
+Zařízení se volí podle ČSN 33 2000-5-51 ed. 3+Z1+Z2 včetně platných oprav a podle skutečné expozice v místě instalace.
 
-Venkovní prostory (nebezpečné):
-
-| Kód | Působení |
+| Prostředí | Návrhové podmínky a požadavky |
 |---|---|
-| AB 8 | −50 °C až +40 °C |
-| AD 4 | Stříkající voda |
-| AE 4 | Lehká prašnost |
-| AF 2 | Atmosférická koroze |
-| AN 2 | Sluneční záření střední |
-| AQ 2 | Nepřímé ohrožení bouřkami |
-| AS 2 | Vítr střední |
+| Běžné obytné místnosti, kuchyň, chodby a WC | Běžné vnitřní prostředí bez přímého působení vody; přístroje určené pro domovní instalace. |
+| Koupelna | Zóny sprchy a umývací prostor podle kapitoly „Elektroinstalace koupelny“; odpovídající krytí, umístění a doplňková ochrana. |
+| Nevytápěný suterén a garáž | Zohlednit nižší teplotu, vlhkost, případnou kondenzaci a místní mechanické namáhání. Přístroje a svítidla budou určeny pro tyto podmínky. |
+| Venkovní instalace | Zohlednit déšť a stříkající vodu, teplotu, UV záření a korozi. Zásuvky, instalační krabice a přístroje vystavené stříkající vodě nejméně IP44; technologická zařízení podle odpovídajícího určení a návodu výrobce. |
 
-Krytí elektrických přístrojů a rozvaděčů ve venkovních prostorech musí odpovídat min. IP 43.
-
-Vnější vlivy ve vnitřních prostorách RD jsou normální - viz tabulka na konci TZ.
+Při provádění se určení vnějších vlivů upřesní podle konečného osazení, skutečných podmínek jednotlivých prostorů a PBŘ a promítne do volby přístrojů a způsobu uložení vedení. U dřevěných částí krovu a dalších hořlavých podkladů se dodrží požadavky na ochranu před účinky tepla a montážní pokyny výrobků.
 
 Ochrana před přetížením a zkratem: použitím vhodně dimenzovaných jistících prvků.
 
-Stupeň důležitosti dodávky el. energie: 3
+Dodávka elektrické energie: běžné napájení RD bez záložního zdroje.
 
-Uzemnění: rozvaděče RE připojen na společnou uzemňovací soustavu, Rzmax = 5Ω (uzemnění v základech stavby)
+Uzemnění: RE a RD se připojí ke společné uzemňovací soustavě podle požadavků distributora; návrhový požadavek Rz ≤ 5 Ω.
 
-Kompenzace účiníku el. energie: dle charakteru odběru není třeba řešit cos f ~ 0,95.
+Samostatná kompenzace účiníku není navržena.
 
-Náhradní zdroje: nejsou navrženy
+### 2.5. Osvětlení
 
-### Osvětlení
-
-| Prostor | Epk [lx] celkové | Epk [lx] místní |
+| Prostor | Návrhová osvětlenost celková [lx] | Návrhová osvětlenost místní [lx] |
 |---|---:|---:|
 | Chodby a schodiště | min. 100 lx | — |
 | Obytné kuchyně, WC, koupelny | min. 200 lx | — |
 | Pracovní prostory (deska kuch. linky apod.) | min. 300 lx | až 500 lx |
 
-## Stávající stav
+## 3. Stávající stav
 
-V místě stavby je sjednán příkon pro 3x25A, s vysokým i nízkým tarifem. Hlavní domovní vedení HDV je provedeno kabelem CYKY 4x16 ulož.v zemi s ukončením v elektroměrovém rozvaděči (RE) na hranici pozemku.
+V místě stavby se využije stávající připojení s hlavním jističem 3×25 A a dvoutarifním měřením. Elektroměrový rozvaděč RE je na hranici pozemku; stávající přívod je uložen v zemi, kabelem CYKY 4×16 mm².
 
-## Popis řešení
+## 4. Vnitřní rozvody
 
-Z tohoto rozvaděče povede kabel CYKY 4x16mm2 + kabel CYKY 3Ox1,5 (signál HDO), který bude ukončen v domovním rozvaděči RD. Jištění v přípojkové skříni pojistkami PHN 00 – 3x50A . Kabel (HDV) bude uložen v zemi v hloubce 70cm v trubce Kopoflex 63mm. Nad kabelem bude položena výstražná fólie červené barvy. Rozdělení vodiče PEN bude provedeno v rozvaděči RD.
+Z elektroměrového rozvaděče povede do rozvaděče RD kabel CYKY-J 4×16 mm² a ovládací kabel HDO CYKY-O 3×1,5 mm². V přípojkové skříni se předpokládají pojistky PHN 00 3×50 A. Přívod se uloží do země v chráničce, s návrhovým krytím 0,70 m a červenou výstražnou fólií nad vedením. Křížení sítí a komunikací, místní krytí a mechanická ochrana se upraví podle skutečné trasy a požadavků správců. PEN se rozdělí v rozvaděči RD.
 
-V rozvaděči RD budou umístěny veškeré jistící prvky obvodů osvětlení, zásuvek a domácích spotřebičů vč. rezerv a přístrojů pro ovládání osvětlení chodeb. Rozvaděč RD je umístěn na chodbě - místnosti 0.04 . Osazení rozvaděče min. 1200 mm od podlahy. Vnitřní rozvody budou provedeny kabely CYKY pod omítkou v příčkách, ve stropech, příp. v podlahách ( v podlaze chráněny trubkami). Pro přívody ke svítidlům ve stropě budou založeny trubky LPE 20mm v rámci betonáže stropu. Možno vložit současně i kabel.
+Rozvaděč RD je v chodbě 0.04, se spodní hranou nejméně 1200 mm nad hotovou podlahou a přístupnými ovládacími prvky. Bude proveden a ověřen jako domovní rozvodnice podle ČSN EN IEC 61439-1 ed. 3 a ČSN EN IEC 61439-3 ed. 2, s popisem obvodů a hlavního vypínače. Vnitřní vedení bude provedeno kabely CYKY pod omítkou, ve stropech nebo v chráněných trasách v podlahách. Prostupy a chráničky pro stropní přívody se zkoordinují před betonáží; nezasáhnou nepřípustně do nosných prvků.
 
-Vaření bude na el. varné desce a el. troubě. Pračka , myčka nádobí, el. trouba , lednice s mrazákem a varná deska musí být připojeny na samostatné el. obvody. Min.počty zásuvkových a světelných vývodů budou dle ČSN 33 21 30 ( změna 2). Zásuvky umístit 400mm od podlahy, kromě zásuvek nad plochou kuch. linky. Elektroinstalace pro kuchyňskou linku je nutné přizpůsobit při realizaci návrhu architekta kuchyňské linky. Elektroinstalace v nábytku musí odpovídat ČSN 33 2000 7-713 (max. proud jednotlivého spotřebiče 16A jednofáz., připojení pevně nebo pohyblivými vodiči v lištách apod.)
+Varná deska, trouba, pračka, myčka a lednice mají samostatné obvody. Rozmístění zásuvkových a světelných vývodů odpovídá dispozici a požadavkům ČSN 33 2130 ed. 4. Běžné zásuvky se osadí ve výšce 400 mm nad hotovou podlahou; zásuvky nad pracovní deskou, spotřebičové vývody a dvojzásuvka u umyvadla se osadí podle jejich účelu a kapitoly „Elektroinstalace koupelny“. Při provádění se přívody kuchyně přizpůsobí konečné sestavě nábytku a spotřebičů. Vedení v nábytku musí odpovídat ČSN 33 2000-7-713 a návodům výrobců.
 
 Ovládání osvětlení na chodbě je navrženo střídavými přepínači.
 
-Osvětlení v pokojích a místnostech příslušenství v 1.NP bude ovládáno pomocí jednopólových spínačů, nebo přepínačů od vstupních dveří do místnosti a postelí, výška umístění spínačů 1150 - 1200mm od konečné podlahy.
+Osvětlení místností bude ovládáno spínači a přepínači podle půdorysů. Spínače se osadí ve výšce 1150–1200 mm nad hotovou podlahou.
 
 Dle požadavku stavebníka je uvažováno s el. vývody pro žaluzie u oken, které stavebník určil.
 
-### ČSN 33 21 30 čl. 7.8.1 – Umývací prostor
+### Elektroinstalace koupelny
 
-V umývacím prostoru má být svítidlo umístěno tak, aby jeho spodní okraj byl alespoň 1,8m nad podlahou. Světelný zdroj svítidla musí být kryt ochranným sklem. Všechny vnější části svítidla, které mohou být níže, než 2,5m nad podlahou, musí být z trvanlivého izolantu. Je–li svítidlo umístěno níže, než 1,8m nad podlahou, musí být chráněno před mechanickým poškozením (např. ochranným košem, nárazuvzdorným krytem a pod.) a musí být v provedení IP X1. Spodní okraj svítidla však nesmí být v žádném případě níže, než 0,4m nad horním okrajem umývadla, nebo dřezu.
+Instalace se provede podle ČSN 33 2000-7-701 ed. 3 včetně platných změn a oprav a ČSN 33 2130 ed. 4. Jediná dvojzásuvka u umyvadla bude mimo umývací prostor, se spodní hranou 1200 mm nad hotovou podlahou a mimo zakázané zóny sprchy. Umístění a krytí svítidla, vypínače, FCU a přívodů musí odpovídat příslušným zónám a pokynům výrobců; koupelnový FCU Reverso Bath má krytí IPX4. Obvody napájející koupelnu budou chráněny proudovým chráničem IΔn ≤ 30 mA, typu vhodného pro připojená zařízení. Konečné osazení se při provádění zkoordinuje se skutečnou sprchovou zástěnou, dveřmi a výtoky. Ochranné pospojování je řešeno v samostatné kapitole.
 
-Další spotřebiče (pevně připojené např. koupelnové skříňky) lze v umývacím prostoru instalovat za předpokladu, že jsou pro použití v umývacím prostoru výrobcem určeny a jejich vlastnosti, které použití v umývacím prostoru umožňují, jsou typově ověřeny. V místnosti s koupací vanou či sprchou musí být tyto spotřebiče připojeny přes proudový chránič 30mA.
-
-## Technická zařízení budovy
+## 5. Technická zařízení budovy
 
 ### Řízené větrání
-
-Je navrženo pomocí rekuperace která bude mít vlastní obvod.
 
 Jednotka **HERU 100 T EC-y2** je umístěna v S.04 v nevytápěném suterénu. Samostatný jednofázový okruh je na L1; jednotka se dodanou vidlicí připojí do vyhrazené přístupné zásuvky u skříně jednotky. Tato zásuvka není součástí společného zásuvkového obvodu suterénu. Vestavěný elektrický dohřev 1,2 kW je v regulaci deaktivován; pro provozní bilanci se uvažují ventilátory do 1,6 A. Přívod a jeho ochrany se dimenzují podle katalogového provedení jednotky 1,41 kW / 6,9 A. Základní větrání se při odkládání tepelného zdroje zachovává.
 
@@ -171,12 +156,12 @@ Jednotka **HERU 100 T EC-y2** je umístěna v S.04 v nevytápěném suterénu. S
 
 Vytápění, chlazení a ohřev TV zajišťuje **Mitsubishi PUZ-SWM80YAA + ERSF-YM9E**. Elektrická koordinace zahrnuje samostatné výkonové přívody a proudové řízení priorit:
 
-- Venkovní TČ: samostatný pevný třífázový přívod, maximální proud 8 A na fázi; výchozí jištění podle výrobce 3×16 A.
-- Záložní ohřívač hydroboxu: samostatný třífázový přívod; zapojena pouze banka BH1 3 kW, banka BH2 6 kW zablokována nastavením SW2-3 ON. Výchozí jištění podle výrobce 3×16 A.
+- Venkovní TČ: samostatný pevný třífázový přívod CYKY-J 5×2,5 mm², maximální proud 8 A na fázi; jistič C16/3P a samostatný chránič typu B podle kapitoly 2.3.
+- Záložní ohřívač hydroboxu: samostatný třífázový přívod; zapojena pouze banka BH1 3 kW, banka BH2 6 kW zablokována nastavením SW2-3 ON. Navrženo jištění B16/3P+N s ochranou 30 mA typu A a přívod CYKY-J 5×2,5 mm².
 - Jediná dolní patrona TV 2,5 kW: samostatný jednofázový přívod na L3 přes stykač a bezpečnostní termostat. Výstup FTC7 OUT9 ovládá oddělovací relé, nikoli výkon patrony přímo.
 - Šest FCU: společný jednofázový okruh; oddělené řídicí kontakty a sezónní volba podle části VYT. Pasivní 51l buffer nemá elektrický přívod.
 
-Elektronika a čerpadlo hydroboxu se napájí v zapojení S1/S2/S3 podle výrobce; v bilanci se nepřidává další domnělý 9kW nebo 6kW dohřev. Uvedené přívody TČ, hydroboxu a patrony jsou ve schématu rozvaděče samostatnými obvody. Obecný zásuvkový obvod koupelny napájí pouze dvojzásuvku u umyvadla a dvojzásuvku u dveří. Hydrobox ani patrona zásobníku se do tohoto obvodu nepřipojují; používají popsané samostatné přívody. FCU mají vlastní společný okruh a HERU vlastní zásuvku v S.04. Pasivní buffer nevyžaduje napájení.
+Elektronika a čerpadlo hydroboxu se napájí v zapojení S1/S2/S3 podle výrobce; v bilanci se nepřidává další domnělý 9kW nebo 6kW dohřev. Uvedené přívody TČ, hydroboxu a patrony jsou ve schématu rozvaděče samostatnými obvody. Hydrobox, zásobník TV a buffer jsou umístěny v chodbě 0.04. Obecný zásuvkový obvod koupelny napájí pouze dvojzásuvku u umyvadla. Hydrobox ani patrona zásobníku se do tohoto obvodu nepřipojují; používají popsané samostatné přívody. FCU mají vlastní společný okruh a HERU vlastní zásuvku v S.04. Pasivní buffer nevyžaduje napájení.
 
 Proudové řízení sleduje True-RMS proud všech tří fází v rozsahu nejméně 0–50 A, s obnovou do 1 s. Při překročení 23 A po 1 s na kterékoli fázi odebere povolení stykače patrony TV. Trvá-li po jejím odložení proud nad 24 A po 2 s, sepne IN4 /TBI.1 1–2 v režimu Demand control = Heat source OFF. Tento vstup odstaví kompresor i záložní ohřívač. Výkonový přívod kompresoru ani elektroniky se proudovým řízením neodpojuje; IN5 se k odlehčení nepoužije.
 
@@ -184,9 +169,9 @@ Zdroj se znovu povolí nejdříve po 10 minutách odstavení a po 120 s stabiln�
 
 Pračka, myčka, trouba a lednice mají každý vlastní zásuvkový obvod vedený z rozvaděče přes sdruženou stoupací trasu; varná deska má oddělený vícefázový přívod. Tyto zásuvky nejsou součástí obecných zásuvkových smyček místností. Trouba je v půdorysu předběžně přiřazena k poloze varné desky. Jištění, doplňková ochrana a průřezy musí odpovídat délce, uložení, vypínacím podmínkám a požadavkům konkrétního spotřebiče; bilanční proud není automaticky hodnotou jističe obvodu.
 
-## Hlavní a doplňující pospojování
+## 6. Uzemnění, pospojování a ochrana před přepětím
 
-HEP je umístěna v přístupné skříni pod domovním rozvaděčem v chodbě 0.04. Připojí se na společný základový zemnič s využitím již zakresleného vývodu u stěny mezi S.03 a S.04. Zemnicí vývod bude ukončen v přístupném, proti korozi chráněném přechodu na měděný zemnicí vodič Cu 16 mm². HEP se propojí s přípojnicí PE/PEN rozvaděče vodičem Cu 16 mm². Rozdělení PEN se provede v rozvaděči; za místem rozdělení se PE a N znovu nespojují.
+HEP je umístěna v přístupné skříni pod domovním rozvaděčem v chodbě 0.04. Připojí se na společný základový zemnič vývodem u stěny mezi S.03 a S.04. Zemnicí vývod bude ukončen v přístupném, proti korozi chráněném přechodu na měděný zemnicí vodič Cu 16 mm². HEP se propojí s přípojnicí PE/PEN rozvaděče vodičem Cu 16 mm². Rozdělení PEN se provede v rozvaděči; za místem rozdělení se PE a N znovu nespojují.
 
 Hlavní ochranné pospojování propojí HEP s cizími vodivými částmi vstupujícími do objektu a s relevantními kovovými konstrukcemi a potrubím vytápění. Pro hlavní větve pospojování se navrhuje Cu 10 mm². Doplňující pospojování koupelny se provede Cu 4 mm² podle ČSN 33 2000-7-701 a skutečného uspořádání současně přístupných neživých a cizích vodivých částí. Ochranné vodiče spotřebičů zůstávají součástí jejich napájecích přívodů. Samostatný kovový předmět na plastovém potrubí se nepovažuje automaticky za cizí vodivou část.
 
@@ -204,11 +189,7 @@ F001 je kombinovaný svodič bleskových proudů a přepětí **SALTEK FLP-12,5 
 
 Svodič se připojí krátkými přímými vodiči Cu 16 mm²; celková připojovací délka se udrží nejvýše 0,5 m podle zapojení výrobce. Připojení zahrne PE/PEN rozvaděče i návaznost na HEP. Předřazené jištění musí odpovídat návodu výrobce, maximálně 160 A gL/gG; ve schématu přívodu jsou uvažovány nadřazené pojistky 3×50 A. Napájení spotřebičů se vede mimo přívody svodiče, aby se omezila indukční vazba. U koncových přístrojů na dlouhých vedeních se ochrana koordinuje navazujícím stupněm T2/T3 podle ochranné vzdálenosti výrobce. Stav vyjímatelných modulů bude dostupný pro kontrolu.
 
-## Vnější rozvody
-
-Připojení objektu hlavním domovním vedením kabelem CYKY 4x16 uloženým v zemi. Ukončení kabelu bude v rozvaděči RD.
-
-## Hromosvod
+## 7. Ochrana před bleskem
 
 Střecha objektu: sedlová
 
@@ -222,13 +203,15 @@ Třída ochrany : LPS III
 
 Použitá metoda: mřížová soustava pro plochy střechy; geometrická kontrola ochrany komína metodou valící se koule R = 45 m.
 
-Jímací vedení: AlMgSi Ø 8 mm (přibližně 50 mm²), po obvodu střechy a hřebeni s obtokem komína. Jímač J1 je umístěn **500 mm od východního pláště komína**, na dvou výškově oddělených izolačních konzolách kotvených ke komínovému tělesu. Vrchol jímače bude **nejméně 1 300 mm nad nejvyšší částí dokončené komínové hlavice**, včetně krycí desky nebo případné stříšky. Délka od místní střešní krytiny je při modelované výšce hlavice přibližně 3,09 m; převýšení se zachová i při změně ukončení komína. Poloha, rozměry a detail podle D.1.2.2-ELE-05.
+Jímací vedení: AlMgSi Ø 8 mm (přibližně 50 mm²), po obvodu střechy a hřebeni s obtokem komína. Jímač J1 se přednostně upevní ke komínu systémovými izolačními podpěrami. Prostorová rezerva vychází ze standardních podpěr třídy délky 1030 mm (např. DEHNiso nebo rovnocenný systém). Referenční poloha je přibližně 1,0 m od pláště a vrchol 1,8 m nad dokončenou hlavicí, včetně krycí desky nebo stříšky; délka jímače od krytiny je přibližně 4,0 m. Kóty vymezují referenční řešení pro DSP; konečné odsazení, výšku a účinnou izolaci určí prováděcí návrh podle výpočtu dostatečné vzdálenosti s, ochranného prostoru a montážního systému. Výkres D.1.2.2-ELE-05.
 
 Počet svodů: **5 ks, S1–S5**, s přístupnými označenými zkušebními svorkami SZ1–SZ5. Z uzlu u paty J1 povede přímé vedení po východní střešní rovině k okapu a dále svod S5 po fasádě na boční vývod společného základového zemniče. Obvodové a hřebenové propojení i čtyři rohové svody S1–S4 zůstávají součástí soustavy. S5 se v místě okapu vodivě propojí s obvodovým jímacím vedením určenou svorkou.
 
 Materiál spojů a podpěr bude vzájemně korozně kompatibilní s vodiči a klempířskými prvky. Pro přechody rozdílných kovů se použijí určené přechodové spojovací součásti. Jímač a vedení u komína budou odděleny od vodivých částí komínového systému; izolované uchycení se nesmí vodivě přemostit. Dostatečná vzdálenost s se dodrží i vůči ostatním vodivým částem a instalacím podle souboru ČSN EN IEC 62305.
 
-Izolační podpěry budou systémové, podle ČSN EN IEC 62561-8. Jejich účinná izolační délka a provedení se určí z výpočtu dostatečné vzdálenosti s pro skutečnou propojenou jímací soustavu a pět svodů. **Odstup 500 mm od pláště není automaticky požadovanou ani ověřenou hodnotou s.** U GFK podpěr se zohlední koeficient výrobce (např. km = 0,7); celková délka držáku se nezaměňuje za účinnou izolační délku. Posouzení zahrne výztuž, krycí desku, oplechování, kotvení a ostatní vodivé části komína i přilehlé střechy. Keramické těleso samo nenahrazuje elektrickou izolaci podpěr. Únosnost komína, kotev, konzol a jímače pro zatížení větrem musí odpovídat zvolené systémové sestavě; upevnění nesmí zasáhnout komínovou vložku ani omezit její dilataci.
+Izolační podpěry budou systémové podle ČSN EN IEC 62561-8. Celková délka podpěry se nezaměňuje za účinnou izolační délku; zohlední se materiálový koeficient, kovové koncové díly, skutečné vodivé části komína a střechy a zatížení větrem. Před provedením komína se stanoví příprava pro jeho systémové kotvení a případné zpevnění podle výrobce komína; při nevhodnosti tohoto uchycení se jímač podepře ze střešní nosné konstrukce. Upevnění nesmí zasáhnout komínovou vložku ani omezit její dilataci.
+
+Záložní řešení je systémově izolovaný jímač se svodem HVI odpovídající izolační třídy, vedeným po vyhrazené trase S5 na společný základový zemnič. Tato varianta zahrnuje podpůrnou trubku, oblast koncovky, připojení vyrovnání potenciálů a návaznost na ostatní jímací soustavu podle návodu výrobce; izolovaný úsek nesmí být přemostěn holým vodičem. Další možností je doplnění prostorově oddělené přímé proudové cesty k již navrženému západnímu vývodu zemniče, s novým výpočtem dělení proudu. Konečné provedení se zkoordinuje před montáží střechy a komína; dispoziční koncepce umožňuje tyto úpravy bez změny polohy komína.
 
 Uzemňovací soustava: společná, tvořená zemničem - páskem FeZn 30×4 mm ulož. nastojato v bet. základu.
 
@@ -238,123 +221,57 @@ Třída zeminy: 3
 
 Provedení podle souboru ČSN EN IEC 62305, ČSN 33 2000-5-54 a příslušných částí souboru ČSN EN IEC 62561.
 
-Rezistivita půdy (měrný odpor) : nepřesahuje 200 Ωm (použito pro výpočet).
+Návrhový předpoklad měrného odporu půdy: ρ ≤ 200 Ωm. Požadovaný odpor uzemnění se ověří měřením před uvedením do provozu.
 
-## Bezpečnost práce
+## 8. Bezpečnost práce, zkoušky a předání
 
-Výchozí revizi provede dodavatel montážních prací podle ČSN 33 2000-6. Další periodické revize provede provozovatel ve lhůtách stanovených ČSN 33 15 00, ČSN 33 2000 a po každé opravě vyvolané poruchou či poškozením el. zařízení. .Při provádění prací je nutno se řídit zákonem č.309/2006 a nařízením vlády č.591/2006.
+Odborné montáže, opravy a revize zajistí osoby s oprávněním a odbornou způsobilostí v odpovídajícím rozsahu podle zákona č. 250/2021 Sb. a nařízení vlády č. 190/2022 Sb. a č. 194/2022 Sb. Běžná obsluha domovních přístrojů se provádí podle jejich určení a návodů.
 
-Osoby pověřené obsluhou a údržbou el. zařízení musí mít odpovídající kvalifikaci dle Vyhl. CUBP č.50/78 Sb.
+Před uvedením do provozu se provede výchozí revize instalace podle ČSN 33 2000-6 ed. 2 a ověření ochrany před bleskem podle příslušných částí souboru ČSN EN IEC 62305. Součástí předání bude dokumentace skutečného provedení, výsledky měření, ověření rozvaděče, návody a funkční zkoušky ochranných a řídicích vazeb. Následné kontroly, údržba a revize se stanoví podle charakteru zařízení, prostředí, platných předpisů a návodů výrobců.
 
-§6 : pracovníci pro samostatnou činnost na el. zařízeních
+Rozvaděče a příslušná zařízení se označí bezpečnostními značkami podle ČSN ISO 3864-1 a ČSN EN ISO 7010; hlavní vypínač a jednotlivé obvody budou jednoznačně popsány. Prostupy požárně dělicími konstrukcemi se utěsní odpovídajícími systémy podle PBŘ.
 
-Tyto osoby musí prokázat znalost místních provozních a bezpečnostních předpisů, protipožárních opatření, první pomoci při úrazech elektřinou a znalost postupu a způsobu hlášení závad na svěřeném zařízení.
+Při stavebních a montážních pracích se dodrží zákon č. 309/2006 Sb. a nařízení vlády č. 591/2006 Sb. Před zemními pracemi se zajistí vytýčení sítí a dodržení podmínek jejich správců. Odpady z montáže se vytřídí a předají oprávněným příjemcům podle zákona č. 541/2020 Sb.
 
-Všechny rozvaděče budou opatřeny výstražnou bezpečnostními tabulkami dle ČSN ISO 3864.
+## 9. Související normy a předpisy
 
-| Tabulka č. | Nápis | Počet |
-|---|---|---:|
-| NB.3.01 | POZOR – ELEKTRICKÉ ZAŘÍZENÍ | 2 ks |
-| NB 2.21 | VYPNI V NEBEZPEČÍ | 2 ks |
-| NB 4.61 | HLAVNÍ VYPÍNAČ (pouze RD) | 1 ks |
+Pro návrh a provedení se použijí příslušná ustanovení níže uvedených dokumentů včetně platných změn a oprav. U souběžně platných vydání se v navazujícím prováděcím řešení použije ucelený soubor požadavků zvoleného vydání.
 
-Před započetím zemních prací na přípojkách musí stavebník (investor) zajistit přesné zaměření a vytýčení všech inž. sítí – dále viz jednotlivá vyjádření správců inž. sítí!!
+### Technické normy
 
-## 6. Seznam použitých platných norem a předpisů
+| Dokument | Oblast použití |
+|---|---|
+| ČSN 33 2000-1 ed. 2 | Základní hlediska elektrických instalací. |
+| ČSN 33 2000-4-41 ed. 3 | Ochrana před úrazem elektrickým proudem. |
+| ČSN 33 2000-4-42 ed. 2 | Ochrana před účinky tepla. |
+| ČSN 33 2000-4-43 ed. 3 | Ochrana před nadproudy. |
+| ČSN 33 2000-4-443 ed. 3 | Ochrana před atmosférickým a spínacím přepětím. |
+| ČSN 33 2000-5-51 ed. 3+Z1+Z2 | Vnější vlivy a obecné požadavky na výběr zařízení. |
+| ČSN 33 2000-5-52 ed. 2 | Elektrická vedení, zatížitelnost a uložení. |
+| ČSN 33 2000-5-53 ed. 3 | Spínací, řídicí a ochranné přístroje, včetně SPD. |
+| ČSN 33 2000-5-54 ed. 3 | Uzemnění, ochranné vodiče a pospojování. |
+| ČSN 33 2000-6 ed. 2; ČSN 33 1500 | Revize elektrických instalací a zařízení. |
+| ČSN 33 2000-7-701 ed. 3 | Prostory s vanou nebo sprchou. |
+| ČSN 33 2000-7-713 | Elektrické instalace v nábytku. |
+| ČSN 33 2130 ed. 4 | Vnitřní elektrické rozvody. |
+| ČSN EN IEC 60445 ed. 6 | Identifikace vodičů a svorek. |
+| ČSN EN IEC 61439-1 ed. 3; ČSN EN IEC 61439-3 ed. 2 | Provedení a ověření domovní rozvodnice. |
+| Soubor ČSN EN IEC 62305 | Ochrana před bleskem a její návrhové posouzení. |
+| Příslušné části souboru ČSN EN IEC 62561 | Součásti ochrany před bleskem, včetně izolačních podpěr. |
+| ČSN EN 60529 | Stupně ochrany krytem (IP). |
+| ČSN ISO 3864-1; ČSN EN ISO 7010 | Bezpečnostní barvy a značky. |
+| ČSN 73 4301 | Obytné budovy. |
 
-- ČSN ISO 3864-1 Bezpečnostní barvy a bezpečnostní značky
+### Právní předpisy
 
-- ČSN 33 2000-4-41 Ochranná opatření pro zajištění bezpečnosti – Ochrana před úrazem el. proudem
+- Vyhláška č. 131/2024 Sb., o dokumentaci staveb.
+- Vyhláška č. 146/2024 Sb., o požadavcích na výstavbu.
+- Zákon č. 250/2021 Sb., o bezpečnosti práce v souvislosti s provozem vyhrazených technických zařízení a o změně souvisejících zákonů.
+- Nařízení vlády č. 190/2022 Sb., o vyhrazených technických elektrických zařízeních a požadavcích na zajištění jejich bezpečnosti.
+- Nařízení vlády č. 194/2022 Sb., o požadavcích na odbornou způsobilost k výkonu činnosti na elektrických zařízeních a na odbornou způsobilost v elektrotechnice.
+- Zákon č. 309/2006 Sb., o zajištění dalších podmínek bezpečnosti a ochrany zdraví při práci.
+- Nařízení vlády č. 591/2006 Sb., o bližších minimálních požadavcích na bezpečnost a ochranu zdraví při práci na staveništích.
+- Zákon č. 541/2020 Sb., o odpadech.
+- Vyhláška č. 23/2008 Sb., o technických podmínkách požární ochrany staveb.
 
-- ČSN 33 2000-1 ed.2 Základní hlediska, stanovení základních charakteristik, definice
-
-- ČSN 33 2000-4-43 Elektrické instalace budov – Ochrana proti nadproudům
-
-- ČSN 33 2000-4-482 Elektrotechnické předpisy – Ochrana proti požáru v prostorách se zvláštním rizikem
-
-- ČSN 33 2000-5-51 ed.3 Elektrotech. Předpisy – Výběr a stavba el. zařízení – Všeobecné předpisy
-
-- ČSN 33 2000-5-52 ed.2 Elektrotech. Předpisy – Výběr a stavba el. zařízení – Výběr soustav a stavba vedení
-
-- ČSN 33 2000-5-523 Elektrické instalace budov – Dovolené proudy v elektrických rozvodech
-
-- ČSN 33 01 66ed.2 Označování žil kabelů a ohebných šňůr
-
-- ČSN 33 2000-5-54 ed.2 El. instalace nízkého napětí – Uzemnění, ochranné vodiče a vodiče ochranného pospojování
-
-- ČSN 33 2000-5-559 Svítidla a světelné instalace
-
-- ČSN 33 2000-6 El. instalace nízkého napětí – Revize
-
-- ČSN 33 1500 revize elektrických zařízení
-
-- ČSN 33 2000-7-701 El. instalace nízkého napětí – Prostory s vanou a sprchou
-
-- ČSN 33 2000-7-710 El. instalace nízkého napětí – Zdravotnické prostory
-
-- ČSN 33 21 80 Elektrotechnické předpisy ČSN – Připojování el. přístrojů a spotřebičů
-
-- ČSN 33 21 30 ed.3 El. instalace nízkého napětí – Vnitřní el. rozvody
-
-- ČSN 33 21 40 Elektrický rozvod v místnostech pro lékařské účely
-
-- ČSN 34 16 10 Elektrický silnoproudý rozvod v průmyslových provozovnách
-
-- ČSN EN 12464-1 ed.2 Světlo a osvětlení – Osvětlení pracovních prostorů – Vnitřní pracovní prostory
-
-- ČSN EN 1838 Světlo a osvětlení – Nouzové osvětlení
-
-- ČSN EN 60 439-1 Rozvaděče NN
-
-- ČSN 73 08 02 Požární bezpečnost staveb – Nevýrobní objekty
-
-- ČSN 73 43 01 Obytné budovy
-
-- Zákony : č.309/2006 Sb Další požadavky o bezpečnosti a ochraně zdraví při práci
-
-- č.185/2001Sb Zákon o odpadech
-
-- Nařízení vlády : NV č.591/2006
-
-- Vyhláška : č.268/2006 Sb Vyhláška o technických požadavcích na stavby
-
-- č.363/2001Sb Vyhláška o nakládání s odpady
-
-- č. 23/2008Sb Vyhláška o technických podmínkách požární ochrany staveb
-
-- č. 268/2011Sb Novela vyhlášky o technických podmínkách požární ochrany staveb
-
-## Určení vnějších vlivů dle ČSN 33 2000 – 5-51 ed. 3
-
-Místnosti : pokoje, kuchyně, koupelna, WC, schodiště, předsíň, pracovna, technická místnost,šatna, ložnice – prostory normální
-
-| Č. čl. ČSN 33 2000-3 | Povaha vnějších vlivů | Výskyt, třída vnějšího vlivu |
-|---|---|---|
-| 321.1 | Teplota okolí AA | AA 5 |
-| 321.2 | Atmosférické podmínky v okolí AB | AB 5 |
-| 321.3 | Nadmořská výška AC | AC 1 |
-| 321.4 | Výskyt vody AD | AD 1 |
-| 321.5 | Výskyt cizích pevných těles AE | AE 1 |
-| 321.6 | Výskyt korozivních nebo znečišťujících látek AF | AF 1 |
-| 321.7.1 | Rázy AG | AG 1 |
-| 321.7.2 | Vibrace AH | AH 1 |
-| 321.8 | Výskyt rostlinstva nebo plísní AK | AK 1 |
-| 321.9 | Výskyt živočichů AL | AL 1 |
-| 321.10 | Elektromagnetická, elektrostatická nebo ionizující působení AM | AM 1 |
-| 321.11 | Sluneční záření AN | AN 1 |
-| 321.12 | Seismické účinky AP | AP 1 |
-| 321.13 | Bouřková činnost AQ | AQ 1 |
-| 321.14 | Pohyb vzduchu AR | AR 1 |
-| 321.15 | Vítr AS | Neklasifikuje se |
-| | **Využití s povahou** | |
-| 322.1 | Schopnost osob BA | BA 1 |
-| 322.3 | Dotyk osob s potenciálem země BC | BC 2 |
-| 322.4 | Podmínky v případě nebezpečí BD | BD 1 |
-| 322.5 | Povaha zpracovávaných nebo skladovaných látek BE | BE 1 |
-| | **Konstrukce budov s povahou** | |
-| 323.1 | Stavební materiály CA | CA 1 |
-| 323.2 | Konstrukce budovy CB | CB 1 |
-
-Vnější vlivy mimo rámec ČSN 33 2000-3: nevyskytují se.
-
-Soupis vnějších vlivů, které nejsou dle ČSN 33 2000-5-51 normální: —.
+Právní předpisy se použijí ve znění pozdějších předpisů. Podmínky připojení a měření budou odpovídat požadavkům provozovatele distribuční soustavy.

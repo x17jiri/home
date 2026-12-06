@@ -1,6 +1,6 @@
 # Elektro – pracovní podklady a rozhodnutí
 
-Tento soubor není součástí vydávané technické zprávy. Aktualizace 1. 12. 2026.
+Tento soubor není součástí vydávané technické zprávy. Aktualizace 6. 12. 2026.
 
 ## Koordinace půdorysných přívodů – 4. 12. 2026
 
@@ -63,6 +63,8 @@ Hydrobox má půdorys X 5,560–5,920 m, Y 1,195–1,725 m. Původní obecná z�
 
 Potvrzeno investorem: pevné panely a zavírací dveře sprchového koutu. Zbývá výška panelů a dveří, poloha a výška pevných výtoků/hlavice a případná ruční hadice. Půdorysné odstupy obalů z IFC jsou FCU–sprcha přibližně 223 mm, zásobník–sprcha 145 mm a hydrobox–sprcha 540 mm; **nejde o normové bezpečné vzdálenosti ani průkaz vyhovění**. Výškový obal hydroboxu je 1,36–2,16 m nad hotovou podlahou. Výšky zásuvek dosud nejsou stanoveny jednotlivě; obecná věta o zásuvkách 400 mm ve zprávě neurčuje vhodné osazení u umyvadla.
 
+**Aktualizace 6. 12. 2026:** V koupelně zůstává jediná dvojzásuvka u umyvadla; investor potvrdil spodní hranu 1200 mm nad hotovou podlahou, mimo umývací prostor. Hydrobox, TUV a buffer byly přemístěny do chodby; staré odstupy z 4. 12. výše se na současný půdorys nevztahují. Výška panelů/dveří a poloha výtoků či ruční hadice sprchy dosud nejsou stanoveny.
+
 - [ČAS – náhled ČSN 33 2000-7-701 ed. 3:2025](https://csnonlinefirmy.agentura-cas.cz/html_nahledy/33/521575/521575_nahled.htm): české převzetí HD 60364-7-701:2024, souběh s edicí 2 do 6. 12. 2027; ověřit úplné znění, opravy a národní podmínky.
 - [IEC 60364-7-701:2019 – veřejný náhled SIST](https://preview.sist.si/sist-preview/23637/b686a82d669541109302676be8ecd23b/IEC-60364-7-701-2019.pdf): 701.3.4 zahrnuje integrované dveře do pevné přepážky, při posuzování se uvažují zavřené. Podle 701.30.101 může být nutné posoudit dosah za přepážkou v půdorysu i výškově, pokud je nižší než příslušná zóna; pouhý údaj „uzavřený kout“ neuzavírá kontrolu. 701.415.1.101 řeší doplňkovou ochranu RCD ≤30 mA, 701.531.2.101 její kompatibilitu se zatížením. Podklad IEC není samostatným průkazem splnění českých dodatků.
 - [ČAS / TNK 22 – ruční sprchová hadice, 16. 7. 2026](https://dap.agenturacas.gov.cz/PPV/Detail?guid=114f6642-a260-44b6-9500-95b8dc7e8da2): pro aktuální edici 3/Opr.1 musí být důsledky používání odnímatelné hadice vyhodnoceny v protokolu vnějších vlivů. Nestačí automaticky převzít půdorysný kruh od ilustračního symbolu.
@@ -103,7 +105,7 @@ Sjednocen pásek a odporové meze; rozložení základového zemniče a jeho vý
 
 Regenerace: `.venv-pdf/bin/python house2.py hromosvod`. Výstup D.1.2.2-ELE-05, A3 na výšku, střecha 1:100 a detail komína 1:50. Podkladové rozměry a výšky bere z modelu; obsahuje pouze nový dům. Referenční projekt z ledna 2022 měl dům a garáž a obsahuje současně starší ČSN 34 1390 a ČSN EN 62305-3. Z něj byla převzata jen konvence barev/označení, nikoli pevný úhel 77° nebo mezery 190/380 mm.
 
-**Aktuální zvolené provedení od 4. 12. 2026:** pět svodů, J1 na izolačních konzolách na komíně, odstup od východního pláště 500 mm, vrchol nejméně 1 300 mm nad dokončenou hlavicí. S5 vede přímo po východní střešní rovině a fasádě na již zakreslený boční vývod FeZn v ose stěny zahradních pokojů. Čtyři rohové svody a dosavadní střešní propojení se zachovávají. Výkres základů označuje tento vývod S5 / SZ5. Technická zpráva a výkres obsahují požadavky na izolaci a únosnost uchycení; normový síťový výpočet s ani konkrétní kotevní sestava tím nejsou doloženy.
+**Aktuální koncepce od 6. 12. 2026:** přednostní uchycení J1 na komín s prostorovou rezervou pro standardní izolační podpěry délky 1030 mm. Výkres vymezuje referenční odstup přibližně 1000 mm a převýšení 1800 mm nad dokončenou hlavicí; nejde o předepsanou hodnotu s ani konečnou kotevní sestavu. Zachován přímý S5 na již připravený východní vývod zemniče a čtyři rohové svody. Záložní varianta používá systémově izolovaný jímač a svod HVI odpovídající třídy. Konečný výpočet a volba sestavy jsou prováděcí koordinací; příprava kotvení se určí před provedením komína. Podrobnosti a podklady jsou v oddílu z 6. 12. 2026 níže. Starší rozměry 500/1300 mm jsou historií.
 
 **Historie – původní návrh do 4. 12. 2026:** obvodové a hřebenové vedení AlMgSi Ø 8 mm, obtok komína a čtyři rohové svody. J1 byl samostatný oddálený jímač, 2 m nad korunou, 1,2 m od pláště, asi 4,30 m od krytiny. Následující hodnoty 1,894 / 1,712 m a 1,054 m patří tomuto původnímu návrhu; aktuální rozměry a výsledky jsou v závěru tohoto dokumentu a v regenerovaném geometrickém souboru.
 
@@ -153,7 +155,7 @@ Mechanické upevnění na komín je možné řešit systémovými izolačními v
 
 Zdroje: [DEHN – princip uzlové analýzy](https://blitzplaner.dehn.de/en-EN/calculation-separation-distance-using-nodal-analysis), [DEHNiso – km, celkové a účinné izolační délky](https://www.dehn-international.com/cs-CZ/store/f/295531/distan-n-dr-ky-dehniso-7f114bc6). Výztuž komína, kovové ukončení, oplechování a trasu svodu je nutné řešit jako jednu sestavu; výpočtové zmenšení odstupu není souhlas s vypuštěním výztuže.
 
-### Zapracované provedení – 4. 12. 2026
+### Historie zapracovaného provedení – 4. 12. 2026 (nahrazeno koncepcí z 6. 12.)
 
 - Odstup J1 od pláště 0,500 m; vrchol nejméně 1,300 m nad nejvyšší částí dokončené hlavice. V aktuálním modelu je délka od krytiny 3,094 m. Při vyšším ukončení komína musí růst i vrchol jímače.
 - J1 je uchycen ke komínu dvěma výškově oddělenými izolačními konzolami. Jejich zakreslení je dispoziční schéma, nikoli výběr konkrétního výrobku, prokázání izolace nebo statické posouzení.
@@ -163,3 +165,72 @@ Zdroje: [DEHN – princip uzlové analýzy](https://blitzplaner.dehn.de/en-EN/ca
 - Zpráva a poznámky výkresu požadují dimenzování izolačních podpěr podle výpočtu s pro skutečnou síť a koordinaci kovových částí komína/střechy. K realizaci zbývá tento výpočet a výběr odpovídající kotevní sestavy. Úprava z 1,20 m na 0,50 m tento úkol neuzavírá.
 
 Regenerovány pouze výkresy `hromosvod`, `found` (včetně zdrojových SVG u PDF) a zpráva ELE. Jednotkové kontroly zahrnují R45, trasu pátého svodu, napojení na správný vývod a zachování nevyhovujícího plnoproudového screeningu.
+
+## Stručné zadání koupelny pro DSP – 6. 12. 2026
+
+Na přání investora je zpráva stručná: obsahuje spodní hranu jediné dvojzásuvky 1200 mm nad hotovou podlahou, umístění mimo umývací prostor a zakázané zóny, vhodné krytí zařízení, RCD ≤30 mA a odkaz na pospojování. Podrobnosti skutečné zástěny a výtoků zůstávají koordinačním údajem pro provádění. Zpráva netvrdí, že proběhlo úplné zónové ověření. Hydrobox, TUV a buffer jsou uvedeny v chodbě. Aktualizovány odkazy na koupelnovou normu ed. 3 včetně změn/oprav a ČSN 33 2130 ed. 4; nejde o úplný audit ostatních převzatých norem a předpisů.
+
+## Návrhové osazení rozvaděče – 6. 12. 2026
+
+Na pokyn investora doplněny všechny vývody místo prázdných polí. Zůstává 35 obvodů a dosavadní číslování FA/WL. Hydrobox FA13 i patrona TV FA14 jsou v 0.04. Přívod CYKY-J 4×16 mm², hlavní jistič před elektroměrem 3×25 A charakteristiky B, hlavní vypínač QM01 63 A/3P. Všechny obvody mají explicitní fáze; dříve dohodnuté fáze velkých spotřebičů jsou zachovány. Vedení a ochrany jsou návrhovým zadáním pro DSP, nikoli výpočtem skutečných instalovaných délek.
+
+- Světla: B10, CYKY-J 3×1,5, vlastní RCBO typu A/30 mA pro každý obvod.
+- Běžné zásuvky včetně trouby/myčky/pračky/patrony: B16, CYKY-J 3×2,5. Lednice B10. Dlouhá společná suterénní trasa B16 a 3×4 mm².
+- FCU: B10 a 3×1,5; HERU: B10 a 3×2,5, dimenzováno i pro katalogový přívod při ponechaném zákazu elektrického dohřevu. Pro FCU, HERU a pračku zvolen RCBO typu F/30 mA s ohledem na jednofázovou elektroniku/měniče. Je to návrhová volba, nikoli tvrzení, že každý z výrobců vyžaduje právě typ F.
+- Varná deska, garážová třífázová zásuvka a dohřev hydroboxu: B16, CYKY-J 5×2,5, RCBO typu A/30 mA, spínaný N. Varná deska podle dohodnuté bilance využívá L1/L2; L3 je pro její přívod rezervní. Dohřev je nadále omezen na BH1 3 kW.
+- Venkovní TČ: C16/3P, CYKY-J 5×2,5 a samostatný FI35 40 A/4P typu B/30 mA. Typ B je konzervativní projektová volba pro třífázový měnič; nevyvozuje se z pouhého označení jističe „B“. Před tímto vývodem není společný chránič typu A/AC. Výrobcem doložené 16 A je proud jištění, charakteristika C je návrhová volba.
+- Jističe a RCBO: Icn nejméně 10 kA. Konečné zkratové poměry, úbytky, uložení/seskupení kabelů, tepelná zatížitelnost a vypínací podmínky se ověří podle skutečného provedení; neprohlašuje se selektivita všech stupňů jištění. Ponechána prostorová rezerva rozvaděče nejméně 25 %; přesný výrobek rozvodnice a detail ovládacích stykačů/relé zůstávají prováděcí koordinací.
+- Schéma nyní rozlišuje přívodní PEN, rozdělení na N/PE, vstupní N před ochrannými přístroji a samostatné N každého vývodu za jeho ochranou. N se nevede z kabelu přímo na společnou přípojnici za chrániči. PE se nespíná. Jde o jednopólové schéma: spojení žil na osu vývodní čáry představuje kabelový svazek, nikoli fyzické spojení L, N a PE.
+
+Podklady pro volbu ochrany:
+
+- [OEZ – světelné obvody a samostatné 30mA ochrany podle ČSN 33 2130 ed. 4](https://www.oez.cz/files/editor_source/PDF-ke-stazeni/Aktuality-clanky/2026/Prakticke-rady-pro-rozvodnice-v-domovnich-instalacich_Svetelne-obvody.pdf).
+- [Eaton – typy proudových chráničů](https://www.eaton.com/cz/cs-cz/markets/residential/typy-proudovych-chranicu.html): rozlišení A/F/B, typ B pro aplikace s třífázovými měniči.
+- [Eaton – aplikační příručka, kapitola 3.10](https://www.eaton.com/content/dam/eaton/products/electrical-circuit-protection/circuit-breakers/xpole-rccb/cz/eaton-RCD-proudove-chranice-prirucka-2017-cs-cz.pdf): volba F pro jednofázové měniče a B pro třífázové, koordinace svodových proudů.
+- Jištění Mitsubishi 16 A a příkonové meze z dříve uvedeného Data Book Ecodan v6.0; výběr ochrany se při dodávce zkoordinuje s aktuálním návodem přesně dodaného provedení.
+
+Regenerován pouze `rozvadec` a PDF zprávy ELE. Podrobné schéma řízení a proudových priorit nebylo rozšířeno; zůstává odloženo na provádění podle dohody investora.
+
+## Prostorová rezerva a záložní řešení J1 – 6. 12. 2026
+
+Stavebník požaduje obecné zadání pro povolení, přednostní montáž na komín a proveditelnou zálohu bez přesunu komína. Podrobné dimenzování ponechat provádění. Před vyzděním komína však určit přípravu kotvení a případného zpevnění podle výrobce komína; nevhodné kotvení lze nahradit podepřením ze střešní nosné konstrukce. Dlouhé konzoly a přibližně čtyřmetrový jímač nelze považovat za staticky ověřené jen podle obrázku. Izolační podpěry pro holý jímač a kompletní sestava HVI jsou dvě odlišné varianty.
+
+- **Standardní podpěry:** v dohledaném hotovém sortimentu DEHNiso s držákem tyče a upevňovací deskou je nejdelší varianta **106123, DIDH 16 1030 BP V2A GFK**. Celková délka 1030 mm, účinná izolační délka 945 mm, km = 0,7; ekvivalentní vzduchová vzdálenost je proto **0,6615 m**, nikoli 1,03 m. Český distributor EMAS ji nabízí na objednávku. Nejde o tvrzení, že jde o absolutně nejdelší držák na trhu nebo kompletní schválenou sestavu pro náš komín.
+- **Referenční geometrie:** odstup 1,000 m, vrchol 1,800 m nad dokončenou hlavicí, délka od modelované krytiny **3,957 m**. Místní R45 dosah na koruně **1,715 m**, potřeba k rohu tělesa **1,513 m**, při hypotetickém přesahu hlavice 100 mm potřeba **1,628 m**. Výškový přesah se vždy vztahuje k nejvyšší části skutečné hlavice. Nejde o úplnou prostorovou kontrolu střechy a okolí.
+- **Výpočet s zůstává prováděcí úlohou:** původní plnoproudový screening celé dlouhé trasy dává 1,032 m; samostatná přímá trasa dává **0,716 m**. Ani tato hodnota sama nepotvrzuje podpěru s ekvivalentem 0,662 m. Dělení proudu skutečnou sítí může požadavek snížit, ale není zde doloženo normovým výpočtem. Stav modelu zůstává `network_calculation_required`; původní odporová studie se nepoužívá jako důkaz splnění.
+- **Záloha HVI:** například HVI power long má podle výběrového listu ekvivalentní vzduchovou vzdálenost do **0,90 m**, pro základní uspořádání LPS III/IV s jedním svodem maximální délku **22,5 m**, oblast koncovky **1,8 m** a minimální poloměr ohybu **270 mm**. Náš konzervativní součet od vrcholu jímače po základový vývod je **17,892 m**, tedy menší než 22,5 m. To je prostorová/délková rezerva pro věrohodnou záložní variantu, **nikoli potvrzení kompletní sestavy HVI**. Zvolit celý systém včetně podpůrné trubky, koncovky, vyrovnání potenciálů, izolovaných podpěr a návaznosti na ostatní střešní vedení. Koncovku nesmí přemostit holé propojení k hřebeni; vedení musí zůstat v ochranném prostoru jímačů. Detail současné holé soustavy tedy nelze pouze doplnit kusem izolovaného kabelu.
+- **Další oddělená cesta:** při potřebě lze vést další přímou větev po protější střešní rovině na již zakreslený západní boční vývod FeZn ve stejné ose. Západní vývod je v základech připraven; šestý svod zatím není předepsán ani započten jako stejný díl proudu. Nová trasa vyžaduje přepočet s a koordinaci střechy/fasády.
+- **Silnější vodič není spolehlivá záloha pro s:** sníží stejnosměrný odpor, avšak u bleskového impulzu rozhoduje také indukčnost a geometrie celé sítě. Dva vodiče vedle sebe nelze automaticky považovat za dvě nezávislé cesty nebo jimi prostě půlit s. Preferovat prostorově oddělenou krátkou trasu nebo systémově izolovaný svod.
+
+Podklady (interně, nevkládat webové odkazy do vydávané zprávy):
+
+- [DEHN – standardní držáky, rozměry a materiálový faktor](https://www.dehn.de/de-DE/store/f/295531/dehniso-distanzhalter).
+- [EMAS – česká nabídka 106123, na objednávku](https://www.emas.cz/drzak-izol-na-stenu-1030mm-rd16).
+- [DEHN – výběr vodičů HVI a mezní délky](https://www.dehn.cz/sites/default/files/media/files/letak_snadny_vyber_vodicu_hvi_2023.pdf).
+- [DEHN – kontrolní seznam instalace HVI](https://www.dehn-international.com/sites/default/files/media/files/checklist-for-hvi-installation-fb2848_0.pdf).
+- [DEHN – vedení svodů a paralelní proudové cesty](https://blitzplaner.dehn.de/en-EN/installation-down-conductors), [uzlová analýza](https://blitzplaner.dehn.de/en-EN/calculation-separation-distance-using-nodal-analysis).
+
+Regenerován pouze výkres `hromosvod` (včetně zdrojového SVG u PDF) a zpráva ELE. Jedenáct jednotkových kontrol prošlo; nový případ ověřuje místní ochranu koruny i s půdorysným přesahem 100 mm a zachování neuzavřeného síťového výpočtu. Výkres byl vizuálně zkontrolován.
+
+
+## Vyčištění předpisů a převzatých pasáží zprávy – 6. 12. 2026
+
+Aktualizována pouze zpráva ELE a její PDF. Odstraněny zrušené předpisy a nepříslušné odkazy na zdravotnické prostory, průmyslové provozy a nouzové osvětlení. Identifikace vodičů odkazuje na 60445 ed. 6, rozvodnice na 61439-1 ed. 3 a 61439-3 ed. 2, nadproudy na 4-43 ed. 3, uzemnění na 5-54 ed. 3. Ponechána skutečně platná starší vydání (např. 4-42 ed. 2); čísla edic se nepřepisovala plošně. Právní předpisy jsou citovány ve znění pozdějších předpisů. U norem platí společný požadavek na platné změny a opravy včetně 5-52/Z4 a oprav koupelnové normy a 5-53.
+
+Zrušena duplicitní tabulka vnějších vlivů se starými čísly článků 33 2000-3 a plošným CA1 pro dům s dřevěnými částmi krovu. Pro povolovací stupeň ji nahrazuje stručné zadání podle skutečných prostředí; podrobné určení zůstává prováděcí koordinací. Venkovní zásuvky/krabice/přístroje vystavené stříkající vodě mají návrhové minimum IP44 (původně rozporné IP43). Tím se neuděluje obecné povolení k umístění přístroje do libovolné koupelnové zóny. Výchozí revize, odborné práce, značení a předání popsány stručně; zachovány odborné kontroly a návaznost na PBŘ. Podrobné normové texty nejsou tímto redakčním úkonem plně technicky přezkoušeny.
+
+Ponechána bilance a její fáze, 3×25 A, vybavení rozvaděče, proudové priority, umístění zařízení a koncepce LPS z předchozího kroku. Úhel k vrcholu jímače se podle pokynu investora nevkládá do dokumentace. Webové zdroje zůstávají pouze zde:
+
+- [PSP – zákon 250/2021 Sb., zrušení vyhlášky 50/1978 Sb.](https://www.psp.cz/sqw/sbirka.sqw/sbirka.sqw?cz=250&r=2021).
+- [e-Sbírka – NV 190/2022 Sb.](https://e-sbirka.gov.cz/sb/2022/190), [NV 194/2022 Sb.](https://e-sbirka.gov.cz/sb/2022/194), [odpady 541/2020 Sb.](https://e-sbirka.gov.cz/sb/2020/541).
+- [MMR – aktuální požadavky na výstavbu, novela účinná 1. 7. 2026](https://mmr.gov.cz/cs/ministerstvo/stavebni-pravo/pravo-a-legislativa/novy-stavebni-zakon/vyhlasky/novela-vyhlasky-c-146-2024-sb-%2C-o-pozadavcich-na-v).
+- [ČAS – 4-43 ed. 3](https://csnonline.agentura-cas.cz/Detailnormy.aspx?k=519213), [ukončení ed. 2 dne 23. 8. 2026](https://csnonline.agentura-cas.cz/Detailnormy.aspx?k=86830), [stále platná 4-42 ed. 2](https://csnonline.agentura-cas.cz/Detailnormy.aspx?k=89952).
+- [ČAS – konsolidovaná 5-51 ed. 3+Z1+Z2](https://csnonline.agentura-cas.cz/Detailnormy.aspx?k=513609), [5-52 ed. 2/Z4:2026](https://csnonline.agentura-cas.cz/DetailZmeny.aspx?k=523843).
+- [ÚNMZ – 5-54 ed. 3/Z2 ve Věstníku 5/2023](https://unmz.gov.cz/wp-content/uploads/Vestnik-5-23.pdf).
+- [ČAS – 61439-1 ed. 3](https://csnonline.agentura-cas.cz/Detailnormy.aspx?k=514341), [61439-3 ed. 2](https://csnonline.agentura-cas.cz/Detailnormy.aspx?k=522032), [60445 ed. 6](https://csnonline.agentura-cas.cz/Detailnormy.aspx?k=514840).
+- [ČAS – 33 2000-1 ed. 2](https://csnonline.agentura-cas.cz/Detailnormy.aspx?k=83182), [33 2000-7-713](https://csnonline.agentura-cas.cz/Detailnormy.aspx?k=504249), [7-701 ed. 3 se změnou a opravou](https://csnonline.agentura-cas.cz/Detailnormy.aspx?k=521575).
+- [ČAS – 5-53 ed. 3/Opr. 1:2026](https://seznamcsn.agentura-cas.cz/soubory/opravy/33/515910/Zmeny/522254.pdf), [vyjádření k revizím 33 2000-6 ed. 2](https://dap.agenturacas.gov.cz/PPV/Detail?guid=af5af293-0f91-43f5-8f88-6761ade4e798).
+
+Starší zápisy o nedoplněných hodnotách vývodů a fází v tomto pracovním souboru popisují tehdejší stav: od doplnění rozvaděče 6. 12. 2026 má všech 35 vývodů fáze, jištění, kabely a ochrany. K dopracování zůstávají uvedené detaily provádění.
+
+Ověření exportu: PDF je A4, 11 stran; text zkontrolován na odstraněné citace a nové odkazy, stránkování a tabulky vizuálně zkontrolovány. Porovnáním s výchozím zdrojem ověřeno zachování celé bilance/ochran, funkční koordinace vytápění a koncepce jímače. Kontrola rozdílů nehlásí chyby formátování.

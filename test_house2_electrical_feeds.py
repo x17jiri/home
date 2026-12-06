@@ -102,6 +102,28 @@ class ElectricalEquipmentFeedTests(unittest.TestCase):
         for key in ("hydrobox-backup", "dhw-booster", "ventilation", "basement-Heat pump"):
             self.assertIn(key, v["electrical_circuit_ids"]())
 
+    def test_board_specs_are_complete_and_keep_equipment_coordination(self):
+        circuits = self.v["electrical_distribution_circuits"]()
+        by_key = {c.key: c for c in circuits}
+        for circuit in circuits:
+            self.assertNotIn(circuit.protection, ("", "— A"))
+            self.assertTrue(circuit.cable.startswith("CYKY-J "))
+            self.assertTrue(circuit.phase)
+            self.assertEqual(circuit.rcd_ma, 30)
+            if circuit.kind == "light":
+                self.assertEqual(circuit.rcd_type, "A")
+                self.assertFalse(circuit.separate_rcd)
+        for key in ("hydrobox-backup", "dhw-booster"):
+            self.assertEqual(by_key[key].room, "0.04")
+        pump = by_key["basement-Heat pump"]
+        self.assertEqual(pump.protection, "C16")
+        self.assertEqual(pump.rcd_type, "B")
+        self.assertTrue(pump.separate_rcd)
+        self.assertEqual(pump.phase, "L1–L3")
+        self.assertEqual(by_key["hydrobox-backup"].protection, "B16")
+        for key in ("fan-coils", "ventilation", "washing-machine"):
+            self.assertEqual(by_key[key].rcd_type, "F")
+
 
 if __name__ == "__main__":
     unittest.main()

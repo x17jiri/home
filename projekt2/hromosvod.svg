@@ -1,5 +1,5 @@
 <?xml version='1.0' encoding='utf-8'?>
-<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="297mm" height="420mm" viewBox="0 0 297 420"><rect width="297" height="420" fill="white" /><g id="sheet-drawing-1"><svg baseProfile="full" data-scale="1:100" height="172.56" id="sheet-1-root" version="1.1" viewBox="0 0 216 172.56" width="216" x="40.5" y="18.72"><text class="drawing-title" x="108" y="6.5" text-anchor="middle" style="font-family: DejaVu Sans, sans-serif; font-size: 4px; font-weight: bold; fill: black; stroke: none;">D.1.2.2-ELE-05. Ochrana před bleskem – půdorys střechy 1:100</text><g class="drawing-title-content" transform="translate(0, 10)"><defs><style class="drawing-line-colors" type="text/css">#sheet-drawing-1 .drawing-line-color-000000, #sheet-drawing-1 .PredefinedType-LINEWORK.load-bearing-wall-outline.drawing-line-color-000000 { stroke: #000000 !important; }
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="297mm" height="420mm" viewBox="0 0 297 420"><rect width="297" height="420" fill="white" /><g id="sheet-drawing-1"><svg baseProfile="full" data-scale="1:100" height="183.667" id="sheet-1-root" version="1.1" viewBox="0 0 216 183.667" width="216" x="40.5" y="13.1665"><text class="drawing-title" x="108" y="6.5" text-anchor="middle" style="font-family: DejaVu Sans, sans-serif; font-size: 4px; font-weight: bold; fill: black; stroke: none;">D.1.2.2-ELE-05. Ochrana před bleskem – půdorys střechy 1:100</text><g class="drawing-title-content" transform="translate(0, 10)"><defs><style class="drawing-line-colors" type="text/css">#sheet-drawing-1 .drawing-line-color-000000, #sheet-drawing-1 .PredefinedType-LINEWORK.load-bearing-wall-outline.drawing-line-color-000000 { stroke: #000000 !important; }
 #sheet-drawing-1 .drawing-line-color-009eaa, #sheet-drawing-1 .PredefinedType-LINEWORK.load-bearing-wall-outline.drawing-line-color-009eaa { stroke: #009eaa !important; }
 #sheet-drawing-1 .drawing-line-color-249447, #sheet-drawing-1 .PredefinedType-LINEWORK.load-bearing-wall-outline.drawing-line-color-249447 { stroke: #249447 !important; }
 #sheet-drawing-1 .drawing-line-color-555555, #sheet-drawing-1 .PredefinedType-LINEWORK.load-bearing-wall-outline.drawing-line-color-555555 { stroke: #555555 !important; }
@@ -1251,136 +1251,136 @@
     <use xlink:href="#sheet-1-stone-wall-outlines" opacity="0.2" />
 </pattern>
 </defs>  <defs />
-  <line class="GlobalId-1jPBoDNlH2fxHfE0y7DS8i IfcAnnotation PredefinedType-LINEWORK drawing-line solid drawing-line-color-009eaa drawing-line-width-0p3" x1="19.300003051757812" x2="22.45000457763672" y1="20.300003051757812" y2="21.20000457763672" />
-  <path class="GlobalId-2XmNPKnTf9exScdFC$FfV1 IfcAnnotation PredefinedType-LINEWORK drawing-line dash-dot drawing-line-color-249447 drawing-line-width-0p18" d="M 26.5,25.25 L 22.4500046,21.2000046" />
 
 
-  <path class="GlobalId-3MKg6pGjf9kew3zNOE0QHE IfcAnnotation PredefinedType-LINEWORK drawing-line dash-dot drawing-line-color-249447 drawing-line-width-0p18" d="M 111.5,112.75 L 115.550003,116.800003" />
-  <path class="GlobalId-2YSow4Ti5Ffvfn5L8zLqs6 IfcAnnotation PredefinedType-LINEWORK drawing-line dash-dot drawing-line-color-249447 drawing-line-width-0p18" d="M 26.5,112.75 L 111.5,112.75 L 111.5,25.25 L 26.5,25.25 L 26.5,112.75" />
+  <line class="GlobalId-3Jlmt1SMLD8P3Je7QC$$t9 IfcAnnotation PredefinedType-LINEWORK drawing-line solid drawing-line-color-009eaa drawing-line-width-0p3" x1="118.70001220703125" x2="115.55000305175781" y1="20.300003051757812" y2="21.20000457763672" />
+  <circle class="GlobalId-2dcr527u95XhmUF6S8b1wN IfcAnnotation PredefinedType-LINEWORK drawing-line solid drawing-line-color-009eaa drawing-circle-3 drawing-circle-exact" cx="22.45" cy="64.25" r="0.65" />
 
 
+  <line class="GlobalId-3fX3Ejae1EpAmaPpPB6OYr IfcAnnotation PredefinedType-LINEWORK drawing-line solid drawing-line-color-009eaa drawing-line-width-0p3" x1="118.70001220703125" x2="118.70001220703125" y1="117.70000457763672" y2="20.300003051757812" />
+  <line class="GlobalId-16jtDWibf2kxRicAIXjxcM IfcAnnotation PredefinedType-LINEWORK drawing-line solid drawing-line-color-009eaa drawing-line-width-0p3" x1="19.300003051757812" x2="22.45000457763672" y1="117.70000457763672" y2="116.80000305175781" />
+  <line class="GlobalId-2pyd3oe8L08e6rDX9yJNNr IfcAnnotation PredefinedType-LINEWORK drawing-line solid drawing-line-color-777777 drawing-line-width-0p16" x1="56.5" x2="66.5" y1="63.25" y2="63.25" />
+  <line class="GlobalId-2iIyOa_qPDCuSx1gn1ee3f IfcAnnotation PredefinedType-LINEWORK drawing-line solid drawing-line-color-555555" x1="19.300003051757812" x2="118.69998931884766" y1="117.70000457763672" y2="117.70000457763672" />
+  <line class="GlobalId-2iIyOa_qPDCuSx1gn1ee3f IfcAnnotation PredefinedType-LINEWORK drawing-line solid drawing-line-color-555555" x1="118.69998931884766" x2="118.69998931884766" y1="117.70000457763672" y2="20.300003051757812" />
+  <line class="GlobalId-2iIyOa_qPDCuSx1gn1ee3f IfcAnnotation PredefinedType-LINEWORK drawing-line solid drawing-line-color-555555" x1="118.69998931884766" x2="19.300003051757812" y1="20.300003051757812" y2="20.300003051757812" />
+  <line class="GlobalId-2iIyOa_qPDCuSx1gn1ee3f IfcAnnotation PredefinedType-LINEWORK drawing-line solid drawing-line-color-555555" x1="19.300003051757812" x2="19.300003051757812" y1="20.300003051757812" y2="117.70000457763672" />
+  <path class="GlobalId-2rVkLnsV982hgvNvz7XUsx IfcAnnotation PredefinedType-LINEWORK drawing-line dash-dot drawing-line-color-249447 drawing-line-width-0p18" d="M 111.5,112.75 L 115.550003,116.800003" />
+  <path class="GlobalId-1osCvFy7XDwxSSi$NSixZm IfcAnnotation PredefinedType-LINEWORK drawing-line dash-dot drawing-line-color-249447 drawing-line-width-0p18" d="M 22.4500046,64.25 L 22.4500046,60.25 L 26.5,60.25" />
 
-  <line class="GlobalId-1wpzqoFrz8s9$WPor5d2RV IfcAnnotation PredefinedType-LINEWORK drawing-line solid drawing-line-color-009eaa drawing-line-width-0p3" x1="19.300003051757812" x2="118.69998931884766" y1="20.300003051757812" y2="20.300003051757812" />
-  <line class="GlobalId-1KRNX8c_j7jg9MHBE8uj0d IfcAnnotation PredefinedType-LINEWORK drawing-line solid drawing-line-color-009eaa drawing-line-width-0p3" x1="118.70001220703125" x2="115.55000305175781" y1="20.300003051757812" y2="21.20000457763672" />
-  <circle class="GlobalId-36fLhkRff9C9w11CmVCpPI IfcAnnotation PredefinedType-LINEWORK drawing-line solid drawing-line-color-009eaa drawing-circle-3 drawing-circle-exact" cx="22.45" cy="64.25" r="0.65" />
-
-
-  <line class="GlobalId-3wF3kUkVzDKODBndm1h$pE IfcAnnotation PredefinedType-LINEWORK drawing-line solid drawing-line-color-009eaa drawing-line-width-0p3" x1="118.70001220703125" x2="118.70001220703125" y1="117.70000457763672" y2="20.300003051757812" />
-  <path class="GlobalId-09K6wu3mHExPYozTCmZxEn IfcAnnotation PredefinedType-LINEWORK drawing-line dash-dot drawing-line-color-249447 drawing-line-width-0p18" d="M 26.5,112.75 L 22.4500046,116.800003" />
-  <line class="GlobalId-3AorL2CsP9dRRu7julI3e0 IfcAnnotation PredefinedType-LINEWORK drawing-line solid drawing-line-color-000000" x1="66.5" x2="71.5" y1="66.25" y2="66.25" />
-  <line class="GlobalId-3AorL2CsP9dRRu7julI3e0 IfcAnnotation PredefinedType-LINEWORK drawing-line solid drawing-line-color-000000" x1="71.5" x2="71.5" y1="66.25" y2="62.25" />
-  <line class="GlobalId-3AorL2CsP9dRRu7julI3e0 IfcAnnotation PredefinedType-LINEWORK drawing-line solid drawing-line-color-000000" x1="71.5" x2="66.5" y1="62.25" y2="62.25" />
-  <line class="GlobalId-3AorL2CsP9dRRu7julI3e0 IfcAnnotation PredefinedType-LINEWORK drawing-line solid drawing-line-color-000000" x1="66.5" x2="66.5" y1="62.25" y2="66.25" />
-  <circle class="GlobalId-3G3gZ7AD50Ceg38GZc16q9 IfcAnnotation PredefinedType-LINEWORK drawing-line solid drawing-line-color-009eaa drawing-circle-11 drawing-circle-exact" cx="22.45" cy="21.2" r="0.65" />
+  <circle class="GlobalId-16dypoM711WPEjn$JeMBBc IfcAnnotation PredefinedType-LINEWORK drawing-line solid drawing-line-color-009eaa drawing-circle-9 drawing-circle-exact" cx="115.55" cy="21.2" r="0.65" />
 
 
-  <circle class="GlobalId-3JnJEKRlz5PAU3Xsj9INRP IfcAnnotation PredefinedType-LINEWORK drawing-line solid drawing-line-color-009eaa drawing-circle-7 drawing-circle-exact" cx="115.55" cy="116.8" r="0.65" />
+  <path class="GlobalId-1bpCqACMPEPeaeqj0WvD1r IfcAnnotation PredefinedType-LINEWORK drawing-line dash-dot drawing-line-color-249447 drawing-line-width-0p18" d="M 26.5,112.75 L 111.5,112.75 L 111.5,25.25 L 26.5,25.25 L 26.5,112.75" />
 
 
 
-
-  <circle class="GlobalId-0v6SOa4zL0Sx7OhXNeNdqG IfcAnnotation PredefinedType-LINEWORK drawing-line solid drawing-line-color-009eaa drawing-circle-8 drawing-circle-exact" cx="115.55" cy="21.2" r="1.1" />
-
-
-
-  <line class="GlobalId-2BaV$aosz8E8vhl5_fiZQ8 IfcAnnotation PredefinedType-LINEWORK drawing-line solid drawing-line-color-009eaa drawing-line-width-0p3" x1="19.300003051757812" x2="19.300003051757812" y1="117.70000457763672" y2="20.300003051757812" />
-  <line class="GlobalId-1XKkAPPZT27vt2AsUUFFXf IfcAnnotation PredefinedType-LINEWORK drawing-line solid drawing-line-color-555555" x1="19.300003051757812" x2="118.69998931884766" y1="117.70000457763672" y2="117.70000457763672" />
-  <line class="GlobalId-1XKkAPPZT27vt2AsUUFFXf IfcAnnotation PredefinedType-LINEWORK drawing-line solid drawing-line-color-555555" x1="118.69998931884766" x2="118.69998931884766" y1="117.70000457763672" y2="20.300003051757812" />
-  <line class="GlobalId-1XKkAPPZT27vt2AsUUFFXf IfcAnnotation PredefinedType-LINEWORK drawing-line solid drawing-line-color-555555" x1="118.69998931884766" x2="19.300003051757812" y1="20.300003051757812" y2="20.300003051757812" />
-  <line class="GlobalId-1XKkAPPZT27vt2AsUUFFXf IfcAnnotation PredefinedType-LINEWORK drawing-line solid drawing-line-color-555555" x1="19.300003051757812" x2="19.300003051757812" y1="20.300003051757812" y2="117.70000457763672" />
-  <line class="GlobalId-2vWiHLZuL8Q9L_NGX28fBL IfcAnnotation PredefinedType-LINEWORK drawing-line solid drawing-line-color-009eaa drawing-line-width-0p2" x1="61.5" x2="61.5" y1="65.94999694824219" y2="62.54999542236328" />
-
-
-  <line class="GlobalId-0Vvk6qHJbEhR1vH3hOtOjI IfcAnnotation PredefinedType-LINEWORK drawing-line solid drawing-line-color-777777 drawing-line-width-0p16" x1="61.5" x2="66.5" y1="63.25" y2="63.25" />
-  <line class="GlobalId-04FAFw8k1Cs9PAE$OW03Od IfcAnnotation PredefinedType-LINEWORK drawing-line solid drawing-line-color-009eaa drawing-line-width-0p3" x1="69.0" x2="69.0" y1="117.70000457763672" y2="71.25" />
-  <line class="GlobalId-04FAFw8k1Cs9PAE$OW03Od IfcAnnotation PredefinedType-LINEWORK drawing-line solid drawing-line-color-009eaa drawing-line-width-0p3" x1="69.0" x2="61.5" y1="71.25" y2="71.25" />
-  <line class="GlobalId-04FAFw8k1Cs9PAE$OW03Od IfcAnnotation PredefinedType-LINEWORK drawing-line solid drawing-line-color-009eaa drawing-line-width-0p3" x1="61.5" x2="61.5" y1="71.25" y2="57.25" />
-  <line class="GlobalId-04FAFw8k1Cs9PAE$OW03Od IfcAnnotation PredefinedType-LINEWORK drawing-line solid drawing-line-color-009eaa drawing-line-width-0p3" x1="61.5" x2="69.0" y1="57.25" y2="57.25" />
-  <line class="GlobalId-04FAFw8k1Cs9PAE$OW03Od IfcAnnotation PredefinedType-LINEWORK drawing-line solid drawing-line-color-009eaa drawing-line-width-0p3" x1="69.0" x2="69.0" y1="57.25" y2="20.300003051757812" />
-  <circle class="GlobalId-0CY2cuCBTEJvCsEza$DKCy IfcAnnotation PredefinedType-LINEWORK drawing-line solid drawing-line-color-009eaa drawing-circle-2 drawing-circle-exact" cx="22.45" cy="64.25" r="1.1" />
-
-
-
-  <circle class="GlobalId-24dpyRCpfD0vtaBDYhq0Vf IfcAnnotation PredefinedType-LINEWORK drawing-line solid drawing-line-color-009eaa drawing-circle-9 drawing-circle-exact" cx="115.55" cy="21.2" r="0.65" />
-
-
-  <line class="GlobalId-0JTzP$invFLf6sm15cf75K IfcAnnotation PredefinedType-LINEWORK drawing-line solid drawing-line-color-777777 drawing-line-width-0p16" x1="61.5" x2="66.5" y1="65.25" y2="65.25" />
-  <circle class="GlobalId-27uI_Iteb8gvwSPzcDOl2G IfcAnnotation PredefinedType-LINEWORK drawing-line solid drawing-line-color-009eaa drawing-circle-10 drawing-circle-exact" cx="22.45" cy="21.2" r="1.1" />
-
-
-
-  <circle class="GlobalId-293z60i5rA3OLwDqCFEKza IfcAnnotation PredefinedType-LINEWORK drawing-line solid drawing-line-color-009eaa drawing-circle-5 drawing-circle-exact" cx="22.45" cy="116.8" r="0.65" />
-
-
-  <line class="GlobalId-3RvGx5ePT26A90WwH1cYOs IfcAnnotation PredefinedType-LINEWORK drawing-line solid drawing-line-color-009eaa drawing-line-width-0p3" x1="118.70001220703125" x2="115.55000305175781" y1="117.70000457763672" y2="116.80000305175781" />
-  <circle class="GlobalId-34TtB_lOjEm9Tx$ZGpYdzt IfcAnnotation PredefinedType-LINEWORK drawing-line solid drawing-line-color-009eaa drawing-circle-6 drawing-circle-exact" cx="115.55" cy="116.8" r="1.1" />
-
-
-
-  <line class="GlobalId-3Pw4Uubsf7ThEbajG6UaIe IfcAnnotation PredefinedType-LINEWORK drawing-line solid drawing-line-color-999999" x1="25.300003051757812" x2="112.70000457763672" y1="113.95000457763672" y2="113.95000457763672" />
-  <line class="GlobalId-3Pw4Uubsf7ThEbajG6UaIe IfcAnnotation PredefinedType-LINEWORK drawing-line solid drawing-line-color-999999" x1="112.70000457763672" x2="112.70000457763672" y1="113.95000457763672" y2="24.050003051757812" />
-  <line class="GlobalId-3Pw4Uubsf7ThEbajG6UaIe IfcAnnotation PredefinedType-LINEWORK drawing-line solid drawing-line-color-999999" x1="112.70000457763672" x2="25.300003051757812" y1="24.050003051757812" y2="24.050003051757812" />
-  <line class="GlobalId-3Pw4Uubsf7ThEbajG6UaIe IfcAnnotation PredefinedType-LINEWORK drawing-line solid drawing-line-color-999999" x1="25.300003051757812" x2="25.300003051757812" y1="24.050003051757812" y2="113.95000457763672" />
-  <line class="GlobalId-04Gom1VLD2iRgVGBmgmLVT IfcAnnotation PredefinedType-LINEWORK drawing-line solid drawing-line-color-009eaa drawing-line-width-0p3" x1="61.5" x2="19.300003051757812" y1="64.25" y2="64.25" />
-  <line class="GlobalId-04Gom1VLD2iRgVGBmgmLVT IfcAnnotation PredefinedType-LINEWORK drawing-line solid drawing-line-color-009eaa drawing-line-width-0p3" x1="19.300003051757812" x2="22.45000457763672" y1="64.25" y2="64.25" />
-  <line class="GlobalId-1ituagqh9FefQSyj_qqM00 IfcAnnotation PredefinedType-LINEWORK drawing-line solid drawing-line-color-009eaa drawing-line-width-0p3" x1="19.300003051757812" x2="118.69998931884766" y1="117.70000457763672" y2="117.70000457763672" />
-  <line class="GlobalId-1kEq$D365DivD07LUAl3LB IfcAnnotation PredefinedType-LINEWORK drawing-line solid drawing-line-color-c92020 drawing-line-width-0p12" x1="69.0" x2="74.0" y1="27.299999237060547" y2="32.80000305175781" />
-  <line class="GlobalId-1kEq$D365DivD07LUAl3LB IfcAnnotation PredefinedType-LINEWORK drawing-line solid drawing-line-color-c92020 drawing-line-width-0p12" x1="74.0" x2="87.00000762939453" y1="32.80000305175781" y2="32.80000305175781" />
-  <path class="GlobalId-3fpbwDgVnFsPqzzKEyISBR IfcAnnotation PredefinedType-LINEWORK drawing-line dash-dot drawing-line-color-249447 drawing-line-width-0p18" d="M 64,112.75 L 64,126.450005" />
-  <path class="GlobalId-0sZvoZcLj7i8hQf_gtx1jX IfcAnnotation PredefinedType-LINEWORK drawing-line dash-dot drawing-line-color-249447 drawing-line-width-0p18" d="M 111.5,25.25 L 115.550003,21.2000046" />
-  <line class="GlobalId-1rA3$YKkr2gQvWQMGFMj$k IfcAnnotation PredefinedType-LINEWORK drawing-line solid drawing-line-color-009eaa drawing-line-width-0p2" x1="59.80000305175781" x2="63.20000076293945" y1="64.25" y2="64.25" />
-  <line class="GlobalId-24e4D_BG5BpQW4DymetOOV IfcAnnotation PredefinedType-LINEWORK drawing-line solid drawing-line-color-009eaa drawing-line-width-0p3" x1="19.300003051757812" x2="22.45000457763672" y1="117.70000457763672" y2="116.80000305175781" />
-  <circle class="GlobalId-2FDgJCgRr9UOFf$7NdukHX IfcAnnotation PredefinedType-LINEWORK drawing-line solid drawing-line-color-009eaa drawing-circle-4 drawing-circle-exact" cx="22.45" cy="116.8" r="1.1" />
-
-
-
-  <circle class="GlobalId-2OkB29TgvApeoK$atJciff IfcAnnotation PredefinedType-LINEWORK drawing-line solid drawing-line-color-009eaa drawing-circle-1 drawing-circle-exact" cx="61.5" cy="64.25" r="1.2" />
+  <line class="GlobalId-1MbYu8NGfD7fRMbomcBxwk IfcAnnotation PredefinedType-LINEWORK drawing-line solid drawing-line-color-009eaa drawing-line-width-0p3" x1="118.70001220703125" x2="115.55000305175781" y1="117.70000457763672" y2="116.80000305175781" />
+  <circle class="GlobalId-2xIBW3Hoj6nRb9gWYCWZ$B IfcAnnotation PredefinedType-LINEWORK drawing-line solid drawing-line-color-009eaa drawing-circle-2 drawing-circle-exact" cx="22.45" cy="64.25" r="1.1" />
 
 
 
 
 
-  <path class="GlobalId-2RTIF3QVH8bAv7WAn2MZoD IfcAnnotation PredefinedType-LINEWORK drawing-line dash-dot drawing-line-color-249447 drawing-line-width-0p18" d="M 22.4500046,64.25 L 22.4500046,60.25 L 26.5,60.25" />
+  <line class="GlobalId-25zdSuAyf33gDdSVqFmmUp IfcAnnotation PredefinedType-LINEWORK drawing-line solid drawing-line-color-999999" x1="25.300003051757812" x2="112.70000457763672" y1="113.95000457763672" y2="113.95000457763672" />
+  <line class="GlobalId-25zdSuAyf33gDdSVqFmmUp IfcAnnotation PredefinedType-LINEWORK drawing-line solid drawing-line-color-999999" x1="112.70000457763672" x2="112.70000457763672" y1="113.95000457763672" y2="24.050003051757812" />
+  <line class="GlobalId-25zdSuAyf33gDdSVqFmmUp IfcAnnotation PredefinedType-LINEWORK drawing-line solid drawing-line-color-999999" x1="112.70000457763672" x2="25.300003051757812" y1="24.050003051757812" y2="24.050003051757812" />
+  <line class="GlobalId-25zdSuAyf33gDdSVqFmmUp IfcAnnotation PredefinedType-LINEWORK drawing-line solid drawing-line-color-999999" x1="25.300003051757812" x2="25.300003051757812" y1="24.050003051757812" y2="113.95000457763672" />
+  <line class="GlobalId-3s2QFmhxj8r926drypZkpj IfcAnnotation PredefinedType-LINEWORK drawing-line solid drawing-line-color-c92020 drawing-line-width-0p12" x1="69.0" x2="74.0" y1="27.299999237060547" y2="32.80000305175781" />
+  <line class="GlobalId-3s2QFmhxj8r926drypZkpj IfcAnnotation PredefinedType-LINEWORK drawing-line solid drawing-line-color-c92020 drawing-line-width-0p12" x1="74.0" x2="87.00000762939453" y1="32.80000305175781" y2="32.80000305175781" />
+  <line class="GlobalId-2$ghXgu6X94xSycNGCldJF IfcAnnotation PredefinedType-LINEWORK drawing-line solid drawing-line-color-009eaa drawing-line-width-0p3" x1="19.300003051757812" x2="118.69998931884766" y1="117.70000457763672" y2="117.70000457763672" />
+  <line class="GlobalId-2adS_b2gz0oPQIFxzEvj1O IfcAnnotation PredefinedType-LINEWORK drawing-line solid drawing-line-color-000000" x1="66.5" x2="71.5" y1="66.25" y2="66.25" />
+  <line class="GlobalId-2adS_b2gz0oPQIFxzEvj1O IfcAnnotation PredefinedType-LINEWORK drawing-line solid drawing-line-color-000000" x1="71.5" x2="71.5" y1="66.25" y2="62.25" />
+  <line class="GlobalId-2adS_b2gz0oPQIFxzEvj1O IfcAnnotation PredefinedType-LINEWORK drawing-line solid drawing-line-color-000000" x1="71.5" x2="66.5" y1="62.25" y2="62.25" />
+  <line class="GlobalId-2adS_b2gz0oPQIFxzEvj1O IfcAnnotation PredefinedType-LINEWORK drawing-line solid drawing-line-color-000000" x1="66.5" x2="66.5" y1="62.25" y2="66.25" />
+  <circle class="GlobalId-1iaLtMXyL2_xZJT6VKyN7e IfcAnnotation PredefinedType-LINEWORK drawing-line solid drawing-line-color-009eaa drawing-circle-11 drawing-circle-exact" cx="22.45" cy="21.2" r="0.65" />
 
-  <text dominant-baseline="middle" style="font-size: 0;" text-anchor="middle" transform="translate(58.500003814697266, 60.25) rotate(-0.0)">
-    <tspan class="GlobalId-3pardf_8n5WvPe__4miMkG IfcAnnotation PredefinedType-TEXT drawing-text drawing-text-size-2p5 drawing-text-color-c92020" dy="0em" x="0" y="0">J1</tspan>
-  </text>
-  <text dominant-baseline="middle" style="font-size: 0;" text-anchor="middle" transform="translate(14.800000190734863, 60.75) rotate(-0.0)">
-    <tspan class="GlobalId-0Sye7$7e95RwTJPJpgBw5G IfcAnnotation PredefinedType-TEXT drawing-text drawing-text-size-2 drawing-text-color-c92020" dy="0em" x="0" y="0">S5 / SZ5</tspan>
-  </text>
-  <text dominant-baseline="middle" style="font-size: 0;" text-anchor="middle" transform="translate(89.0, 35.79999923706055) rotate(-0.0)">
-    <tspan class="GlobalId-3o9REzZ_D8L8_2NVlwX7G$ IfcAnnotation PredefinedType-TEXT drawing-text drawing-text-size-2p1 drawing-text-color-c92020" dy="0em" x="0" y="0">AlMgSi Ø 8 mm</tspan>
+
+  <circle class="GlobalId-3pjINNPjz4gwBE2iWfe4AW IfcAnnotation PredefinedType-LINEWORK drawing-line solid drawing-line-color-009eaa drawing-circle-7 drawing-circle-exact" cx="115.55" cy="116.8" r="0.65" />
+
+
+  <circle class="GlobalId-3UQsrVwrb7EBCuK5HR9wC6 IfcAnnotation PredefinedType-LINEWORK drawing-line solid drawing-line-color-009eaa drawing-circle-8 drawing-circle-exact" cx="115.55" cy="21.2" r="1.1" />
+
+
+
+  <line class="GlobalId-1B7vrnda54j9FAv5UK12TM IfcAnnotation PredefinedType-LINEWORK drawing-line solid drawing-line-color-009eaa drawing-line-width-0p3" x1="19.300003051757812" x2="19.300003051757812" y1="117.70000457763672" y2="20.300003051757812" />
+  <circle class="GlobalId-0tdz_aF_9AAwG6SA7LGkYN IfcAnnotation PredefinedType-LINEWORK drawing-line solid drawing-line-color-009eaa drawing-circle-1 drawing-circle-exact" cx="56.5" cy="64.25" r="1.2" />
+
+
+
+  <line class="GlobalId-30WDw_0Qn74Q5JJEFZUDq7 IfcAnnotation PredefinedType-LINEWORK drawing-line solid drawing-line-color-009eaa drawing-line-width-0p2" x1="56.5" x2="56.5" y1="65.94999694824219" y2="62.54999542236328" />
+  <line class="GlobalId-1KrIRfHHDFx8cV6v0NJo0K IfcAnnotation PredefinedType-LINEWORK drawing-line solid drawing-line-color-009eaa drawing-line-width-0p3" x1="69.0" x2="69.0" y1="117.70000457763672" y2="76.25" />
+  <line class="GlobalId-1KrIRfHHDFx8cV6v0NJo0K IfcAnnotation PredefinedType-LINEWORK drawing-line solid drawing-line-color-009eaa drawing-line-width-0p3" x1="69.0" x2="56.5" y1="76.25" y2="76.25" />
+  <line class="GlobalId-1KrIRfHHDFx8cV6v0NJo0K IfcAnnotation PredefinedType-LINEWORK drawing-line solid drawing-line-color-009eaa drawing-line-width-0p3" x1="56.5" x2="56.5" y1="76.25" y2="52.25" />
+  <line class="GlobalId-1KrIRfHHDFx8cV6v0NJo0K IfcAnnotation PredefinedType-LINEWORK drawing-line solid drawing-line-color-009eaa drawing-line-width-0p3" x1="56.5" x2="69.0" y1="52.25" y2="52.25" />
+  <line class="GlobalId-1KrIRfHHDFx8cV6v0NJo0K IfcAnnotation PredefinedType-LINEWORK drawing-line solid drawing-line-color-009eaa drawing-line-width-0p3" x1="69.0" x2="69.0" y1="52.25" y2="20.300003051757812" />
+
+
+  <line class="GlobalId-299mtQwYD4NQNCbJdaFsxL IfcAnnotation PredefinedType-LINEWORK drawing-line solid drawing-line-color-009eaa drawing-line-width-0p2" x1="54.80000305175781" x2="58.20000076293945" y1="64.25" y2="64.25" />
+
+
+  <line class="GlobalId-23qJph$XvDHQzFC3MonIC8 IfcAnnotation PredefinedType-LINEWORK drawing-line solid drawing-line-color-777777 drawing-line-width-0p16" x1="56.5" x2="66.5" y1="65.25" y2="65.25" />
+  <circle class="GlobalId-1kAgFIknL1o8bPPOquPRAZ IfcAnnotation PredefinedType-LINEWORK drawing-line solid drawing-line-color-009eaa drawing-circle-10 drawing-circle-exact" cx="22.45" cy="21.2" r="1.1" />
+
+
+
+  <path class="GlobalId-2hv9nGlpvC3Pji5Q02kfV1 IfcAnnotation PredefinedType-LINEWORK drawing-line dash-dot drawing-line-color-249447 drawing-line-width-0p18" d="M 26.5,25.25 L 22.4500046,21.2000046" />
+  <circle class="GlobalId-29NaSG7I18$f2_ux9i2eSq IfcAnnotation PredefinedType-LINEWORK drawing-line solid drawing-line-color-009eaa drawing-circle-5 drawing-circle-exact" cx="22.45" cy="116.8" r="0.65" />
+
+
+  <circle class="GlobalId-2q9fUBC_z5d9z5W1iNUWFw IfcAnnotation PredefinedType-LINEWORK drawing-line solid drawing-line-color-009eaa drawing-circle-6 drawing-circle-exact" cx="115.55" cy="116.8" r="1.1" />
+
+
+
+  <line class="GlobalId-276WdHterCSPootnkiwB27 IfcAnnotation PredefinedType-LINEWORK drawing-line solid drawing-line-color-009eaa drawing-line-width-0p3" x1="19.300003051757812" x2="22.45000457763672" y1="20.300003051757812" y2="21.20000457763672" />
+  <line class="GlobalId-3scYxNJt90SQRQif0fcY3e IfcAnnotation PredefinedType-LINEWORK drawing-line solid drawing-line-color-009eaa drawing-line-width-0p3" x1="19.300003051757812" x2="118.69998931884766" y1="20.300003051757812" y2="20.300003051757812" />
+  <line class="GlobalId-0ETR6rlaH5wvNNqCHCrLQ5 IfcAnnotation PredefinedType-LINEWORK drawing-line solid drawing-line-color-009eaa drawing-line-width-0p3" x1="56.5" x2="19.299999237060547" y1="64.25" y2="64.25" />
+  <line class="GlobalId-0ETR6rlaH5wvNNqCHCrLQ5 IfcAnnotation PredefinedType-LINEWORK drawing-line solid drawing-line-color-009eaa drawing-line-width-0p3" x1="19.299999237060547" x2="22.45000457763672" y1="64.25" y2="64.25" />
+  <path class="GlobalId-07at7G33vAV8QM2ibaDON5 IfcAnnotation PredefinedType-LINEWORK drawing-line dash-dot drawing-line-color-249447 drawing-line-width-0p18" d="M 111.5,25.25 L 115.550003,21.2000046" />
+  <circle class="GlobalId-37dFgllhj7v86c9yEyhQ0F IfcAnnotation PredefinedType-LINEWORK drawing-line solid drawing-line-color-009eaa drawing-circle-4 drawing-circle-exact" cx="22.45" cy="116.8" r="1.1" />
+
+
+
+  <path class="GlobalId-0SwhHZxYDB7eYxXps3UZHM IfcAnnotation PredefinedType-LINEWORK drawing-line dash-dot drawing-line-color-249447 drawing-line-width-0p18" d="M 26.5,112.75 L 22.4500046,116.800003" />
+  <path class="GlobalId-1FC65HZhX8vxnylEfq00b5 IfcAnnotation PredefinedType-LINEWORK drawing-line dash-dot drawing-line-color-249447 drawing-line-width-0p18" d="M 64,112.75 L 64,126.450005" />
+  <text dominant-baseline="middle" style="font-size: 0;" text-anchor="middle" transform="translate(122.70000457763672, 16.799999237060547) rotate(-0.0)">
+    <tspan class="GlobalId-05UG2m4iT6uRMNS0Kwu70h IfcAnnotation PredefinedType-TEXT drawing-text drawing-text-size-2 drawing-text-color-c92020" dy="0em" x="0" y="0">S3 / SZ3</tspan>
   </text>
   <text dominant-baseline="middle" style="font-size: 0;" text-anchor="middle" transform="translate(64.0, 129.9499969482422) rotate(-0.0)">
-    <tspan class="GlobalId-1F7kf3Ein4_gjBO6gRMPkM IfcAnnotation PredefinedType-TEXT drawing-text drawing-text-size-2 drawing-text-color-c92020" dy="0em" x="0" y="0">Vývod k HEP</tspan>
-  </text>
-  <text dominant-baseline="middle" style="font-size: 0;" text-anchor="middle" transform="translate(69.0, 12.300000190734863) rotate(-0.0)">
-    <tspan class="GlobalId-3ZtZGagxHAKgOymH4CHOG6 IfcAnnotation PredefinedType-TEXT drawing-text drawing-text-size-2p1 drawing-text-color-000000" dy="0em" x="0" y="0">ZAHRADA</tspan>
-  </text>
-  <text dominant-baseline="middle" style="font-size: 0;" text-anchor="middle" transform="translate(15.300002098083496, 16.799999237060547) rotate(-0.0)">
-    <tspan class="GlobalId-1$FDn9dZbDiRapOmV$UOQb IfcAnnotation PredefinedType-TEXT drawing-text drawing-text-size-2 drawing-text-color-c92020" dy="0em" x="0" y="0">S4 / SZ4</tspan>
-  </text>
-  <text dominant-baseline="middle" style="font-size: 0;" text-anchor="middle" transform="translate(122.70000457763672, 121.19999694824219) rotate(-0.0)">
-    <tspan class="GlobalId-0E_nWbhQXEYOJmV$MxCZ_J IfcAnnotation PredefinedType-TEXT drawing-text drawing-text-size-2 drawing-text-color-c92020" dy="0em" x="0" y="0">S2 / SZ2</tspan>
-  </text>
-  <text dominant-baseline="middle" style="font-size: 0;" text-anchor="middle" transform="translate(40.400001525878906, 67.25) rotate(-0.0)">
-    <tspan class="GlobalId-1j$O_Dc391jgfTzP1G3yVJ IfcAnnotation PredefinedType-TEXT drawing-text drawing-text-size-2 drawing-text-color-c92020" dy="0em" x="0" y="0">Přímá trasa od J1</tspan>
-  </text>
-  <text dominant-baseline="middle" style="font-size: 0;" text-anchor="middle" transform="translate(122.70000457763672, 16.799999237060547) rotate(-0.0)">
-    <tspan class="GlobalId-1ZPNSI0sPCyRvx0zlq9hIz IfcAnnotation PredefinedType-TEXT drawing-text drawing-text-size-2 drawing-text-color-c92020" dy="0em" x="0" y="0">S3 / SZ3</tspan>
-  </text>
-  <text dominant-baseline="middle" style="font-size: 0;" text-anchor="middle" transform="translate(69.0, 64.25) rotate(-0.0)">
-    <tspan class="GlobalId-3RNJDAUaD2BvHbKV0NqFVe IfcAnnotation PredefinedType-TEXT drawing-text drawing-text-size-2 drawing-text-color-000000" dy="0em" x="0" y="0">Komín</tspan>
+    <tspan class="GlobalId-3bLFPHITb5JxWdS9mNvLFE IfcAnnotation PredefinedType-TEXT drawing-text drawing-text-size-2 drawing-text-color-c92020" dy="0em" x="0" y="0">Vývod k HEP</tspan>
   </text>
   <text dominant-baseline="middle" style="font-size: 0;" text-anchor="middle" transform="translate(15.300002098083496, 121.19999694824219) rotate(-0.0)">
-    <tspan class="GlobalId-0F0Nfw17jDsfrxudsylkBi IfcAnnotation PredefinedType-TEXT drawing-text drawing-text-size-2 drawing-text-color-c92020" dy="0em" x="0" y="0">S1 / SZ1</tspan>
+    <tspan class="GlobalId-2w4TNjzUzAdx4WzfyrrgnT IfcAnnotation PredefinedType-TEXT drawing-text drawing-text-size-2 drawing-text-color-c92020" dy="0em" x="0" y="0">S1 / SZ1</tspan>
+  </text>
+  <text dominant-baseline="middle" style="font-size: 0;" text-anchor="middle" transform="translate(69.0, 12.300000190734863) rotate(-0.0)">
+    <tspan class="GlobalId-1OL$hOW4r4Owa8KfUbuoHB IfcAnnotation PredefinedType-TEXT drawing-text drawing-text-size-2p1 drawing-text-color-000000" dy="0em" x="0" y="0">ZAHRADA</tspan>
+  </text>
+  <text dominant-baseline="middle" style="font-size: 0;" text-anchor="middle" transform="translate(53.500003814697266, 60.25) rotate(-0.0)">
+    <tspan class="GlobalId-2cOBvznWP7n9HZFLq3B22$ IfcAnnotation PredefinedType-TEXT drawing-text drawing-text-size-2p5 drawing-text-color-c92020" dy="0em" x="0" y="0">J1</tspan>
+  </text>
+  <text dominant-baseline="middle" style="font-size: 0;" text-anchor="middle" transform="translate(14.800000190734863, 60.75) rotate(-0.0)">
+    <tspan class="GlobalId-2b_2P2esbAXugPwbx9xWtP IfcAnnotation PredefinedType-TEXT drawing-text drawing-text-size-2 drawing-text-color-c92020" dy="0em" x="0" y="0">S5 / SZ5</tspan>
+  </text>
+  <text dominant-baseline="middle" style="font-size: 0;" text-anchor="middle" transform="translate(15.300002098083496, 16.799999237060547) rotate(-0.0)">
+    <tspan class="GlobalId-18tfO22516kPRFZU7QHdcJ IfcAnnotation PredefinedType-TEXT drawing-text drawing-text-size-2 drawing-text-color-c92020" dy="0em" x="0" y="0">S4 / SZ4</tspan>
+  </text>
+  <text dominant-baseline="middle" style="font-size: 0;" text-anchor="middle" transform="translate(122.70000457763672, 121.19999694824219) rotate(-0.0)">
+    <tspan class="GlobalId-0APpTIzJnEaOG0PLDlEJJg IfcAnnotation PredefinedType-TEXT drawing-text drawing-text-size-2 drawing-text-color-c92020" dy="0em" x="0" y="0">S2 / SZ2</tspan>
+  </text>
+  <text dominant-baseline="middle" style="font-size: 0;" text-anchor="middle" transform="translate(37.900001525878906, 67.25) rotate(-0.0)">
+    <tspan class="GlobalId-2echCEJPDE3htaSMw7bHZA IfcAnnotation PredefinedType-TEXT drawing-text drawing-text-size-2 drawing-text-color-c92020" dy="0em" x="0" y="0">Přímá trasa od J1</tspan>
+  </text>
+  <text dominant-baseline="middle" style="font-size: 0;" text-anchor="middle" transform="translate(89.0, 35.79999923706055) rotate(-0.0)">
+    <tspan class="GlobalId-3kiLyJT8H8YeWa68z1f2Nx IfcAnnotation PredefinedType-TEXT drawing-text drawing-text-size-2p1 drawing-text-color-c92020" dy="0em" x="0" y="0">AlMgSi Ø 8 mm</tspan>
   </text>
   <text dominant-baseline="middle" style="font-size: 0;" text-anchor="middle" transform="translate(90.8499984741211, 128.1999969482422) rotate(-0.0)">
-    <tspan class="GlobalId-24ZkQakhHADe6lczCjLLF1 IfcAnnotation PredefinedType-TEXT drawing-text drawing-text-size-2p1 drawing-text-color-000000" dy="0em" x="0" y="0">ULICE</tspan>
+    <tspan class="GlobalId-2SI1nZfqP0oQ9wWiqqUbJc IfcAnnotation PredefinedType-TEXT drawing-text drawing-text-size-2p1 drawing-text-color-000000" dy="0em" x="0" y="0">ULICE</tspan>
+  </text>
+  <text dominant-baseline="middle" style="font-size: 0;" text-anchor="middle" transform="translate(69.0, 64.25) rotate(-0.0)">
+    <tspan class="GlobalId-3qDeR4l8TDMeWwZhaVK_vj IfcAnnotation PredefinedType-TEXT drawing-text drawing-text-size-2 drawing-text-color-000000" dy="0em" x="0" y="0">Komín</tspan>
   </text>
   <g class="right-side-panel">
-    <rect class="right-side-panel-background" x="138" y="0" width="78" height="162.56" />
-    <line class="right-side-panel-separator" x1="138" y1="0" x2="138" y2="162.56" />
+    <rect class="right-side-panel-background" x="138" y="0" width="78" height="173.667" />
+    <line class="right-side-panel-separator" x1="138" y1="0" x2="138" y2="173.667" />
     <g class="right-panel-table line-legend">
     <rect class="right-panel-table-outline" x="140" y="5" width="74" height="36.2667" />
     <text class="right-panel-table-title" x="177" y="9.53333" text-anchor="middle" dominant-baseline="middle" style="font-size:4.15556px">LEGENDA ČAR</text>
@@ -1396,13 +1396,13 @@
     <text class="material-legend-description" style="font-size:3.32444px"><tspan x="155.111" y="37.7533" style="font-size:3.32444px">Obrys střechy</tspan></text>
     </g>
     <g class="right-panel-table notes-section">
-    <rect class="right-panel-table-outline" x="140" y="46.2667" width="74" height="111.293" />
+    <rect class="right-panel-table-outline" x="140" y="46.2667" width="74" height="122.4" />
     <text class="right-panel-table-title" x="177" y="50.4222" text-anchor="middle" dominant-baseline="middle" style="font-size:3.77778px">POZNÁMKY</text>
     <line class="right-panel-table-grid" x1="140" y1="54.5778" x2="214" y2="54.5778" />
     <text class="notes-bullet" x="141.511" y="58.7484" dominant-baseline="auto" style="font-size:2.41778px">•</text>
     <text class="notes-text" style="font-size:2.41778px"><tspan x="144.156" y="58.7484" style="font-size:2.41778px">LPS III; střešní soustava po obvodu a hřebeni,</tspan><tspan x="144.156" y="62.0729" style="font-size:2.41778px">obtok komína. Největší oka jsou menší než 15×15 m.</tspan></text>
     <text class="notes-bullet" x="141.511" y="66.5307" dominant-baseline="auto" style="font-size:2.41778px">•</text>
-    <text class="notes-text" style="font-size:2.41778px"><tspan x="144.156" y="66.5307" style="font-size:2.41778px">J1: uchycení na komín izolačními podpěrami; odstup</tspan><tspan x="144.156" y="69.8551" style="font-size:2.41778px">500 mm od pláště. Vrchol min. 1300 mm nad</tspan><tspan x="144.156" y="73.1796" style="font-size:2.41778px">dokončenou hlavicí. Detail dole.</tspan></text>
+    <text class="notes-text" style="font-size:2.41778px"><tspan x="144.156" y="66.5307" style="font-size:2.41778px">J1: přednostně uchycení na komín; referenční odstup</tspan><tspan x="144.156" y="69.8551" style="font-size:2.41778px">cca 1000 mm. Vrchol referenčně 1800 mm nad hlavicí;</tspan><tspan x="144.156" y="73.1796" style="font-size:2.41778px">konečné rozměry dle zvoleného systému. Detail dole.</tspan></text>
     <text class="notes-bullet" x="141.511" y="77.6373" dominant-baseline="auto" style="font-size:2.41778px">•</text>
     <text class="notes-text" style="font-size:2.41778px"><tspan x="144.156" y="77.6373" style="font-size:2.41778px">S1–S5: pět svodů; SZ1–SZ5: přístupné označené</tspan><tspan x="144.156" y="80.9618" style="font-size:2.41778px">zkušební svorky.</tspan></text>
     <text class="notes-bullet" x="141.511" y="85.4196" dominant-baseline="auto" style="font-size:2.41778px">•</text>
@@ -1410,32 +1410,34 @@
     <text class="notes-bullet" x="141.511" y="96.5262" dominant-baseline="auto" style="font-size:2.41778px">•</text>
     <text class="notes-text" style="font-size:2.41778px"><tspan x="144.156" y="96.5262" style="font-size:2.41778px">S1–S4 na rohové vývody téhož základového zemniče;</tspan><tspan x="144.156" y="99.8507" style="font-size:2.41778px">provedení dle výkresu základů.</tspan></text>
     <text class="notes-bullet" x="141.511" y="104.308" dominant-baseline="auto" style="font-size:2.41778px">•</text>
-    <text class="notes-text" style="font-size:2.41778px"><tspan x="144.156" y="104.308" style="font-size:2.41778px">500 mm je odstup od pláště, nikoli stanovené s.</tspan><tspan x="144.156" y="107.633" style="font-size:2.41778px">Izolační podpěry dle ČSN EN IEC 62561-8 dimenzovat</tspan><tspan x="144.156" y="110.957" style="font-size:2.41778px">podle výpočtu s pro propojenou síť; zahrnout kovové</tspan><tspan x="144.156" y="114.282" style="font-size:2.41778px">části komína a střechy.</tspan></text>
-    <text class="notes-bullet" x="141.511" y="118.74" dominant-baseline="auto" style="font-size:2.41778px">•</text>
-    <text class="notes-text" style="font-size:2.41778px"><tspan x="144.156" y="118.74" style="font-size:2.41778px">Uchycení dvěma výškově oddělenými izolačními</tspan><tspan x="144.156" y="122.064" style="font-size:2.41778px">konzolami; únosnost komína, kotev a tyče pro</tspan><tspan x="144.156" y="125.388" style="font-size:2.41778px">zatížení větrem dle systému výrobce.</tspan></text>
-    <text class="notes-bullet" x="141.511" y="129.846" dominant-baseline="auto" style="font-size:2.41778px">•</text>
-    <text class="notes-text" style="font-size:2.41778px"><tspan x="144.156" y="129.846" style="font-size:2.41778px">HEP pod rozvaděčem v 0.04; využit vývod dosud</tspan><tspan x="144.156" y="133.171" style="font-size:2.41778px">označený pro koupelnu.</tspan></text>
-    <text class="notes-bullet" x="141.511" y="137.628" dominant-baseline="auto" style="font-size:2.41778px">•</text>
-    <text class="notes-text" style="font-size:2.41778px"><tspan x="144.156" y="137.628" style="font-size:2.41778px">Vodivé části střechy a instalace řešit při dodržení</tspan><tspan x="144.156" y="140.953" style="font-size:2.41778px">dostatečné vzdálenosti s; izolované uchycení J1</tspan><tspan x="144.156" y="144.277" style="font-size:2.41778px">nesmí být přemostěno.</tspan></text>
+    <text class="notes-text" style="font-size:2.41778px"><tspan x="144.156" y="104.308" style="font-size:2.41778px">Referenčně izolační podpěry třídy délky 1030 mm</tspan><tspan x="144.156" y="107.633" style="font-size:2.41778px">(např. DEHNiso); kóty nejsou stanovenou hodnotou s.</tspan><tspan x="144.156" y="110.957" style="font-size:2.41778px">Účinná izolace a kotvení dle systému výrobce.</tspan></text>
+    <text class="notes-bullet" x="141.511" y="115.415" dominant-baseline="auto" style="font-size:2.41778px">•</text>
+    <text class="notes-text" style="font-size:2.41778px"><tspan x="144.156" y="115.415" style="font-size:2.41778px">Pro provedení zkoordinovat výpočet s, kovové části</tspan><tspan x="144.156" y="118.74" style="font-size:2.41778px">a kotvení; přípravu komína nebo záložního střešního</tspan><tspan x="144.156" y="122.064" style="font-size:2.41778px">uchycení určit před provedením komína.</tspan></text>
+    <text class="notes-bullet" x="141.511" y="126.522" dominant-baseline="auto" style="font-size:2.41778px">•</text>
+    <text class="notes-text" style="font-size:2.41778px"><tspan x="144.156" y="126.522" style="font-size:2.41778px">Záložní řešení: oddálený J1 se systémovým</tspan><tspan x="144.156" y="129.846" style="font-size:2.41778px">izolovaným svodem HVI odpovídající třídy na</tspan><tspan x="144.156" y="133.171" style="font-size:2.41778px">společný zemnič; dodržet oblast koncovky a</tspan><tspan x="144.156" y="136.495" style="font-size:2.41778px">systémové podpěry.</tspan></text>
+    <text class="notes-bullet" x="141.511" y="140.953" dominant-baseline="auto" style="font-size:2.41778px">•</text>
+    <text class="notes-text" style="font-size:2.41778px"><tspan x="144.156" y="140.953" style="font-size:2.41778px">HEP pod rozvaděčem v 0.04; využit vývod dosud</tspan><tspan x="144.156" y="144.277" style="font-size:2.41778px">označený pro koupelnu.</tspan></text>
     <text class="notes-bullet" x="141.511" y="148.735" dominant-baseline="auto" style="font-size:2.41778px">•</text>
-    <text class="notes-text" style="font-size:2.41778px"><tspan x="144.156" y="148.735" style="font-size:2.41778px">Zachovat odstup svodů od vedení a venkovní jednotky</tspan><tspan x="144.156" y="152.06" style="font-size:2.41778px">TČ. Spoje a přechody materiálů chránit proti</tspan><tspan x="144.156" y="155.384" style="font-size:2.41778px">korozi.</tspan></text>
+    <text class="notes-text" style="font-size:2.41778px"><tspan x="144.156" y="148.735" style="font-size:2.41778px">Vodivé části střechy a instalace řešit při dodržení</tspan><tspan x="144.156" y="152.06" style="font-size:2.41778px">dostatečné vzdálenosti s; izolované uchycení J1</tspan><tspan x="144.156" y="155.384" style="font-size:2.41778px">nesmí být přemostěno.</tspan></text>
+    <text class="notes-bullet" x="141.511" y="159.842" dominant-baseline="auto" style="font-size:2.41778px">•</text>
+    <text class="notes-text" style="font-size:2.41778px"><tspan x="144.156" y="159.842" style="font-size:2.41778px">Zachovat odstup svodů od vedení a venkovní jednotky</tspan><tspan x="144.156" y="163.166" style="font-size:2.41778px">TČ. Spoje a přechody materiálů chránit proti</tspan><tspan x="144.156" y="166.491" style="font-size:2.41778px">korozi.</tspan></text>
     </g>
   </g>
   <g class="dimension-overlays">
-<line class="GlobalId-0za_Cq8T1EyxvuNSOItur6 IfcAnnotation PredefinedType-DIMENSION" x1="11.30000114440918" x2="11.30000114440918" y1="117.70000457763672" y2="20.300003051757812" />
+<line class="GlobalId-1whjy$AL5Fl9FY6B9ODKEn IfcAnnotation PredefinedType-LINEWORK dimension-extension fine" x1="19.300003051757812" x2="19.300003051757812" y1="117.70000457763672" y2="126.19999694824219" />
+<line class="GlobalId-1whjy$AL5Fl9FY6B9ODKEn IfcAnnotation PredefinedType-LINEWORK dimension-extension fine" x1="118.70001220703125" x2="118.70001220703125" y1="117.70000457763672" y2="126.19999694824219" />
+<line class="GlobalId-1ma9AAvev5RuU6yMERm_dC IfcAnnotation PredefinedType-DIMENSION" x1="11.30000114440918" x2="11.30000114440918" y1="117.70000457763672" y2="20.300003051757812" />
 <text dominant-baseline="baseline" style="font-size: 0;" text-anchor="middle" transform="translate(10.3000011444, 69.0000038147) rotate(-90)">
     <tspan class="DIMENSION" dy="0em" x="0" y="0">9740</tspan>
   </text>
-<line class="GlobalId-0vJftbjYL2iek42BuIIXZ8 IfcAnnotation PredefinedType-LINEWORK dimension-extension fine" x1="19.300003051757812" x2="19.300003051757812" y1="117.70000457763672" y2="126.19999694824219" />
-<line class="GlobalId-0vJftbjYL2iek42BuIIXZ8 IfcAnnotation PredefinedType-LINEWORK dimension-extension fine" x1="118.70001220703125" x2="118.70001220703125" y1="117.70000457763672" y2="126.19999694824219" />
-<line class="GlobalId-272HcPunvBIuzEVKLLizsJ IfcAnnotation PredefinedType-LINEWORK dimension-extension fine" x1="19.300003051757812" x2="10.300002098083496" y1="117.70000457763672" y2="117.70000457763672" />
-<line class="GlobalId-272HcPunvBIuzEVKLLizsJ IfcAnnotation PredefinedType-LINEWORK dimension-extension fine" x1="19.300003051757812" x2="10.300002098083496" y1="20.300003051757812" y2="20.300003051757812" />
-<line class="GlobalId-2GD8bhIXTETvnBw8DJE5SB IfcAnnotation PredefinedType-DIMENSION" x1="19.300003051757812" x2="118.70001220703125" y1="125.20000457763672" y2="125.20000457763672" />
+<line class="GlobalId-3XOSJj1LHFuw4LHZV0jPg1 IfcAnnotation PredefinedType-DIMENSION" x1="19.300003051757812" x2="118.70001220703125" y1="125.20000457763672" y2="125.20000457763672" />
 <text dominant-baseline="baseline" style="font-size: 0;" text-anchor="middle" transform="translate(69.00000762939453, 124.20000457763672) rotate(0.0)">
     <tspan class="DIMENSION" dy="0em" x="0" y="0">9940</tspan>
   </text>
+<line class="GlobalId-30CLk4IGT9UgACi3Yr3yHz IfcAnnotation PredefinedType-LINEWORK dimension-extension fine" x1="19.300003051757812" x2="10.300002098083496" y1="117.70000457763672" y2="117.70000457763672" />
+<line class="GlobalId-30CLk4IGT9UgACi3Yr3yHz IfcAnnotation PredefinedType-LINEWORK dimension-extension fine" x1="19.300003051757812" x2="10.300002098083496" y1="20.300003051757812" y2="20.300003051757812" />
   </g>
-</g></svg></g><g id="sheet-drawing-2"><svg baseProfile="full" data-scale="1:50" height="97.4040020831" id="sheet-2-root" version="1.1" viewBox="28.7583416667 13.3250370833 74.5839541669 97.4040020833" width="74.5839541667" x="111.208022917" y="245.297998958"><defs><clipPath id="sheet-2-sheet-original-viewport" clipPathUnits="userSpaceOnUse"><rect x="0" y="0" width="131.999998093" height="110.192769637" /></clipPath></defs><g class="sheet-viewport" clip-path="url(#sheet-2-sheet-original-viewport)"><g class="drawing-title-content" transform="translate(0, 10)"><defs><style class="drawing-line-colors" type="text/css">#sheet-drawing-2 .drawing-line-color-000000, #sheet-drawing-2 .PredefinedType-LINEWORK.load-bearing-wall-outline.drawing-line-color-000000 { stroke: #000000 !important; }
+</g></svg></g><g id="sheet-drawing-2"><svg baseProfile="full" data-scale="1:50" height="114.56381875" id="sheet-2-root" version="1.1" viewBox="33.1091500001 13.3115433333 74.5839541669 114.56381875" width="74.5839541667" x="111.208022917" y="236.718090625"><defs><clipPath id="sheet-2-sheet-original-viewport" clipPathUnits="userSpaceOnUse"><rect x="0" y="0" width="131.999998093" height="127.42168505" /></clipPath></defs><g class="sheet-viewport" clip-path="url(#sheet-2-sheet-original-viewport)"><g class="drawing-title-content" transform="translate(0, 10)"><defs><style class="drawing-line-colors" type="text/css">#sheet-drawing-2 .drawing-line-color-000000, #sheet-drawing-2 .PredefinedType-LINEWORK.load-bearing-wall-outline.drawing-line-color-000000 { stroke: #000000 !important; }
 #sheet-drawing-2 .drawing-line-color-009eaa, #sheet-drawing-2 .PredefinedType-LINEWORK.load-bearing-wall-outline.drawing-line-color-009eaa { stroke: #009eaa !important; }
 #sheet-drawing-2 .drawing-line-color-555555, #sheet-drawing-2 .PredefinedType-LINEWORK.load-bearing-wall-outline.drawing-line-color-555555 { stroke: #555555 !important; }
 #sheet-drawing-2 .drawing-line-color-777777, #sheet-drawing-2 .PredefinedType-LINEWORK.load-bearing-wall-outline.drawing-line-color-777777 { stroke: #777777 !important; }
@@ -2687,35 +2689,32 @@
 </defs>  <defs />
 
 
-  <line class="GlobalId-2Gsdvta9rFzfPQ2at8GiJZ IfcAnnotation PredefinedType-LINEWORK drawing-line solid drawing-line-color-000000 drawing-line-width-0p3" x1="63.5" x2="63.5" y1="65.62651062011719" y2="62.426513671875" />
-  <line class="GlobalId-2t2Bzbavr2tuaHbQ9W1ITC IfcAnnotation PredefinedType-LINEWORK drawing-line solid drawing-line-color-777777 drawing-line-width-0p45" x1="53.5" x2="63.5" y1="64.0265121459961" y2="64.0265121459961" />
-
-
-  <line class="GlobalId-2K8Jz8u7L1bu0iu_YFXR7_ IfcAnnotation PredefinedType-LINEWORK drawing-line solid drawing-line-color-000000 drawing-line-width-0p3" x1="63.5" x2="63.5" y1="51.62651443481445" y2="48.426517486572266" />
-  <line class="GlobalId-2kmseMaW59Chy2JOxK2Bst IfcAnnotation PredefinedType-LINEWORK drawing-line solid drawing-line-color-777777 drawing-line-width-0p45" x1="53.5" x2="63.5" y1="50.02651596069336" y2="50.02651596069336" />
-
-
-  <path class="GlobalId-0itOVHiM1DvxK5y4z_FUTs IfcAnnotation PredefinedType-LINEWORK drawing-line dashed drawing-line-color-777777 drawing-line-width-0p12" d="M 53.5,18.0265102 L 54.375,18.9672146 L 55.25,19.9052296 L 56.1249962,20.8405571 L 57,21.7732506 L 57.875,22.7032738 L 58.75,23.6306648 L 59.625,24.5554237 L 60.4999962,25.4775696 L 61.3750038,26.3971214 L 62.25,27.3140602 L 63.1249962,28.2284431 L 64,29.1402512 L 64.875,30.0495033 L 65.75,30.9561996 L 66.625,31.8603783 L 67.4999924,32.7620201 L 68.375,33.6611443 L 69.25,34.5577698 L 70.125,35.4519157 L 71,36.3435631 L 71.8749924,37.2327499 L 72.75,38.1194763 L 73.625,39.0037422 L 74.5,39.8855858 L 75.375,40.7649841 L 76.2499924,41.641983 L 77.125,42.5165596 L 78,43.3887329 L 78.875,44.258522 L 79.75,45.125927 L 80.625,45.9909668 L 81.5,46.8536415 L 82.3749924,47.7139702 L 83.2500076,48.5719528 L 84.125,49.4276085 L 85,50.2809372 L 85.875,51.131958 L 86.7499924,51.9806709 L 87.6250076,52.827076 L 88.5,53.6712112" />
+  <line class="GlobalId-1s9I5lxpfDyRyS4LG42JoG IfcAnnotation PredefinedType-LINEWORK drawing-line solid drawing-line-color-c92020 drawing-line-width-0p12" x1="48.5" x2="40.499996185302734" y1="67.01303100585938" y2="71.01303100585938" />
+  <line class="GlobalId-1s9I5lxpfDyRyS4LG42JoG IfcAnnotation PredefinedType-LINEWORK drawing-line solid drawing-line-color-c92020 drawing-line-width-0p12" x1="40.499996185302734" x2="38.5" y1="71.01303100585938" y2="71.01303100585938" />
+  <line class="GlobalId-3ZZQHseODEER96E1BrqRiQ IfcAnnotation PredefinedType-LINEWORK drawing-line solid drawing-line-color-009eaa drawing-line-width-0p35" x1="48.5" x2="48.5" y1="97.15275573730469" y2="18.013038635253906" />
+  <line class="GlobalId-2exKGUnLH6UA5oHIT2VxLJ IfcAnnotation PredefinedType-LINEWORK drawing-line solid drawing-line-color-009eaa drawing-line-width-0p35" x1="48.5" x2="38.5" y1="97.15275573730469" y2="104.40864562988281" />
 
 
 
 
+  <circle class="GlobalId-1dLt9qhW1AAAm3XTaZcaa_ IfcAnnotation PredefinedType-LINEWORK drawing-line solid drawing-line-color-009eaa drawing-circle-1 drawing-circle-exact" cx="48.5" cy="18.013" r="0.9" />
 
 
+  <line class="GlobalId-0u5Wkj6eX0QOABfBq60GhJ IfcAnnotation PredefinedType-LINEWORK drawing-line solid drawing-line-color-000000" x1="68.5" x2="78.5" y1="82.64097595214844" y2="82.64097595214844" />
+  <line class="GlobalId-0u5Wkj6eX0QOABfBq60GhJ IfcAnnotation PredefinedType-LINEWORK drawing-line solid drawing-line-color-000000" x1="78.5" x2="78.5" y1="82.64097595214844" y2="54.013023376464844" />
+  <line class="GlobalId-0u5Wkj6eX0QOABfBq60GhJ IfcAnnotation PredefinedType-LINEWORK drawing-line solid drawing-line-color-000000" x1="78.5" x2="68.5" y1="54.013023376464844" y2="54.013023376464844" />
+  <line class="GlobalId-0u5Wkj6eX0QOABfBq60GhJ IfcAnnotation PredefinedType-LINEWORK drawing-line solid drawing-line-color-000000" x1="68.5" x2="68.5" y1="54.013023376464844" y2="82.64097595214844" />
+  <line class="GlobalId-35_eGQKnfFV8ykQ2Xcj4Ca IfcAnnotation PredefinedType-LINEWORK drawing-line solid drawing-line-color-000000 drawing-line-width-0p3" x1="68.5" x2="68.5" y1="72.61302947998047" y2="69.41303253173828" />
+  <line class="GlobalId-2S2RVuICPAmhe$RcEEae$S IfcAnnotation PredefinedType-LINEWORK drawing-line solid drawing-line-color-777777 drawing-line-width-0p45" x1="48.5" x2="68.5" y1="71.01303100585938" y2="71.01303100585938" />
 
 
+  <line class="GlobalId-15jlW2cKT1YxvTy063qhyi IfcAnnotation PredefinedType-LINEWORK drawing-line solid drawing-line-color-000000 drawing-line-width-0p3" x1="68.5" x2="68.5" y1="58.613033294677734" y2="55.41303634643555" />
+  <line class="GlobalId-1asWarYnjDVw3KZB4btHvX IfcAnnotation PredefinedType-LINEWORK drawing-line solid drawing-line-color-777777 drawing-line-width-0p45" x1="48.5" x2="68.5" y1="57.01303482055664" y2="57.01303482055664" />
 
 
-
-
-
-
-
-
-
-
-
-
+  <line class="GlobalId-1vVfzfxMn2bOYMVbrZFype IfcAnnotation PredefinedType-LINEWORK drawing-line solid drawing-line-color-555555 drawing-line-width-0p2" x1="38.5" x2="73.5" y1="104.40865325927734" y2="79.01302337646484" />
+  <line class="GlobalId-1vVfzfxMn2bOYMVbrZFype IfcAnnotation PredefinedType-LINEWORK drawing-line solid drawing-line-color-555555 drawing-line-width-0p2" x1="73.5" x2="93.5" y1="79.01302337646484" y2="93.52481842041016" />
+  <path class="GlobalId-0zWvqnhL15Qgb8k5o69j7f IfcAnnotation PredefinedType-LINEWORK drawing-line dashed drawing-line-color-777777 drawing-line-width-0p12" d="M 48.5,18.0130196 L 49.625,19.2590714 L 50.75,20.5004692 L 51.875,21.7372322 L 52.9999962,22.9693794 L 54.125,24.1969681 L 55.25,25.4200172 L 56.375,26.638546 L 57.5,27.8525734 L 58.6249962,29.0621376 L 59.75,30.2672768 L 60.875,31.4679909 L 62,32.6643181 L 63.125,33.8562775 L 64.25,35.0439072 L 65.375,36.2272263 L 66.5,37.4062538 L 67.625,38.581028 L 68.7499924,39.7515678 L 69.875,40.9178925 L 71,42.0800018 L 72.125,43.2379723 L 73.25,44.3917847 L 74.3749924,45.5414772 L 75.5,46.6870689 L 76.625,47.8285789 L 77.75,48.9660454 L 78.875,50.0994682 L 79.9999924,51.2288857 L 81.1249924,52.3543167 L 82.25,53.4757805 L 83.375,54.593277 L 84.5000076,55.7068634 L 85.625,56.8165398 L 86.7499924,57.9223251 L 87.875,59.0242386 L 89,60.1223183 L 90.1250076,61.2165642 L 91.25,62.3069954 L 92.3749924,63.3936501 L 93.5,64.476532" />
 
 
 
@@ -2735,61 +2734,64 @@
 
 
 
-  <line class="GlobalId-0giQc243H5VP1518J77EhH IfcAnnotation PredefinedType-LINEWORK drawing-line solid drawing-line-color-555555 drawing-line-width-0p2" x1="43.5" x2="68.5" y1="87.16625213623047" y2="69.0265121459961" />
-  <line class="GlobalId-0giQc243H5VP1518J77EhH IfcAnnotation PredefinedType-LINEWORK drawing-line solid drawing-line-color-555555 drawing-line-width-0p2" x1="68.5" x2="88.5" y1="69.0265121459961" y2="83.53829956054688" />
 
 
-  <line class="GlobalId-17UzRb8VzByvfbjtzXpxxq IfcAnnotation PredefinedType-LINEWORK drawing-line solid drawing-line-color-009eaa drawing-line-width-0p35" x1="53.5" x2="43.5" y1="79.91036224365234" y2="87.16625213623047" />
-  <line class="GlobalId-1osQCIdYz7vgKHXa$CC7nU IfcAnnotation PredefinedType-LINEWORK drawing-line solid drawing-line-color-c92020 drawing-line-width-0p12" x1="53.5" x2="45.499996185302734" y1="57.02652359008789" y2="61.026519775390625" />
-  <line class="GlobalId-1osQCIdYz7vgKHXa$CC7nU IfcAnnotation PredefinedType-LINEWORK drawing-line solid drawing-line-color-c92020 drawing-line-width-0p12" x1="45.499996185302734" x2="43.5" y1="61.026519775390625" y2="61.026519775390625" />
 
 
-  <line class="GlobalId-0zVmThXqH2OxqK0VmPWw8R IfcAnnotation PredefinedType-LINEWORK drawing-line solid drawing-line-color-009eaa drawing-line-width-0p35" x1="53.5" x2="53.5" y1="79.91036224365234" y2="18.02652931213379" />
 
 
-  <circle class="GlobalId-1QQqKbFmjC8OooW0eLX$Q0 IfcAnnotation PredefinedType-LINEWORK drawing-line solid drawing-line-color-009eaa drawing-circle-1 drawing-circle-exact" cx="53.5" cy="18.0265" r="0.9" />
 
 
-  <line class="GlobalId-2KC3AO8tLAPRl$9cPK08XW IfcAnnotation PredefinedType-LINEWORK drawing-line solid drawing-line-color-000000" x1="63.5" x2="73.5" y1="72.65446472167969" y2="72.65446472167969" />
-  <line class="GlobalId-2KC3AO8tLAPRl$9cPK08XW IfcAnnotation PredefinedType-LINEWORK drawing-line solid drawing-line-color-000000" x1="73.5" x2="73.5" y1="72.65446472167969" y2="44.026512145996094" />
-  <line class="GlobalId-2KC3AO8tLAPRl$9cPK08XW IfcAnnotation PredefinedType-LINEWORK drawing-line solid drawing-line-color-000000" x1="73.5" x2="63.5" y1="44.026512145996094" y2="44.026512145996094" />
-  <line class="GlobalId-2KC3AO8tLAPRl$9cPK08XW IfcAnnotation PredefinedType-LINEWORK drawing-line solid drawing-line-color-000000" x1="63.5" x2="63.5" y1="44.026512145996094" y2="72.65446472167969" />
-  <text dominant-baseline="middle" style="font-size: 0;" text-anchor="middle" transform="translate(49.500003814697266, 13.026510238647461) rotate(-0.0)">
-    <tspan class="GlobalId-1Uj75yuPzAS8JKT_RPA2vl IfcAnnotation PredefinedType-TEXT drawing-text drawing-text-size-2p2 drawing-text-color-c92020" dy="0em" x="0" y="0">J1</tspan>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <text dominant-baseline="middle" style="font-size: 0;" text-anchor="middle" transform="translate(89.50000762939453, 28.013019561767578) rotate(-0.0)">
+    <tspan class="GlobalId-2P2BHEkQD24QfMRfLjaBI_ IfcAnnotation PredefinedType-TEXT drawing-text drawing-text-size-1p9 drawing-text-color-555555" dy="0em" x="0" y="0">R = 45 m</tspan>
   </text>
-  <text dominant-baseline="middle" style="font-size: 0;" text-anchor="middle" transform="translate(68.5, 49.026512145996094) rotate(-0.0)">
-    <tspan class="GlobalId-1dcy6bN4TFNhHO$MJ3o1Yl IfcAnnotation PredefinedType-TEXT drawing-text drawing-text-size-2 drawing-text-color-000000" dy="0em" x="0" y="0">Komín</tspan>
+  <text dominant-baseline="middle" style="font-size: 0;" text-anchor="middle" transform="translate(73.5, 115.00865173339844) rotate(-0.0)">
+    <tspan class="GlobalId-1jY64T9cv5bOIcQKopcRI$ IfcAnnotation PredefinedType-TEXT drawing-text drawing-text-size-1p8 drawing-text-color-000000" dy="0em" x="0" y="0">Referenční detail u komína; kóty v mm, konečná sestava dle provedení</tspan>
   </text>
-  <text dominant-baseline="middle" style="font-size: 0;" text-anchor="middle" transform="translate(84.50000762939453, 28.026512145996094) rotate(-0.0)">
-    <tspan class="GlobalId-3sP0cpGmXCog6L2uomLvCj IfcAnnotation PredefinedType-TEXT drawing-text drawing-text-size-1p9 drawing-text-color-555555" dy="0em" x="0" y="0">R = 45 m</tspan>
+  <text dominant-baseline="middle" style="font-size: 0;" text-anchor="middle" transform="translate(45.5, 77.01303100585938) rotate(-0.0)">
+    <tspan class="GlobalId-2sW9OhtjP4xeDkh6eT4yDI IfcAnnotation PredefinedType-TEXT drawing-text drawing-text-size-1p8 drawing-text-color-c92020" dy="0em" x="0" y="0">Izolační podpěry</tspan>
   </text>
-  <text dominant-baseline="middle" style="font-size: 0;" text-anchor="middle" transform="translate(68.5, 97.7662582397461) rotate(-0.0)">
-    <tspan class="GlobalId-1NcETDVAz0mgK7yrI9_$Oe IfcAnnotation PredefinedType-TEXT drawing-text drawing-text-size-2 drawing-text-color-000000" dy="0em" x="0" y="0">Příčný detail u komína; rozměry v mm</tspan>
+  <text dominant-baseline="middle" style="font-size: 0;" text-anchor="middle" transform="translate(41.5, 99.40865325927734) rotate(-0.0)">
+    <tspan class="GlobalId-3kEkK$9qD1f9xhtH10gsVW IfcAnnotation PredefinedType-TEXT drawing-text drawing-text-size-1p9 drawing-text-color-c92020" dy="0em" x="0" y="0">S5</tspan>
   </text>
-  <text dominant-baseline="middle" style="font-size: 0;" text-anchor="middle" transform="translate(50.5, 67.02652740478516) rotate(-0.0)">
-    <tspan class="GlobalId-18kjdx2ejELBKlX8bTVfEG IfcAnnotation PredefinedType-TEXT drawing-text drawing-text-size-1p8 drawing-text-color-c92020" dy="0em" x="0" y="0">Izolační podpěry</tspan>
+  <text dominant-baseline="middle" style="font-size: 0;" text-anchor="middle" transform="translate(44.500003814697266, 13.013019561767578) rotate(-0.0)">
+    <tspan class="GlobalId-1zOnu8wTrBIu3cGv1eZ9kj IfcAnnotation PredefinedType-TEXT drawing-text drawing-text-size-2p2 drawing-text-color-c92020" dy="0em" x="0" y="0">J1</tspan>
   </text>
-  <text dominant-baseline="middle" style="font-size: 0;" text-anchor="middle" transform="translate(46.5, 82.16625213623047) rotate(-0.0)">
-    <tspan class="GlobalId-3srVHOjDz58eqzbqriAAVR IfcAnnotation PredefinedType-TEXT drawing-text drawing-text-size-1p9 drawing-text-color-c92020" dy="0em" x="0" y="0">S5</tspan>
+  <text dominant-baseline="middle" style="font-size: 0;" text-anchor="middle" transform="translate(73.5, 59.013023376464844) rotate(-0.0)">
+    <tspan class="GlobalId-3Vg3rEL0L4eBj2X_gZjoyC IfcAnnotation PredefinedType-TEXT drawing-text drawing-text-size-2 drawing-text-color-000000" dy="0em" x="0" y="0">Komín</tspan>
   </text>
   <g class="dimension-overlays">
-<line class="GlobalId-3ytQXsuNPFU8lJ$85JEiGI IfcAnnotation PredefinedType-DIMENSION" x1="53.5" x2="63.5" y1="86.91036224365234" y2="86.91036224365234" />
-<text dominant-baseline="baseline" style="font-size: 0;" text-anchor="middle" transform="translate(58.5, 85.91036224365234) rotate(0.0)">
-    <tspan class="DIMENSION" dy="0em" x="0" y="0">500</tspan>
+<line class="GlobalId-36u9iur3X4AQMZxKw5DKOs IfcAnnotation PredefinedType-DIMENSION" x1="91.5" x2="91.5" y1="54.013023376464844" y2="18.013019561767578" />
+<text dominant-baseline="baseline" style="font-size: 0;" text-anchor="middle" transform="translate(90.5, 36.0130214691) rotate(-90)">
+    <tspan class="DIMENSION" dy="0em" x="0" y="0">1800</tspan>
   </text>
-<line class="GlobalId-00xzikhJbFRhBnhO7_CKfh IfcAnnotation PredefinedType-LINEWORK dimension-extension fine" x1="53.5" x2="44.500003814697266" y1="79.91036224365234" y2="79.91036224365234" />
-<line class="GlobalId-00xzikhJbFRhBnhO7_CKfh IfcAnnotation PredefinedType-LINEWORK dimension-extension fine" x1="53.5" x2="44.500003814697266" y1="18.02651023864746" y2="18.02651023864746" />
-<line class="GlobalId-2eL0k8jU173vQdAXd4$MPb IfcAnnotation PredefinedType-DIMENSION" x1="46.5" x2="46.5" y1="79.91036224365234" y2="18.026508331298828" />
-<text dominant-baseline="baseline" style="font-size: 0;" text-anchor="middle" transform="translate(45.5, 48.9684352875) rotate(-90)">
-    <tspan class="DIMENSION" dy="0em" x="0" y="0">3094</tspan>
+<line class="GlobalId-0XH$vb$Kz1A9WxgOGDTLif IfcAnnotation PredefinedType-LINEWORK dimension-extension fine" x1="48.5" x2="48.5" y1="97.15275573730469" y2="106.15276336669922" />
+<line class="GlobalId-0XH$vb$Kz1A9WxgOGDTLif IfcAnnotation PredefinedType-LINEWORK dimension-extension fine" x1="68.5" x2="68.5" y1="97.15275573730469" y2="106.15276336669922" />
+<line class="GlobalId-0H86GO9kP73h9VtKm7pz49 IfcAnnotation PredefinedType-DIMENSION" x1="48.5" x2="68.5" y1="104.15275573730469" y2="104.15275573730469" />
+<text dominant-baseline="baseline" style="font-size: 0;" text-anchor="middle" transform="translate(58.5, 103.15275573730469) rotate(0.0)">
+    <tspan class="DIMENSION" dy="0em" x="0" y="0">1000</tspan>
   </text>
-<line class="GlobalId-2oaznm1uzAs9_ID1TEKxMg IfcAnnotation PredefinedType-LINEWORK dimension-extension fine" x1="73.5" x2="88.5" y1="44.026512145996094" y2="44.026512145996094" />
-<line class="GlobalId-2oaznm1uzAs9_ID1TEKxMg IfcAnnotation PredefinedType-LINEWORK dimension-extension fine" x1="73.5" x2="88.5" y1="18.02651023864746" y2="18.02651023864746" />
-<line class="GlobalId-0sdaS3C5jAROXi3IhU1eak IfcAnnotation PredefinedType-DIMENSION" x1="86.5" x2="86.5" y1="44.026512145996094" y2="18.026508331298828" />
-<text dominant-baseline="baseline" style="font-size: 0;" text-anchor="middle" transform="translate(85.5, 31.0265102386) rotate(-90)">
-    <tspan class="DIMENSION" dy="0em" x="0" y="0">1300</tspan>
+<line class="GlobalId-3$6FwxDTfCneCg6I5VMRVM IfcAnnotation PredefinedType-LINEWORK dimension-extension fine" x1="48.5" x2="39.500003814697266" y1="97.15275573730469" y2="97.15275573730469" />
+<line class="GlobalId-3$6FwxDTfCneCg6I5VMRVM IfcAnnotation PredefinedType-LINEWORK dimension-extension fine" x1="48.5" x2="39.500003814697266" y1="18.013019561767578" y2="18.013019561767578" />
+<line class="GlobalId-0cZx1CUfr69f6liCbhq3jV IfcAnnotation PredefinedType-DIMENSION" x1="41.5" x2="41.5" y1="97.15275573730469" y2="18.013019561767578" />
+<text dominant-baseline="baseline" style="font-size: 0;" text-anchor="middle" transform="translate(40.5, 57.5828876495) rotate(-90)">
+    <tspan class="DIMENSION" dy="0em" x="0" y="0">3957</tspan>
   </text>
-<line class="GlobalId-30FzN_ANnAdvzpwxVX3tTe IfcAnnotation PredefinedType-LINEWORK dimension-extension fine" x1="53.5" x2="53.5" y1="79.91036224365234" y2="88.91036224365234" />
-<line class="GlobalId-30FzN_ANnAdvzpwxVX3tTe IfcAnnotation PredefinedType-LINEWORK dimension-extension fine" x1="63.5" x2="63.5" y1="79.91036224365234" y2="88.91036224365234" />
+<line class="GlobalId-0zRQxOMFH5SP3sIttLV6MG IfcAnnotation PredefinedType-LINEWORK dimension-extension fine" x1="78.5" x2="93.5" y1="54.013023376464844" y2="54.013023376464844" />
+<line class="GlobalId-0zRQxOMFH5SP3sIttLV6MG IfcAnnotation PredefinedType-LINEWORK dimension-extension fine" x1="78.5" x2="93.5" y1="18.013019561767578" y2="18.013019561767578" />
   </g>
-</g></g><text class="drawing-title" x="65.9624770835" y="18.524260625" text-anchor="middle" style="font-family: DejaVu Sans, sans-serif; font-size: 4px; font-weight: bold; fill: black; stroke: none;">Detail J1 – ochrana komína 1:50</text></svg></g></svg>
+</g></g><text class="drawing-title" x="70.3132854169" y="18.510766875" text-anchor="middle" style="font-family: DejaVu Sans, sans-serif; font-size: 4px; font-weight: bold; fill: black; stroke: none;">Detail J1 – ochrana komína 1:50</text></svg></g></svg>

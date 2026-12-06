@@ -190,15 +190,16 @@ def add_roof_plan(house, layout, *, camera_z, bathroom_lead):
         dict(color=EARTH_COLOR,style='dash-dot',line_width=.18,description='Zemnič FeZn 30×4 mm (průmět)'),
         dict(color='#555555',line_width=.20,description='Obrys střechy'),
     ])
-    chimney_note = (f'J1: uchycení na komín izolačními podpěrami; odstup {layout["chimney_clearance"]*1000:g} mm od pláště. '
-                    f'Vrchol min. {layout["terminal_rise"]*1000:g} mm nad dokončenou hlavicí. Detail dole.'
+    chimney_note = (f'J1: přednostně uchycení na komín; referenční odstup cca {layout["chimney_clearance"]*1000:g} mm. '
+                    f'Vrchol referenčně {layout["terminal_rise"]*1000:g} mm nad hlavicí; konečné rozměry dle zvoleného systému. Detail dole.'
                     if direct else f'J1: samostatný oddálený jímač; vrchol min. {layout["terminal_rise"]*1000:g} mm nad korunou komína. Detail dole.')
     down_notes = ([
         'S1–S5: pět svodů; SZ1–SZ5: přístupné označené zkušební svorky.',
         'S5 přímo od J1 po východní střešní rovině a fasádě na boční vývod FeZn v ose stěny zahradních pokojů; podélný posun pod terénem.',
         'S1–S4 na rohové vývody téhož základového zemniče; provedení dle výkresu základů.',
-        '500 mm je odstup od pláště, nikoli stanovené s. Izolační podpěry dle ČSN EN IEC 62561-8 dimenzovat podle výpočtu s pro propojenou síť; zahrnout kovové části komína a střechy.',
-        'Uchycení dvěma výškově oddělenými izolačními konzolami; únosnost komína, kotev a tyče pro zatížení větrem dle systému výrobce.',
+        'Referenčně izolační podpěry třídy délky 1030 mm (např. DEHNiso); kóty nejsou stanovenou hodnotou s. Účinná izolace a kotvení dle systému výrobce.',
+        'Pro provedení zkoordinovat výpočet s, kovové části a kotvení; přípravu komína nebo záložního střešního uchycení určit před provedením komína.',
+        'Záložní řešení: oddálený J1 se systémovým izolovaným svodem HVI odpovídající třídy na společný zemnič; dodržet oblast koncovky a systémové podpěry.',
     ] if direct else [
         'S1–S4: čtyři svody po fasádě. SZ1–SZ4: přístupné označené zkušební svorky.',
         'Připojení na rohové vývody společného základového zemniče; provedení dle výkresu základů.',
@@ -234,7 +235,7 @@ def add_chimney_detail(house, layout):
     drawing.add_text((cx,top-.25),'Komín',font_size=2)
     if layout['direct_downconductor']:
         # Schematic elevations; exact bracket spacing follows the mounting system.
-        for z in (top-.30,top-1.0):
+        for z in (top-.15,top-.85):
             drawing.add_line((tx,z),(cx-hx,z),color='#777777',line_width=.45,
                              name='Lightning chimney insulating bracket')
             drawing.add_line((cx-hx,z-.08),(cx-hx,z+.08),line_width=.30,
@@ -261,5 +262,5 @@ def add_chimney_detail(house, layout):
     drawing.add_poly_line(curve,style='dashed',color='#777777',line_width=.12,
                           name='Lightning chimney local rolling sphere envelope')
     drawing.add_text((cx+.80,tip-.5),'R = 45 m',font_size=1.9,color='#555555')
-    drawing.add_text((cx,low-.18),'Příčný detail u komína; rozměry v mm',font_size=2)
+    drawing.add_text((cx,low-.18),'Referenční detail u komína; kóty v mm, konečná sestava dle provedení',font_size=1.8)
     return drawing

@@ -1,7 +1,6 @@
 """Alternative house: export with `python3 house2.py`; plans plus `pohledy` for all four exterior views."""
 
 from pathlib import Path
-from dataclasses import replace
 from math import floor
 import math
 import json
@@ -28,8 +27,7 @@ from foundations import FoundationHeightMap, step_strip_footings, strip_footing_
 from materials import resolve_timber_grade
 from pdf_utils import PDFFolder
 from steel_profiles import heb_profile, heb_section
-from electrical_schematic import Circuit, add_distribution_board
-from electrical_loads import CIRCUIT_PHASES
+from electrical_schematic import Circuit, add_distribution_board, specify_circuits
 from lightning_protection import roof_layout, add_roof_plan, add_chimney_detail
 
 
@@ -307,8 +305,8 @@ CHIMNEY_WALL_CENTER_OFFSET = 0.125 + 0.075
 CHIMNEY_FOOTING_OVERHANG = 0.20
 CHIMNEY_FLUE_DIAMETER = 0.20
 CHIMNEY_ABOVE_ROOF = 1.25
-LIGHTNING_CHIMNEY_AIR_CLEARANCE = 0.50  # Casing to J1; chimney-mounted insulating supports.
-LIGHTNING_CHIMNEY_TERMINAL_RISE = 1.30  # Tip above completed head; mast length follows roof height.
+LIGHTNING_CHIMNEY_AIR_CLEARANCE = 1.00  # Reference envelope for standard ~1030 mm chimney spacers; final assembly sets s.
+LIGHTNING_CHIMNEY_TERMINAL_RISE = 1.80  # Reference tip height, preserving crown coverage at the larger stand-off.
 SHOW_PURLIN_SUPPORT_PLANNING_MARKERS = False  # Ground-floor post footprints; ceiling plans always show posts.
 SHOW_STOVE_PLANNING_MARKER = False  # Independent projection of the upstairs stove into the ground-floor plan.
 ROOF_EAVE_SETBACK = 0.02
@@ -4941,8 +4939,8 @@ def electrical_distribution_circuits():
         Circuit("entrance-light", "1.NP", "Vstupní podesta", "light", "venku"),
         Circuit("stairs-light", "1.NP", "Schodiště a mezipodesta", "light", "1.NP + podkroví"),
         Circuit("fan-coils", "1.NP", "Společný okruh", "fan_coil", "1.NP + podkroví"),
-        Circuit("hydrobox-backup", "1.NP", "Hydrobox, dohřev max. 3 kW", "three_phase_appliance", "0.05"),
-        Circuit("dhw-booster", "1.NP", "Patrona TV 2,5 kW", "appliance", "0.05"),
+        Circuit("hydrobox-backup", "1.NP", "Hydrobox, dohřev max. 3 kW", "three_phase_appliance", "0.04"),
+        Circuit("dhw-booster", "1.NP", "Patrona TV 2,5 kW", "appliance", "0.04"),
     ))
     room_circuits("Podkroví", living_room, electrical_upper_living_light_layout())
     for side, label in (("garden", "zahrada"), ("street", "ulice + KK")):
@@ -4971,8 +4969,7 @@ def electrical_distribution_circuits():
         description, room = {"Garage": ("Garáž", "S.03"), "Heat pump": ("Tepelné čerpadlo", "venku")}[name]
         circuits.append(Circuit(f"basement-{name}", "Suterén", description,
                                 "three_phase" if name == "Garage" else "three_phase_appliance", room))
-    return tuple(replace(circuit, phase=CIRCUIT_PHASES.get(circuit.key, ""))
-                 for circuit in circuits)
+    return specify_circuits(circuits)
 
 
 def electrical_circuit_ids():
@@ -7664,7 +7661,7 @@ if "vetrani" in sys.argv or "vetrani_basement" in sys.argv:
 
 
 if "vetrani" in sys.argv or "vetrani_ground" in sys.argv:
-    vetrani_ground = add_plumbing_plan("vetrani_ground", ground, 2.25B, ground_room_floors)
+    vetrani_ground = add_plumbing_plan("vetrani_ground", ground, 2.25, ground_room_floors)
     for room in (pokoj1, pokoj2):
         x0, _, x1, garden_y = Polygon(room.outline).bounds
         west_of_center = (x0+x1)/2 < HOUSE_WIDTH/2

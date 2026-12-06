@@ -1,9 +1,10 @@
 """Paper-sized, editable single-line distribution-board diagrams."""
 
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from itertools import groupby
 from textwrap import wrap
 from lightning_protection import SPD_MODEL
+from electrical_loads import CIRCUIT_PHASES
 
 
 @dataclass(frozen=True)
@@ -16,18 +17,50 @@ class Circuit:
     cable: str = "—"
     protection: str = "— A"
     phase: str = ""
+    rcd_type: str = "A"
+    rcd_ma: int = 30
+    separate_rcd: bool = False
+
+
+def specify_circuits(circuits):
+    """Permit design selections; installed lengths/derating are checked at execution."""
+    result = []
+    for circuit in circuits:
+        if circuit.kind == "light":
+            protection, cable = "B10", "CYKY-J 3×1,5"
+        elif circuit.kind == "fan_coil":
+            protection, cable = "B10", "CYKY-J 3×1,5"
+        elif circuit.kind in ("three_phase", "three_phase_appliance"):
+            protection, cable = "B16", "CYKY-J 5×2,5"
+        else:
+            protection, cable = "B16", "CYKY-J 3×2,5"
+        rcd_type = "F" if circuit.key in ("fan-coils", "ventilation", "washing-machine") else "A"
+        if circuit.key in ("fridge", "ventilation"):
+            protection = "B10"
+        if circuit.key == "basement-sockets":
+            cable = "CYKY-J 3×4"  # Long shared perimeter route.
+        if circuit.key == "basement-Heat pump":
+            protection, rcd_type = "C16", "B"
+        result.append(replace(
+            circuit, cable=cable, protection=protection,
+            phase=CIRCUIT_PHASES[circuit.key], rcd_type=rcd_type,
+            separate_rcd=circuit.key == "basement-Heat pump",
+        ))
+    return tuple(result)
 
 
 def add_distribution_board(house, circuits):
     """Create native annotations; all layout distances below are paper millimetres.
 
-    Device ratings, cables and earthing arrangement deliberately remain open.
-    Bundled plan routes are not additional circuits. N/PE branches represent
-    the conductors of each outgoing cable, as in the reference single-line view.
+    Each final circuit has individual residual-current protection. Its neutral
+    passes through that device; protective earth bypasses all switching.
+    Bundled plan routes are not additional circuits.
     """
     circuits = tuple(circuits)
     if not circuits or len({c.key for c in circuits}) != len(circuits):
         raise ValueError("Distribution-board circuits must have unique keys")
+    if any(c.cable == "—" or c.protection == "— A" or not c.phase for c in circuits):
+        raise ValueError("Distribution-board circuits must have explicit design specifications")
     first_x = 69
     # Retain readable native paper sizes as dedicated equipment feeds are added.
     # A2 landscape has 574 mm usable width in the project's sheet template.
@@ -84,7 +117,12 @@ def add_distribution_board(house, circuits):
             line(x-half_width, y, x+half_width, y, f"{identifier} Cable label divider", thickness=.13)
         text(x, 92, number, f"{identifier} Outgoing number", size=1.9)
         text(x, 87.5, identifier, f"{identifier} Cable identifier", size=2)
-        text(x, 82.5, specification, f"{identifier} Cable specification", size=1.8)
+        family, separator, cores = specification.rpartition(" ")
+        if separator:
+            text(x, 83.5, family, f"{identifier} Cable family", size=1.65)
+            text(x, 81.2, cores, f"{identifier} Cable specification", size=1.65)
+        else:
+            text(x, 82.5, specification, f"{identifier} Cable specification", size=1.8)
 
     text(2, 213, "3~ 400/230 V, 50 Hz   |   TN-C-S; rozdělení PEN v rozvaděči RD",
          "Supply description", size=2.5, align="left")
@@ -94,34 +132,42 @@ def add_distribution_board(house, circuits):
     text(2, 180, "L1–L3", "Supply bus label", size=1.8, align="left")
 
     switch(20, "QM01", poles=3)
-    text(22, 161, "QM01\nHlavní vypínač\n— A", "Main switch specification", size=1.8, align="left")
-    cable_box(20, "PŘÍVOD", "WLN1", "Kabel: doplnit", half_width=10)
+    text(22, 161, "QM01\n63 A / 3P", "Main switch specification", size=1.8, align="left")
+    cable_box(20, "PŘÍVOD", "WLN1", "CYKY-J 4×16", half_width=10)
     line(20, 80, 20, 22, "Incoming cable")
     rectangle(16, 18, 24, 22, "RE Meter-board symbol")
     line(17, 20, 23, 20, "RE Meter-board bar", thickness=.65)
-    text(20, 10, "RE\nPřívod", "Incoming source", size=2.3)
+    text(20, 10, "RE · 3×25 A/B", "Incoming source", size=1.8)
+    text(20, 4, "Hlavní jistič\npřed elektroměrem", "Upstream main breaker", size=1.8)
 
     circle(45, 180, "F001 Supply junction")
     line(45, 180, 45, 170, "F001 Supply connection")
     rectangle(42.5, 158, 47.5, 170, "F001 Surge protective device")
     line(42.5, 160, 47.5, 168, "F001 Varistor symbol")
-    line(45, 158, 45, 22, "F001 Protective-earth connection")
+    line(45, 158, 45, 120, "F001 PEN connection")
+    line(45, 120, 37, 120, "F001 connection to incoming PEN")
+    circle(37, 120, "F001 PEN junction")
     text(49, 162, f"F001\nSALTEK\n{SPD_MODEL.removeprefix('SALTEK ')}\nT1+T2, 3+0\n12,5 kA/pól",
          "Surge protector specification", size=1.8, align="left")
     rectangle(40, 18, 50, 22, "HEP Main earthing terminal")
+    line(45, 104, 45, 22, "HEP Protective-earth connection")
     text(45, 26, "HEP", "Main earthing terminal label", size=2.1)
     text(47, 48, "K HEP v 0.04\nCu 16 mm²", "Earthing conductor specification", size=1.8, align="left")
     line(45, 18, 45, 0, "Foundation earthing connection")
     earth(45, 0)
     text(45, -9, "Uzemnění\nFeZn 30×4 mm", "Earth electrode description", size=2)
 
-    line(55, 112, width-1, 112, "Neutral bar", thickness=.13)
-    line(45, 104, width-1, 104, "Protective-earth bar", thickness=.13)
+    # Take PEN from the incoming cable bundle, before any phase switching.
+    line(20, 76, 37, 76, "Incoming PEN branch", thickness=.18)
+    circle(20, 76, "Incoming cable PEN breakout")
+    line(37, 76, 37, 174, "Incoming PEN spine", thickness=.18)
+    line(37, 174, width-1, 174, "Neutral supply bar before RCDs", thickness=.13)
+    line(37, 104, width-1, 104, "Protective-earth bar", thickness=.13)
+    circle(37, 104, "PEN to protective-earth bar junction")
     circle(45, 104, "HEP Protective-earth bar junction")
-    line(45, 112, 55, 112, "PEN split to neutral bar", thickness=.18)
-    circle(45, 112, "PEN split junction")
-    text(43, 119, "PEN", "PEN split label", size=1.8, align="right")
-    text(53, 115, "N", "Neutral bar label", size=1.8)
+    circle(37, 174, "PEN split junction")
+    text(35, 177, "PEN", "PEN split label", size=1.8, align="right")
+    text(53, 177, "N", "Neutral bar label", size=1.8)
     text(53, 107, "PE", "Protective-earth bar label", size=1.8)
     line(4, 70, width-1, 70, "Distribution-board enclosure boundary", style="dash-dot", thickness=.13)
 
@@ -136,13 +182,37 @@ def add_distribution_board(house, circuits):
         x = first_x+(index-1)*pitch
         identifier, cable_id = f"FA{index:02}", f"WL{index:02}"
         three_phase = circuit.kind in ("three_phase", "three_phase_appliance")
-        switch(x, identifier, poles=3 if three_phase else 1, protective=True)
-        phase_label = f"\n{circuit.phase}" if circuit.phase else ""
-        text(x+2, 163, f"{identifier}\n{circuit.protection}\n{'3P' if three_phase else '1P'}{phase_label}",
-             f"{identifier} Protection specification", size=1.9, align="left")
-        for dx, y, conductor in ((-2.4, 112, "N"), (2.4, 104, "PE")):
-            line(x, 98, x+dx, y, f"{identifier} {conductor} cable conductor", thickness=.13)
-            circle(x+dx, y, f"{identifier} {conductor} terminal", radius=.5)
+        poles = "3P+N" if three_phase else "1P+N"
+        line(x, 180, x, 167, f"{identifier} Phase supply")
+        circle(x, 180, f"{identifier} Supply junction")
+        line(x-1.5, 174, x-1.5, 167, f"{identifier} Neutral supply before RCD", thickness=.13)
+        circle(x-1.5, 174, f"{identifier} Neutral supply junction", radius=.5)
+        rectangle(x-2.7, 150, x+.8, 167, f"{identifier} Residual-current device")
+        # Phase and neutral contacts are mechanically linked inside the device.
+        for dx, conductor in ((0, "L"), (-1.5, "N")):
+            line(x+dx, 167, x+dx, 164, f"{identifier} {conductor} RCD input")
+            line(x+dx, 157, x+dx-.6, 163, f"{identifier} {conductor} RCD contact")
+            line(x+dx, 157, x+dx, 150, f"{identifier} {conductor} RCD output")
+        line(x-1.8, 160, x-.3, 160, f"{identifier} RCD contact linkage", style="dashed", thickness=.10)
+        text(x-.8, 152.5, "Δ", f"{identifier} Differential release", size=1.5)
+        if circuit.separate_rcd:
+            # Dedicated type-B RCCB, followed by the heat-pump overcurrent breaker.
+            text(x+2, 166, f"FI{index:02}\n40 A / 4P\nB / {circuit.rcd_ma} mA",
+                 f"{identifier} Separate RCD specification", size=1.65, align="left")
+            line(x, 150, x, 143, f"{identifier} Breaker input")
+            line(x, 136, x-.8, 142, f"{identifier} Breaker contact")
+            line(x, 136, x, 94, f"{identifier} Breaker output")
+            rectangle(x-1.6, 134, x+.8, 144, f"{identifier} Overcurrent breaker")
+            text(x+2, 139, f"{identifier}\n{circuit.protection} / 3P\n{circuit.phase}",
+                 f"{identifier} Protection specification", size=1.7, align="left")
+        else:
+            line(x, 150, x, 94, f"{identifier} RCBO phase output")
+            text(x+2, 163, f"{identifier}\n{circuit.protection} {poles}\n{circuit.rcd_type} / {circuit.rcd_ma} mA\n{circuit.phase}",
+                 f"{identifier} Protection specification", size=1.7, align="left")
+        line(x-1.5, 150, x-1.5, 98, f"{identifier} Neutral after own RCD", thickness=.13)
+        line(x-1.5, 98, x, 98, f"{identifier} Neutral into outgoing cable", thickness=.13)
+        line(x, 98, x+2.4, 104, f"{identifier} PE cable conductor", thickness=.13)
+        circle(x+2.4, 104, f"{identifier} PE terminal", radius=.5)
         cable_box(x, str(index), cable_id, circuit.cable)
         line(x, 80, x, 24, f"{identifier} Outgoing cable")
         if circuit.kind == "light":
@@ -176,6 +246,11 @@ def add_distribution_board(house, circuits):
         for row, value in enumerate(lines):
             text(x, 9-row*3.1, value, f"{identifier} Circuit description {row+1}", size=2)
 
-    text(2, -27, "Jištění, proudové chrániče, průřezy kabelů a provedení přívodu budou doplněny.",
-         "Unspecified electrical parameters", size=2.3, align="left")
+    for row, note in enumerate((
+        "QM01: hlavní vypínač. FA01–FA34: samostatné jističochrániče (RCBO), 30 mA, typ a charakteristika dle vývodu.",
+        "FA35: jistič C16/3P + FI35 40 A/4P, typ B, 30 mA. Bez společného předřazeného chrániče typu A/AC.",
+        "N každého vývodu prochází vlastním chráničem; za chrániči se N nespojují. PE se nespíná. Varná deska využívá L1/L2, L3 v rezervě.",
+        "Jističe a RCBO: Icn ≥ 10 kA. Cu vodiče. Při provádění ověřit délky, uložení, úbytky napětí a vypínací podmínky. Rezerva rozvaděče min. 25 %.",
+    )):
+        text(2, -22-row*5, note, f"Design note {row+1}", size=1.9, align="left")
     return drawing
