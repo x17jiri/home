@@ -10,6 +10,7 @@ import json
 import hashlib
 import math
 from pathlib import Path
+from project_documents import WORK_DIR
 
 import numpy as np
 
@@ -105,7 +106,7 @@ if __name__ == '__main__':
     # every actual network solve. Length units represent impedance ratios.
     p,_=solve([('A','earth',10.),('A','earth',10.)],'A')
     assert abs(p['A']-5.)<1e-12
-    path=Path('projekt2/cache/hromosvod_geometry.json')
+    path=WORK_DIR/'cache/hromosvod_geometry.json'
     geometry=json.loads(path.read_text())
     results=[]
     for gap in (.4,.5,.69,1.03):

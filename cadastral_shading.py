@@ -19,7 +19,7 @@ import shapefile
 from cadastral_situation import DEFAULT_CADASTRE, NorthUpFrame, ROOT, layer_features, parcel_arrow_paths
 from drawing_title_block import load_title_block, title_block_svg
 from pdf_utils import save_drawing_svg
-from project_documents import DRAWINGS, document_path
+from project_documents import DRAWINGS, WORK_DIR, document_path
 from roof_frame_3d import HouseInputs
 from survey_points import (
     HOUSE_PLACEMENT, SurveyAxes, named_survey_groups, neighbour_window_point, read_survey_groups,
@@ -28,7 +28,7 @@ from survey_points import (
 
 TITLE = DRAWINGS["zastineni"].title
 NUMBER = DRAWINGS["zastineni"].number
-DEFAULT_SVG = ROOT / "projekt2/zastineni.svg"
+DEFAULT_SVG = ROOT / WORK_DIR / "zastineni.svg"
 DEFAULT_PDF = ROOT / document_path("zastineni")
 GREEN = "#16713a"
 ORANGE = "#b65610"

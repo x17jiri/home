@@ -247,10 +247,11 @@ def add_distribution_board(house, circuits):
             text(x, 9-row*3.1, value, f"{identifier} Circuit description {row+1}", size=2)
 
     for row, note in enumerate((
-        "QM01: hlavní vypínač. FA01–FA34: samostatné jističochrániče (RCBO), 30 mA, typ a charakteristika dle vývodu.",
-        "FA35: jistič C16/3P + FI35 40 A/4P, typ B, 30 mA. Bez společného předřazeného chrániče typu A/AC.",
-        "N každého vývodu prochází vlastním chráničem; za chrániči se N nespojují. PE se nespíná. Varná deska využívá L1/L2, L3 v rezervě.",
+        "QM01: hlavní vypínač. Vývody mají vlastní jističochrániče (RCBO), 30 mA; venkovní TČ má oddělený jistič a chránič dle vývodu.",
+        "Venkovní TČ: jistič C16/3P + chránič 40 A/4P, typ B, 30 mA. Bez společného předřazeného chrániče typu A/AC.",
+        "N každého vývodu prochází vlastním chráničem; za chrániči se N nespojují. PE se nespíná. Sporák: jeden přívod pro desku i troubu, L1–L3.",
         "Jističe a RCBO: Icn ≥ 10 kA. Cu vodiče. Při provádění ověřit délky, uložení, úbytky napětí a vypínací podmínky. Rezerva rozvaděče min. 25 %.",
+        "Nyní 3×25 A; příprava na 3×32 A dle zprávy ELE 2.3.1. RD: InA ≥ 40 A, hlavní přípojnice/bloky ≥ 63 A. QM01 63 A. Ověřit i RE.",
     )):
-        text(2, -22-row*5, note, f"Design note {row+1}", size=1.9, align="left")
+        text(2, -20-row*4.5, note, f"Design note {row+1}", size=1.9, align="left")
     return drawing

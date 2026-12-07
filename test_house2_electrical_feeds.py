@@ -6,7 +6,7 @@ from pathlib import Path
 import runpy
 import sys
 import unittest
-from unittest.mock import patch
+from unittest.mock import MagicMock, patch
 
 import ifcopenshell.util.placement
 import numpy as np
@@ -96,7 +96,7 @@ class ElectricalEquipmentFeedTests(unittest.TestCase):
         self.assertEqual(feed["kind"], "socket")
         self.assertGreater(feed["route"][-1][1], y+v["RECUPERATION_SIZE"][0]/2)
         circuits = v["electrical_distribution_circuits"]()
-        self.assertEqual(len(circuits), 35)
+        self.assertEqual(len(circuits), 22)
         self.assertEqual(len({c.key for c in circuits}), len(circuits))
         self.assertEqual(next(c for c in circuits if c.key == "ventilation").kind, "socket")
         for key in ("hydrobox-backup", "dhw-booster", "ventilation", "basement-Heat pump"):
@@ -123,6 +123,43 @@ class ElectricalEquipmentFeedTests(unittest.TestCase):
         self.assertEqual(by_key["hydrobox-backup"].protection, "B16")
         for key in ("fan-coils", "ventilation", "washing-machine"):
             self.assertEqual(by_key[key].rcd_type, "F")
+
+    def test_cooker_has_one_shared_five_core_circuit_and_fixed_connection(self):
+        v = self.v
+        circuits = {c.key: c for c in v["electrical_distribution_circuits"]()}
+        self.assertNotIn("oven", circuits)
+        self.assertNotIn("oven", {a["key"] for a in v["electrical_upper_appliance_layouts"]()})
+        cooker = circuits["cooker"]
+        self.assertEqual(cooker.kind, "three_phase_appliance")
+        self.assertEqual(cooker.cable, "CYKY-J 5×2,5")
+        self.assertEqual(cooker.phase, "L1–L3")
+        self.assertEqual((cooker.protection, cooker.rcd_type, cooker.rcd_ma), ("B16", "A", 30))
+        layout = v["electrical_upper_cooker_layout"]()
+        drawing = MagicMock(name="drawing")
+        drawing.name = "elektro_upper"
+        v["add_electrical_equipment_feed"](drawing, layout)
+        drawing.add_socket_symbol.assert_not_called()
+        lines = drawing.add_poly_line.call_args_list
+        self.assertEqual(len(lines), 2)  # Supply route and a single fixed-connection marker.
+        self.assertEqual(lines[0].args[0], layout["route"])
+        marker = np.asarray(lines[1].args[0])
+        np.testing.assert_allclose(marker.min(axis=0)+marker.max(axis=0),
+                                   2*np.asarray(layout["route"][-1]))
+        from electrical_loads import CIRCUIT_PHASES
+        self.assertEqual(set(circuits), set(CIRCUIT_PHASES))
+
+    def test_floor_lighting_has_three_independent_protections_and_phases(self):
+        circuits = self.v["electrical_distribution_circuits"]()
+        lights = {c.key: c for c in circuits if c.kind == "light"}
+        self.assertEqual({key: c.phase for key, c in lights.items()}, {
+            "ground-lighting": "L1", "upper-lighting": "L2", "basement-lighting": "L3",
+        })
+        for circuit in lights.values():
+            self.assertEqual((circuit.protection, circuit.cable), ("B10", "CYKY-J 3×1,5"))
+            self.assertEqual((circuit.rcd_type, circuit.rcd_ma), ("A", 30))
+            self.assertFalse(circuit.separate_rcd)  # Each light circuit has its own RCBO.
+        self.assertIn("schodiště", lights["ground-lighting"].description)
+        self.assertNotIn("stairs-light", self.v["electrical_circuit_ids"]())
 
 
 if __name__ == "__main__":

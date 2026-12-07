@@ -13,8 +13,10 @@ from tempfile import NamedTemporaryFile, TemporaryDirectory
 import xml.etree.ElementTree as ET
 
 
+from project_documents import WORK_DIR
+
 ROOT = Path(__file__).resolve().parent
-DEFAULT_MAP = ROOT / "projekt2/situace.svg"
+DEFAULT_MAP = ROOT / WORK_DIR / "situace.svg"
 DEFAULT_OUTPUT = ROOT / "selected_points.json"
 
 

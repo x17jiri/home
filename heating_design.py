@@ -16,7 +16,7 @@ from heating_equipment import (HP_FLOW_L_H, HP_AVAILABLE_HEAD_KPA,
     HP_MAX_STANDARD_SOUND_POWER_DB, HP_REDUCED_SOUND_POWER_DB, HP_NOISE_SOURCE,
     HP_NOISE_MANUFACTURER_LINK, TANK_DESIGN)
 from heating_noise import outdoor_level
-from project_documents import PROJECT_DIR, VYT
+from project_documents import PROJECT_DIR, VYT, report_source_path, report_pdf_path
 
 TITLE = 'D.1.2.1-VYT-05. Hydraulické a regulační řešení'
 SVG_NAME = 'D.1.2.1-VYT-05. Hydraulické schéma.svg'
@@ -174,11 +174,19 @@ def diagram():
 
 def report(r):
     h=r['hydraulics']; t=r['tank_acceptance']; d=r['dhw_settings']
-    lines=[f'# {TITLE}','','**RD Lažánky – 29. 11. 2026**','',
+    lines=[f'# {TITLE}','','**RD Lažánky – 7. 12. 2026**','',
         'Tato příloha stanovuje zapojení, výchozí seřízení a přejímací parametry dodávky. '
         'Výpočtové předpoklady nepředstavují naměřené parametry zařízení. Zimní a letní '
         'bilance vycházejí z VYT-03 a VYT-04.','',
-        '## 1. Hydraulické zapojení','',f'![Hydraulické schéma](<src/{SVG_NAME}>)','',
+        '## 1. Hydraulické zapojení','',f'![Hydraulické schéma](<{SVG_NAME}>)','',
+        'Hydrobox, zásobník TV i buffer jsou v chodbě 0.04. Hydrobox je '
+        'na zahradní straně krátké zesílené SDK stěny délky 900 mm, čelem '
+        'k zahradě. Zásobník TV Ø710 mm je v metrové nice mezi touto stěnou '
+        'a příčkou koupelny, u schodišťové stěny. Buffer Ø480 × 579 mm je '
+        'zavěšen nad zásobníkem na opačné straně podpůrné stěny než hydrobox, '
+        'spodní hranou 1800 mm nad hotovou podlahou, 100 mm nad zásobníkem. '
+        'Společný nosný rám přenese zatížení obou zavěšených zařízení. '
+        'Přístup ke spodní revizní přírubě zásobníku a armaturám zůstane volný.','',
         'Hydrobox → ESBE VZD162, **43080400**, G1, Kvs 6,0, 230 V SPST, IP40. '
         'V prostorovém režimu přívod k šestivětvovému rozdělovači, paralelní FCU, '
         'sběrač, sériový Regulus PS 50 ZC a společný návrat do hydroboxu. '
@@ -363,10 +371,10 @@ def report(r):
         'Provedení ELE: samostatné pevné přívody venkovní jednotky a '
         'dohřevu hydroboxu, výchozí 5×2,5 mm² / 3×16 A; patrona '
         '3×2,5 mm² / B16 A přes stykač nejméně 20 A AC-1, '
-        'FCU společně 3×1,5 mm² / B10 A. Volba charakteristiky '
-        'jištění TČ, chráničů kompatibilních s měničem, skutečných '
-        'kabelových průřezů a koupelnových zón se dokončí podle '
-        'délek, způsobu uložení a podmínek sítě v části ELE. '
+        'FCU společně 3×1,5 mm² / B10 A. Část ELE stanoví jištění TČ '
+        'C16/3P, samostatný chránič typu B, 30 mA, a ochrany ostatních obvodů. '
+        'Při provádění se ověří skutečné délky, uložení a podmínky sítě '
+        'a doplní svorkové zapojení řízení. '
         'Přetížení z ostatních spotřebičů bez TČ tento regulátor '
         'neodstraní; nepředstavuje příslib neomezeného souběhu celého domu.',
         f'[Mitsubishi – IN1/IN4/IN5, OUT4/OUT9 a minimální cyklus]({HP_SOURCE}).','',
@@ -443,12 +451,12 @@ def main():
     folder=PROJECT_DIR/VYT
     (folder/'src').mkdir(exist_ok=True,parents=True)
     (folder/'src'/SVG_NAME).write_text(diagram())
-    md=folder/(TITLE+'.md')
+    md=report_source_path(folder/(TITLE+'.pdf'))
     from report_sources import write_report
     write_report(md,report(result))
     if args.pdf:
         from pdf_utils import markdown_to_pdf
-        markdown_to_pdf(md,md.with_suffix('.pdf'))
+        markdown_to_pdf(md,report_pdf_path(md))
     print(md)
 
 

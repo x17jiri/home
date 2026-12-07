@@ -25,6 +25,8 @@ class ElectricalLoadChecks(unittest.TestCase):
     def test_agreed_phase_assignment_and_general_reserve_are_preserved(self):
         self.assertEqual(CIRCUIT_PHASES["dishwasher"], "L2")
         self.assertEqual(CIRCUIT_PHASES["washing-machine"], "L3")
+        self.assertEqual(CIRCUIT_PHASES["cooker"], "L1–L3")
+        self.assertNotIn("oven", CIRCUIT_PHASES)
         self.assertEqual(phase_currents({"dishwasher": 1, "washer": 1, "kitchen-sockets": 1}),
                          (10., 10., 10.))
         self.assertEqual(phase_currents({"dishwasher": 1}), (0., 10., 0.))
@@ -32,6 +34,9 @@ class ElectricalLoadChecks(unittest.TestCase):
         loads = {load.key: load for load in design_loads()}
         self.assertAlmostEqual(loads["kitchen-sockets"].kva+loads["other"].kva, 4.)
         self.assertAlmostEqual(loads["hob"].phase_a[0], 3500/230)
+        # Combining the connection must neither discard nor duplicate the oven load.
+        self.assertAlmostEqual(loads["hob"].kva+loads["oven"].kva, 10.5)
+        self.assertEqual(phase_currents({"hob": 1, "oven": 1}), (3500/230,)*3)
 
     def test_invalid_scenario_does_not_silently_hide_loads(self):
         for factors in ({"unknown": 1}, {"oven": -1}, {"oven": 1.1}):

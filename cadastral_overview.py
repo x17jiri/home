@@ -25,15 +25,15 @@ from cadastral_situation import (
 )
 from drawing_title_block import load_title_block, title_block_svg
 from pdf_utils import save_drawing_svg
-from project_documents import DRAWINGS, document_path
+from project_documents import DRAWINGS, WORK_DIR, document_path
 
 
-DEFAULT_SVG = ROOT / "projekt2/situace_prehled.svg"
+DEFAULT_SVG = ROOT / WORK_DIR / "situace_prehled.svg"
 DEFAULT_PDF = ROOT / document_path("situace_prehled")
 PARCELS = ("105", "106/1", "103/2")
 
 
-def render_overview(*, image=ROOT / "lokalizace.jpg", source_map=ROOT / "projekt2/situace.svg",
+def render_overview(*, image=ROOT / "lokalizace.jpg", source_map=ROOT / WORK_DIR / "situace.svg",
                     cadastre=DEFAULT_CADASTRE, output=DEFAULT_SVG, pdf=DEFAULT_PDF):
     inkscape = shutil.which("inkscape")
     if inkscape is None:
@@ -246,7 +246,7 @@ def render_overview(*, image=ROOT / "lokalizace.jpg", source_map=ROOT / "projekt
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--image", type=Path, default=ROOT / "lokalizace.jpg")
-    parser.add_argument("--source-map", type=Path, default=ROOT / "projekt2/situace.svg")
+    parser.add_argument("--source-map", type=Path, default=ROOT / WORK_DIR / "situace.svg")
     parser.add_argument("--cadastre", type=Path, default=DEFAULT_CADASTRE)
     parser.add_argument("--output", type=Path, default=DEFAULT_SVG)
     parser.add_argument("--pdf", type=Path, default=DEFAULT_PDF)

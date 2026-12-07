@@ -1,7 +1,8 @@
 """ELE design allowances and phase-current checks; no IFC generation.
 
 Unselected household appliances are explicit allowances, not product ratings.
-The agreed hob allowance is 2 x 3.5 kW on two phases; the oven is on the third.
+One cooker circuit supplies the hob and oven. The component allowances are
+2 x 3.5 kW for the hob on L1/L2 and 3.5 kW for the oven on L3.
 HERU is commissioned with its electric after-heater disabled.
 Current maxima take precedence over watts for inverter/fan equipment.
 """
@@ -14,23 +15,16 @@ from math import sqrt
 # Shared with the distribution-board drawing. Preserve the agreed appliance
 # assignments and distribute the remaining room circuits across all three phases.
 CIRCUIT_PHASES = {
-    "0.01-light": "L1", "0.01-sockets": "L2",
-    "0.02-light": "L2", "0.02-sockets": "L3",
-    "0.03-light": "L3", "0.03-sockets": "L1",
-    "0.04-light": "L1", "0.05-light": "L2", "0.05-sockets": "L2",
-    "entrance-light": "L3", "stairs-light": "L2",
-    "1.01-light": "L3", "living-garden-sockets": "L2",
-    "1.02-light": "L1", "1.03-light": "L2", "1.03-sockets": "L2",
-    "S.01-light": "L1", "S.02-light": "L2", "S.03-light": "L3",
-    "S.04-light": "L2", "S.05-light": "L1",
+    "ground-lighting": "L1", "upper-lighting": "L2", "basement-lighting": "L3",
+    "0.01-sockets": "L2", "0.02-sockets": "L3", "0.03-sockets": "L1",
+    "0.05-sockets": "L2", "living-garden-sockets": "L2", "1.03-sockets": "L2",
     "basement-sockets": "L1", "garden-socket": "L2", "basement-Garage": "L1–L3",
     "basement-Heat pump": "L1–L3",
     "hydrobox-backup": "L1–L3",
     "dhw-booster": "L3",
     "fan-coils": "L1",
     "ventilation": "L1",
-    "cooker": "L1/L2",
-    "oven": "L3",
+    "cooker": "L1–L3",
     "dishwasher": "L2",
     "washing-machine": "L3",
     "fridge": "L3",
@@ -63,13 +57,15 @@ def design_loads():
         single_phase("fan-coils", "Six FCU", .3, 1, "Design allowance including bathroom electric panel"),
         Load("ventilation", "HERU 100 T EC-y2, after-heater disabled", 230*1.6/1000, (1.6, 0., 0.),
              "Fan-only nameplate current 1.6 A; accessories in other reserve. Full-unit rating remains 6.9 A / 1.410 kW for supply protection"),
-        Load("hob", "Hob", 7., (3500/230, 3500/230, 0.),
-             "Agreed design allowance 2 x 3.5 kW, L1/L2; appliance model not selected"),
-        single_phase("oven", "Oven", 3.5, 3, "Unselected appliance: design allowance"),
+        Load("hob", "Cooker: hob component", 7., (3500/230, 3500/230, 0.),
+             "Shared five-core cooker circuit; design allowance 2 x 3.5 kW, L1/L2; final distribution per appliance"),
+        single_phase("oven", "Cooker: oven component", 3.5, 3,
+                     "Shared cooker circuit, not another outgoing circuit; 3.5 kW allowance on L3"),
         single_phase("dishwasher", "Dishwasher", 2.3, 2, "Agreed 10 A design allowance; appliance not selected"),
         single_phase("washer", "Washing machine", 2.3, 3, "Agreed 10 A design allowance; appliance not selected"),
         single_phase("fridge", "Fridge/freezer", .3, 3, "Unselected appliance: design allowance"),
-        Load("lighting", "Lighting", .3, (.1*1000/230,)*3, "LED allowance split across phases"),
+        Load("lighting", "Lighting: one circuit per floor", .3, (.1*1000/230,)*3,
+             "100 VA allowance per floor; ground/entrance/stairs L1, upper L2, basement L3"),
         single_phase("kitchen-sockets", "General kitchen sockets", 2.3, 1,
                      "Agreed 10 A allowance, taken out of the former 4 kVA general reserve"),
         Load("other", "Other sockets, shutters and ventilation accessories", 1.7, (1700/3/230,)*3,

@@ -24,6 +24,11 @@ def load_title_block(svg_path: Path) -> dict[str, str] | None:
     """Opt a project's drawings in through a config beside their source SVGs."""
     path = svg_path.parent / TITLE_BLOCK_CONFIG
     if not path.exists():
+        from project_documents import WORK_DIR, TITLE_BLOCK_PATH
+        root = Path(__file__).resolve().parent
+        if svg_path.parent.resolve() == (root / WORK_DIR).resolve():
+            path = root / TITLE_BLOCK_PATH
+    if not path.exists():
         return None
     settings = json.loads(path.read_text(encoding="utf-8"))
     if not isinstance(settings, dict) or any(

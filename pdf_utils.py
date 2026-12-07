@@ -187,10 +187,13 @@ def markdown_to_pdf(
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description="Convert Markdown to a styled PDF (default: A4 portrait).")
     parser.add_argument("source", type=Path)
-    parser.add_argument("output", type=Path)
+    parser.add_argument("output", type=Path, nargs="?",
+                        help="Default: publish src/report.md to the parent document folder")
     parser.add_argument("--paper", choices=_PAPER_SIZES, default="A4")
     parser.add_argument("--orientation", choices=("portrait", "landscape"), default="portrait")
     parser.add_argument("--margin", type=float, default=20, help="Page margin in mm (default: 20)")
     arguments = parser.parse_args()
-    print(markdown_to_pdf(arguments.source, arguments.output, paper=arguments.paper,
+    from project_documents import report_pdf_path
+    output = arguments.output or report_pdf_path(arguments.source)
+    print(markdown_to_pdf(arguments.source, output, paper=arguments.paper,
                           orientation=arguments.orientation, margin=arguments.margin))

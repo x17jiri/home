@@ -21,10 +21,13 @@ from shapely.ops import linemerge, polygonize, split, substring, transform, unar
 
 from drawing_title_block import load_title_block, title_block_svg
 from pdf_utils import save_drawing_svg
-from project_documents import DRAWINGS, document_path
+from cov_design import (DIAMETER as COV_DIAMETER, STREET_CLEARANCE as COV_STREET_CLEARANCE,
+                        CENTRE_FROM_WEST_FACADE as COV_WEST_EDGE_INSET,
+                        VARIANT as COV_VARIANT, model_position as cov_model_position_for_house)
+from project_documents import DRAWINGS, WORK_DIR, document_path
 from site_plan_annotations import (SITE_PARCELS, SETBACK_PARCELS, METER_SURVEY_POINT,
     SITE_BOUNDARY_COLOR, NN_CONNECTION_COLOR, house_site_data, boundary_setbacks, annotations_svg,
-    FOREST_PARCEL, FOREST_REFERENCE_POINTS, forest_reference_edge)
+    FOREST_PARCEL, FOREST_REFERENCE_POINTS, forest_reference_edge, model_map_point)
 from survey_points import (
     HOUSE_PLACEMENT, SurveyAxes, named_survey_groups, read_survey_groups, read_survey_points,
 )
@@ -32,13 +35,15 @@ from survey_points import (
 
 ROOT = Path(__file__).resolve().parent
 DEFAULT_CADASTRE = ROOT / "katastr/679453"
-DEFAULT_SVG = ROOT / "projekt2/situace.svg"
+DEFAULT_SVG = ROOT / WORK_DIR / "situace.svg"
 DEFAULT_PDF = ROOT / document_path("situace")
 DRAWING_NUMBER = DRAWINGS["situace"].number
 DRAWING_TITLE = DRAWINGS["situace"].title
 SURVEY_COLOR = "#2989ad"
 HOUSE_COLOR = "#d32222"
 HOUSE_FILL = "#f8d2d2"
+# Shared preliminary IS01 centre and traffic-protected K/PB casing.
+COV_COLOR = "#8b4513"
 STREET_BAND_FILL = "#d5edff"
 STREET_BAND_WIDTH = 7.0
 STREET_BAND_SOUTHWEST_WIDTH = 5.5
@@ -384,6 +389,22 @@ def render_situation(*, cadastre=DEFAULT_CADASTRE, points=ROOT / "points.txt",
     house_polygon = Polygon([frame.to_local(*p) for p in house_grid_corners])
     site = cadastral_parcel_area(cadastre, SITE_PARCELS, frame)
     levels = house_site_data(house_axes, frame)
+    facade_offset = (HOUSE_PLACEMENT.width-levels["width_m"])/2
+    cov_model_position = cov_model_position_for_house(levels["width_m"], facade_offset)
+    cov_centre = model_map_point(*cov_model_position, house_axes, frame,
+                                 levels["width_m"], levels["depth_m"])
+    cov_footprint = Point(cov_centre).buffer(COV_DIAMETER/2)
+    if not site.covers(cov_footprint):
+        raise ValueError("The preliminary ČOV casing must lie within the site")
+    cov_grid = frame.to_grid(*cov_centre)
+    cov_design = dict(object="IS01", status="preliminary placement",
+                      variant=COV_VARIANT,
+                      centre_local_m=cov_centre,
+                      centre_survey_m=dict(Y=-cov_grid[0], X=-cov_grid[1]),
+                      centre_model_m=cov_model_position,
+                      reference_diameter_m=COV_DIAMETER,
+                      street_facade_clearance_m=COV_STREET_CLEARANCE,
+                      west_facade_centre_inset_m=COV_WEST_EDGE_INSET)
     neighbouring_boundaries = {number: site.boundary.intersection(
         cadastral_parcel_area(cadastre, (number,), frame).boundary) for number in SETBACK_PARCELS}
     setbacks = boundary_setbacks(house_polygon, neighbouring_boundaries)
@@ -682,6 +703,18 @@ def render_situation(*, cadastre=DEFAULT_CADASTRE, points=ROOT / "points.txt",
         cars=cars, street_frontage=street_frontage, forest_edge=forest_edge,
     )
     svg.append(annotations)
+    cov_x, cov_y = paper_local(*cov_centre)
+    cov_radius = COV_DIAMETER/2*mm_per_m
+    svg.append(f'<g id="proposed-cov" stroke="{COV_COLOR}" stroke-width=".45">'
+               f'<circle cx="{cov_x:g}" cy="{cov_y:g}" r="{cov_radius:g}" '
+               'fill="#fff3e8" stroke-dasharray="1,.6"><title>'
+               'IS01 – domovní ČOV, předběžná poloha</title></circle>'
+               f'<path d="{cross(cov_x,cov_y,.7)}" fill="none" stroke-width=".2"/>'
+               f'<path d="M{cov_x+cov_radius*.7:g},{cov_y-cov_radius*.7:g} '
+               f'L{cov_x+5:g},{cov_y-5:g}H{cov_x+7:g}" fill="none" stroke-width=".25"/>'
+               '</g>')
+    text(cov_x+7.5, cov_y-4.4, "IS01 – ČOV", 2.1, bold=True, css="map-label",
+         attrs=f'id="cov-label" style="fill:{COV_COLOR}"')
     svg.append('</g>')
     svg.append(f'<rect x="{map_x}" y="{map_y}" width="{map_w}" height="{map_h}" '
                'fill="none" stroke="#333" stroke-width=".25"/>')
@@ -702,6 +735,9 @@ def render_situation(*, cadastre=DEFAULT_CADASTRE, points=ROOT / "points.txt",
             svg.append(f'<path d="{cross(333,legend_y)}" stroke="{stroke}" stroke-width="{width:g}"/>')
         elif sample == "access":
             svg.append(f'<path d="M329,{legend_y:g}H338" fill="none" stroke="{stroke}" stroke-width="{width:g}" marker-end="url(#site-arrow)"/>')
+        elif sample == "cov":
+            svg.append(f'<circle id="cov-legend" cx="333.5" cy="{legend_y:g}" '
+                       f'r="1.5" fill="#fff3e8" stroke="{stroke}" stroke-width=".4" stroke-dasharray="1,.6"/>')
         elif fill is not None:
             svg.append(f'<rect{identifier} x="329" y="{legend_y-1.5:g}" width="9" height="3" fill="{fill}" stroke="{stroke}" stroke-width="{width:g}"/>')
         else:
@@ -710,13 +746,14 @@ def render_situation(*, cadastre=DEFAULT_CADASTRE, points=ROOT / "points.txt",
         lines = (label,) if isinstance(label, str) else label
         for i,line in enumerate(lines):
             text(341, legend_y+.7+2.7*i, line, 1.8)
-        legend_y += 4.3+2.7*(len(lines)-1)
+        legend_y += 4.1+2.7*(len(lines)-1)
 
     legend_row("Hranice parcel", stroke="#454545", width=.18)
     legend_row("Stávající budovy", fill="#e5e5e5", width=.25)
     legend_row("Zaměřené body / výšky Bpv", sample="point", stroke=SURVEY_COLOR)
     house_area_text = f"{house_polygon.area:.2f}".replace(".", ",")
     legend_row(f"Navržený RD, plocha {house_area_text} m²", fill=HOUSE_FILL, stroke=HOUSE_COLOR, width=.55)
+    legend_row("IS01 – domovní ČOV (poloha orientační)", sample="cov", stroke=COV_COLOR)
     paved_area_text = f"{paved.area:.2f}".replace(".", ",")
     legend_row(f"Zpevněné plochy, {paved_area_text} m²", fill=STREET_BAND_FILL, stroke=SURVEY_COLOR)
     legend_row("Trávník", fill=LAWN_FILL, stroke=LAWN_COLOR)
@@ -746,7 +783,7 @@ def render_situation(*, cadastre=DEFAULT_CADASTRE, points=ROOT / "points.txt",
         text(328, 169+4*i, f"{row['name']}  Y {row['Y']:.3f}   X {row['X']:.3f}", 1.8)
     text(328, 188, "Kóty v metrech. ÚT dle architektonických řezů.", 1.65)
     text(328, 193, "Staveniště bez záboru cizích pozemků.", 1.65)
-    text(328, 198, "ČOV a dešťové hospodářství: samostatný návrh.", 1.65)
+    text(328, 198, "ČOV orientačně; napojení a dešťové vody k dopracování.", 1.65)
     text(328, 203, "Požární řešení a odstupy: viz samostatné PBŘ.", 1.65)
     text(328, 208, "Plynová přípojka se nenavrhuje.", 1.65)
     text(328, 213, "Přívody médií dle podmínek správců sítí.", 1.65)
@@ -767,7 +804,8 @@ def render_situation(*, cadastre=DEFAULT_CADASTRE, points=ROOT / "points.txt",
                 "site_design": site_design, "site_parcels": SITE_PARCELS,
                 "demolition_buildings_local_m": [p.__geo_interface__ for p in demolition],
                 "site_boundary_local_m": site.__geo_interface__,
-                "deferred_design": ["ČOV", "dešťové hospodářství"],
+                "cov": cov_design,
+                "deferred_design": ["ČOV – napojení a výškové osazení", "dešťové hospodářství"],
                 "external_reports": {"PBŘ": "externí zpracovatel", "PENB": "externí zpracovatel"},
                 "house": {**asdict(HOUSE_PLACEMENT), "survey_corners": house_survey_corners,
                           "area_m2": house_polygon.area,

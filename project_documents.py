@@ -4,11 +4,16 @@ from dataclasses import dataclass
 from pathlib import Path
 
 
-PROJECT_DIR = Path("projekt2")
-ARCHITECTURE = "D.1.1. Architektonicko-stavební řešení"
-STRUCTURE = "D.2. Základní stavebně konstrukční řešení"
+PROJECT_DIR = Path("official")
+WORK_DIR = Path("build/house2")
+TITLE_BLOCK_PATH = Path("drawings/house2-title-block.json")
+HOUSE_OBJECT = "SO01"
+COV_OBJECT = "IS01"
+COV_FOLDER = f"{COV_OBJECT}/D. Dokumentace domovní ČOV"
+ARCHITECTURE = f"{HOUSE_OBJECT}/D.1.1. Architektonicko-stavební řešení"
+STRUCTURE = f"{HOUSE_OBJECT}/D.2. Základní stavebně konstrukční řešení"
 SITUATION = "C. Situační výkresy"
-SERVICES = "D.1.2. Technologické řešení"
+SERVICES = f"{HOUSE_OBJECT}/D.1.2. Technologické řešení"
 ZTI = f"{SERVICES}/ZTI. Zdravotně technické instalace"
 ELE = f"{SERVICES}/ELE. Elektroinstalace"
 VZT = f"{SERVICES}/VZT. Vzduchotechnika"
@@ -41,8 +46,8 @@ class ProjectDrawing:
     def svg(self, project=PROJECT_DIR):
         return self.pdf(project).parent / "src" / self.pdf(project).with_suffix(".svg").name
 
-    def working_svg(self, project=PROJECT_DIR):
-        return Path(project) / f"{self.key}.svg"
+    def working_svg(self, work=WORK_DIR):
+        return Path(work) / f"{self.key}.svg"
 
 
 _ROWS = (
@@ -86,6 +91,19 @@ DRAWINGS = {item.key: item for item in _ROWS}
 
 def document_path(key, project=PROJECT_DIR):
     return DRAWINGS[key].pdf(project)
+
+
+def report_source_path(pdf):
+    """Editable report beside its PDF, under src/."""
+    pdf = Path(pdf)
+    return pdf.parent / "src" / pdf.with_suffix(".md").name
+
+
+def report_pdf_path(source):
+    """Publish src/report.md to its document folder; retain standalone exports."""
+    source = Path(source)
+    folder = source.parent.parent if source.parent.name == "src" else source.parent
+    return folder / source.with_suffix(".pdf").name
 
 
 def expand_drawing_targets(arguments):

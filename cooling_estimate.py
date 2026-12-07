@@ -17,7 +17,7 @@ from heating_equipment import (HP_COOLING_A32_W7_KW, HP_COOLING_NOMINAL_A35_W7_K
                               HP_FLOW_L_H, CP_WATER_WH_L_K)
 from heating_checks import DesignInputs, HP_SOURCE, IVAR_SOURCE
 from roof_frame_3d import HouseInputs
-from project_documents import PROJECT_DIR, VYT
+from project_documents import PROJECT_DIR, VYT, report_source_path, report_pdf_path
 from survey_points import HOUSE_PLACEMENT, SurveyAxes, named_survey_groups, read_survey_groups
 
 BATHROOM_SOURCE = 'https://www.zymbo.eu/_files/ugd/660ecb_d6d39cb757d8438e97b718d7c6dbeb46.pdf'
@@ -210,7 +210,7 @@ def run():
 def report(r):
     un, sh = (r['scenarios'][n] for n in ('unshaded',r['selected_scenario']))
     lines = ['# D.1.2.1-VYT-04. Orientační odhad letní chladicí zátěže','',
-        '**RD Lažánky – 29. 11. 2026**','',
+        '**RD Lažánky – 7. 12. 2026**','',
         'Jde o transparentní předběžný odhad z aktuální obálky domu, nikoli dynamický výpočet nebo '
         'potvrzení dosažení 25 °C. Hodnotí se současná zátěž zdroje a samostatná maxima místností. '
         'VYT-01 a VYT-05 předepisují venkovní stínění všech oken, nikoli číselný '
@@ -357,12 +357,12 @@ if __name__=='__main__':
     args=parser.parse_args()
     r=run()
     Path('cache/cooling_estimate.json').write_text(json.dumps(r,ensure_ascii=False,indent=2)+'\n')
-    output=PROJECT_DIR/VYT/'D.1.2.1-VYT-04. Orientační odhad letní chladicí zátěže.md'
+    output=report_source_path(PROJECT_DIR/VYT/'D.1.2.1-VYT-04. Orientační odhad letní chladicí zátěže.pdf')
     from report_sources import write_report
     write_report(output,report(r))
     if args.pdf:
         from pdf_utils import markdown_to_pdf
-        markdown_to_pdf(output,output.with_suffix('.pdf'))
+        markdown_to_pdf(output,report_pdf_path(output))
     for name,s in r['scenarios'].items():
         print(name,{k:round(s['house_peak'][k]/1000,3) for k in ('sensible_w','latent_w','total_w')})
     print('facades',r['orientation']['facades_deg'])

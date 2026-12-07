@@ -5,7 +5,9 @@ import unittest
 import xml.etree.ElementTree as ET
 
 from drawing_title_block import title_block_svg
-from project_documents import DRAWINGS, document_path, expand_drawing_targets
+from project_documents import (DRAWINGS, PROJECT_DIR, WORK_DIR, HOUSE_OBJECT,
+                               document_path, expand_drawing_targets,
+                               report_source_path, report_pdf_path)
 from reorganize_project import update_sheet
 
 
@@ -14,6 +16,22 @@ SETTINGS = {'author':'Ing. Jiří Bobek','investor':'Ing. Jiří Bobek','project
 
 
 class ProjectDocumentTests(unittest.TestCase):
+    def test_house_and_shared_documents_have_separate_roots(self):
+        self.assertEqual(PROJECT_DIR, Path('official'))
+        for key in ('ground', 'found', 'voda_ground', 'rozvadec'):
+            self.assertEqual(document_path(key).relative_to(PROJECT_DIR).parts[0], HOUSE_OBJECT)
+        for key in ('situace', 'situace_prehled', 'zastineni'):
+            self.assertEqual(document_path(key).relative_to(PROJECT_DIR).parts[0], 'C. Situační výkresy')
+        self.assertFalse(DRAWINGS['ground'].working_svg().is_relative_to(PROJECT_DIR))
+        self.assertEqual(DRAWINGS['ground'].working_svg(), WORK_DIR/'ground.svg')
+
+    def test_report_source_and_pdf_paths_round_trip(self):
+        pdf = PROJECT_DIR/'SO01/VYT/Zpráva.pdf'
+        source = report_source_path(pdf)
+        self.assertEqual(source, pdf.parent/'src/Zpráva.md')
+        self.assertEqual(report_pdf_path(source), pdf)
+        self.assertEqual(report_pdf_path(Path('/tmp/note.md')), Path('/tmp/note.pdf'))
+
     def test_capital_c_selects_only_situation_drawings_without_duplicate_targets(self):
         expected = ["situace_prehled", "situace", "zastineni"]
         self.assertEqual(expand_drawing_targets(["C"]), expected)

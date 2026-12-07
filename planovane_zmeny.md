@@ -1,6 +1,6 @@
 # Plánované změny domu
 
-Interní seznam změn pro příští revizi projektu RD Lažánky. Podklady již byly předány zpracovatelům PENB a PBŘ. Níže popsané změny jsou odložené; zapracují se až při další koordinované revizi na pokyn stavebníka. Tento soubor nepatří do vydávané dokumentace v `projekt2`.
+Interní seznam změn pro příští revizi projektu RD Lažánky. Podklady již byly předány zpracovatelům PENB a PBŘ. Níže popsané změny jsou odložené; zapracují se až při další koordinované revizi na pokyn stavebníka. Tento soubor nepatří do vydávané dokumentace v `official`.
 
 ## Změna střechy
 

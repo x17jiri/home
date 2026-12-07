@@ -1,6 +1,6 @@
 # Elektro – pracovní podklady a rozhodnutí
 
-Tento soubor není součástí vydávané technické zprávy. Aktualizace 6. 12. 2026.
+Tento soubor není součástí vydávané technické zprávy. Aktualizace 7. 12. 2026.
 
 ## Koordinace půdorysných přívodů – 4. 12. 2026
 
@@ -234,3 +234,67 @@ Ponechána bilance a její fáze, 3×25 A, vybavení rozvaděče, proudové prio
 Starší zápisy o nedoplněných hodnotách vývodů a fází v tomto pracovním souboru popisují tehdejší stav: od doplnění rozvaděče 6. 12. 2026 má všech 35 vývodů fáze, jištění, kabely a ochrany. K dopracování zůstávají uvedené detaily provádění.
 
 Ověření exportu: PDF je A4, 11 stran; text zkontrolován na odstraněné citace a nové odkazy, stránkování a tabulky vizuálně zkontrolovány. Porovnáním s výchozím zdrojem ověřeno zachování celé bilance/ochran, funkční koordinace vytápění a koncepce jímače. Kontrola rozdílů nehlásí chyby formátování.
+
+
+## Jediný společný přívod sporáku – 6. 12. 2026
+
+Investor upřesnil původní záměr: jeden pětivodičový přívod do prostoru sporáku pro varnou desku i troubu. Předchozí samostatný vývod trouby byl dodatečným předpokladem návrhu, nikoli požadavkem investora. Aktuální řešení nahrazuje starší zápisy o 35 vývodech a rezervní L3 u desky.
+
+- Jeden pevný připojovací bod, CYKY-J 5×2,5 mm², L1–L3 + N + PE, společný jističochránič B16/3P+N, A/30 mA. V horním půdorysu černý čtvereček a červená přívodní trasa; samostatná zásuvka a modrá trasa trouby odstraněny.
+- Přednostní záměr je kombinovaný sporák. Konkrétní zakončení nebo rozdělení v připojovací krabici zkoordinovat se zvolenými spotřebiči a jejich návody. Jeden společný vícefázový obvod se společným N se nezaměňuje za nezávislé obvody se samostatnými chrániči. Podrobné svorkové zapojení není požadováno pro tento stupeň.
+- `cooker` má nyní v rozvaděči druh pevného třífázového přívodu a fáze L1–L3; samostatný obvod `oven` odstraněn. Inventář má **34 aktivních vývodů**. Následující číslování FA/WL/FI se posunulo; proto byly regenerovány horní i suterénní elektrické půdorysy a rozvaděč. Dřívější napájecí vývody v přízemí mají stejná čísla, jejich půdorys se neregeneroval.
+- Výkonová rezerva **10,5 kW** se nemění: výpočet nadále rozlišuje složky `hob` 7 kW na L1/L2 a `oven` 3,5 kW na L3, aby nezmizel výkon trouby ani nedošlo k jeho dvojímu započtení. Jsou to složky téhož přívodu, nikoli dva okruhy. Skutečné vnitřní rozdělení podle konkrétního výrobku. Nesoudobý součet zůstává **31,41 kVA** a proudové priority se nemění.
+- Zpráva ELE uvádí jeden společný vývod a společnou výkonovou položku; opraveno označení chrániče TČ na FI34. Ponechána ostatní zařízení a jejich ochrany.
+
+Příklad systémového příslušenství pro případ samostatných přístrojů: [BACHMANN – kitchen connection box](https://www.bachmann.com/ocs/en-global/bm/kitchen-connection-box-2556-p/), [Schneider/Merten – krabice se dvěma výstupy pro desku a troubu](https://www.se.com/de/de/product/MEG1010-9019/herdanschluss-und-geräteanschlussdose-up-mit-2-ausgängen-und-steckklemmen-polarweiß/). Existence výrobku není sama o sobě ověřením konečné instalace a pokynů vybraných spotřebičů.
+
+Ověření: 14 jednotkových testů prošlo, včetně jediné pevné přípojky, absence samostatného vývodu trouby, kompletní mapy fází a zachování třífázové výkonové bilance. Regenerovány pouze dotčené půdorysy, schéma a zpráva ELE.
+
+Výstupy byly zkontrolovány i ve výsledných PDF: 34 vývodů FA01–FA34, chránič TČ FI34, přípojka sporáku FA21 a odstraněný samostatný kabel trouby. Půdorysný popis přípojky je zkrácen na FA21, specifikace je v poznámkách. Bilance zprávy má společnou položku 10,50 kW a součet 31,41 kVA; SVG mají platnou XML strukturu.
+
+
+## Společné světelné obvody podlaží – 7. 12. 2026
+
+Investor navrhl spojit osvětlení buď pro celý dům, nebo podle podlaží. Zvolena varianta po podlažích: při poruše se neodstaví veškeré osvětlení domu. Dřívější jeden obvod na místnost/větev byl důsledkem převodu kreslených větví na samostatné vývody, nikoli nezbytností kvůli příkonu LED.
+
+| Klíč / obvod | Rozsah | Fáze |
+|---|---|---|
+| ground-lighting / FA01 | 1.NP, vstupní podesta, schodiště a jeho mezipodesta | L1 |
+| upper-lighting / FA09 | Místnosti 2.NP, bez světla schodišťové mezipodesty | L2 |
+| basement-lighting / FA17 | S.01 až S.05 | L3 |
+
+Každý obvod má vlastní jističochránič B10/1P+N typu A/30 mA a vedení CYKY-J 3×1,5 mm². V půdorysech zůstávají dosavadní růžové trasy a ovládání; nová poznámka je výslovně označuje jako větve společného podlažního obvodu, nikoli samostatné jištěné okruhy. Rozdělení do krabic a podrobnosti provedení se dopracují při montážní koordinaci. U schodišťových vypínačů se nemíchají N jeho obvodu s N osvětlení horních místností.
+
+Počet světelných obvodů klesl z 15 na 3; celkový počet aktivních vývodů z 34 na **22**. Spotřebičové vývody zachovány včetně jediného společného přívodu sporáku. Nová čísla: hydrobox FA07, patrona FA08, sporák FA13, HERU FA20 a venkovní TČ FA22/FI22. Zpráva, rozvaděč a všechny tři elektro půdorysy používají stejné číslování. Zdroje fázových přiřazení jsou opět přesně množinou aktivních vývodů.
+
+Bilanční rezerva osvětlení se nemění: 0,30 kVA, po 0,10 kVA na každé fázi. Jde o konzervativní rezervu, nikoli výběr konkrétních 10W světel nebo světelnětechnický výpočet. Při provádění se zohlední zapínací proudy LED zdrojů a zatížitelnost spínacích prvků. Nesoudobý součet 31,41 kVA, ostatní fázová přiřazení a proudové priority zůstávají stejné.
+
+Podklady k ochranám: [OEZ – světelné obvody v domovních instalacích, 2026](https://www.oez.cz/files/editor_source/PDF-ke-stazeni/Aktuality-clanky/2026/Prakticke-rady-pro-rozvodnice-v-domovnich-instalacich_Svetelne-obvody.pdf), zejména samostatná 30mA ochrana každého světelného obvodu a typ A, nikoli povinnost samostatného obvodu každého svítidla. [ČAS – vyjádření k 5.2.9](https://dap.agenturacas.gov.cz/PPV/Detail?guid=03a7c8be-7d56-4723-9118-7bcf6628580a) potvrzuje doplňkovou ochranu všech koncových světelných obvodů. Webové odkazy zůstávají interní; do oficiální zprávy nevkládány.
+
+Ověření aktualizace 7. 12.: prošlo 15 cílených testů. Výsledné PDF rozvaděče obsahuje FA01–FA22 a FI22; všechny tři půdorysy obsahují správná čísla světelných i spotřebičových obvodů. PDF byly vizuálně zkontrolovány, zdrojové SVG mají platnou XML strukturu a kontrola rozdílů nehlásí chyby formátování. Regenerovány pouze čtyři výkresy ELE a technická zpráva.
+
+
+## Rezerva pro budoucí hlavní jistič 3×32 A – 7. 12. 2026
+
+Investor požaduje zachovat nynější 3×25 A a připravit instalaci tak, aby případné 3×32 A nevyžadovalo nové sekání a výměnu navrženého přívodu RE–RD. Stav připojení ani současné řízení se touto přípravou nemění. Do ELE 2.3.1 doplněna výslovná návrhová rezerva; poznámka je i v rozvaděči.
+
+- Již navržený CYKY-J 4×16 mm² a hlavní vypínač 63 A mají předpoklad použitelnosti i pro 32 A. Při provádění se vedení ověří po korekcích podle skutečného uložení, délky, úbytku a vypínacích podmínek. PEN Cu 16 mm² se nemění. Přesná délka přívodu dosud není doložena; 50 m je návrhový horní předpoklad.
+- Nově výslovně předepsána ověřená sestava rozvodnice RD InA ≥40 A, hlavní proudové přípojnice/rozvodné bloky ≥63 A a vnitřní propoje/svorky odpovídající 32 A při oteplení celé sestavy. Samotný vypínač 63 A by nedokládal takovou zatížitelnost sestavy.
+- FI22 40 A zůstává s jištěním větve TČ C16; příkon TČ ani jištění jednotlivých vývodů se nezvětšují. F001 zůstává v mezích výrobce (maximální předjištění 160 A gL/gG, předpokládaná HDS 3×50 A). Není tím prokázána selektivita celé soustavy ani skutečný stav přípojky.
+- Před současnou montáží ověřit kapacitu stávajícího HDV, vnitřních propojů, svorek, vypínače a měřicího uspořádání RE. Tuto existující část nelze potvrdit jen z našich výkresů; návrh požaduje její připravenost, nikoli nepravdivé prohlášení již provedené fyzické kontroly. Budoucí navýšení je smluvní změna schvalovaná distributorem a vyžaduje příslušné ověření změny instalace.
+- Měření proudů je již zadáno 0–50 A. Nastavitelné meze zachovávají rezervy vůči jmenovitému proudu: odložení patrony In−2 A (23/30), odložení zdroje In−1 A (24/31), návratová mez In−4 A (21/28). Časy 1 s, další 2 s, 120 s stabilní rezervy a minimálně 10 minut odstavení zdroje a přičítání 12,35 A/fázi + oddělené rezervy patrony 10,9 A na L3 se nemění. Hodnoty 32 A jsou návrhovým nastavením po schválené změně, nikoli nynějším provozním nastavením nebo zárukou nevypnutí jističe při libovolném souběhu.
+- VYT nadále popisuje aktuálních 3×25 A. Při skutečném přechodu aktualizovat jeho nastavení společně s ELE; BH1 3 kW, zablokovaná BH2 a zákaz elektrického dohřevu HERU se automaticky neruší.
+
+Orientační kontrola kabelu (nikoli normový výpočet skutečné instalace): výrobní tabulka SKB/KONEKA pro CYKY 4×16 uvádí R20 =1,175 Ω/km, katalogovou zatížitelnost 80 A na vzduchu /105 A v zemi pro příslušné referenční podmínky. Tyto proudy nelze bez korekcí přenést na chráničku v konkrétní trase. Při konzervativní teplotě vodiče 70 °C a αCu =0,00393/K vychází R70 =1,4058875 Ω/km. Pro 50 m a 32 A je odporový úbytek symetrické třífázové soustavy √3·I·R·L =3,896 V, asi 0,974 % ze 400 V. Při jednofázovém zatížení a návratu přes stejně velký PEN je 2·I·R·L =4,499 V, asi 1,956 % z 230 V. Nezapočtena reaktance, svorky ani část před RE; požadavek do 2 % se musí ověřit pro skutečnou délku. Malá rezerva v krajním 50m jednofázovém případu není důvodem slibovat neomezenou délku.
+
+3×32 A poskytuje přibližně 22,17 kVA proti 17,32 kVA při 3×25 A (+28 %). Stávající výpočet souběhu všech dohodnutých domácích špiček při odloženém tepelném zdroji a patroně dává 29,43/26,52/27,83 A, tedy pod 32 A; součet všech maxim včetně tepelného zdroje a patrony 43,35/40,45/52,62 A nad 32 A zůstává. Změna proto zlepšuje provozní rezervu, ale není důkazem libovolné soudobosti.
+
+Podklady uložené pouze v pracovních poznámkách:
+
+- [SKB/KONEKA – CYKY, tabulka 4×16 a teplotní rozsah](https://koneka.cz/cz/products/cyky-4).
+- [SALTEK – FLP-12,5 V/3 S, maximální předjištění](https://www.saltek.eu/cs/product/print/98).
+- [EG.D – připojovací podmínky NN od 1. 1. 2026](https://www.egd.cz/sites/default/files/2026-01/egd_pripojovaci_podminky_nn_01_01_2026_0.pdf), zejména kap. 11, 19.1 a přehled činností na konci dokumentu. Zvýšení bez změny typu měření připouští ponechání některých částí stávajícího uspořádání, ale vyžaduje odpovídající technické provedení a výpis z revizní zprávy. Není zárukou schválení každého stávajícího pilíře.
+
+Regenerována pouze zpráva ELE a schéma rozvaděče; ostatní půdorysy, vývody a fáze se neměnily.
+
+Ověření rezervy 32 A: dva cílené testy schématu prošly, včetně zachování současného označení 3×25 A a viditelnosti poznámky rezervy v hranicích stránky. Zkontrolován text a vzhled výsledného schématu a stran 4–5 zprávy; příprava na 32 A, InA ≥40 A, přípojnice ≥63 A a budoucí meze 30/31/28 A jsou ve výsledných PDF. Kontrola rozdílů bez chyb.

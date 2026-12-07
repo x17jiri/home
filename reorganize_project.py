@@ -155,5 +155,5 @@ def reorganize(project=PROJECT_DIR):
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--project',type=Path,default=PROJECT_DIR)
+    parser.add_argument('--project',type=Path,required=True, help='Legacy project directory; not the current official tree')
     reorganize(parser.parse_args().project)

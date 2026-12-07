@@ -10,7 +10,7 @@ from electrical_schematic import Circuit, add_distribution_board, specify_circui
 class BoardSchematicTests(unittest.TestCase):
     def test_neutrals_pass_through_individual_devices_while_pe_bypasses_them(self):
         circuits = specify_circuits((
-            Circuit("0.01-light", "1.NP", "Pokoj 1", "light"),
+            Circuit("ground-lighting", "1.NP", "Podlaží, vstup a schodiště", "light"),
             Circuit("basement-Heat pump", "Suterén", "TČ", "three_phase_appliance"),
         ))
         drawing = MagicMock()
@@ -37,6 +37,11 @@ class BoardSchematicTests(unittest.TestCase):
         labels = [call.args[1] for call in drawing.add_text.call_args_list]
         self.assertTrue(any("3×25 A/B" in value for value in labels))
         self.assertTrue(any("C16 / 3P" in value for value in labels))
+        self.assertTrue(any("3×32 A" in value and "InA ≥ 40 A" in value for value in labels))
+        # Every note must remain inside this drawing's -40 mm lower camera bound.
+        notes = [call for call in drawing.add_text.call_args_list
+                 if "Design note" in call.kwargs.get("name", "")]
+        self.assertTrue(all(call.args[0][1] > -.04 for call in notes))
         self.assertFalse(any("doplnit" in value or "— A" in value for value in labels))
 
     def test_rejects_unspecified_protection_instead_of_publishing_blanks(self):

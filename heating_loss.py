@@ -18,7 +18,7 @@ import numpy as np
 from shapely.geometry import LineString, Point, Polygon, box
 from shapely.ops import unary_union
 
-from project_documents import PROJECT_DIR, VYT
+from project_documents import PROJECT_DIR, VYT, report_source_path, report_pdf_path
 from roof_frame_3d import HouseInputs
 from ventilation_airflow import upper_ceiling_profile, volume_under_ceiling
 
@@ -501,12 +501,12 @@ def main():
     output_json = Path("cache/heating_loss.json")
     output_json.parent.mkdir(exist_ok=True)
     output_json.write_text(json.dumps(payload, ensure_ascii=False, indent=2)+"\n", encoding="utf-8")
-    md = Path(str(stem)+".md")
+    md = report_source_path(Path(str(stem)+".pdf"))
     from report_sources import write_report
     write_report(md,markdown_report(geometry, base, cases, budgets))
     if args.pdf:
         from pdf_utils import markdown_to_pdf
-        markdown_to_pdf(md, Path(str(stem)+".pdf"))
+        markdown_to_pdf(md, report_pdf_path(md))
     for case in cases:
         print(f"{case['name']}: {case['total_w']/1000:.3f} kW")
     print(f"Report: {md}")

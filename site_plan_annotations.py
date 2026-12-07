@@ -160,7 +160,7 @@ def annotations_svg(*, house, site, setbacks, retaining_wall, levels, corners, m
     start=paper_local(*meter);end=paper_local(*levels['nn_entry_local_m'])
     pieces.append(f'<path id="proposed-nn-connection" d="M{start[0]:.3f},{start[1]:.3f}L{end[0]:.3f},{end[1]:.3f}" fill="none" stroke="{NN_CONNECTION_COLOR}" stroke-width=".5" stroke-dasharray="2,.8"/>')
     pieces.append(f'<rect id="existing-meter-pillar" x="{start[0]-1:.3f}" y="{start[1]-1:.3f}" width="2" height="2" fill="white" stroke="{NN_CONNECTION_COLOR}" stroke-width=".3"/>')
-    pieces.append(f'<text x="{start[0]+2:.3f}" y="{start[1]-2:.3f}" font-size="2" class="map-label">Stávající ER</text>')
+    pieces.append(f'<text x="{start[0]-2:.3f}" y="{start[1]-2:.3f}" text-anchor="end" font-size="2" class="map-label">Stávající ER</text>')
     metadata['proposed_nn_route_local_m']=[meter,levels['nn_entry_local_m']]
     # Existing road access is marked at the two previously specified gate gaps.
     accesses=[]

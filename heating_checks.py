@@ -11,7 +11,7 @@ from math import log, log10, pi
 from pathlib import Path
 
 from heating_loss import Assumptions, calculate, emitter_budgets, HP_SOURCE, IVAR_SOURCE
-from project_documents import PROJECT_DIR, VYT
+from project_documents import PROJECT_DIR, VYT, report_source_path, report_pdf_path
 from roof_frame_3d import HouseInputs
 
 
@@ -152,43 +152,60 @@ def transfer_check(room_losses, room_env_conductance, incoming_flow=160, target_
                 unexplained_w=deficit, required_internal_conductance_w_k=required_conductance)
 
 
-def equipment_clearance(ifc_path, ceiling_z):
+def equipment_clearance(ifc_path, ceiling_z, floor_z=0):
+    """Check actual casing geometry, without claiming full service accessibility.
+
+    The tank and buffer are behind the hydrobox support wall. A basin elsewhere
+    in the bathroom must not be treated as an obstruction below the hydrobox.
+    """
     import ifcopenshell
     import ifcopenshell.geom
     import numpy as np
+    from shapely.geometry import MultiPoint
     model = ifcopenshell.open(str(ifc_path))
     settings = ifcopenshell.geom.settings()
     settings.set(settings.USE_WORLD_COORDS, True)
-    boxes = {}
+    boxes, footprints = {}, {}
     for obj in model.by_type("IfcFurniture"):
         name = "".join((obj.Name or "").lower().split()).replace("-", "")
-        if name not in ("hydrobox", "zásobníktuv"):
+        if name not in ("hydrobox", "zásobníktuv", "akumulačnínádoba51l"):
             continue
         # Retain shape ownership until vertices have been copied.
         shape = ifcopenshell.geom.create_shape(settings, obj)
         vertices = np.array(shape.geometry.verts).reshape((-1, 3))
         boxes[name] = (vertices.min(axis=0), vertices.max(axis=0))
+        footprints[name] = MultiPoint(vertices[:, :2]).convex_hull
     h0, h1 = boxes["hydrobox"]
     t0, t1 = boxes["zásobníktuv"]
-    overlaps_height = min(h1[2], t1[2])-max(h0[2], t0[2]) > 0
-    gap = max(h0[1]-t1[1], t0[1]-h1[1], 0)
+    b0, b1 = boxes["akumulačnínádoba51l"]
+    gap = footprints["hydrobox"].distance(footprints["zásobníktuv"])
     basin_top = None
     for obj in model.by_type('IfcSanitaryTerminal'):
         if obj.Name == 'Umyvadlo':
             shape = ifcopenshell.geom.create_shape(settings, obj)
             vertices = np.array(shape.geometry.verts).reshape((-1, 3))
-            if vertices[:, 2].max() < h0[2]:
+            footprint = MultiPoint(vertices[:, :2]).convex_hull
+            if (vertices[:, 2].max() < h0[2]
+                    and footprint.intersection(footprints["hydrobox"]).area > 1e-8):
                 basin_top = float(vertices[:, 2].max())
                 break
     basin_gap = float(h0[2]-basin_top) if basin_top is not None else None
     top_gap = float(ceiling_z-h1[2])
-    return dict(tank_side_gap_m=float(gap), required_side_gap_m=.15,
-                height_overlap=bool(overlaps_height),
-                passes=bool((gap >= .15 or not overlaps_height) and top_gap >= .20
-                            and (basin_gap is None or basin_gap >= .50)),
-                missing_gap_m=float(max(0, .15-gap)),
+    return dict(equipment_plan_gap_m=float(gap),
+                # This checks only the stated dimensions, not the door sweep,
+                # side access, support structure or the complete service envelope.
+                checked_dimensions_pass=bool(top_gap >= .20
+                            and (basin_gap is None or basin_gap >= .50)
+                            and b0[2] >= t1[2]),
+                service_access_verified=False,
                 top_gap_m=top_gap, required_top_gap_m=.20,
-                basin_vertical_gap_m=basin_gap, required_basin_vertical_gap_m=.50)
+                basin_vertical_gap_m=basin_gap, required_basin_vertical_gap_m=.50,
+                hydrobox_bottom_above_floor_m=float(h0[2]-floor_z),
+                hydrobox_top_above_floor_m=float(h1[2]-floor_z),
+                tank_top_above_floor_m=float(t1[2]-floor_z),
+                buffer_bottom_above_floor_m=float(b0[2]-floor_z),
+                buffer_top_above_floor_m=float(b1[2]-floor_z),
+                buffer_above_tank_m=float(b0[2]-t1[2]))
 
 
 def run_checks(source=Path("house2.py"), ifc=Path("house2.ifc"), daily_mixed_l=300):
@@ -312,13 +329,14 @@ def run_checks(source=Path("house2.py"), ifc=Path("house2.ifc"), daily_mixed_l=3
         hydraulics=hydraulic, volumes=volumes, dhw=dhw, electric=electric,
         bivalence=[dict(supply_c=t, basement_c=b, outdoor_c=bivalence(geometry, t, b))
                    for t in (40, 45) for b in (-15, 5)],
-        clearance=equipment_clearance(ifc, inputs.get("ground_floor_height")),
+        clearance=equipment_clearance(ifc, inputs.get("ground_floor_height"),
+                                      inputs.get("GROUND_FLOOR_THICKNESS")),
         accessory_estimates=dict(bathroom=bath_estimate, quantum=tank_estimate(dhw_kwh)),
         buffer_assessment=buffer_assessment(),
         noise=noise_check(ifc),
         equipment=dict(outdoor=HP_OUTDOOR, indoor=HP_INDOOR, flow_l_h=HP_FLOW_L_H),
         condensate=dict(method="gravity concept; falls and penetrations to be coordinated",
-            routes=CONDENSATE_ROUTES,hydrobox="Local bathroom drainage, protected sewer connection"),
+            routes=CONDENSATE_ROUTES,hydrobox="From hallway 0.04 to bathroom 0.05 drainage, protected sewer connection"),
         references=dict(heat_pump=HP_SOURCE, ivar=IVAR_SOURCE,
                         ivar_controls=IVAR_CONTROLS, reference_sl600=EUROVENT_SL600,
                         tank=QUANTUM))
@@ -419,7 +437,7 @@ def report(r):
     selected=cases[1]
     lines=[
         '# D.1.2.1-VYT-03. Technické ověření vytápění a přípravy TV','',
-        '**RD Lažánky – aktualizace 29. 11. 2026**','',
+        '**RD Lažánky – aktualizace 7. 12. 2026**','',
         '## 1. Zvolená soustava a výsledek','',
         f'Mitsubishi Electric Ecodan {HP_OUTDOOR} + {HP_INDOOR}, šest paralelních FCU: 4× IVAR.SL DC600 '
         '(pokoje 0.01–0.03 a chodba 0.04), 1× IVAR.SL DC1000 (obývací pokoj 1.01) '
@@ -590,21 +608,36 @@ def report(r):
         'Výkon koupelny při 40/35/25 °C je přepočten z vlastních referenčních dat.',
         '- Gravitační kondenzát: 0.03 a 0.04 přes nejbližší stěnu do koupelny; 0.01 a 0.02 '
         'stropem do suterénu a suterénem do S.04; 0.05 místně u sprchy; 1.01 stropem do '
-        'chodby 0.04 a dále do koupelny. Vanička hydroboxu místně v koupelně. Koordinovat '
+        'chodby 0.04 a dále do koupelny. Vanička hydroboxu v chodbě 0.04 se připojí '
+        'do kanalizace v koupelně 0.05. Koordinovat '
         'výšky, spády (IVAR min. 3 %), nosné prvky v prostupech a ochranu proti zápachu. '
         'Čerpadla se v této koncepci nepředepisují. Parotěsné izolace studených částí '
         'včetně armatur; letní zátěže a místní citelné výkony jsou ve VYT-04.',
-        '- Hydrobox má spodní hranu 1360 mm nad podlahou, nad umyvadlem 510 mm proti '
-        'požadovaným 500 mm. Nahoře je 465 mm proti 200 mm, k zásobníku '
-        '200 mm proti předepsaným 150 mm. Buffer 51 l je osazen za stěnou pod horním '
-        'ramenem schodiště, 200 mm nad podlahou. Umístění pitné expanze zbývá koordinovat.',
+        '- Hydrobox, zásobník TV i buffer jsou v chodbě 0.04. Hydrobox je na '
+        'zahradní straně krátké zesílené SDK stěny délky 900 mm, čelem k zahradě; '
+        f"spodní / horní hrana je {r['clearance']['hydrobox_bottom_above_floor_m']*1000:.0f} / "
+        f"{r['clearance']['hydrobox_top_above_floor_m']*1000:.0f} mm nad podlahou. "
+        f"Nad skříní zbývá {r['clearance']['top_gap_m']*1000:.0f} mm. "
+        'Zásobník TV je v metrové nice mezi touto stěnou a příčkou koupelny, '
+        'u schodišťové stěny. Buffer Ø480 × 579 mm je zavěšen na opačné straně '
+        'podpůrné stěny nad zásobníkem, vlevo zarovnaný s koncem stěny; '
+        f"spodní / horní hrana {r['clearance']['buffer_bottom_above_floor_m']*1000:.0f} / "
+        f"{r['clearance']['buffer_top_above_floor_m']*1000:.0f} mm, svislá mezera nad zásobníkem "
+        f"{r['clearance']['buffer_above_tank_m']*1000:.0f} mm. "
+        'Nosný rám SDK stěny přenese zatížení obou zavěšených zařízení. '
+        'Před hydroboxem se vyhradí servisní prostor nejméně 500 mm; '
+        'kontrola výšek skříní nepotvrzuje celý servisní prostor. '
+        'Zásobník používá spodní anodu v revizní přírubě; horní druhá anoda je '
+        'volitelná a neosazuje se. Přístup ke spodní přírubě se zachová i s '
+        'dolní topnou patronou. Pitná expanze se osadí na přístupný studený přívod.',
         '- Elektro: potvrzeno 3×25 A. Venkovní jednotka 3~400 V, nejvýše 8 A/fázi, '
         'doporučené jištění 3×16 A. Hydrobox má samostatný třífázový přívod pro 9kW dohřev '
         '(13 A/fázi); SW2-3 ponechá jen 3kW banku BH1, asi 4,35 A/fázi. '
         'Patrona TV 2,5 kW zůstává samostatně 230 V, asi 10,9 A. Řídit proudové priority '
         'všech fází a zabránit nevhodným souběhům s vařením a dalšími spotřebiči. '
-        'Nenahrazuje celodomovní bilanci; konečné '
-        'kabely, jištění, chrániče a reléové svorkové schéma zůstávají k návrhu ELE.',
+        'Rozdělení fází, přívody a ochrany stanoví část ELE včetně rezervy pro '
+        'budoucích 3×32 A. Při provádění se doplní skutečné délky, kabelové '
+        'výpočty a svorkové zapojení řízení; nastavení se sjednotí s ELE.',
         '- Všechna uliční okna: Rw + Ctr ≥40 dB za celé okno včetně rámu, doložené pro '
         'objednané rozměry a způsob otevírání; běžné větrání mechanické při zavření. Pro pokoj 0.03 '
         'podmíněný odhad vzduchem přenášeného příspěvku TČ používá nově doložené '
@@ -631,17 +664,18 @@ def main():
     args = parser.parse_args()
     results = run_checks(daily_mixed_l=args.daily_mixed_litres)
     Path("cache/heating_checks.json").write_text(json.dumps(results, ensure_ascii=False, indent=2)+"\n")
-    path = PROJECT_DIR/VYT/"D.1.2.1-VYT-03. Technické ověření vytápění a přípravy TV.md"
+    path = report_source_path(PROJECT_DIR/VYT/"D.1.2.1-VYT-03. Technické ověření vytápění a přípravy TV.pdf")
     from report_sources import write_report
     write_report(path,report(results))
     if args.pdf:
         from pdf_utils import markdown_to_pdf
-        markdown_to_pdf(path, path.with_suffix(".pdf"))
+        markdown_to_pdf(path, report_pdf_path(path))
     print(path)
     print("Heat loss [kW]", [round(c["heat_loss"]["total_w"]/1000, 3) for c in results["cases"]])
     print("DHW [kWh/day]", round(results["dhw"]["daily_kwh"], 3))
     print("Critical hydraulic route / available [kPa]", round(results["hydraulics"]["maximum_route_kpa"], 1), round(results["hydraulics"]["available_head_kpa"], 1))
-    print("Hydrobox clearance pass:", results["clearance"]["passes"])
+    print("Checked equipment dimensions pass (not full service access):",
+          results["clearance"]["checked_dimensions_pass"])
 
 
 if __name__ == "__main__":

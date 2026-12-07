@@ -49,7 +49,7 @@ GARDEN_PARTITION_THICKNESS = GARDEN_ROOMS_WALL_THICKNESS
 DRY_WALL_WIDTH = 0.10
 FACADE_INSULATION_THICKNESS = 0.20
 EXTERIOR_XPS_INSULATION_THICKNESS = 0.12
-FACADE_THICKNESS = 0.005
+FACADE_THICKNESS = 0.01
 GARDEN_ROOMS_DEPTH = 3.23  # Clear depth, from the divider's garden face to the back wall's inner face.
 GARDEN_ROOMS_WALL_CENTER_Y = (
     HOUSE_DEPTH-BACK_WALL_THICKNESS-GARDEN_ROOMS_DEPTH-GARDEN_ROOMS_WALL_THICKNESS/2
@@ -518,11 +518,12 @@ BATHROOM_WINDOW_STAIRWAY_CLEARANCE = 0.38  # Inside stairway wall face to the op
 UPPER_BASIN_SIZE = (0.60, 0.5)
 BATHROOM_WINDOW_CENTER_X = 5.0 + 0.5 + 0.125/2.0 - 0.005
 
-from project_documents import ARCHITECTURE, ELE, VYT, VZT, ZTI, document_path, expand_drawing_targets
+from project_documents import (PROJECT_DIR, WORK_DIR, ARCHITECTURE, ELE, VYT, VZT, ZTI,
+                               document_path, expand_drawing_targets)
 
 sys.argv[1:] = expand_drawing_targets(sys.argv[1:])
 
-PROJECT_DIR = Path("projekt2")
+WORK_DIR.mkdir(parents=True, exist_ok=True)
 DIR_ARCHITEKTONICKO_STAVEBNI_RESENI = PROJECT_DIR / ARCHITECTURE
 DIR_ZDRAVOTECHNICKE_INSTALACE = PROJECT_DIR / ZTI
 DIR_ELEKTRO = PROJECT_DIR / ELE
@@ -3819,16 +3820,16 @@ house.write("house2.ifc")
 
 if "situace" in sys.argv:
     from cadastral_situation import render_situation
-    render_situation(output=PROJECT_DIR / "situace.svg", pdf=document_path("situace", PROJECT_DIR))
+    render_situation(output=WORK_DIR / "situace.svg", pdf=document_path("situace", PROJECT_DIR))
 
 if "situace_prehled" in sys.argv:
     from cadastral_overview import render_overview
-    render_overview(source_map=PROJECT_DIR / "situace.svg",
-                    output=PROJECT_DIR / "situace_prehled.svg", pdf=document_path("situace_prehled", PROJECT_DIR))
+    render_overview(source_map=WORK_DIR / "situace.svg",
+                    output=WORK_DIR / "situace_prehled.svg", pdf=document_path("situace_prehled", PROJECT_DIR))
 
 if "zastineni" in sys.argv:
     from cadastral_shading import render_shading
-    render_shading(output=PROJECT_DIR / "zastineni.svg", pdf=PDF_ZASTINENI)
+    render_shading(output=WORK_DIR / "zastineni.svg", pdf=PDF_ZASTINENI)
 
 
 def sewer_fixture_center(fixture):
@@ -4046,7 +4047,7 @@ def equipment_plan_stylesheet(drawing, equipment):
         for annotation in relation.RelatedObjects
         if annotation.is_a("IfcAnnotation")
     ]
-    stylesheet = PROJECT_DIR / "cache" / f"{drawing.name}.css"
+    stylesheet = WORK_DIR / "cache" / f"{drawing.name}.css"
     stylesheet.parent.mkdir(parents=True, exist_ok=True)
     stylesheet.write_text(
         (Path(__file__).resolve().parent / "bonsai_scripts/assets/plan.css").read_text()
@@ -4715,23 +4716,25 @@ def electrical_upper_living_street_socket_layout():
 
 
 def electrical_upper_cooker_layout():
-    """Separate three-phase cooker feed, using the old house's red convention."""
+    """One five-core feed for the hob and oven, ending at a cooker connection box."""
     origin = electrical_trunk_layout()["up"]
     diagonal = (origin[0]-.20, origin[1]+.20)
     cooker = sewer_fixture_center(kitchen_cooker)
-    socket = (kitchen_wall_face_x-ELECTRICAL_SOCKET_WALL_OFFSET-.14, cooker[1])
-    return dict(route=(origin, diagonal, (socket[0], diagonal[1]), socket), socket=socket)
+    connection = (kitchen_wall_face_x-ELECTRICAL_SOCKET_WALL_OFFSET-.14, cooker[1])
+    return dict(key="cooker", kind="fixed", color="red",
+                route=(origin, diagonal, (connection[0], diagonal[1]), connection),
+                label="Sporák 400/230 V", label_position=(connection[0]-.24, connection[1]+.14),
+                alignment="right", compact_label=True)
 
 
 def electrical_upper_appliance_layouts():
-    """Independent socket feeds; the oven is provisionally below the hob.
+    """Independent socket feeds for the dishwasher, fridge and washing machine.
 
     Follow parallel tracks rather than joining the general socket loops.
     Feed endpoints follow the current appliance and wall positions.
     """
     origin = electrical_trunk_layout()["up"]
     wall_offset = ELECTRICAL_SOCKET_WALL_OFFSET
-    cooker = electrical_upper_cooker_layout()
     dishwasher = sewer_fixture_center(kitchen_dishwasher)
     fridge = sewer_fixture_center(kitchen_fridge)
     washer = sewer_fixture_center(upper_washing_machine)
@@ -4739,13 +4742,7 @@ def electrical_upper_appliance_layouts():
     washer_x = west_face-wall_offset
     kitchen_x = kitchen_lower_wall_face_x-wall_offset
     turn_y = upper_technical_cross_front_y-wall_offset
-    oven_socket = (cooker["socket"][0], cooker["socket"][1]-.18)
-    oven_track_y = cooker["route"][1][1]-.12
     return (
-        dict(key="oven", label="Trouba", room=living_room.room_id,
-             route=(origin, (origin[0]-.32, oven_track_y),
-                    (oven_socket[0], oven_track_y), oven_socket),
-             socket=oven_socket, direction="left"),
         *(dict(key=key, label=label, room=living_room.room_id,
                route=(origin, (kitchen_x-track, origin[1]-.25-track),
                       (kitchen_x-track, turn_y), (kitchen_x-track, fixture[1])),
@@ -4920,12 +4917,11 @@ def add_electrical_plan(name, storey, cut_height, room_floors, *, skip_lights=()
 
 
 def electrical_distribution_circuits():
-    """One entry per existing plan feed, counting shared floor risers only once."""
-    circuits = []
+    """One entry per protected circuit; lighting branches share a floor circuit."""
+    circuits = [Circuit("ground-lighting", "1.NP", "Podlaží, vstup a schodiště",
+                        "light", "0.01–0.05")]
 
-    def room_circuits(group, room, layout):
-        if "lighting" in layout:
-            circuits.append(Circuit(f"{room.room_id}-light", group, room.Name, "light", room.room_id))
+    def room_socket_circuit(group, room, layout):
         if "socket_feed" in layout:
             circuits.append(Circuit(f"{room.room_id}-sockets", group, room.Name, "socket", room.room_id))
 
@@ -4934,33 +4930,25 @@ def electrical_distribution_circuits():
         (pokoj3, electrical_room03_layout()), (chodba, electrical_room04_layout()),
         (koupelna, electrical_room05_layout()),
     ):
-        room_circuits("1.NP", room, layout)
+        room_socket_circuit("1.NP", room, layout)
     circuits.extend((
-        Circuit("entrance-light", "1.NP", "Vstupní podesta", "light", "venku"),
-        Circuit("stairs-light", "1.NP", "Schodiště a mezipodesta", "light", "1.NP + podkroví"),
         Circuit("fan-coils", "1.NP", "Společný okruh", "fan_coil", "1.NP + podkroví"),
         Circuit("hydrobox-backup", "1.NP", "Hydrobox, dohřev max. 3 kW", "three_phase_appliance", "0.04"),
         Circuit("dhw-booster", "1.NP", "Patrona TV 2,5 kW", "appliance", "0.04"),
     ))
-    room_circuits("Podkroví", living_room, electrical_upper_living_light_layout())
+    circuits.append(Circuit("upper-lighting", "Podkroví", "Celé podlaží", "light", "1.01–1.03"))
     for side, label in (("garden", "zahrada"), ("street", "ulice + KK")):
         circuits.append(Circuit(f"living-{side}-sockets", "Podkroví", f"Obývací pokoj {label}",
                                 "socket", living_room.room_id))
-    room_circuits("Podkroví", upper_toilet_room, electrical_upper_toilet_layout())
-    room_circuits("Podkroví", upper_hallway, electrical_upper_hallway_layout())
-    circuits.append(Circuit("cooker", "Podkroví", "Sporák", "three_phase", living_room.room_id))
+    room_socket_circuit("Podkroví", upper_hallway, electrical_upper_hallway_layout())
+    circuits.append(Circuit("cooker", "Podkroví", "Sporák – deska a trouba",
+                            "three_phase_appliance", living_room.room_id))
     for appliance in electrical_upper_appliance_layouts():
         circuits.append(Circuit(appliance["key"], "Podkroví", appliance["label"],
                                 "socket", appliance["room"]))
 
-    basement_lights = {
-        "S.01": electrical_basement_s01_light_layout(), "S.02": electrical_basement_s02_light_layout(),
-        "S.03": electrical_basement_garage_light_layout(), "S.04": electrical_basement_s04_light_layout(),
-        "S.05": electrical_basement_s05_light_layout(),
-    }
-    for room in basement_room_floors:
-        room_circuits("Suterén", room, basement_lights[room.room_id])
     circuits.extend((
+        Circuit("basement-lighting", "Suterén", "Celý suterén", "light", "S.01–S.05"),
         Circuit("basement-sockets", "Suterén", "Celý suterén", "socket", "S.01–S.05"),
         Circuit("garden-socket", "Suterén", "Zahrada", "socket", "venku"),
         Circuit("ventilation", "Suterén", "HERU 100 T EC-y2", "socket", "S.04"),
@@ -5150,7 +5138,7 @@ if "basement" in sys.argv:
     )
     drawing1.add_chimney_annotation(chimney)
     add_house_cut_symbols(drawing1)
-    drawing1.render(PROJECT_DIR / "basement.svg", pdf=PDF_BASEMENT)
+    drawing1.render(WORK_DIR / "basement.svg", pdf=PDF_BASEMENT)
 
 if "found" in sys.argv or "foundation" in sys.argv:
     drawing1 = house.add_drawing(
@@ -5701,7 +5689,7 @@ if "ground" in sys.argv:
         )
     add_house_cut_symbols(drawing1)
     # Keep the legends on A4 at 1:100.
-    drawing1.render(PROJECT_DIR / "ground.svg", pdf=PDF_GROUND, margin=6)
+    drawing1.render(WORK_DIR / "ground.svg", pdf=PDF_GROUND, margin=6)
 
 if "ceiling" in sys.argv:
     drawing1 = house.add_drawing(
@@ -5793,7 +5781,7 @@ if "ceiling" in sys.argv:
     add_ground_room_annotations(drawing1, include_legend=False)
     drawing1.add_chimney_annotation(chimney)
     add_purlin_support_planning_markers(drawing1)
-    drawing1.render(PROJECT_DIR / "ceiling.svg", pdf=PDF_CEILING)
+    drawing1.render(WORK_DIR / "ceiling.svg", pdf=PDF_CEILING)
 
 if "ceiling2" in sys.argv:
     drawing1 = house.add_drawing(
@@ -5900,7 +5888,7 @@ if "ceiling2" in sys.argv:
     drawing1.add_chimney_annotation(chimney)
     add_purlin_support_planning_markers(drawing1)
     add_house_cut_symbols(drawing1)
-    drawing1.render(PROJECT_DIR / "ceiling2.svg", pdf=PDF_CEILING2)
+    drawing1.render(WORK_DIR / "ceiling2.svg", pdf=PDF_CEILING2)
 
 if "basement_ceiling" in sys.argv:
     drawing1 = house.add_drawing(
@@ -5949,7 +5937,7 @@ if "basement_ceiling" in sys.argv:
             position, identifier=room["identifier"], description=room["name"], area=region.area,
         )
     drawing1.add_chimney_annotation(chimney)
-    drawing1.render(PROJECT_DIR / "basement_ceiling.svg", pdf=PDF_BASEMENT_CEILING)
+    drawing1.render(WORK_DIR / "basement_ceiling.svg", pdf=PDF_BASEMENT_CEILING)
 
 if "basement_ceiling2" in sys.argv:
     drawing1 = house.add_drawing(
@@ -6042,7 +6030,7 @@ if "basement_ceiling2" in sys.argv:
     ])
     drawing1.add_chimney_annotation(chimney)
     add_house_cut_symbols(drawing1)
-    drawing1.render(PROJECT_DIR / "basement_ceiling2.svg", pdf=PDF_BASEMENT_CEILING2)
+    drawing1.render(WORK_DIR / "basement_ceiling2.svg", pdf=PDF_BASEMENT_CEILING2)
 
 if "upper" in sys.argv:
     drawing1 = house.add_drawing(
@@ -6286,7 +6274,7 @@ if "upper" in sys.argv:
         name="Street est purlin support clearance to living room wall",
     )
     add_house_cut_symbols(drawing1)
-    drawing1.render(PROJECT_DIR / "upper.svg", pdf=PDF_UPPER)
+    drawing1.render(WORK_DIR / "upper.svg", pdf=PDF_UPPER)
 
 def roof_member_axial_ends(beam, reference, *, horizontal_axis=0):
     """Project finished timber tips onto a reference line in XZ or YZ."""
@@ -6459,7 +6447,7 @@ if "roof" in sys.argv:
     roof_sheet.add(roof_plan, x=0.5, y=0.25, title=PDF_ROOF.stem, crop=False)
     roof_sheet.add(roof_xx, x=0.5, y=0.65, title="Řez XX", tables=False)
     roof_sheet.add(roof_yy, x=0.5, y=0.87, title="Řez YY", tables=False)
-    roof_sheet.render(PROJECT_DIR / "roof.svg", pdf=PDF_ROOF)
+    roof_sheet.render(WORK_DIR / "roof.svg", pdf=PDF_ROOF)
 
 
 def bb_roof_batting_bands(x):
@@ -6933,7 +6921,7 @@ def add_house_section(cut, name, pdf):
     section_sheet = DrawingSheet(paper="A3", orientation="portrait")
     section_sheet.add(drawing, x=.5, y=.25, title=pdf.stem, crop=False)
     section_sheet.add_construction_assemblies(CONSTRUCTION_ASSEMBLIES, columns=7)
-    section_sheet.render(PROJECT_DIR / f"{name}.svg", pdf=pdf)
+    section_sheet.render(WORK_DIR / f"{name}.svg", pdf=pdf)
     return drawing
 
 
@@ -6970,7 +6958,7 @@ if "found" in sys.argv or "foundation" in sys.argv:
     foundation_sheet = DrawingSheet(paper="A3", orientation="portrait")
     foundation_sheet.add(foundation_plan, x=.5, y=.25, title=PDF_FOUND.stem, crop=False)
     foundation_sheet.add(foundation_zz, x=.5, y=.57, title="Řez ZZ", tables=False)
-    foundation_sheet.render(PROJECT_DIR / "found.svg", pdf=PDF_FOUND)
+    foundation_sheet.render(WORK_DIR / "found.svg", pdf=PDF_FOUND)
 
 
 for name, cut, pdf in (("aa", aa_cut, PDF_AA), ("bb", bb_cut, PDF_BB), ("cc", cc_cut, PDF_CC)):
@@ -7313,7 +7301,7 @@ if "sousede" in sys.argv:
             "pohled_ulice",(HOUSE_WIDTH/2,-ROOF_GABLE_OVERHANG-1),(0,1,0),
             drawing_name="comparison_front",**options,
         ),
-        output=PROJECT_DIR / "sousede.svg",pdf=PDF_SOUSEDI,
+        output=WORK_DIR / "sousede.svg",pdf=PDF_SOUSEDI,
     )
 
 if "pohledy" in sys.argv:
@@ -7326,7 +7314,7 @@ if "pohledy" in sys.argv:
     ):
         view = add_exterior_view(name, camera, direction, elevation_marks=True)
         pohledy_sheet.add(view, x=x, y=y, title=title, tables=False)
-    pohledy_sheet.render(PROJECT_DIR / "pohledy.svg", pdf=PDF_POHLEDY)
+    pohledy_sheet.render(WORK_DIR / "pohledy.svg", pdf=PDF_POHLEDY)
 
 
 # Schematic: horizontal layout is arbitrary; heights follow the model.
@@ -7634,7 +7622,7 @@ if "kanal" in sys.argv or "kanal_schematic" in sys.argv:
             house.model, pset=house.model.by_id(appearance["id"]),
             properties={"Classes": appearance["Classes"]+" fill-bg"},
         )
-    sewer_schematic.render(PROJECT_DIR / "kanal.svg", pdf=PDF_KANAL)
+    sewer_schematic.render(WORK_DIR / "kanal.svg", pdf=PDF_KANAL)
 
 
 if "vetrani" in sys.argv or "vetrani_basement" in sys.argv:
@@ -7655,7 +7643,7 @@ if "vetrani" in sys.argv or "vetrani_basement" in sys.argv:
         "Suterén a garáž bez přívodních a odvodních vyústek.",
     ])
     vetrani_basement.render(
-        PROJECT_DIR / "vetrani_basement.svg", pdf=PDF_VETRANI_BASEMENT,
+        WORK_DIR / "vetrani_basement.svg", pdf=PDF_VETRANI_BASEMENT,
         stylesheet=equipment_plan_stylesheet(vetrani_basement, (basement_recuperation,)),
     )
 
@@ -7696,7 +7684,7 @@ if "vetrani" in sys.argv or "vetrani_ground" in sys.argv:
     vetrani_ground.add_notes([
         "Rekuperační jednotka je v 1.PP, místnost S.04; viz D.1.2.2-VZT-03.",
     ])
-    vetrani_ground.render(PROJECT_DIR / "vetrani_ground.svg", pdf=PDF_VETRANI_GROUND)
+    vetrani_ground.render(WORK_DIR / "vetrani_ground.svg", pdf=PDF_VETRANI_GROUND)
 
 
 if "vetrani" in sys.argv or "vetrani_upper" in sys.argv:
@@ -7749,7 +7737,7 @@ if "vetrani" in sys.argv or "vetrani_upper" in sys.argv:
         ("ventilation_extract", "Odvod vzduchu"),
         ("ventilation_supply", "Přívod vzduchu"),
     ], line_width=.20)
-    vetrani_upper.render(PROJECT_DIR / "vetrani_upper.svg", pdf=PDF_VETRANI_UPPER)
+    vetrani_upper.render(WORK_DIR / "vetrani_upper.svg", pdf=PDF_VETRANI_UPPER)
 
 
 if "vytapeni" in sys.argv or "vytapeni_ground" in sys.argv:
@@ -7769,7 +7757,7 @@ if "vytapeni" in sys.argv or "vytapeni_ground" in sys.argv:
     heating_equipment = (*ground_fan_coils, bathroom_fan_coil, hallway_fan_coil, heat_pump,
                          bathroom_hydrobox, bathroom_water_heater, heating_buffer)
     vytapeni_ground.render(
-        PROJECT_DIR / "vytapeni_ground.svg", pdf=PDF_VYTAPENI_GROUND,
+        WORK_DIR / "vytapeni_ground.svg", pdf=PDF_VYTAPENI_GROUND,
         stylesheet=equipment_plan_stylesheet(vytapeni_ground, heating_equipment),
     )
 
@@ -7808,7 +7796,7 @@ if "vytapeni" in sys.argv or "vytapeni_upper" in sys.argv:
         name="Ground hydrobox connection to upper FCU",
     )
     vytapeni_upper.render(
-        PROJECT_DIR / "vytapeni_upper.svg", pdf=PDF_VYTAPENI_UPPER,
+        WORK_DIR / "vytapeni_upper.svg", pdf=PDF_VYTAPENI_UPPER,
         stylesheet=equipment_plan_stylesheet(vytapeni_upper, upper_fan_coils),
     )
 
@@ -7829,7 +7817,7 @@ if "kanal" in sys.argv or "kanal_upper" in sys.argv:
     add_sewer_pipe_labels(kanal_upper, sewer_layout["upper_routes"], sewer_layout["upper_pipe_labels"], at_start=True)
     add_sewer_floor_change(kanal_upper, sewer_layout["upper_drop"], "to down", "Down to ground floor")
     add_sewer_floor_change(kanal_upper, sewer_layout["roof_vent"], "to up", "Roof vent up")
-    kanal_upper.render(PROJECT_DIR / "kanal_upper.svg", pdf=PDF_KANAL_UPPER)
+    kanal_upper.render(WORK_DIR / "kanal_upper.svg", pdf=PDF_KANAL_UPPER)
 
 if "kanal" in sys.argv or "kanal_ground" in sys.argv:
     kanal_ground = add_plumbing_plan(
@@ -7856,7 +7844,7 @@ if "kanal" in sys.argv or "kanal_ground" in sys.argv:
         (kitchen_x-.10, kitchen_y+.32), "Příprava kuchyně\nDN50", alignment="right", font_size=1.8,
         color="orange", name="Temporary kitchen waste preparation label",
     )
-    kanal_ground.render(PROJECT_DIR / "kanal_ground.svg", pdf=PDF_KANAL_GROUND)
+    kanal_ground.render(WORK_DIR / "kanal_ground.svg", pdf=PDF_KANAL_GROUND)
 
 if "kanal" in sys.argv or "kanal_basement" in sys.argv:
     kanal_basement = add_plumbing_plan(
@@ -7871,7 +7859,7 @@ if "kanal" in sys.argv or "kanal_basement" in sys.argv:
         (outlet_x-0.6, outlet_y-0.2), "DN160", font_size=2.2,
         name="kanal_basement Drain down DN160",
     )
-    kanal_basement.render(PROJECT_DIR / "kanal_basement.svg", pdf=PDF_KANAL_BASEMENT)
+    kanal_basement.render(WORK_DIR / "kanal_basement.svg", pdf=PDF_KANAL_BASEMENT)
 
 
 if "voda" in sys.argv or "voda_basement" in sys.argv:
@@ -7895,7 +7883,7 @@ if "voda" in sys.argv or "voda_basement" in sys.argv:
         *water_basement_riser, "to up", color="black", line_width=WATER_LINE_WIDTH,
         name="Basement water to ground floor",
     )
-    voda_basement.render(PROJECT_DIR / "voda_basement.svg", pdf=PDF_VODA_BASEMENT)
+    voda_basement.render(WORK_DIR / "voda_basement.svg", pdf=PDF_VODA_BASEMENT)
 
 
 if "voda" in sys.argv or "voda_ground" in sys.argv:
@@ -7977,7 +7965,7 @@ if "voda" in sys.argv or "voda_ground" in sys.argv:
         "Příprava kuchyně\nSV + TV", alignment="right", font_size=1.8,
         name="Temporary kitchen water preparation label",
     )
-    voda_ground.render(PROJECT_DIR / "voda_ground.svg", pdf=PDF_VODA_GROUND)
+    voda_ground.render(WORK_DIR / "voda_ground.svg", pdf=PDF_VODA_GROUND)
 
 
 if "voda" in sys.argv or "voda_upper" in sys.argv:
@@ -8040,13 +8028,13 @@ if "voda" in sys.argv or "voda_upper" in sys.argv:
             *point, "from down", color="black", line_width=WATER_LINE_WIDTH,
             name=f"Upper {name} water from ground floor",
         )
-    voda_upper.render(PROJECT_DIR / "voda_upper.svg", pdf=PDF_VODA_UPPER)
+    voda_upper.render(WORK_DIR / "voda_upper.svg", pdf=PDF_VODA_UPPER)
 
 
 if "rozvadec" in sys.argv or "elektro" in sys.argv:
     rozvadec_schematic = add_distribution_board(house, electrical_distribution_circuits())
     rozvadec_schematic.render(
-        PROJECT_DIR / "rozvadec.svg", pdf=PDF_ROZVADEC, paper="A2", orientation="landscape",
+        WORK_DIR / "rozvadec.svg", pdf=PDF_ROZVADEC, paper="A2", orientation="landscape",
     )
 
 
@@ -8079,8 +8067,8 @@ if "hromosvod" in sys.argv or "elektro" in sys.argv:
     lightning_sheet = DrawingSheet(paper="A3", orientation="portrait")
     lightning_sheet.add(lightning_plan, x=.5, y=.25, title=PDF_HROMOSVOD.stem, crop=False)
     lightning_sheet.add(lightning_detail, x=.5, y=.70, title="Detail J1 – ochrana komína", tables=False)
-    lightning_sheet.render(PROJECT_DIR / "hromosvod.svg", pdf=PDF_HROMOSVOD)
-    (PROJECT_DIR / "cache" / "hromosvod_geometry.json").write_text(
+    lightning_sheet.render(WORK_DIR / "hromosvod.svg", pdf=PDF_HROMOSVOD)
+    (WORK_DIR / "cache" / "hromosvod_geometry.json").write_text(
         json.dumps(lightning_layout, indent=2), encoding="utf-8")
 
 if "elektro" in sys.argv or "elektro_basement" in sys.argv:
@@ -8135,10 +8123,11 @@ if "elektro" in sys.argv or "elektro_basement" in sys.argv:
     add_electrical_equipment_feed(elektro_basement, electrical_basement_ventilation_layout())
     equipment_circuits = electrical_circuit_ids()
     elektro_basement.add_notes([
+        f"{equipment_circuits['basement-lighting']}: společný světelný obvod celého 1.PP, L3, B10, A/30 mA. Růžové trasy jsou větve tohoto obvodu.",
         f"{equipment_circuits['ventilation']}: samostatná zásuvka 230 V pro HERU; elektrický dohřev jednotky deaktivován.",
         f"{equipment_circuits['basement-Heat pump']}: samostatný pevný přívod 400 V k venkovní jednotce TČ. Čtvereček označuje pevné připojení.",
     ])
-    elektro_basement.render(PROJECT_DIR / "elektro_basement.svg", pdf=PDF_ELEKTRO_BASEMENT)
+    elektro_basement.render(WORK_DIR / "elektro_basement.svg", pdf=PDF_ELEKTRO_BASEMENT)
 
 if "elektro" in sys.argv or "elektro_ground" in sys.argv:
     elektro_ground = add_electrical_plan(
@@ -8220,23 +8209,23 @@ if "elektro" in sys.argv or "elektro_ground" in sys.argv:
         add_electrical_equipment_feed(elektro_ground, equipment_feed)
     equipment_circuits = electrical_circuit_ids()
     elektro_ground.add_notes([
+        f"{equipment_circuits['ground-lighting']}: společný světelný obvod 1.NP včetně vstupu a schodiště s mezipodestou, L1, B10, A/30 mA. Růžové trasy jsou větve tohoto obvodu.",
         f"{equipment_circuits['hydrobox-backup']}: samostatný pevný přívod hydroboxu 400 V, dohřev omezen na 3 kW. {equipment_circuits['dhw-booster']}: samostatný přívod patrony TV 230 V / 2,5 kW přes stykač v rozvaděči.",
         "Čtvereček označuje pevné připojení. Okolní zásuvky koupelny patří do obecného zásuvkového obvodu, nikoli do těchto přívodů.",
     ])
-    elektro_ground.render(PROJECT_DIR / "elektro_ground.svg", pdf=PDF_ELEKTRO_GROUND)
+    elektro_ground.render(WORK_DIR / "elektro_ground.svg", pdf=PDF_ELEKTRO_GROUND)
 
 if "elektro" in sys.argv or "elektro_upper" in sys.argv:
     elektro_upper = add_electrical_plan(
         "elektro_upper", upper, 1.20, upper_room_floors, skip_lights=(living_room.room_id,),
         extra_symbols=(("switch", "Vypínač"), ("d_socket", "Dvojitá zásuvka"),
-                       ("socket", "Samostatná zásuvka spotřebiče"),
-                       ("socket3f", "Zásuvka 380V, 3 fáze")),
+                       ("socket", "Samostatná zásuvka spotřebiče")),
     )
     add_electrical_trunk_legend(elektro_upper, extra_lines=(
         {"color": ELECTRICAL_LIGHT_CIRCUIT_COLOR, "line_width": ELECTRICAL_LINE_WIDTH,
          "description": "Světelný okruh"},
         {"color": "blue", "line_width": ELECTRICAL_LINE_WIDTH, "description": "Zásuvkový okruh"},
-        {"color": "red", "line_width": ELECTRICAL_LINE_WIDTH, "description": "3-fázový okruh"},
+        {"color": "red", "line_width": ELECTRICAL_LINE_WIDTH, "description": "Přívod sporáku 400/230 V"},
         {"color": ELECTRICAL_FAN_COIL_CIRCUIT_COLOR, "line_width": ELECTRICAL_LINE_WIDTH,
          "description": "Okruh Fancoily"},
     ))
@@ -8261,15 +8250,13 @@ if "elektro" in sys.argv or "elektro_upper" in sys.argv:
         **living_light_layout, **electrical_upper_living_garden_socket_layout(),
     })
     add_room_socket_routes(elektro_upper, f"{living_room.room_id} street-side", electrical_upper_living_street_socket_layout())
-    cooker_layout = electrical_upper_cooker_layout()
-    elektro_upper.add_poly_line(
-        cooker_layout["route"], color="red", line_width=ELECTRICAL_LINE_WIDTH,
-        foreground=True, name="elektro_upper Cooker three-phase cable",
-    )
-    elektro_upper.add_socket_symbol(
-        cooker_layout["socket"], "left", color="red", line_width=ELECTRICAL_LINE_WIDTH,
-        name="elektro_upper Cooker 380V socket",
-    )
+    add_electrical_equipment_feed(elektro_upper, electrical_upper_cooker_layout())
+    elektro_upper.add_notes([
+        f"{electrical_circuit_ids()['upper-lighting']}: společný světelný obvod 2.NP, L2, B10, A/30 mA. Růžové trasy místností jsou větve tohoto obvodu.",
+        f"Světlo schodišťové mezipodesty a jeho ovládání patří k obvodu {electrical_circuit_ids()['ground-lighting']} (1.NP, L1); jeho N se nespojuje s N obvodu 2.NP.",
+        "Sporák: jeden společný přívod CYKY-J 5×2,5 mm² pro varnou desku a troubu, L1–L3, N a PE; společné jištění B16/3P+N a RCD typu A, 30 mA.",
+        "Čtvereček označuje pevné připojení. Konečné připojení sporáku nebo rozdělení v připojovací krabici dle zvolených spotřebičů a jejich montážních návodů.",
+    ])
     appliance_circuit_ids = electrical_circuit_ids()
     for appliance in electrical_upper_appliance_layouts():
         elektro_upper.add_poly_line(
@@ -8316,4 +8303,4 @@ if "elektro" in sys.argv or "elektro_upper" in sys.argv:
         color="blue", line_width=ELECTRICAL_LINE_WIDTH,
         name="elektro_upper Middle stair landing light",
     )
-    elektro_upper.render(PROJECT_DIR / "elektro_upper.svg", pdf=PDF_ELEKTRO_UPPER)
+    elektro_upper.render(WORK_DIR / "elektro_upper.svg", pdf=PDF_ELEKTRO_UPPER)

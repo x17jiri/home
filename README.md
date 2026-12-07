@@ -1,5 +1,34 @@
 # House drawing helpers
 
+## Current documentation folders
+
+Published documents are under `official`: shared A, B and C; house technical
+parts under `SO01`; and the reserved ČOV object under `IS01`. Document folders
+contain PDFs, with editable Markdown/SVG and supporting assets in their `src`
+subfolders. Existing document numbers are unchanged.
+
+Working SVG, dimension reports and rendering caches are under `build/house2`.
+The shared title-block configuration is `drawings/house2-title-block.json`.
+The IFC stays at `house2.ifc`. Commands such as `python house2.py ground` and
+`python house2.py C` keep their existing meaning and use the new paths.
+
+The ČOV text draft is
+`official/IS01/D. Dokumentace domovní ČOV/src/IS01-D.1. Technická zpráva.md`.
+Export it with `.venv-pdf/bin/python pdf_utils.py` followed by that quoted path;
+its PDF is written to the parent document folder. Internal references and
+outstanding siting/installation coordination are in `cov_zdroje.md`.
+
+Generate the ČOV installation section with `.venv-pdf/bin/python cov_section.py`.
+It publishes `IS01-D.2-01. Příčný řez osazením ČOV.pdf` in the same IS01
+document folder and an editable SVG in `src`. The shared tank centre and
+K/PB casing dimensions used by this section and C.3 are in `cov_design.py`;
+its marked pipe/terrain levels remain preliminary until the longitudinal profile.
+
+The pre-migration files and checksums are preserved under
+`archive/official-migration-20261207-062900/`. The `projekt2` directory is no
+longer an active output tree.
+
+
 `house_drawing.py` provides a small Matplotlib-based API for plans measured in
 millimetres. Coordinates increase rightwards and downwards, like positions on a
 sheet of paper.
@@ -89,7 +118,7 @@ It creates both `house_plan.svg` and `house_plan.png`.
 
 `house2.py` is an independent model using the shared `ifc_utils` helpers.
 Run `.venv-pdf/bin/python house2.py C` (capital `C`) to regenerate every drawing
-in `projekt2/C. Situační výkresy/`: C.1–C.2, C.3 and C.4-01. The situation plan
+in `official/C. Situační výkresy/`: C.1–C.2, C.3 and C.4-01. The situation plan
 is generated before the overview sheet that reads it. The PDF virtual environment
 includes the mapping dependencies needed by these drawings. Individual targets
 such as `python house2.py ground upper` continue to select only those drawings.
@@ -281,10 +310,10 @@ backfill replaces the natural-soil hatch there and uses the existing
 Run `python3 house2.py basement found` to generate the basement and foundation
 plans. Their PDFs are `D.1.1.2-01. Půdorys 1.PP.pdf` (`PDF_BASEMENT`) and
 `D.2.3-01. Základy – půdorys a řez Z–Z.pdf` (`PDF_FOUND`) in the architectural folder; SVGs are
-`projekt2/basement.svg` and `projekt2/found.svg`. The basement cut passes
+`build/house2/basement.svg` and `build/house2/found.svg`. The basement cut passes
 through the middle of the basement walls.
 Run `python3 house2.py basement_ceiling` for the separate basement-ceiling
-plan, `projekt2/basement_ceiling.svg`, and
+plan, `build/house2/basement_ceiling.svg`, and
 `D.2.3-02. Strop nad 1.PP.pdf` (`PDF_BASEMENT_CEILING`). This simplified
 layout shows thin solid black load-bearing wall outlines and
 one red dash-dot centreline for each beam (half the roof-rafter dash and gap lengths),
@@ -303,7 +332,7 @@ millimetre lengths across rooms, combines counts, and lists only rooms supplying
 that length. A room with different beam lengths contributes to separate rows.
 This keeps all four ceiling schedules in sync when wall positions change.
 The previous detailed format is preserved as `basement_ceiling2`:
-`python3 house2.py basement_ceiling2` produces `projekt2/basement_ceiling2.svg`
+`python3 house2.py basement_ceiling2` produces `build/house2/basement_ceiling2.svg`
 and `D.2.3-03. Strop nad 1.PP – kladečský plán MIAKO.pdf`
 (`PDF_BASEMENT_CEILING2`). It keeps the modelled MIAKO blocks, beams, ring
 beams, perimeter insulation, dimensions, schedule, notes and AA/BB markers.
@@ -461,14 +490,14 @@ towards -Y; BB cuts at `X = HOUSE_WIDTH/2 + 0.35` and looks towards +X. Their sh
 `CutDefinition` instances also place matching symbols on the ground, upper,
 ceiling, roof, basement and foundation plans. PDFs are
 `D.1.1.2-04. Řez A–A.pdf` (`PDF_AA`) and `D.1.1.2-05. Řez B–B.pdf` (`PDF_BB`)
-in the architectural folder, with SVGs in `projekt2/aa.svg` and
-`projekt2/bb.svg`. Regenerate the corresponding plans to update their symbols.
+in the architectural folder, with SVGs in `build/house2/aa.svg` and
+`build/house2/bb.svg`. Regenerate the corresponding plans to update their symbols.
 
 Run `python3 house2.py cc` for the additional longitudinal section at `cc_cut`,
 currently `X = HOUSE_WIDTH - 1.0`, looking towards -X. It shares BB's dimensions,
 labels and cut-rafter insulation, but omits the horizontal ceiling batting near
 the ridge because the roof hides it in this view. The outputs are
-`projekt2/cc.svg` and `D.1.1.2-06. Řez C–C.pdf` (`PDF_CC`). Its C markers are included
+`build/house2/cc.svg` and `D.1.1.2-06. Řez C–C.pdf` (`PDF_CC`). Its C markers are included
 when the corresponding plans are next regenerated.
 
 All exterior finishes belong to the separate `Facades` visibility storey.
@@ -520,7 +549,7 @@ east/west X overhang from the outside structural walls, while
 `ROOF_EAVE_SETBACK` recesses the outer layers below the tiles by 20 mm.
 
 Run `python3 house2.py pohledy` for all four exterior views on one A3 landscape
-sheet at 1:130. `projekt2/pohledy.svg` and the architectural folder's
+sheet at 1:130. `build/house2/pohledy.svg` and the architectural folder's
 `D.1.1.2-07. Pohledy.pdf` replace the four separate elevation PDFs. The new
 house uses stable document identifiers from `project_documents.py`; the old
 house keeps its original `pdf_utils.PDFFolder` numbering.
@@ -533,7 +562,7 @@ facades, closes doors for rendering, and suppresses plan annotations.
 
 Run `python house2.py sousede` for a separate A3 landscape comparison at 1:150,
 looking perpendicular to the proposed house's front façade. It renders only
-one new elevation and writes `projekt2/sousede.svg` and
+one new elevation and writes `build/house2/sousede.svg` and
 `D.1.1.2-08. Začlenění stavby do okolní zástavby.pdf` in the architectural folder.
 `neighbour_comparison.py` sets the neighbour widths (16.8 m overall on the left,
 including the open carport, and approximately 7 m on the right) and the
@@ -677,7 +706,7 @@ IVAR SL 600 / 400 / 1000 consoles use casing widths
 `Storey.fan_coil(console_foot_height=...)` parameter controls the supports
 without changing the requested overall envelope. The preliminary hydraulic
 layout, pipe sizing, compatible accessories and outstanding checks are in
-`topeni.md`, sections 4.2, 8 and 9. Proposed buffer/valves/expansion vessels
+the main VYT Markdown source, sections 4.2, 8 and 9. Proposed buffer/valves/expansion vessels
 are documented there. The 51 l Regulus PS 50 ZC buffer is now represented
 under the upper stair flight, between the landing post and hallway FCU,
 200 mm above the finished floor. The FCU end aligns with the stairway wall
@@ -981,16 +1010,16 @@ times height) and its percentage of each room's floor area.
 the right panel is 60 mm wide to keep the extra column readable.
 
 Run `python3 house2.py` to export `house2.ifc`. Run
-`python3 house2.py ground` to also render `projekt2/ground.svg` and
-`projekt2/D.1.1. Architektonicko-stavební řešení/D.1.1.2-02. Půdorys 1.NP.pdf`
+`python3 house2.py ground` to also render `build/house2/ground.svg` and
+`official/SO01/D.1.1. Architektonicko-stavební řešení/D.1.1.2-02. Půdorys 1.NP.pdf`
 (A4 landscape, 1:100).
 Run `python3 house2.py kanal` for the drainage schematic and three plans, or select
 `kanal_basement`, `kanal_ground`, and `kanal_upper` individually. Their numbered
 PDFs use the stable `D.1.2.2-ZTI-xx` document catalog in
-`projekt2/D.1.2. Technologické řešení/ZTI. Zdravotně technické instalace`:
+`official/SO01/D.1.2. Technologické řešení/ZTI. Zdravotně technické instalace`:
 basement 01, ground 02, upper 03, schematic 04, followed by water plans 05–07.
 `python3 house2.py kanal_schematic` creates the schematic,
-`projekt2/kanal.svg` and `D.1.2.2-ZTI-04. Kanalizace – rozvinuté schéma.pdf`. Its black horizontal lines
+`build/house2/kanal.svg` and `D.1.2.2-ZTI-04. Kanalizace – rozvinuté schéma.pdf`. Its black horizontal lines
 mark the finished floors and ceilings of the basement, ground floor and attic,
 plus the roof-tile top at the ridge. Floor and roof labels show millimetres
 relative to the finished ground floor; the attic ceiling line follows its
@@ -1055,8 +1084,8 @@ Riser arrows always point away from their circles. A connection received from
 above uses the up-right (`to up`) symbol: it shows continuation, not water flow.
 Routes are drawing annotations; they do not create physical pipes or openings.
 Run `python3 house2.py voda_ground` for the ground-floor water plan,
-`projekt2/voda_ground.svg` and
-`projekt2/D.1.2. Technologické řešení/ZTI. Zdravotně technické instalace/D.1.2.2-ZTI-06. Vodovod – půdorys 1.NP.pdf`.
+`build/house2/voda_ground.svg` and
+`official/SO01/D.1.2. Technologické řešení/ZTI. Zdravotně technické instalace/D.1.2.2-ZTI-06. Vodovod – půdorys 1.NP.pdf`.
 The blue cold-water route follows the bathroom's bottom and right walls,
 100 mm inside their room-facing surfaces, from bottom left via bottom right
 to top right. Black floor-change symbols mark the basement supply 500 mm along
@@ -1067,16 +1096,16 @@ into the room. Its top-right riser ends at the same Y as the cold-water riser,
 keeping their arrows separate. Hot water has only a `to up` symbol, with no
 basement supply symbol. The plan includes room labels, furniture, a room legend
 and a hot/cold-water line legend.
-Run `python3 house2.py voda_upper` for `projekt2/voda_upper.svg` and
-`projekt2/D.1.2. Technologické řešení/ZTI. Zdravotně technické instalace/D.1.2.2-ZTI-07. Vodovod – půdorys 2.NP.pdf`.
+Run `python3 house2.py voda_upper` for `build/house2/voda_upper.svg` and
+`official/SO01/D.1.2. Technologické řešení/ZTI. Zdravotně technické instalace/D.1.2.2-ZTI-07. Vodovod – půdorys 2.NP.pdf`.
 Both supplies are received from below at the shared `water_riser_positions()`
 coordinates. Red and blue branches run right then up to the hallway basin,
 and left then up to the kitchen sink. A cold-water-only branch runs directly
 from that shared horizontal supply through the bathroom's street-side wall,
 using the same post-clearing connection as its sewer branch. Routes follow the modelled fixture
 centres, with 100 mm separation between hot and cold lines.
-Run `python3 house2.py voda_basement` for `projekt2/voda_basement.svg` and
-`projekt2/D.1.2. Technologické řešení/ZTI. Zdravotně technické instalace/D.1.2.2-ZTI-05. Vodovod – půdorys 1.PP.pdf`.
+Run `python3 house2.py voda_basement` for `build/house2/voda_basement.svg` and
+`official/SO01/D.1.2. Technologické řešení/ZTI. Zdravotně technické instalace/D.1.2.2-ZTI-05. Vodovod – půdorys 1.PP.pdf`.
 The blue supply is received from below at the bottom-right corner of S.04,
 continues 500 mm along positive Y, then rises to the ground floor. The route
 aligns with the ground-floor cold-water line; `water_basement_layout()` shares
@@ -1084,8 +1113,8 @@ the corner and riser coordinates between both drawings. The basement's thicker
 walls leave 70 mm between the route and their inner faces. `voda` generates
 all three floor plans.
 Run `python3 house2.py vetrani_ground` for the ground-floor
-ventilation plan, `projekt2/vetrani_ground.svg` and
-`projekt2/D.1.2. Technologické řešení/VZT. Vzduchotechnika/D.1.2.2-VZT-01. Řízené větrání – půdorys 1.NP.pdf`.
+ventilation plan, `build/house2/vetrani_ground.svg` and
+`official/SO01/D.1.2. Technologické řešení/VZT. Vzduchotechnika/D.1.2.2-VZT-01. Řízené větrání – půdorys 1.NP.pdf`.
 Its symbol legend has a red dot with four inward arrows (`ventilation_extract`,
 Odvod vzduchu) and a blue dot with four outward arrows (`ventilation_supply`,
 Přívod vzduchu). Both are supported by `Drawing.add_symbol_legend()`.
@@ -1094,8 +1123,8 @@ of the garden wall and their shared partition, each labelled `+40`.
 `Drawing.add_ventilation_symbol()` reuses the legend geometry in the plan.
 Room 0.03 has a `+40` supply in its top-right (narrow-part) corner; the
 bathroom has a red `-60` extraction in its top-left corner, clear of the FCU.
-Run `python3 house2.py vetrani_upper` for `projekt2/vetrani_upper.svg` and
-`projekt2/D.1.2. Technologické řešení/VZT. Vzduchotechnika/D.1.2.2-VZT-02. Řízené větrání – půdorys 2.NP.pdf`.
+Run `python3 house2.py vetrani_upper` for `build/house2/vetrani_upper.svg` and
+`official/SO01/D.1.2. Technologické řešení/VZT. Vzduchotechnika/D.1.2.2-VZT-02. Řízené větrání – půdorys 2.NP.pdf`.
 The upper plan has two `-40` extractions along the front wall, three `+40`
 supplies on the garden side of the middle VPC wall, `-60` above the washing
 machine and `-40` in the bathroom. The combined design totals are 240 supply
@@ -1114,8 +1143,8 @@ The current results are recorded in section 3.4 of the VZT report. Re-run the
 check and update the report when the room geometry or flows change.
 
 Run `python3 house2.py vytapeni_ground` for the ground-floor
-heating plan, `projekt2/vytapeni_ground.svg` and
-`projekt2/D.1.2. Technologické řešení/VYT. Vytápění a chlazení/D.1.2.2-VYT-01. Vytápění a chlazení – půdorys 1.NP.pdf`.
+heating plan, `build/house2/vytapeni_ground.svg` and
+`official/SO01/D.1.2. Technologické řešení/VYT. Vytápění a chlazení/D.1.2.2-VYT-01. Vytápění a chlazení – půdorys 1.NP.pdf`.
 It starts with the same bare-wall service plan, room labels and room legend,
 including the existing fan coils and other furniture.
 The outdoor heat pump is explicitly included from the basement storey.
@@ -1128,8 +1157,8 @@ hydrobox to the FCUs. They show schematic connectivity, with tips stopping
 control points; these drawing annotations do not add physical pipework.
 Two matching arrows connect the heat pump to the hydrobox and the hydrobox
 to TUV, with the latter bowing toward the stairway before returning to the tank.
-Run `python3 house2.py vytapeni_upper` for `projekt2/vytapeni_upper.svg` and
-`projekt2/D.1.2. Technologické řešení/VYT. Vytápění a chlazení/D.1.2.2-VYT-02. Vytápění a chlazení – půdorys 2.NP.pdf`.
+Run `python3 house2.py vytapeni_upper` for `build/house2/vytapeni_upper.svg` and
+`official/SO01/D.1.2. Technologické řešení/VYT. Vytápění a chlazení/D.1.2.2-VYT-02. Vytápění a chlazení – půdorys 2.NP.pdf`.
 The upper FCU is orange between the garden windows. A schematic arrow starts
 at the downstairs hydrobox's XY position. An orange dashed outline labelled
 `Hydrobox (1.NP)` shows the projected equipment at the arrow's start without
@@ -1150,8 +1179,8 @@ so changing its placement also moves the connection. Regenerate just these
 plans and the board with
 `.venv-pdf/bin/python house2.py elektro_ground elektro_basement rozvadec`.
 
-Their SVGs are in `projekt2/`; PDFs use
-`projekt2/D.1.2. Technologické řešení/ELE. Elektroinstalace/`, numbered basement 01,
+Their working SVGs are in `build/house2/`; PDFs use
+`official/SO01/D.1.2. Technologické řešení/ELE. Elektroinstalace/`, numbered basement 01,
 ground 02, upper 03 and distribution board 04. Blue circle-with-X light symbols sit near room/area
 centroids, nudged to maintain 250 mm clearance from the room boundary where
 needed. Room IDs are offset from the lights, and the symbol legend uses
@@ -1164,7 +1193,7 @@ light centred over the middle stair landing, with both flights and the landing
 shown for context. The ground-floor plan adds an outside landing light 250 mm
 from the finished west facade, aligned in Y with the entrance opening's centre.
 The plans contain 5 basement, 6 ground-floor and 5 upper-floor lights.
-Run `python3 house2.py rozvadec` to generate only `projekt2/rozvadec.svg` and
+Run `python3 house2.py rozvadec` to generate only `build/house2/rozvadec.svg` and
 `D.1.2.2-ELE-04. Rozvaděč – jednopólové schéma.pdf` in the electrical folder.
 The A2 landscape sheet has an incoming supply, main switch, surge protector,
 HEP and earthing section, followed by 28 circuit columns grouped by floor
@@ -1391,15 +1420,15 @@ continuous cable lines across openings without changing their coordinates.
 All native light, switch and socket symbols are painted in a final electrical
 symbol layer above model geometry, opening masks and cable routes, so complete
 symbols remain visible in every electrical plan.
-Run `python3 house2.py ceiling` for `projekt2/ceiling.svg` and
-`projekt2/D.2. Základní stavebně konstrukční řešení/D.2.3-04. Strop nad 1.NP.pdf`.
+Run `python3 house2.py ceiling` for `build/house2/ceiling.svg` and
+`official/SO01/D.2. Základní stavebně konstrukční řešení/D.2.3-04. Strop nad 1.NP.pdf`.
 The `ceiling` plan has thin solid wall outlines, red dash-dot beam axes,
 spacing, end-bearing and wall-offset dimensions, a beam schedule and the
 optional green purlin-post planning markers. Its bearing dimensions use the
 actual ground-floor wall faces, which differ from the cloned basement offsets.
 Run `python3 house2.py ceiling2` for the separate detailed model view,
-`projekt2/ceiling2.svg`, and
-`projekt2/D.2. Základní stavebně konstrukční řešení/D.2.3-05. Strop nad 1.NP – kladečský plán MIAKO.pdf`
+`build/house2/ceiling2.svg`, and
+`official/SO01/D.2. Základní stavebně konstrukční řešení/D.2.3-05. Strop nad 1.NP – kladečský plán MIAKO.pdf`
 (`PDF_CEILING2`). It has the independent upper schedule, notes, facade wool,
 ring beams, chimney and AA/BB symbols. Generate both with
 `python3 house2.py ceiling ceiling2`; the basement targets remain separate.
@@ -1715,8 +1744,8 @@ post positions and section size; set the flag to `False` to hide them.
 The ground-floor plan also projects the upstairs stove as a green outline
 labelled `Kamna` under this same switch. Its footprint follows the stove's
 actual placement and rotation without adding a second stove to the model.
-Run `python3 house2.py roof` for the roof framing plan (`projekt2/roof.svg`)
-and `projekt2/D.2. Základní stavebně konstrukční řešení/D.2.3-06. Krov.pdf`.
+Run `python3 house2.py roof` for the roof framing plan (`build/house2/roof.svg`)
+and `official/SO01/D.2. Základní stavebně konstrukční řešení/D.2.3-06. Krov.pdf`.
 The roof PDF is an A3 portrait sheet: the framing plan with its schedule above
 and sections XX and YY below, all at 1:100. `roof_xx_cut` is fixed at `Y = 4.00 m`,
 looking toward −Y; it does not depend on AA's position. `roof_yy_cut` runs along
@@ -1760,8 +1789,8 @@ rafters bright yellow `#ffeb3b`, and posts, connecting beams and braces light
 green `#c8e6c9`. The schedule uses the same colours. Gutters remain in the 3D
 model and exterior views. Use `ground ceiling upper roof` to
 generate all four drawing targets in one run.
-Run `python3 house2.py upper` to create `projekt2/upper.svg` and
-`projekt2/D.1.1. Architektonicko-stavební řešení/D.1.1.2-03. Půdorys 2.NP – podkroví.pdf`.
+Run `python3 house2.py upper` to create `build/house2/upper.svg` and
+`official/SO01/D.1.1. Architektonicko-stavební řešení/D.1.1.2-03. Půdorys 2.NP – podkroví.pdf`.
 Use `python3 house2.py ground ceiling upper` to generate all three plans.
 
 ## IFC wall types and material layers
@@ -3054,7 +3083,7 @@ the header is included in the paper-fit check. Print the PDF at actual size /
 100%, not "fit to page".
 
 Project PDFs can share a title block through `title_block.json` next to their
-source SVGs. `projekt2/title_block.json` sets the author and investor to
+source SVGs. `build/house2/title_block.json` sets the author and investor to
 Ing. Jiří Bobek, project to RD Lažánky and stage to DSP. The 85 × 64 mm block
 sits 5 mm from the bottom and right sheet edges. The `chief_engineer` and
 `responsible_designer` fields and the logo cell are empty for now. Drawing title
@@ -3073,11 +3102,11 @@ overlapping dimension text. It defaults to `False` and also works with
 `add_opening_dimension(..., highlight=True)` for opening captions.
 
 Every drawing render writes a UTF-8, tab-separated index beside the SVG,
-for example `projekt2/basement.dimensions.tsv`. Search by the exact value
+for example `build/house2/basement.dimensions.tsv`. Search by the exact value
 shown in the drawing:
 
 ```bash
-rg '^3955\t' projekt2/basement.dimensions.tsv
+rg '^3955\t' build/house2/basement.dimensions.tsv
 ```
 
 Rows include the displayed value, drawing and dimension names, a
@@ -3101,9 +3130,9 @@ New-house document numbers and output paths are defined in
 `project_documents.py`, independently of the order in which drawings render.
 Architectural sheets use `D.1.1.2-xx`, structural sheets `D.2.3-xx`, and
 services `D.1.2.2-{ZTI,ELE,VZT,VYT}-xx`. Services are grouped under
-`projekt2/D.1.2. Technologické řešení/`; situations use
-`projekt2/C. Situační výkresy/` with C.1-C.2, C.3 and C.4-01 identifiers.
-`projekt2/seznam_vykresu.json` lists the current PDF/SVG paths and former names.
+`official/SO01/D.1.2. Technologické řešení/`; situations use
+`official/C. Situační výkresy/` with C.1-C.2, C.3 and C.4-01 identifiers.
+`build/house2/seznam_vykresu.json` lists the current PDF/SVG paths and former names.
 `python reorganize_project.py` migrates a legacy set using its cached SVGs,
 updates headings and title blocks, and exports PDFs without running Blender.
 It creates a ZIP backup in `/tmp` before modifying files. The old-house
@@ -3116,42 +3145,44 @@ structure; they are not synchronized automatically. That archive also contains
 the unrevised A template (with the wrong project name and obsolete quantities),
 the old standalone neighbour previews and the FCU sample. Its `manifest.json`
 records the original paths, archive reasons and SHA-256 checksums. The current A
-report has a maintained Markdown source and PDF in `projekt2/A. Průvodní list/`.
+report has its PDF in `official/A. Průvodní list/` and Markdown under its `src`.
 The electrical report has also been converted to editable Markdown beside its
 drawing files. Its load inventory and phase checks can be recomputed with
 `.venv-pdf/bin/python electrical_loads.py`; assumptions and manufacturer links
-are in `elektro_zdroje.md`. Four dedicated upper-floor appliance feeds are
-shared by the plan and distribution-board circuit inventory. Remaining findings
+are in `elektro_zdroje.md`. The upper floor has a shared five-core cooker feed
+for hob and oven and separate dishwasher, fridge and washing-machine feeds.
+Lighting uses one protected circuit per floor: ground/entrance/stairs on L1,
+upper rooms on L2 and basement on L3, each with a B10, type-A 30 mA RCBO.
+The pink room routes are branches of these floor circuits; the stair-landing
+light belongs to the ground circuit. The board now has 22 active circuits.
+Plans and the board share their inventory and phase assignments. Remaining findings
 are recorded under "Kontrola zprávy ELE" in `TODO.md`. Its original `.doc` is
-archived outside `projekt2`; the revised electrical-report PDF is generated
-from the maintained Markdown source beside it using `pdf_utils.markdown_to_pdf`.
+archived outside `official`; the revised electrical-report PDF is generated
+from the maintained Markdown source under `src` using `pdf_utils.markdown_to_pdf`.
 The conversion preserves body text, tables and images, simplifies merged cells,
 and removes the old page-numbered contents. ZTI uses the SVG equation under
 `assets/zti-report/media/`; its original WMF is in the archive. Technical
 corrections remain in `TODO.md`;
 the shared report layout and generated contents still need to be finalized.
 
-`./zip.sh` replaces `projekt2.zip` with the current project folder, including
-PDFs, editable Markdown/SVG sources and supporting assets. Rendering caches,
-isolated equipment previews and hidden temporary files are excluded. Archived
-documents outside `projekt2` are not included.
+`./zip.sh` recreates `official.zip` from the entire `official` folder,
+including editable sources and hidden files. It works from any current
+directory. Working caches and archived documents live outside `official`
+and are excluded.
 
-Edit the heating report in `topeni.md`; publishing copies that source beside
-`D.1.2.1-VYT-01. Technická zpráva.pdf` in the VYT folder. The VZT report's
-Markdown source remains beside its PDF. Regenerate both reports without Blender:
+Edit each report in the `src` subdirectory beside its PDF. The main heating
+report's authoritative source is now
+`official/SO01/D.1.2. Technologické řešení/VYT. Vytápění a chlazení/src/D.1.2.1-VYT-01. Technická zpráva.md`;
+the old root `topeni.md` was archived during migration. Export reports without Blender:
 
-```python
-from pdf_utils import markdown_to_pdf
-from project_documents import PROJECT_DIR, VYT, VZT
-from pathlib import Path
-from report_sources import write_report
-
-vyt = PROJECT_DIR / VYT / "D.1.2.1-VYT-01. Technická zpráva.md"
-write_report(vyt, Path("topeni.md").read_text())
-markdown_to_pdf(vyt, vyt.with_suffix(".pdf"))
-vzt = PROJECT_DIR / VZT / "D.1.2.1-VZT-01. Technická zpráva.md"
-markdown_to_pdf(vzt, vzt.with_suffix(".pdf"))
+```bash
+.venv-pdf/bin/python pdf_utils.py 'official/SO01/D.1.2. Technologické řešení/VYT. Vytápění a chlazení/src/D.1.2.1-VYT-01. Technická zpráva.md'
+.venv-pdf/bin/python pdf_utils.py 'official/SO01/D.1.2. Technologické řešení/VZT. Vzduchotechnika/src/D.1.2.1-VZT-01. Technická zpráva.md'
 ```
+
+When output is omitted, `pdf_utils.py` publishes `src/report.md` to the parent
+folder as `report.pdf`. Explicit output paths remain supported. Python callers
+can use `project_documents.report_source_path(pdf)` and `report_pdf_path(source)`.
 
 Heating report publishers archive non-ČSN web references in the internal root
 file `topeni_zdroje.md` and omit those links from the issued Markdown/PDF. ČSN
@@ -3175,7 +3206,7 @@ and, with `--pdf`, its PDF in the VYT folder. Detailed results, input hashes and
 room/component budgets are in `cache/heating_loss.json`. Room surface allocation
 uses a grid of at most 100 mm for the spaces between clear floor polygons; the
 whole-envelope totals are independent of that allocation and are checked exactly.
-The main report's summary in `topeni.md` must be updated when the calculation changes,
+The main report's summary in the main VYT Markdown source must be updated when the calculation changes,
 then published with the export above. This is an approximate winter sizing check;
 cooling loads are screened in VYT-04 and hydraulic/control coordination is in VYT-05.
 Quiet-speed outputs and heat transfer to rooms without emitters remain stated
@@ -3262,8 +3293,8 @@ automatically deleted.
 
 Every SVG-based PDF export also saves the complete editable paper sheet in
 `src/` inside the PDF's folder, with the same basename. For example,
-`projekt2/D.1.1. Architektonicko-stavební řešení/D.1.1.2-02. Půdorys 1.NP.pdf`
-has source `projekt2/D.1.1. Architektonicko-stavební řešení/src/D.1.1.2-02. Půdorys 1.NP.svg`.
+`official/SO01/D.1.1. Architektonicko-stavební řešení/D.1.1.2-02. Půdorys 1.NP.pdf`
+has source `official/SO01/D.1.1. Architektonicko-stavební řešení/src/D.1.1.2-02. Půdorys 1.NP.svg`.
 This version includes the paper size, drawing placement and title block used
 for the PDF. Original working SVGs and drawing caches keep their existing
 paths. Relative resource links are adjusted for the new source location.
@@ -3574,8 +3605,8 @@ The shading-clearance diagram is generated independently of Bonsai with:
 .venv-pdf/bin/python cadastral_shading.py
 ```
 
-It writes `projekt2/zastineni.svg` and
-`projekt2/C. Situační výkresy/C.4-01. Posouzení odstupového úhlu stínění.pdf`.
+It writes `build/house2/zastineni.svg` and
+`official/C. Situační výkresy/C.4-01. Posouzení odstupového úhlu stínění.pdf`.
 `.venv-pdf/bin/python house2.py zastineni` selects the same drawing through the house generator.
 The A3 landscape cadastral plan at 1:250 follows the current
 `survey_points.HOUSE_PLACEMENT`. The house has a thick black outline. The
@@ -3595,22 +3626,22 @@ The companion C.1-C.2 sheet is generated with:
 .venv-pdf/bin/python cadastral_overview.py
 ```
 
-It writes `projekt2/situace_prehled.svg` and
-`projekt2/C. Situační výkresy/C.1-C.2. Přehledová a katastrální situace.pdf`.
+It writes `build/house2/situace_prehled.svg` and
+`official/C. Situační výkresy/C.1-C.2. Přehledová a katastrální situace.pdf`.
 The A3 landscape sheet places `lokalizace.jpg` on the left and a north-up
 cadastral map at 1:1000 on the right. Parcels 105, 106/1 and 103/2 are
 highlighted, with an arrow labelled **Zájmové území**. The proposed house,
 existing utility networks, NN supply from the pillar at survey point 14,
 and the existing entrances are also shown. The map uses the frame and centre
-saved in `projekt2/situace.svg`; detailed surfaces, levels and setbacks are
+saved in `build/house2/situace.svg`; detailed surfaces, levels and setbacks are
 shown on C.3. The shared project title block
 is included. `--image`, `--source-map`, `--cadastre`, `--output` and `--pdf`
 override the default inputs and outputs.
 
 `cadastral_situation.py` draws the cadastral neighbourhood around the surveyed
 points, independently of the IFC model and Bonsai. The default outputs are
-`projekt2/situace.svg` and
-`projekt2/C. Situační výkresy/C.3. Koordinační situační výkres.pdf`.
+`build/house2/situace.svg` and
+`official/C. Situační výkresy/C.3. Koordinační situační výkres.pdf`.
 
 Install the mapping dependencies from `requirements-situation.txt` in your
 Python environment. In the existing PDF environment, regenerate with:
@@ -3646,7 +3677,7 @@ Point **294** in `points.txt` marks the neighbour's house č.p. 41 on parcel 107
 its plan position is derived from the midpoint of the building's shared edge
 with sidewalk parcel 343/146, offset 0.5 m into the building. Its user-supplied
 elevation is 422.87 m Bpv (Y 588818.533, X 1144315.368).
-The project title block uses `projekt2/title_block.json`.
+The project title block uses `build/house2/title_block.json`.
 
 Parcel-label arrows (code 1033) from `PARCELY_KN_B` and their additional line
 segments (1032) from `PARCELY_KN_L` are rendered in black. Arrow geometry,
@@ -3746,7 +3777,7 @@ Open the existing situation map in a small desktop window:
 .venv-pdf/bin/python pick_points.py
 ```
 
-The app rasterizes `projekt2/situace.svg` once using Inkscape. It opens the map
+The app rasterizes `build/house2/situace.svg` once using Inkscape. It opens the map
 area without regenerating drawings or running Bonsai. It needs Pillow and
 Python's Tkinter (already available in the current PDF environment).
 
@@ -4584,7 +4615,7 @@ shares this exit with `found`; the longitudinal offset is below grade.
 `LIGHTNING_CHIMNEY_AIR_CLEARANCE` and `LIGHTNING_CHIMNEY_TERMINAL_RISE` in
 `house2.py` control the editable chimney arrangement. `lightning_protection.py`
 defines the paths and local geometry checks; results are saved in
-`projekt2/cache/hromosvod_geometry.json`. Design basis and remaining risk,
+`build/house2/cache/hromosvod_geometry.json`. Design basis and remaining risk,
 separation and anchoring checks are recorded in `elektro_zdroje.md` and `TODO.md`.
 The saved conservative full-current screen is retained; the adopted 500 mm
 arrangement requires a network separation calculation and suitable insulating

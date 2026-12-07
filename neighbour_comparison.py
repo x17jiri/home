@@ -18,7 +18,7 @@ import ifcopenshell.util.element
 
 from drawing_title_block import load_title_block, title_block_svg
 from pdf_utils import save_drawing_svg
-from project_documents import DRAWINGS, document_path
+from project_documents import DRAWINGS, WORK_DIR, document_path
 from survey_points import HOUSE_PLACEMENT, SurveyAxes, named_survey_groups, read_survey_groups, read_survey_points
 
 
@@ -96,7 +96,7 @@ def embedded_asset(path, identifier, matrix, *, roof_fill=None):
 
 def render_comparison(*, width, floor_z, floor_bpv, top_z,
                       street_terrain, create_view,
-                      output=ROOT / "projekt2/sousede.svg", pdf=None):
+                      output=ROOT / WORK_DIR / "sousede.svg", pdf=None):
     """Render only a new front view; compose neighbours at one shared Bpv datum."""
     output = Path(output)
     pdf = Path(pdf or ROOT / document_path("sousede"))

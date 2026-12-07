@@ -85,5 +85,6 @@ def clean_external_references(text, document='Vytápění a chlazení', archive=
 
 def write_report(path, text):
     path=Path(path)
+    path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(clean_external_references(text,path.stem),encoding='utf-8')
     return path

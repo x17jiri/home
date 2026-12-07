@@ -1,13 +1,49 @@
 """Independent physical checks for the winter-system screening calculations."""
 
 import unittest
+from itertools import product
+from types import SimpleNamespace
+from unittest.mock import patch
 
 from heating_checks import (CP_AIR, CP_WATER, daily_balance, interpolate,
                             mixed_volume, pipe_loss, temperature_derating,
-                            transfer_check, water_energy, water_flow_l_h)
+                            transfer_check, water_energy, water_flow_l_h,
+                            equipment_clearance)
 
 
 class HeatingSystemChecks(unittest.TestCase):
+    def test_only_a_basin_below_the_hydrobox_affects_its_clearance(self):
+        hydrobox = SimpleNamespace(Name="Hydro-\nbox")
+        tank = SimpleNamespace(Name="Zásobník\nTUV")
+        buffer = SimpleNamespace(Name="Akumulační\nnádoba 51 l")
+        basin = SimpleNamespace(Name="Umyvadlo")
+        boxes = {
+            id(hydrobox): ((1, 2, 1.58), (1.53, 2.36, 2.38)),
+            id(tank): ((1, .9, .25), (1.71, 1.61, 1.92)),
+            id(buffer): ((1, 1.1, 2.02), (1.48, 1.58, 2.599)),
+            id(basin): ((3, 0, .22), (3.5, .5, 1.4)),
+        }
+        model = SimpleNamespace(by_type=lambda kind:
+            [hydrobox, tank, buffer] if kind == "IfcFurniture" else [basin])
+
+        def shape(settings, obj):
+            low, high = boxes[id(obj)]
+            vertices = [v for point in product(*zip(low, high)) for v in point]
+            return SimpleNamespace(geometry=SimpleNamespace(verts=vertices))
+
+        with patch("ifcopenshell.open", return_value=model), \
+                patch("ifcopenshell.geom.create_shape", side_effect=shape):
+            result = equipment_clearance("unused.ifc", 2.845, .22)
+            self.assertIsNone(result["basin_vertical_gap_m"])
+            self.assertTrue(result["checked_dimensions_pass"])
+            self.assertAlmostEqual(result["buffer_above_tank_m"], .1)
+            self.assertAlmostEqual(result["equipment_plan_gap_m"], .39)
+            self.assertFalse(result["service_access_verified"])
+            boxes[id(basin)] = ((1, 2, .22), (1.5, 2.3, 1.4))
+            result = equipment_clearance("unused.ifc", 2.845, .22)
+            self.assertAlmostEqual(result["basin_vertical_gap_m"], .18)
+            self.assertFalse(result["checked_dimensions_pass"])
+
     def test_hot_water_mixing_conserves_energy(self):
         mixed = mixed_volume(400, 55, 10, 40)
         self.assertEqual(mixed, 600)
