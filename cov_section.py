@@ -20,22 +20,26 @@ SVG = ROOT / WORK_DIR / "cov_section.svg"
 
 def section_levels():
     house = HouseInputs(str(ROOT / "house2.py"))
+    connection = design.connection_geometry(house)
     datum = house.get("GROUND_FINISHED_FLOOR_ELEVATION")
     origin = datum - house.get("GROUND_FLOOR_THICKNESS")
     basement = origin + house.get("BASEMENT_FLOOR_START") + house.get("BASEMENT_FLOOR_THICKNESS")
-    pipe_house = basement - design.PRELIMINARY_HOUSE_PIPE_INVERT_BELOW_BASEMENT_FLOOR
-    inlet = pipe_house - design.STREET_CLEARANCE * design.INLET_SLOPE
+    footing_bottom = (origin+house.get('FOUNDATION_FOOTING_BOTTOM_Z')
+                      -house.get('FOUNDATION_STREET_STEP_DROP'))
+    pipe_house = footing_bottom-design.PIPE_CLEARANCE_BELOW_FOOTING-design.PIPE_OUTSIDE_DIAMETER
+    inlet = pipe_house - connection['inlet_length'] * design.INLET_SLOPE
     bottom = inlet - design.INLET_HEIGHT
     return dict(datum=datum, basement=basement, origin=origin,
                 ceiling=origin + house.get("BASEMENT_WALL_TOP_Z"),
                 plate_top=origin + house.get("BASEMENT_FLOOR_START"),
                 plate_bottom=origin + house.get("BASEMENT_SLAB_BOTTOM_Z"),
-                footing_bottom=origin + house.get("FOUNDATION_FOOTING_BOTTOM_Z")
-                    - house.get("FOUNDATION_STREET_STEP_DROP"),
+                footing_bottom=footing_bottom,
                 footing_height=house.get("FOUNDATION_FOOTING_HEIGHT"),
-                house_invert=pipe_house, inlet=inlet,
+                house_invert=pipe_house, inlet=inlet, inlet_length=connection['inlet_length'],
+                house_pipe_cover=design.PRELIMINARY_GRADE-pipe_house-design.PIPE_OUTSIDE_DIAMETER,
                 outlet=bottom + design.OUTLET_HEIGHT, bottom=bottom,
                 top=bottom + design.BODY_HEIGHT,
+                access_height=design.PRELIMINARY_GRADE-bottom-design.BODY_HEIGHT,
                 base_bottom=bottom-design.BASE_THICKNESS,
                 grade=design.PRELIMINARY_GRADE)
 
@@ -46,7 +50,7 @@ def render():
         raise ValueError("The preliminary gravity connections must fall toward the outlet")
     if not v["top"] < v["grade"] or v["grade"]-v["bottom"] > 5:
         raise ValueError("The access shaft or manufacturer installation depth is invalid")
-    y = lambda z: 146 - (z-v["grade"])*20
+    y = lambda z: 134 - (z-v["grade"])*20
     centre, face = 55, 55 + design.CENTRE_FROM_STREET_FACADE*20
     left, right = centre-design.DIAMETER*10, centre+design.DIAMETER*10
     outer_left, outer_right = left-design.WORKING_CLEARANCE*20, right+design.WORKING_CLEARANCE*20
@@ -95,7 +99,7 @@ def render():
     rect(10, y(v["grade"]), 121, y(v["base_bottom"])-y(v["grade"])+4, "url(#soil)", 'stroke="none"')
     rect(outer_left, y(v["grade"]), outer_right-outer_left, y(v["base_bottom"])-y(v["grade"]), "#fafafa", 'stroke-dasharray="2 1"')
     line(10, y(v["grade"]), face, y(v["grade"]), 'stroke-width=".6"')
-    text(12, y(v["grade"])-4, f'Zpevněná plocha – ÚT {v["grade"]:.3f}*'.replace(".", ","), 2.35)
+    text(12, y(v["grade"])-4, f'Zpevněná plocha – ÚT {v["grade"]:.3f}'.replace(".", ","), 2.35)
 
     # Tank double casing, concrete infill and accessible prefabricated neck.
     rect(left-3, y(v["bottom"]), right-left+6, design.BASE_THICKNESS*20, "url(#concrete)")
@@ -107,10 +111,10 @@ def render():
     # Only a schematic process partition; these are not fabrication details.
     line(centre+2, y(v["top"])+6, centre+2, y(v["bottom"])-3)
     line(left+3.1, y(v["outlet"])+3, right-3.1, y(v["outlet"])+3, 'stroke="#4c8eb5" stroke-width=".15"')
-    text(centre, 117, design.VARIANT, 3, "middle", 'font-weight="bold"')
-    line(centre, 119, centre, y(v["grade"])-2, 'stroke-width=".15"')
-    text(12, 127, "Poklop pro pojezd; úroveň navazuje na dlažbu", 2.25)
-    text(12, 132, "Přístupová šachta a roznos zatížení – systémové řešení", 2.1)
+    text(centre, 105, design.VARIANT, 3, "middle", 'font-weight="bold"')
+    line(centre, 107, centre, y(v["grade"])-2, 'stroke-width=".15"')
+    text(12, 115, "Pochozí poklop bez pojezdu vozidel", 2.25)
+    text(12, 120, "Přístupová šachta – systémové provedení", 2.1)
 
     # House context: actual basement front wall, floor levels and lowered footing.
     wall_centre = face + (.21+.12)*20
@@ -122,13 +126,23 @@ def render():
     foot_top = v["footing_bottom"]+v["footing_height"]
     rect(wall_outer, y(v["plate_bottom"]), 6, y(foot_top)-y(v["plate_bottom"]), "url(#concrete)")
     rect(wall_centre-8, y(foot_top), 16, v["footing_height"]*20, "url(#concrete)", 'stroke-width=".45"')
+    # Protected crossing below the footing; the foundation itself stays whole.
+    sleeve_top = y(v["house_invert"]+design.PIPE_OUTSIDE_DIAMETER/2+design.FOOTING_SLEEVE_DIAMETER/2)
+    sleeve_height = design.FOOTING_SLEEVE_DIAMETER*20
+    rect(wall_centre-8.5, sleeve_top-1, 17, sleeve_height+2, "url(#concrete)")
+    rect(wall_centre-8.1, sleeve_top, 16.2, sleeve_height, "white", 'stroke="none"')
+    for yy in (sleeve_top, sleeve_top+sleeve_height):
+        line(wall_centre-8, yy, wall_centre+8, yy, 'stroke-width=".2"')
+    text(146, 177, "Chránička Ø250", 2.3)
+    text(146, 181, "ŽB ochrana pod pasem", 2.1)
+    line(146, 173, wall_centre+3, sleeve_top+sleeve_height, 'stroke-width=".15"')
     rect(wall_outer, y(v["datum"]), 195-wall_outer, y(v["ceiling"])-y(v["datum"]), "url(#concrete)")
     rect(face+4.2, 48, 4.8, y(v["datum"])-48, "#eee")
     rect(face, 48, 4.2, y(v["datum"])-48, "#f6f6ec")
     line(face-1, 49, face+11, 47, 'stroke-width=".4"')
-    text(172, 70, "SO01 – RD", 3, "middle", 'font-weight="bold"')
-    text(172, 78, "část uliční stěny", 2.4, "middle")
-    text(173, 120, "SUTERÉN", 3, "middle")
+    text(172, 58, "SO01 – RD", 3, "middle", 'font-weight="bold"')
+    text(172, 66, "část uliční stěny", 2.4, "middle")
+    text(173, 108, "SUTERÉN", 3, "middle")
     level(174, v["datum"], f'±0,000 / {v["datum"]:.3f}'.replace(".", ","))
     level(174, v["basement"], f'{v["basement"]-v["datum"]:+.3f} / {v["basement"]:.3f}'.replace(".", ","))
     # Sewer and vent. Pipe lengths beyond the wall/outlet are contextual only.
@@ -138,51 +152,68 @@ def render():
         line(12, y(v["outlet"]+dz), left, y(v["outlet"]+dz), pipe_colour)
     line(112, y(v["house_invert"]+.08), 91, y(v["inlet"]+.08), 'stroke="#8b4513" marker-end="url(#flow)"')
     line(35, y(v["outlet"]+.08), 20, y(v["outlet"]+.08), 'stroke="#8b4513" marker-end="url(#flow)"')
-    text(103, y(v["inlet"])-4, "PVC-U DN/OD 160; 2 %*", 2.35, "middle")
-    text(14, 176, "Odtok do přípojky*", 2.3)
-    # Schematic house drain/vent stays outside the cut concrete floor.
-    line(face, y(v["house_invert"]+.08), 157, y(v["house_invert"]+.08), pipe_colour)
-    line(157, y(v["house_invert"]+.08), 157, 36, pipe_colour)
+    text(88, y(v["house_invert"]+design.PIPE_OUTSIDE_DIAMETER)-5,
+         f"PVC-U DN/OD 160; {design.INLET_SLOPE*100:g} %", 2.35, "middle")
+    text(14, y(v["outlet"])+10, "Odtok do přípojky", 2.3)
+    # Enlarge above the basement floor; show DN/OD 160 continuously through
+    # the slab and around the bend, joining both external pipe outlines.
+    transition_top = y(v["basement"]+.25)
+    transition_bottom = transition_top+2
+    bend_y = y(v["house_invert"]+.08)-4
+    parts.append(f'<g id="house-drain" fill="none" {pipe_colour}>')
+    for sign in (-1, 1):
+        parts.append(f'<path d="M{157+sign*1.1:g} 36V{transition_top:g}'
+                     f'L{157+sign*1.6:g} {transition_bottom:g}V{bend_y:g}"/>')
+    for dz, x in ((.16, 155.4), (0, 158.6)):
+        yy = y(v["house_invert"]+dz)
+        parts.append(f'<path d="M{face:g} {yy:g}H153Q{x:g} {yy:g} {x:g} {bend_y:g}"/>')
+    parts.append('</g>')
+    text(163, 120, "DN/OD 160", 2.5)
+    text(163, 124, "rozšíření nad podlahou", 2.1)
+    line(162, 125, 158.6, transition_bottom, 'stroke-width=".15"')
     parts.append('<path d="M154 39L157 34L160 39Z" fill="white" stroke="#8b4513"/>')
     text(161, 36, "Odvětrání nad střechu", 2.25)
-    for x, z, label in ((right, v["inlet"], f'Přítok {v["inlet"]:.3f}*'),
-                        (left, v["outlet"], f'Odtok {v["outlet"]:.3f}*')):
-        text(103 if x==right else 12, 176 if x==right else 172,
+    for x, z, label in ((right, v["inlet"], f'Přítok {v["inlet"]:.3f}'),
+                        (left, v["outlet"], f'Odtok {v["outlet"]:.3f}')):
+        text(103 if x==right else 12, 183 if x==right else y(v["outlet"])+6,
              label.replace(".", ","), 2.15)
 
-    hdim(left, right, 198, y(v["bottom"]), "Ø 1510")
-    hdim(right, face, 198, y(v["grade"])+2, f'{design.STREET_CLEARANCE*1000:.0f}')
-    hdim(outer_left, left, 207, y(v["base_bottom"]), "600*")
-    hdim(right, outer_right, 207, y(v["base_bottom"]), "600*")
+    hdim(left, right, 207, y(v["bottom"]), "Ø 1510")
+    hdim(right, face, 207, y(v["grade"])+2, f'{design.STREET_CLEARANCE*1000:.0f}')
+    hdim(outer_left, left, 216, y(v["base_bottom"]), "600")
+    hdim(right, outer_right, 216, y(v["base_bottom"]), "600")
     vdim(90, v["top"], v["bottom"], right, "1670")
-    vdim(99, v["bottom"], v["base_bottom"], right+3, "150*")
-    text(104, 187, f'Dno nádrže {v["bottom"]:.3f}*'.replace(".", ","), 2.3)
-    text(104, 192, f'Spára desky {v["base_bottom"]:.3f}*'.replace(".", ","), 2.3)
-    text(10, 217, "POZNÁMKY", 2.7, extra='font-weight="bold"')
+    vdim(99, v["bottom"], v["base_bottom"], right+3, "150")
+    vdim(23, v["grade"], v["top"], centre-8, f'{v["access_height"]*1000:.0f}')
+    vdim(116, v["grade"], v["house_invert"]+design.PIPE_OUTSIDE_DIAMETER, face,
+         f'{v["house_pipe_cover"]*1000:.0f}')
+    text(104, 198, f'Dno nádrže {v["bottom"]:.3f}'.replace(".", ","), 2.3)
+    text(104, 203, f'Spára desky {v["base_bottom"]:.3f}'.replace(".", ","), 2.3)
+    text(10, 226, "POZNÁMKY", 2.7, extra='font-weight="bold"')
     notes = [
-        "* Předběžné osazení; výšky dna potrubí a terénu",
-        "   budou navázány na podélný profil přípojky.",
+        "• Výškové řešení viz podélný profil IS01-D.2-02.",
         "• Dvouplášťová nádrž K/PB s betonovou výplní.",
-        "   Pro pojezd řešit celou sestavu včetně poklopu.",
-        "• Deska 150 mm a pracovní prostor 600 mm jsou",
-        "   návrhové; vyztužení a výkop dle podloží a statiky.",
-        "• Při podzemní vodě nad deskou použít K/PB-SV",
-        "   a upravit detail podle příslušného provedení.",
+        "• Základová deska ŽB 150 mm, rovinnost ±5 mm.",
+        "• Pochozí poklop; pojezd přes poklop je vyloučen.",
+        "• Provedení K/PB pro osazení bez vztlaku podzemní vody.",
         "• Nástavec a uložení poklopu dle výrobce.",
-        "• Vnitřní technologie ČOV je zakreslena schematicky.",
+        f'• Přítok promítnutý; délka v půdorysu {v["inlet_length"]:.3f} m.'.replace('.', ',', 1),
         "• Domovní stoupačka ukazuje princip odvětrání;",
         "   její poloha v řezu není skutečnou trasou ZTI.",
         "• Před výkopem vytyčit a chránit stávající sítě.",
+        f'• Potrubí pod pasem; krytí u domu {v["house_pipe_cover"]*1000:.0f} mm.',
+        "• Prostup v chráničce s ŽB ochranou; zatížení",
+        "   základů se přenese mimo kanalizační potrubí.",
         f'±0,000 = {v["datum"]:.3f} m Bpv.'.replace(".", ",", 1),
     ]
     for i, note in enumerate(notes):
-        text(10, 223+i*4.4, note, 2.25)
+        text(10, 232+i*4, note, 2.25)
     parts.append('</g>')
     settings = load_title_block(SVG)
     settings["responsible_designer"] = ""
     parts.append(title_block_svg(settings, filename=f"{NAME}.pdf", scale="1:50", paper="A4", x=120, y=228))
     parts.append('<metadata>'+escape(json.dumps(dict(variant=design.VARIANT, levels=v,
-                         scale=50, preliminary=True), ensure_ascii=False))+'</metadata></svg>')
+                         scale=50, stage='permit design'), ensure_ascii=False))+'</metadata></svg>')
     SVG.parent.mkdir(parents=True, exist_ok=True)
     SVG.write_text("\n".join(parts), encoding="utf-8")
     PDF.parent.mkdir(parents=True, exist_ok=True)

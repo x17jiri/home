@@ -66,6 +66,11 @@ PARCEL_LABEL_SIZE = 2.0  # Millimetres on paper.
 SURVEY_POINT_LABEL_SIZE = PARCEL_LABEL_SIZE / 2
 SURVEY_POINT_LABEL_COLOR = "#d94c9b"
 WATER_ROUTES_FILE = ROOT / "situation_water.json"
+SEWER_ROUTES_FILE = ROOT / "situation_sewer.json"
+SEWER_LINE_COLOR = "#666666"
+SEWER_LINE_WIDTH = .45
+SEWER_DESCRIPTION = "Dešťová kanalizace, město Blansko"
+PROPOSED_SEWER_DESCRIPTION = "Splašková kanalizace – navržená"
 WATER_LINE_COLOR = "#0066cc"
 WATER_LINE_WIDTH = .45  # Millimetres on paper.
 WATER_ADJUSTMENT_COLOR = "#66bbee"
@@ -373,6 +378,7 @@ def render_situation(*, cadastre=DEFAULT_CADASTRE, points=ROOT / "points.txt",
     north = -(min(p.x for p in survey) + max(p.x for p in survey)) / 2
     frame = NorthUpFrame.at(east, north, crs)
     water_routes, water_junctions = load_utility_routes(WATER_ROUTES_FILE, crs.to_string())
+    sewer_routes, _ = load_utility_routes(SEWER_ROUTES_FILE, crs.to_string())
     gas_routes, _ = load_utility_routes(GAS_ROUTES_FILE, crs.to_string())
     cetin_routes, _ = load_utility_routes(CETIN_ROUTES_FILE, crs.to_string())
     electric_routes = load_electric_routes(ELECTRIC_SOURCE)
@@ -397,7 +403,7 @@ def render_situation(*, cadastre=DEFAULT_CADASTRE, points=ROOT / "points.txt",
     if not site.covers(cov_footprint):
         raise ValueError("The preliminary ČOV casing must lie within the site")
     cov_grid = frame.to_grid(*cov_centre)
-    cov_design = dict(object="IS01", status="preliminary placement",
+    cov_design = dict(object="IS01", status="design placement",
                       variant=COV_VARIANT,
                       centre_local_m=cov_centre,
                       centre_survey_m=dict(Y=-cov_grid[0], X=-cov_grid[1]),
@@ -405,6 +411,14 @@ def render_situation(*, cadastre=DEFAULT_CADASTRE, points=ROOT / "points.txt",
                       reference_diameter_m=COV_DIAMETER,
                       street_facade_clearance_m=COV_STREET_CLEARANCE,
                       west_facade_centre_inset_m=COV_WEST_EDGE_INSET)
+    from cov_route import profile_data
+    cov_profile = profile_data()
+    cov_nodes = cov_profile['nodes']
+    proposed_sewer_routes = [
+        dict(name='Dům → ČOV', grid_points_m=[(-n['Y'], -n['X']) for n in cov_nodes[:2]]),
+        dict(name='ČOV → dešťová kanalizace',
+             grid_points_m=[(-n['Y'], -n['X']) for n in cov_nodes[2:]]),
+    ]
     neighbouring_boundaries = {number: site.boundary.intersection(
         cadastral_parcel_area(cadastre, (number,), frame).boundary) for number in SETBACK_PARCELS}
     setbacks = boundary_setbacks(house_polygon, neighbouring_boundaries)
@@ -521,6 +535,18 @@ def render_situation(*, cadastre=DEFAULT_CADASTRE, points=ROOT / "points.txt",
 
     def cross(x, y, radius=.42):
         return f"M{x-radius:.3f},{y:.3f}h{2*radius:g} M{x:.3f},{y-radius:.3f}v{2*radius:g}"
+
+    def sewer_arrows(x, y, ux=1., uy=0.):
+        # Preserve the source's double-chevron convention and route direction.
+        commands = []
+        for back in (0., .9):
+            cx, cy = x-back*ux, y-back*uy
+            coords = ((cx-.35*ux-.45*uy, cy-.35*uy+.45*ux),
+                      (cx+.25*ux, cy+.25*uy),
+                      (cx-.35*ux+.45*uy, cy-.35*uy-.45*ux))
+            commands.append("M"+" L".join(f"{a:g},{b:g}" for a,b in coords))
+        return (f'<path d="{" ".join(commands)}" fill="none" '
+                f'stroke="{SEWER_LINE_COLOR}" stroke-width=".18"/>')
 
     def polygon_path(geometry):
         polygons = geometry.geoms if geometry.geom_type == "MultiPolygon" else (geometry,)
@@ -649,6 +675,21 @@ def render_situation(*, cadastre=DEFAULT_CADASTRE, points=ROOT / "points.txt",
         svg.append(f'<use id="parked-car-{i}" xlink:href="#car-top" '
                    f'transform="matrix({uy*k:.12g} {ux*k:.12g} {-ux*k:.12g} {uy*k:.12g} {x:.12g} {y:.12g})">'
                    f'<title>Osobní automobil {i}, délka {car["length_m"]:g} m</title></use>')
+    svg.append(f'<g id="existing-sewer-routes" fill="none" stroke="{SEWER_LINE_COLOR}" '
+               f'stroke-width="{SEWER_LINE_WIDTH:g}">')
+    for i, route in enumerate(sewer_routes, 1):
+        svg.append(f'<path id="existing-sewer-route-{i}" d="{path(route["grid_points_m"])}" '
+                   'stroke-dasharray="4,1.8">'
+                   f'<title>{escape(SEWER_DESCRIPTION)}</title></path>')
+        paper_line = LineString([paper_position(*p) for p in route['grid_points_m']])
+        for distance in range(5, int(paper_line.length), 10):
+            centre = paper_line.interpolate(distance)
+            before, after = paper_line.interpolate(distance-.1), paper_line.interpolate(distance+.1)
+            dx, dy = after.x-before.x, after.y-before.y
+            length = hypot(dx, dy)
+            if length:
+                svg.append(sewer_arrows(centre.x, centre.y, dx/length, dy/length))
+    svg.append('</g>')
     svg.append(f'<g id="water-routes" fill="none" stroke="{WATER_LINE_COLOR}" '
                f'stroke-width="{WATER_LINE_WIDTH:g}">')
     for route in water_routes:
@@ -703,12 +744,36 @@ def render_situation(*, cadastre=DEFAULT_CADASTRE, points=ROOT / "points.txt",
         cars=cars, street_frontage=street_frontage, forest_edge=forest_edge,
     )
     svg.append(annotations)
+    svg.append(f'<g id="proposed-sewer-routes" stroke="{COV_COLOR}" stroke-width=".5" fill="none">')
+    for i, route in enumerate(proposed_sewer_routes, 1):
+        svg.append(f'<path id="proposed-sewer-route-{i}" d="{path(route["grid_points_m"])}">'
+                   f'<title>{escape(route["name"])} – DN/OD 160, viz IS01-D.2-02</title></path>')
+        positions = [paper_position(*p) for p in route['grid_points_m']]
+        for a,b in zip(positions, positions[1:]):
+            length = hypot(b[0]-a[0], b[1]-a[1])
+            if length < 3:
+                continue
+            ux,uy = (b[0]-a[0])/length, (b[1]-a[1])/length
+            cx,cy = (a[0]+b[0])/2, (a[1]+b[1])/2
+            vertices = ((cx-.8*ux-.45*uy, cy-.8*uy+.45*ux),
+                        (cx+.8*ux, cy+.8*uy),
+                        (cx-.8*ux+.45*uy, cy-.8*uy-.45*ux))
+            arrow = 'M'+' L'.join(f'{x:g},{y:g}' for x,y in vertices)+' Z'
+            svg.append(f'<path d="{arrow}" fill="{COV_COLOR}" stroke="none"/>')
+    for n in cov_nodes[3:]:
+        px,py = paper_position(-n['Y'], -n['X'])
+        label = {'RS1':'RŠ1', 'RS2':'RŠ2', 'END':'Napojení'}[n['id']]
+        svg.append(f'<circle id="proposed-sewer-{n["id"].lower()}" cx="{px:g}" cy="{py:g}" '
+                   f'r=".8" fill="white" stroke-width=".3"><title>{escape(n["name"])}</title></circle>')
+        text(px+1.6, py+(3 if n['id']=='END' else -1.6), label, 1.8, css="map-label",
+             attrs=f'style="fill:{COV_COLOR}"')
+    svg.append('</g>')
     cov_x, cov_y = paper_local(*cov_centre)
     cov_radius = COV_DIAMETER/2*mm_per_m
     svg.append(f'<g id="proposed-cov" stroke="{COV_COLOR}" stroke-width=".45">'
                f'<circle cx="{cov_x:g}" cy="{cov_y:g}" r="{cov_radius:g}" '
                'fill="#fff3e8" stroke-dasharray="1,.6"><title>'
-               'IS01 – domovní ČOV, předběžná poloha</title></circle>'
+               'IS01 – domovní ČOV</title></circle>'
                f'<path d="{cross(cov_x,cov_y,.7)}" fill="none" stroke-width=".2"/>'
                f'<path d="M{cov_x+cov_radius*.7:g},{cov_y-cov_radius*.7:g} '
                f'L{cov_x+5:g},{cov_y-5:g}H{cov_x+7:g}" fill="none" stroke-width=".25"/>'
@@ -738,6 +803,10 @@ def render_situation(*, cadastre=DEFAULT_CADASTRE, points=ROOT / "points.txt",
         elif sample == "cov":
             svg.append(f'<circle id="cov-legend" cx="333.5" cy="{legend_y:g}" '
                        f'r="1.5" fill="#fff3e8" stroke="{stroke}" stroke-width=".4" stroke-dasharray="1,.6"/>')
+        elif sample == "sewer":
+            svg.append(f'<path id="existing-sewer-legend" d="M329,{legend_y:g}H338" '
+                       f'fill="none" stroke="{stroke}" stroke-width="{width:g}" stroke-dasharray="4,1.8"/>')
+            svg.append(sewer_arrows(334, legend_y))
         elif fill is not None:
             svg.append(f'<rect{identifier} x="329" y="{legend_y-1.5:g}" width="9" height="3" fill="{fill}" stroke="{stroke}" stroke-width="{width:g}"/>')
         else:
@@ -746,14 +815,14 @@ def render_situation(*, cadastre=DEFAULT_CADASTRE, points=ROOT / "points.txt",
         lines = (label,) if isinstance(label, str) else label
         for i,line in enumerate(lines):
             text(341, legend_y+.7+2.7*i, line, 1.8)
-        legend_y += 4.1+2.7*(len(lines)-1)
+        legend_y += 3.75+2.7*(len(lines)-1)
 
     legend_row("Hranice parcel", stroke="#454545", width=.18)
     legend_row("Stávající budovy", fill="#e5e5e5", width=.25)
     legend_row("Zaměřené body / výšky Bpv", sample="point", stroke=SURVEY_COLOR)
     house_area_text = f"{house_polygon.area:.2f}".replace(".", ",")
     legend_row(f"Navržený RD, plocha {house_area_text} m²", fill=HOUSE_FILL, stroke=HOUSE_COLOR, width=.55)
-    legend_row("IS01 – domovní ČOV (poloha orientační)", sample="cov", stroke=COV_COLOR)
+    legend_row("IS01 – domovní ČOV", sample="cov", stroke=COV_COLOR)
     paved_area_text = f"{paved.area:.2f}".replace(".", ",")
     legend_row(f"Zpevněné plochy, {paved_area_text} m²", fill=STREET_BAND_FILL, stroke=SURVEY_COLOR)
     legend_row("Trávník", fill=LAWN_FILL, stroke=LAWN_COLOR)
@@ -762,6 +831,8 @@ def render_situation(*, cadastre=DEFAULT_CADASTRE, points=ROOT / "points.txt",
     legend_row("Drátěný plot", stroke=WIRE_FENCE_COLOR, width=FENCE_LINE_WIDTH, sample_id="wire-fence-legend")
     legend_row("Stávající opěrná stěna", stroke=RETAINING_WALL_COLOR, width=RETAINING_WALL_LINE_WIDTH, sample_id="retaining-wall-legend")
     legend_row("Vodovod – stávající vedení", stroke=WATER_LINE_COLOR, width=WATER_LINE_WIDTH, sample_id="water-legend")
+    legend_row(SEWER_DESCRIPTION, stroke=SEWER_LINE_COLOR, width=SEWER_LINE_WIDTH, sample="sewer")
+    legend_row(PROPOSED_SEWER_DESCRIPTION, stroke=COV_COLOR, width=.5, sample_id="proposed-sewer-legend")
     if any(route.get("to_be_adjusted") for route in water_routes):
         legend_row("Vodovod – upravovaná část", stroke=WATER_ADJUSTMENT_COLOR, width=WATER_LINE_WIDTH, sample_id="water-adjustment-legend")
     legend_row("Plynovod – stávající vedení", stroke=GAS_LINE_COLOR, width=GAS_LINE_WIDTH, sample_id="gas-legend")
@@ -782,8 +853,8 @@ def render_situation(*, cadastre=DEFAULT_CADASTRE, points=ROOT / "points.txt",
     for i,row in enumerate(corners_table):
         text(328, 169+4*i, f"{row['name']}  Y {row['Y']:.3f}   X {row['X']:.3f}", 1.8)
     text(328, 188, "Kóty v metrech. ÚT dle architektonických řezů.", 1.65)
-    text(328, 193, "Staveniště bez záboru cizích pozemků.", 1.65)
-    text(328, 198, "ČOV orientačně; napojení a dešťové vody k dopracování.", 1.65)
+    text(328, 193, "Staveniště RD na pozemcích stavebníka.", 1.65)
+    text(328, 198, "ČOV a přípojka dle IS01; dešťové vody samostatně.", 1.65)
     text(328, 203, "Požární řešení a odstupy: viz samostatné PBŘ.", 1.65)
     text(328, 208, "Plynová přípojka se nenavrhuje.", 1.65)
     text(328, 213, "Přívody médií dle podmínek správců sítí.", 1.65)
@@ -805,7 +876,7 @@ def render_situation(*, cadastre=DEFAULT_CADASTRE, points=ROOT / "points.txt",
                 "demolition_buildings_local_m": [p.__geo_interface__ for p in demolition],
                 "site_boundary_local_m": site.__geo_interface__,
                 "cov": cov_design,
-                "deferred_design": ["ČOV – napojení a výškové osazení", "dešťové hospodářství"],
+                "deferred_design": ["dešťové hospodářství"],
                 "external_reports": {"PBŘ": "externí zpracovatel", "PENB": "externí zpracovatel"},
                 "house": {**asdict(HOUSE_PLACEMENT), "survey_corners": house_survey_corners,
                           "area_m2": house_polygon.area,
@@ -832,6 +903,8 @@ def render_situation(*, cadastre=DEFAULT_CADASTRE, points=ROOT / "points.txt",
                 "cars": cars,
                 "parcel_arrows": parcel_arrows,
                 "water_routes": water_routes,
+                "sewer_routes": sewer_routes,
+                "proposed_sewer_routes": proposed_sewer_routes,
                 "gas_routes": gas_routes,
                 "cetin_routes": cetin_routes,
                 "electric_source": str(ELECTRIC_SOURCE),

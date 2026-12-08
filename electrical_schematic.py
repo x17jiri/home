@@ -35,7 +35,7 @@ def specify_circuits(circuits):
         else:
             protection, cable = "B16", "CYKY-J 3×2,5"
         rcd_type = "F" if circuit.key in ("fan-coils", "ventilation", "washing-machine") else "A"
-        if circuit.key in ("fridge", "ventilation"):
+        if circuit.key in ("fridge", "ventilation", "cov-blower"):
             protection = "B10"
         if circuit.key == "basement-sockets":
             cable = "CYKY-J 3×4"  # Long shared perimeter route.

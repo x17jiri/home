@@ -96,7 +96,7 @@ class ElectricalEquipmentFeedTests(unittest.TestCase):
         self.assertEqual(feed["kind"], "socket")
         self.assertGreater(feed["route"][-1][1], y+v["RECUPERATION_SIZE"][0]/2)
         circuits = v["electrical_distribution_circuits"]()
-        self.assertEqual(len(circuits), 22)
+        self.assertEqual(len(circuits), 23)
         self.assertEqual(len({c.key for c in circuits}), len(circuits))
         self.assertEqual(next(c for c in circuits if c.key == "ventilation").kind, "socket")
         for key in ("hydrobox-backup", "dhw-booster", "ventilation", "basement-Heat pump"):
@@ -120,6 +120,11 @@ class ElectricalEquipmentFeedTests(unittest.TestCase):
         self.assertEqual(pump.rcd_type, "B")
         self.assertTrue(pump.separate_rcd)
         self.assertEqual(pump.phase, "L1–L3")
+        self.assertEqual(self.v["electrical_circuit_ids"]()["basement-Heat pump"], "FA22")
+        self.assertEqual(self.v["electrical_circuit_ids"]()["cov-blower"], "FA23")
+        cov = by_key["cov-blower"]
+        self.assertEqual((cov.protection, cov.rcd_type, cov.rcd_ma), ("B10", "A", 30))
+        self.assertEqual((cov.cable, cov.phase, cov.room), ("CYKY-J 3×2,5", "L2", ""))
         self.assertEqual(by_key["hydrobox-backup"].protection, "B16")
         for key in ("fan-coils", "ventilation", "washing-machine"):
             self.assertEqual(by_key[key].rcd_type, "F")

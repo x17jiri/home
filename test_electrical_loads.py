@@ -22,6 +22,14 @@ class ElectricalLoadChecks(unittest.TestCase):
         self.assertEqual(heru.phase_a, (1.6, 0., 0.))
         self.assertAlmostEqual(heru.kva, .368)
 
+    def test_cov_remains_supplied_when_heating_loads_are_shed(self):
+        self.assertEqual(CIRCUIT_PHASES["cov-blower"], "L2")
+        cov = next(load for load in design_loads() if load.key == "cov-blower")
+        self.assertAlmostEqual(cov.kva, .1)
+        self.assertAlmostEqual(cov.phase_a[1], 100/230)
+        cooking = report()["scenarios"]["hob_and_oven_source_and_dhw_shed"]["phase_a"]
+        self.assertAlmostEqual(cooking[1], (3500+100+200+100)/230)
+
     def test_agreed_phase_assignment_and_general_reserve_are_preserved(self):
         self.assertEqual(CIRCUIT_PHASES["dishwasher"], "L2")
         self.assertEqual(CIRCUIT_PHASES["washing-machine"], "L3")

@@ -29,6 +29,7 @@ CIRCUIT_PHASES = {
     "washing-machine": "L3",
     "fridge": "L3",
     "living-street-sockets": "L1",
+    "cov-blower": "L2",
 }
 
 
@@ -64,6 +65,8 @@ def design_loads():
         single_phase("dishwasher", "Dishwasher", 2.3, 2, "Agreed 10 A design allowance; appliance not selected"),
         single_phase("washer", "Washing machine", 2.3, 3, "Agreed 10 A design allowance; appliance not selected"),
         single_phase("fridge", "Fridge/freezer", .3, 3, "Unselected appliance: design allowance"),
+        single_phase("cov-blower", "ČOV blower", .1, 2,
+                     "Dedicated unshed supply; 0.10 kVA design allowance, reference blower 40 W"),
         Load("lighting", "Lighting: one circuit per floor", .3, (.1*1000/230,)*3,
              "100 VA allowance per floor; ground/entrance/stairs L1, upper L2, basement L3"),
         single_phase("kitchen-sockets", "General kitchen sockets", 2.3, 1,
@@ -83,7 +86,8 @@ def phase_currents(factors):
 
 
 def report():
-    base = dict(lighting=1, other=.6/1.7, **{"fan-coils": 1, "fridge": 1, "ventilation": 1})
+    base = dict(lighting=1, other=.6/1.7,
+                **{"fan-coils": 1, "fridge": 1, "ventilation": 1, "cov-blower": 1})
     scenarios = {
         "all_connected_maxima": {load.key: 1 for load in design_loads()},
         "winter_source_and_backup_no_dhw_or_cooking": {**base, "heat-pump": 1, "backup": 1},

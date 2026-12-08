@@ -27,6 +27,7 @@ from foundations import FoundationHeightMap, step_strip_footings, strip_footing_
 from materials import resolve_timber_grade
 from pdf_utils import PDFFolder
 from steel_profiles import heb_profile, heb_section
+from cov_design import PIPE_CLEARANCE_BELOW_FOOTING, PIPE_OUTSIDE_DIAMETER
 from electrical_schematic import Circuit, add_distribution_board, specify_circuits
 from lightning_protection import roof_layout, add_roof_plan, add_chimney_detail
 
@@ -4957,6 +4958,8 @@ def electrical_distribution_circuits():
         description, room = {"Garage": ("Garáž", "S.03"), "Heat pump": ("Tepelné čerpadlo", "venku")}[name]
         circuits.append(Circuit(f"basement-{name}", "Suterén", description,
                                 "three_phase" if name == "Garage" else "three_phase_appliance", room))
+    circuits.append(Circuit("cov-blower", "Suterén", "ČOV – dmychadlo",
+                            "appliance"))
     return specify_circuits(circuits)
 
 
@@ -7370,7 +7373,11 @@ if "kanal" in sys.argv or "kanal_schematic" in sys.argv:
     sewer_schematic_merge_x = sewer_schematic_ground_toilet_x-sewer_schematic_basement_run
     sewer_schematic_merge_z = (sewer_schematic_stack_bottom
                                -sewer_schematic_basement_run*sewer_schematic_basement_slope)
-    sewer_schematic_outlet_z = sewer_schematic_basement_floor-0.50
+    # Pipe axis below the lowered front footing, coordinated with IS01.
+    sewer_schematic_outlet_z = (
+        FOUNDATION_FOOTING_BOTTOM_Z-FOUNDATION_STREET_STEP_DROP
+        -PIPE_CLEARANCE_BELOW_FOOTING-PIPE_OUTSIDE_DIAMETER/2-GROUND_FLOOR_THICKNESS
+    )
     sewer_schematic_bottom = min(sewer_schematic_outlet_z, *(height for _, height in sewer_schematic_levels))
     sewer_schematic_top = sewer_schematic_stack_top+0.60
     sewer_schematic = house.add_drawing(

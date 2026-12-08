@@ -4,7 +4,7 @@ Interní plán pro RD Lažánky, 7. 12. 2026. Cílem je doplnit vlastní projekt
 
 Stavebník potvrdil, že odvodňovací příkop v původním projektu ČOV a dešťová kanalizace v současné zprávě B označují stejný systém. Toto potvrzení sjednotí popis recipientu; samo nedokládá provedení všech původně navržených potrubí ani jejich skutečné výšky.
 
-**Stav 7. 12. 2026:** Přesun do `official`, oddělení zdrojů a pracovních souborů a úpravy exportních cest byly provedeny. Textový návrh ČOV je připraven jako `official/IS01/D. Dokumentace domovní ČOV/src/IS01-D.1. Technická zpráva.md` s PDF v nadřazené složce. ČOV je předběžně umístěna v C.3; výkres IS01-D.2-01 doplňuje řez osazením K/PB. Následuje podélný profil a dokončení návazností. Záloha a migrační manifest jsou v `archive/official-migration-20261207-062900/`.
+**Stav 8. 12. 2026:** Přesun do `official`, oddělení zdrojů a pracovních souborů a úpravy exportních cest byly provedeny. Textový návrh ČOV je připraven jako `official/IS01/D. Dokumentace domovní ČOV/src/IS01-D.1. Technická zpráva.md` s PDF v nadřazené složce. ČOV je předběžně umístěna v C.3; výkres IS01-D.2-01 doplňuje řez osazením K/PB; IS01-D.2-02 podélný profil s návrhovými spády a podkladovou kótou napojení 412,860 m Bpv. Samostatná bilance je v IS01-D.3-01. Následuje ověření skutečného napojení a dokončení návazností C/ZTI/ELE a konstrukce. Záloha a migrační manifest jsou v `archive/official-migration-20261207-062900/`.
 
 ## Navržené členění složek
 

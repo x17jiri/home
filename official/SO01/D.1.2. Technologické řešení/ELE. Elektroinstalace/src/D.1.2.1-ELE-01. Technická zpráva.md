@@ -49,6 +49,7 @@ Hlavní jistič je **3×25 A**, odpovídající přibližně **17,32 kVA** při 
 | Dolní patrona zásobníku QUANTUM | 2,50 kW | L3; 10,87 A, přes stykač |
 | Šest FCU | 0,30 kVA | L1; návrhová rezerva včetně elektrického panelu koupelnové jednotky |
 | HERU 100 T EC-y2, elektrický dohřev vypnut | 0,37 kVA | L1; ventilátory do 1,6 A, příslušenství zahrnuto v ostatní rezervě |
+| Dmychadlo ČOV | 0,10 kVA | L2; samostatný obvod, referenční příkon 40 W |
 | Sporák – varná deska a trouba | 10,50 kW | Jeden společný třífázový přívod; bilančně deska 2×3,5 kW na L1/L2 a trouba 3,5 kW na L3, po 15,22 A. Konečné rozložení podle výrobce. |
 | Myčka | 2,30 kW | Návrhová rezerva; L2, 10 A |
 | Pračka | 2,30 kW | Návrhová rezerva; L3, 10 A |
@@ -56,7 +57,7 @@ Hlavní jistič je **3×25 A**, odpovídající přibližně **17,32 kVA** při 
 | Osvětlení | 0,30 kVA | Tři obvody podle podlaží; bilanční rezerva po 0,10 kVA na L1, L2 a L3 |
 | Obecné kuchyňské zásuvky | 2,30 kVA | L1; návrhová rezerva 10 A, mimo samostatné spotřebičové obvody |
 | Ostatní zásuvky, žaluzie a příslušenství VZT | 1,70 kVA | Zbývající rezerva rozdělená mezi fáze; zahrnuje zahradu a garáž |
-| **Nesoudobý součet návrhových zatížení** | **31,41 kVA** | Pro navržené provozní nastavení a uvedené rezervy |
+| **Nesoudobý součet návrhových zatížení** | **31,51 kVA** | Pro navržené provozní nastavení a uvedené rezervy |
 
 U dosud nevybraných domácích spotřebičů jsou uvedeny návrhové rezervy. U TČ se pro dimenzování ponechává maximální proud výrobce 8 A na fázi; skutečný odběr závisí na požadovaném výkonu. Údaj hydroboxu 3 kW představuje povolený záložní ohřívač BH1, nikoli trvalý provozní odběr.
 
@@ -178,6 +179,10 @@ Instalace se provede podle ČSN 33 2000-7-701 ed. 3 včetně platných změn a o
 ### Řízené větrání
 
 Jednotka **HERU 100 T EC-y2** je umístěna v S.04 v nevytápěném suterénu. Samostatný jednofázový okruh je na L1; jednotka se dodanou vidlicí připojí do vyhrazené přístupné zásuvky u skříně jednotky. Tato zásuvka není součástí společného zásuvkového obvodu suterénu. Vestavěný elektrický dohřev 1,2 kW je v regulaci deaktivován; pro provozní bilanci se uvažují ventilátory do 1,6 A. Přívod a jeho ochrany se dimenzují podle katalogového provedení jednotky 1,41 kW / 6,9 A. Základní větrání se při odkládání tepelného zdroje zachovává.
+
+### Domovní ČOV
+
+Pro dmychadlo ČOV se navrhuje samostatný obvod **FA23 / WL23**, 230 V na L2, kabel **CYKY-J 3×2,5 mm²**, jističochránič **B10/1P+N, typ A, 30 mA**. Bilanční rezerva je 0,10 kVA. Dmychadlo bude umístěno poblíž ČOV, případně na fasádě domu, v ochranném boxu podle pokynů výrobce. Přívod bude mít přístupné místní odpojení a provedení odpovídající prostředí. Napájení ČOV se proudovým řízením priorit vytápění neodpojuje.
 
 ### Ohřev TUV, vytápění, chlazení
 

@@ -36,7 +36,7 @@ Původní obecná rezerva 4 kVA se rozdělila na kuchyňské zásuvky 2,3 kVA na
 
 ## Podrobná kontrola souběhů – pouze pracovní podklad
 
-Nesoudobý součet návrhových zatížení je **31,41 kVA**; kapacita přívodu 3×25 A přibližně 17,32 kVA. U provozní bilance VZT je předpokladem deaktivovaný dohřev. Tyto hodnoty se nevykládají jako trvalý odběr.
+Nesoudobý součet návrhových zatížení včetně 0,10 kVA pro ČOV je **31,51 kVA**; kapacita přívodu 3×25 A přibližně 17,32 kVA. U provozní bilance VZT je předpokladem deaktivovaný dohřev. Tyto hodnoty se nevykládají jako trvalý odběr.
 
 Proudové hodnoty kompresoru 8 A a záložního ohřívače 4,33 A na fázi jsou maxima, nikoli odhad běžného provozu. Orientační ztráta domu 4,51–4,90 kW při −15 °C a katalogový COP 2,29 odpovídají asi 1,97–2,14 kW elektrického příkonu, tj. při účiníku blízkém 1 asi 2,84–3,09 A na fázi před pomocnými odběry. Jde pouze o odhad s COP převzatým z jiného zatížení, nikoli změřenou part-load křivku; nelze jím nahradit maximální proud při dimenzování kabelů. Ustálené prostorové vytápění podle této bilance nevyžaduje při −15 °C záložní odporový ohřev; jeho skutečné spínání závisí na nastavení a dalších režimech.
 
@@ -44,14 +44,14 @@ Investor přijal 3×25 A s tímto rozdělením, běžnou soudobostí a automatic
 
 | Kontrolní stav | L1 [A] | L2 [A] | L3 [A] |
 |---|---:|---:|---:|
-| Součet všech maxim v navrženém nastavení | 43,35 | 40,45 | 52,62 |
-| Maximum TČ + BH1, bez patrony a vaření | 16,54 | 13,63 | 14,94 |
-| Maximum TČ + patrona, bez BH1 a vaření | 12,21 | 9,30 | 21,48 |
-| Deska + trouba; tepelný zdroj a patrona odloženy | 19,43 | 16,52 | 17,83 |
-| Předchozí stav + myčka | 19,43 | 26,52 | 17,83 |
-| Všechny odsouhlasené domácí špičky; zdroj a patrona odloženy | 29,43 | 26,52 | 27,83 |
+| Součet všech maxim v navrženém nastavení | 43,35 | 40,88 | 52,62 |
+| Maximum TČ + BH1, bez patrony a vaření | 16,54 | 14,07 | 14,94 |
+| Maximum TČ + patrona, bez BH1 a vaření | 12,21 | 9,74 | 21,48 |
+| Deska + trouba; tepelný zdroj a patrona odloženy | 19,43 | 16,96 | 17,83 |
+| Předchozí stav + myčka | 19,43 | 26,96 | 17,83 |
+| Všechny odsouhlasené domácí špičky; zdroj a patrona odloženy | 29,43 | 26,96 | 27,83 |
 
-Kromě řádku se všemi maximy příklady obsahují společně osvětlení 0,30 kVA, FCU 0,30 kVA, lednici 0,30 kVA, HERU 1,6 A a ostatní běžný odběr celkem 0,60 kVA rovnoměrně mezi fázemi. Nejde o normové součinitele soudobosti. Ani odložení vytápění nemůže zaručit všechny maximální domácí odběry současně.
+Kromě řádku se všemi maximy příklady obsahují společně osvětlení 0,30 kVA, FCU 0,30 kVA, lednici 0,30 kVA, HERU 1,6 A, rezervu ČOV 0,10 kVA na L2 a ostatní běžný odběr celkem 0,60 kVA rovnoměrně mezi fázemi. Nejde o normové součinitele soudobosti. Ani odložení vytápění nemůže zaručit všechny maximální domácí odběry současně.
 
 ## Půdorysy a rozvaděč
 
@@ -298,3 +298,8 @@ Podklady uložené pouze v pracovních poznámkách:
 Regenerována pouze zpráva ELE a schéma rozvaděče; ostatní půdorysy, vývody a fáze se neměnily.
 
 Ověření rezervy 32 A: dva cílené testy schématu prošly, včetně zachování současného označení 3×25 A a viditelnosti poznámky rezervy v hranicích stránky. Zkontrolován text a vzhled výsledného schématu a stran 4–5 zprávy; příprava na 32 A, InA ≥40 A, přípojnice ≥63 A a budoucí meze 30/31/28 A jsou ve výsledných PDF. Kontrola rozdílů bez chyb.
+
+
+## ČOV – samostatný obvod, 8. 12. 2026
+
+Doplněn FA23/WL23, L2, B10/1P+N, typ A, 30 mA, CYKY-J 3×2,5 mm². Vývod je přidán na konec seznamu, aby se neměnily značky stávajících obvodů ani FI22 tepelného čerpadla. Dmychadlo je součástí dodávky ČOV; umístění zůstává obecné jako v původním projektu (ochranný box poblíž ČOV, případně na fasádě), bez zakreslení pevné polohy nebo nové půdorysné trasy. Rezerva 0,10 kVA je v bilanci i ve všech provozních stavech, ČOV se neodkládá proudovými prioritami vytápění. Nový nesoudobý součet 31,51 kVA nahrazuje starší hodnoty 31,41 kVA v historii níže/uvedené dříve. Regeneruje se pouze rozvaděč a zprávy ELE a IS01.

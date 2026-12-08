@@ -21,8 +21,23 @@ outstanding siting/installation coordination are in `cov_zdroje.md`.
 Generate the ČOV installation section with `.venv-pdf/bin/python cov_section.py`.
 It publishes `IS01-D.2-01. Příčný řez osazením ČOV.pdf` in the same IS01
 document folder and an editable SVG in `src`. The shared tank centre and
-K/PB casing dimensions used by this section and C.3 are in `cov_design.py`;
-its marked pipe/terrain levels remain preliminary until the longitudinal profile.
+K/PB casing dimensions used by this section and C.3 are in `cov_design.py`.
+The pipe crosses below the lowered footing; its level is derived from the
+footing underside with 100 mm clearance to the DN160 crown. The ČOV base
+is 150 mm thick and the cover is pedestrian-only.
+
+The wastewater calculation is
+`official/IS01/D. Dokumentace domovní ČOV/src/IS01-D.3-01. Výpočet množství odpadních vod.md`.
+Export it with the same `pdf_utils.py` command used for the technical report.
+
+Generate the longitudinal sewer profile with `.venv-pdf/bin/python cov_profile.py`.
+It publishes `IS01-D.2-02. Podélný profil kanalizace.pdf` with an editable SVG
+in `src`. The pipe run begins at the front-footing sewer marker in S.04;
+its diagonal length and the tank levels are shared with `cov_section.py`.
+Downstream route assumptions and their cadastral registration are recorded in
+`drawings/data/cov-route-reference.json`; the receiving level of 412.860 m Bpv
+is adopted from the approved previous project on the investor's instruction.
+Regenerate both ČOV drawings after changing shared route geometry.
 
 The pre-migration files and checksums are preserved under
 `archive/official-migration-20261207-062900/`. The `projekt2` directory is no
@@ -3654,6 +3669,18 @@ The A3 landscape sheet uses scale 1:200 and covers 61.2 × 51.4 m, centred on
 the investor's parcels 105, 106/1 and 103/2. Distant survey points are clipped
 to this local viewport; the wider context stays on C.1-C.2. `--cadastre`,
 `--points`, `--output` and `--pdf` override the input and output paths.
+The existing grey sewer network is stored in `situation_sewer.json` in S-JTSK
+coordinates. It was extracted from the reference situation's vector strokes,
+using the same cadastral registration as the ČOV route. Regeneration reads
+this saved data directly; the original PDF is only needed to repeat extraction
+with `.venv-pdf/bin/python extract_sewer_network.py`. The extractor checks the
+source PDF fingerprint before using reviewed vector groups. The original
+legend identifies this network as existing municipal combined sewerage;
+the blue proposed ČOV connection is a separate route.
+In C.3 the existing network is labelled “Dešťová kanalizace, město Blansko”
+as specified by the investor. The proposed house–ČOV–sewer connection is
+shown in brown, using the same coordinates as `cov_route.py` and the
+longitudinal profile, with RŠ1/RŠ2 and the terminal connection marked.
 `site_plan_annotations.py` reads facade dimensions, floor datum, roof/chimney
 heights and design terrain levels directly from the current arithmetic model
 inputs. It adds facade corner coordinates, footprint dimensions, minimum
@@ -6237,4 +6264,119 @@ plus analysis sources. `sources.json` preserves material/curve references.
 .venv-pdf/bin/python -I sandbox/analyze-timber-intello.py
 # Reproduce one segment in a NEW output folder:
 bash hamopy-sandbox.sh sandbox/roof-runs/timber-inner40-intello-20261203/segments/timber50_typical/p0_input /tmp/roof-intello-NEW main.py
+```
+
+Roof moisture experiment: 60 mm wool above 24 mm boarding (8 December 2026)
+----------------------------------------------------------------------------
+
+The requested single case is saved under
+`sandbox/roof-runs/timber24-outer60-intello-20261208/`. Outside to inside:
+SOLITEX MENTO 3000 sd0.05 m / wool60 mm / timber24 mm / wool200 mm between
+rafters / wool100 mm below rafters / humidity-variable INTELLO / wool40 mm /
+Fermacell3×10 mm. Total wool stays 400 mm. The existing ventilated/shaded
+outdoor boundary, Brno typical weather, wood μ50 proxy, INTELLO curve and
+25°C winter / 20°C summer / 50% RH indoor conditions are retained.
+Fermacell remains an equivalent boundary resistance without moisture storage.
+No official model, drawing or selected future assembly was changed.
+
+Only this case ran: two consecutive July–June years at the original mesh,
+with no hotter-weather case, μ20 sensitivity, cold-spell test or refinement.
+Four half-year segments retain exact PC/T and all nodal-liquid states inside
+the unchanged `hamopy-sandbox.sh` isolation/resource limits. The driver
+`sandbox/roof-timber24-outer60-intello.py` adds an explicit outer wool layer
+and correctly offsets both timber diagnostic faces and the timber node mask;
+`sandbox/timber24-outer60-intello-segments.py` prepares and assembles segments.
+All 17,520 hourly rows, layer sizes/positions and restart continuity are checked.
+
+Second-year peak local wood moisture is **16.112%**, peak thickness mean
+**12.759%**, and summer minimum mean **10.360%** (dry mass basis).
+No free liquid occurs inside the assembly or in the wood. At the outer
+underlay, peak retained liquid is **0.1022 g/m²**, gross annual formation
+**0.1206 g/m²**, and final retained liquid is zero. Total water inventory
+changes by **−0.0597 g/m²** between year ends, rather than accumulating.
+Maximum monthly mass closure is 6.16e-11 kg/m²; energy closure 0.00142 J/m².
+
+The existing reference's local/mean peaks were 23.008% /15.246%, but it used
+28 mm timber, Sunflex sd0.045 m and no outer wool. No matched 24 mm /MENTO
+control was run, so the comparison also includes boarding/underlay changes.
+This remains a comparative 1D screen, excluding air leaks, rain, solar/sky
+radiation, 2D rafters, liquid redistribution/drainage, ice and mould growth.
+
+Read `results.md`, `summary.json`, `moisture.png` /`moisture.svg` and the full
+hourly output in that run directory. `execution-input-provenance.json`
+records actual phase inputs, including restart states; `sources.json` links
+unchanged inherited material/weather data and the checked MENTO sd value.
+To reproduce one segment in a new output directory:
+
+```bash
+bash hamopy-sandbox.sh sandbox/roof-runs/timber24-outer60-intello-20261208/segments/timber50_typical/p0_input /tmp/roof-timber24-outer60-NEW main.py
+```
+
+The analysis/report scripts read completed numeric outputs without importing
+HAMOPY or running further cases:
+
+```bash
+.venv-pdf/bin/python -I sandbox/analyze-timber24-outer60-intello.py
+.venv-pdf/bin/python -I sandbox/report-timber24-outer60-intello.py
+```
+
+Roof counterfactual: remove inner membrane (8 December 2026)
+----------------------------------------------------------
+
+`sandbox/roof-runs/timber24-outer60-no-membrane-20261208/` tests exactly the
+preceding 60 mm outer-wool /24 mm timber case with its inner membrane
+removed. It is **not a real airflow-leakage simulation** and does not change
+the intended construction: the user retains INTELLO. Fermacell resistance
+is retained. No convective transport, pressure-driven leak or local bypass
+is introduced; full membrane removal is not a calibrated leak-size model.
+
+`sandbox/roof-timber24-outer60-no-membrane.py` removes the membrane element,
+its vapour resistance, thermal resistance and negligible artificial storage;
+it does not substitute a weak membrane. Retained wool is still 60 +200 +100
++40 mm. `membrane_*` output columns mark the former interface in continuous
+wool, not an actual membrane; effective sd is zero and coefficient updates
+are zero. The same isolated HAMOPY sandbox, source-integrity checks,
+wood μ50/sorption proxy, weather, indoor 25°C winter /20°C summer /50% RH,
+initial RH, original retained-layer mesh and timestep settings are used.
+Only one two-year case ran, without refinements or other sensitivities.
+
+Second-year results against the completed matched INTELLO control:
+
+| Metric | INTELLO | No inner membrane |
+| --- | ---: | ---: |
+| Peak local sorbed timber moisture, % dry mass | 16.112 | 28.838 |
+| Peak thickness-mean sorbed moisture, % dry mass | 12.759 | 18.690 |
+| Summer minimum thickness-mean moisture, % dry mass | 10.360 | 9.739 |
+| Peak free liquid at timber nodes/faces, g/m² roof | 0 | 913.483 |
+| Peak liquid at outer underlay, g/m² roof | 0.102 | 0.256 |
+| Final retained liquid, g/m² roof | 0 | 0 |
+
+Saved winter month-end liquid occurs at x=0.084 m, the timber's inner face
+against wool. The wood percentages are sorbed water only: the reported
+free liquid is additional, not included in 28.838%. Local moisture exceeds
+the previously used 25% screening threshold for about 4599 h in year 2;
+that threshold is not a product-specific mould/structural acceptance rule.
+Gross interior condensation is 990.849 g/m²/year, with repeated evaporation
+possible; retained peak is 913.483 g/m². It dries out by end June. Change
+in total water inventory between year ends is only +0.0278 g/m², so this
+case shows repeating seasonal wetting, not a material two-year buildup.
+
+`timber24-outer60-no-membrane-segments.py` prepares and assembles four
+consecutive half-years with exact PC/T/liquid restarts. Analysis verifies
+all 17,520 hourly rows, absence of membrane elements, stack geometry,
+identical control boundary series and retained material/configuration
+settings. Monthly mass closure is at most 8.34e-11 kg/m² and energy closure
+0.000279 J/m². The same exclusions apply: no air leaks, rain, solar/sky
+radiation, 2D rafters, liquid redistribution/drainage, ice or mould model;
+Fermacell is a boundary resistance without its own storage.
+
+Outputs: `results.md`, `summary.json`, `comparison.png` /`comparison.svg`,
+full hourly results and `execution-input-provenance.json` in the run folder.
+Analysis/reporting is numeric postprocessing, not another solver run:
+
+```bash
+.venv-pdf/bin/python -I sandbox/analyze-timber24-outer60-no-membrane.py
+MPLCONFIGDIR=/tmp/matplotlib-roof-no-membrane .venv-pdf/bin/python -I sandbox/report-timber24-outer60-no-membrane.py
+# Reproduce one segment into a new output directory:
+bash hamopy-sandbox.sh sandbox/roof-runs/timber24-outer60-no-membrane-20261208/segments/timber50_typical/p0_input /tmp/roof-no-inner-membrane-NEW main.py
 ```

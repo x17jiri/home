@@ -1,0 +1,178 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420mm" height="297mm" viewBox="0 0 420 297">
+<defs><pattern id="concrete" width="4" height="4" patternUnits="userSpaceOnUse"><path d="M0 4L4 0" stroke="#888" stroke-width=".15"/></pattern>
+<marker id="flow" markerWidth="4" markerHeight="4" refX="3" refY="2" orient="auto"><path d="M0 0L4 2L0 4Z" fill="#8b4513"/></marker>
+<clipPath id="route-inset"><rect x="12" y="227" width="115" height="62"/></clipPath></defs>
+<rect width="420" height="297" fill="white"/>
+<g font-family="DejaVu Sans,sans-serif" fill="black" stroke="black" stroke-width=".2">
+<text x="12" y="14" font-size="4.5" text-anchor="start" stroke="none" font-weight="bold">PODÉLNÝ PROFIL KANALIZACE</text>
+<text x="12" y="21" font-size="2.8" text-anchor="start" stroke="none" >SO01 → ČOV IS01 → odvodňovací systém</text>
+<text x="247" y="14" font-size="2.6" text-anchor="start" stroke="none" >Délky 1:100 / výšky 1:50</text>
+<text x="247" y="21" font-size="2.4" text-anchor="start" stroke="none" >Výšky v m Bpv, délky v m; ±0,000 = 418,070</text>
+<text x="12" y="34" font-size="2.8" text-anchor="start" stroke="none" font-weight="bold">VÝŠKOVÁ KONCEPCE</text>
+<text x="12" y="40" font-size="2.4" text-anchor="start" stroke="none" >DN/OD 160 – gravitační přípojka</text>
+<rect x="109.84" y="112.147" width="19.1" height="3" fill="url(#concrete)" stroke-width=".3"/>
+<rect x="111.84" y="78.7472" width="15.1" height="33.4" fill="url(#concrete)" stroke-width=".4"/>
+<rect x="113.39" y="81.7472" width="12" height="27.3" fill="white" />
+<rect x="115.39" y="53" width="8" height="25.7472" fill="url(#concrete)" />
+<rect x="116.39" y="53" width="6" height="28.7472" fill="white" />
+<path d="M114.89 53L123.89 53" fill="none" stroke-width=".7"/>
+<text x="119.39" y="33" font-size="2.8" text-anchor="middle" stroke="none" font-weight="bold">ČOV IS01</text>
+<text x="119.39" y="38" font-size="2.3" text-anchor="middle" stroke="none" >AS-VARIOcomp 5K/PB</text>
+<text x="119.39" y="43" font-size="2.2" text-anchor="middle" stroke="none" >přístupová část 1287 mm</text>
+<path d="M119.39 45L119.39 51" fill="none" stroke-width=".13"/>
+<path d="M70,53L111.84,53L126.94,53L177.074,62L330.211,74.8L344.77,74.8" fill="none" stroke="#666" stroke-width=".35" stroke-dasharray="2 1"/>
+<path d="M70 81.8L111.84 85.1472" fill="none" stroke="#8b4513" stroke-width=".5"/>
+<path d="M70 78.6L111.84 81.9472" fill="none" stroke="#8b4513" stroke-width=".5"/>
+<path d="M87.5729 81.6058L95.941 82.2753" fill="none" stroke="#8b4513" stroke-width=".2" marker-end="url(#flow)"/>
+<path d="M126.94 86.7472L177.074 90.2116" fill="none" stroke="#8b4513" stroke-width=".5"/>
+<path d="M126.94 83.5472L177.074 87.0116" fill="none" stroke="#8b4513" stroke-width=".5"/>
+<path d="M147.996 86.6023L158.023 87.2952" fill="none" stroke="#8b4513" stroke-width=".2" marker-end="url(#flow)"/>
+<path d="M177.074 90.2116L330.211 100.794" fill="none" stroke="#8b4513" stroke-width=".5"/>
+<path d="M177.074 87.0116L330.211 97.5939" fill="none" stroke="#8b4513" stroke-width=".5"/>
+<path d="M241.391 93.0562L272.019 95.1727" fill="none" stroke="#8b4513" stroke-width=".2" marker-end="url(#flow)"/>
+<path d="M330.211 100.794L344.77 101.8" fill="none" stroke="#8b4513" stroke-width=".5"/>
+<path d="M330.211 97.5939L344.77 98.6" fill="none" stroke="#8b4513" stroke-width=".5"/>
+<path d="M336.325 99.6165L339.237 99.8177" fill="none" stroke="#8b4513" stroke-width=".2" marker-end="url(#flow)"/>
+<rect x="175.074" y="62" width="4" height="29.7116" fill="#fff" />
+<path d="M174.374 62L179.774 62" fill="none" stroke-width=".5"/>
+<path d="M175.074 90.2116L179.074 90.2116" fill="none" stroke="#8b4513" stroke-width=".5"/>
+<rect x="328.211" y="74.8" width="4" height="27.4939" fill="#fff" />
+<path d="M327.511 74.8L332.911 74.8" fill="none" stroke-width=".5"/>
+<path d="M328.211 100.794L332.211 100.794" fill="none" stroke="#8b4513" stroke-width=".5"/>
+<path d="M344.77 97.8L344.77 105.8" fill="none" stroke-width=".7"/>
+<text x="70" y="33" font-size="2.35" text-anchor="middle" stroke="none" >Vývod SO01</text>
+<path d="M70,35L70,39L70,51" fill="none" stroke="#555" stroke-width=".13"/>
+<path d="M70 83.8L70 146" fill="none" stroke="#aaa" stroke-width=".12"/>
+<path d="M111.84 87.1472L111.84 146" fill="none" stroke="#aaa" stroke-width=".12"/>
+<path d="M126.94 88.7472L126.94 146" fill="none" stroke="#aaa" stroke-width=".12"/>
+<text x="177.074" y="33" font-size="2.35" text-anchor="middle" stroke="none" >RŠ1 – revize / vzorkování</text>
+<path d="M177.074,35L177.074,39L177.074,60" fill="none" stroke="#555" stroke-width=".13"/>
+<path d="M177.074 92.2116L177.074 146" fill="none" stroke="#aaa" stroke-width=".12"/>
+<text x="323.211" y="33" font-size="2.35" text-anchor="middle" stroke="none" >RŠ2</text>
+<path d="M323.211,35L330.211,39L330.211,72.8" fill="none" stroke="#555" stroke-width=".13"/>
+<path d="M330.211 102.794L330.211 146" fill="none" stroke="#aaa" stroke-width=".12"/>
+<text x="367.77" y="43" font-size="2.35" text-anchor="middle" stroke="none" >Napojení do odvodnění</text>
+<path d="M367.77,45L344.77,49L344.77,72.8" fill="none" stroke="#555" stroke-width=".13"/>
+<path d="M344.77 103.8L344.77 146" fill="none" stroke="#aaa" stroke-width=".12"/>
+<text x="365" y="58" font-size="2.4" text-anchor="start" stroke="none" >Kóta napojení</text>
+<text x="365" y="63" font-size="2.8" text-anchor="start" stroke="none" font-weight="bold">412,860 m Bpv</text>
+<text x="365" y="68" font-size="2.1" text-anchor="start" stroke="none" >dle schváleného podkladu</text>
+<path d="M365 70L344.77 101.8" fill="none" stroke-width=".13"/>
+<text x="365" y="90" font-size="2.4" text-anchor="start" stroke="none" >Gravitační spád</text>
+<text x="365" y="95" font-size="3" text-anchor="start" stroke="none" font-weight="bold">3,46 %</text>
+<text x="365" y="100" font-size="2.1" text-anchor="start" stroke="none" >za ČOV k napojení</text>
+<text x="365" y="114" font-size="2.4" text-anchor="start" stroke="none" >Celková délka</text>
+<text x="365" y="119" font-size="3" text-anchor="start" stroke="none" font-weight="bold">27,477 m</text>
+<path d="M66 139L346.77 139" fill="none" stroke-width=".3"/>
+<text x="12" y="140" font-size="2.3" text-anchor="start" stroke="none" >Srovnávací rovina 411,000</text>
+<path d="M12 147L349.77 147" fill="none" stroke="#999" stroke-width=".15"/>
+<text x="13" y="152.3" font-size="2.3" text-anchor="start" stroke="none" >Staničení [m]</text>
+<text x="70" y="152.3" font-size="2.3" text-anchor="middle" stroke="none" >0,000</text>
+<text x="111.84" y="152.3" font-size="2.3" text-anchor="middle" stroke="none" >4,184</text>
+<text x="126.94" y="152.3" font-size="2.3" text-anchor="middle" stroke="none" >5,694</text>
+<text x="177.074" y="152.3" font-size="2.3" text-anchor="middle" stroke="none" >10,707</text>
+<text x="330.211" y="152.3" font-size="2.3" text-anchor="middle" stroke="none" >26,021</text>
+<text x="344.77" y="152.3" font-size="2.3" text-anchor="middle" stroke="none" >27,477</text>
+<path d="M12 155L349.77 155" fill="none" stroke="#999" stroke-width=".15"/>
+<text x="13" y="160.3" font-size="2.3" text-anchor="start" stroke="none" >Úroveň terénu [m Bpv]</text>
+<text x="70" y="160.3" font-size="2.3" text-anchor="middle" stroke="none" >415,300</text>
+<text x="111.84" y="160.3" font-size="2.3" text-anchor="middle" stroke="none" >415,300</text>
+<text x="126.94" y="160.3" font-size="2.3" text-anchor="middle" stroke="none" >415,300</text>
+<text x="177.074" y="160.3" font-size="2.3" text-anchor="middle" stroke="none" >414,850</text>
+<text x="330.211" y="160.3" font-size="2.3" text-anchor="middle" stroke="none" >414,210</text>
+<text x="344.77" y="160.3" font-size="2.3" text-anchor="middle" stroke="none" >414,210</text>
+<path d="M12 163L349.77 163" fill="none" stroke="#999" stroke-width=".15"/>
+<text x="13" y="168.3" font-size="2.3" text-anchor="start" stroke="none" >Dno / spodní obálka [m Bpv]</text>
+<text x="70" y="168.3" font-size="2.3" text-anchor="middle" stroke="none" >413,860</text>
+<text x="111.84" y="168.3" font-size="2.3" text-anchor="middle" stroke="none" >413,693</text>
+<text x="126.94" y="168.3" font-size="2.3" text-anchor="middle" stroke="none" >413,613</text>
+<text x="177.074" y="168.3" font-size="2.3" text-anchor="middle" stroke="none" >413,439</text>
+<text x="330.211" y="168.3" font-size="2.3" text-anchor="middle" stroke="none" >412,910</text>
+<text x="344.77" y="168.3" font-size="2.3" text-anchor="middle" stroke="none" >412,860</text>
+<path d="M12 171L349.77 171" fill="none" stroke="#999" stroke-width=".15"/>
+<text x="13" y="176.3" font-size="2.3" text-anchor="start" stroke="none" >Krytí nad vrcholem [m]</text>
+<text x="70" y="176.3" font-size="2.3" text-anchor="middle" stroke="none" >1,280</text>
+<text x="111.84" y="176.3" font-size="2.3" text-anchor="middle" stroke="none" >1,447</text>
+<text x="126.94" y="176.3" font-size="2.3" text-anchor="middle" stroke="none" >1,527</text>
+<text x="177.074" y="176.3" font-size="2.3" text-anchor="middle" stroke="none" >1,251</text>
+<text x="330.211" y="176.3" font-size="2.3" text-anchor="middle" stroke="none" >1,140</text>
+<text x="344.77" y="176.3" font-size="2.3" text-anchor="middle" stroke="none" >1,190</text>
+<path d="M12 179L349.77 179" fill="none" stroke="#999" stroke-width=".15"/>
+<text x="13" y="184.3" font-size="2.3" text-anchor="start" stroke="none" >Hloubka výkopu [m]</text>
+<text x="70" y="184.3" font-size="2.3" text-anchor="middle" stroke="none" >1,590</text>
+<text x="111.84" y="184.3" font-size="2.3" text-anchor="middle" stroke="none" >3,107</text>
+<text x="126.94" y="184.3" font-size="2.3" text-anchor="middle" stroke="none" >3,107</text>
+<text x="177.074" y="184.3" font-size="2.3" text-anchor="middle" stroke="none" >1,561</text>
+<text x="330.211" y="184.3" font-size="2.3" text-anchor="middle" stroke="none" >1,450</text>
+<text x="344.77" y="184.3" font-size="2.3" text-anchor="middle" stroke="none" >1,500</text>
+<path d="M12 187L349.77 187" fill="none" stroke="#999" stroke-width=".15"/>
+<text x="13" y="192.3" font-size="2.3" text-anchor="start" stroke="none" >Délka úseku [m]</text>
+<text x="90.9202" y="192.3" font-size="2.3" text-anchor="middle" stroke="none" >4,184</text>
+<text x="119.39" y="192.3" font-size="2.3" text-anchor="middle" stroke="none" >1,510</text>
+<text x="152.007" y="192.3" font-size="2.3" text-anchor="middle" stroke="none" >5,013</text>
+<text x="253.642" y="192.3" font-size="2.3" text-anchor="middle" stroke="none" >15,314</text>
+<text x="337.49" y="192.3" font-size="2.3" text-anchor="middle" stroke="none" >1,456</text>
+<path d="M12 195L349.77 195" fill="none" stroke="#999" stroke-width=".15"/>
+<text x="13" y="200.3" font-size="2.3" text-anchor="start" stroke="none" >Spád úseku</text>
+<text x="90.9202" y="200.3" font-size="2.3" text-anchor="middle" stroke="none" >4,00 %</text>
+<text x="119.39" y="200.3" font-size="2.3" text-anchor="middle" stroke="none" >ČOV</text>
+<text x="152.007" y="200.3" font-size="2.3" text-anchor="middle" stroke="none" >3,46 %</text>
+<text x="253.642" y="200.3" font-size="2.3" text-anchor="middle" stroke="none" >3,46 %</text>
+<text x="337.49" y="200.3" font-size="2.3" text-anchor="middle" stroke="none" >3,46 %</text>
+<path d="M12 203L349.77 203" fill="none" stroke="#999" stroke-width=".15"/>
+<text x="13" y="208.3" font-size="2.3" text-anchor="start" stroke="none" >Materiál / světlost</text>
+<text x="90.9202" y="208.3" font-size="2" text-anchor="middle" stroke="none" >PVC-U DN/OD 160</text>
+<text x="119.39" y="208.3" font-size="2" text-anchor="middle" stroke="none" >ČOV</text>
+<text x="152.007" y="208.3" font-size="2" text-anchor="middle" stroke="none" >PVC-U DN/OD 160</text>
+<text x="253.642" y="208.3" font-size="2" text-anchor="middle" stroke="none" >PVC-U DN/OD 160</text>
+<text x="337.49" y="208.3" font-size="2" text-anchor="middle" stroke="none" >PVC-U DN/OD 160</text>
+<path d="M12 211L349.77 211" fill="none" stroke="#777" stroke-width=".2"/>
+<path d="M65 147L65 211" fill="none" stroke="#999" stroke-width=".15"/>
+<path d="M70 147L70 187" fill="none" stroke="#ccc" stroke-width=".12"/>
+<path d="M111.84 147L111.84 187" fill="none" stroke="#ccc" stroke-width=".12"/>
+<path d="M126.94 147L126.94 187" fill="none" stroke="#ccc" stroke-width=".12"/>
+<path d="M177.074 147L177.074 187" fill="none" stroke="#ccc" stroke-width=".12"/>
+<path d="M330.211 147L330.211 187" fill="none" stroke="#ccc" stroke-width=".12"/>
+<path d="M344.77 147L344.77 187" fill="none" stroke="#ccc" stroke-width=".12"/>
+<text x="12" y="222" font-size="2.5" text-anchor="start" stroke="none" font-weight="bold">SCHÉMA TRASY – SEVER NAHOŘE</text>
+<g clip-path="url(#route-inset)">
+<rect x="12" y="227" width="115" height="62" fill="#fff" stroke="#aaa"/>
+<path d="M100.27,250.069L95.913,254.103L114.917,275.025L103.459,285.388L94.2076,301.463L58.3657,254.629L67.3255,246.419L93.3273,222.81L106.78,236.578L97.2069,246.653L100.27,250.069" fill="none" stroke="#aaa" stroke-width=".15"/>
+<path d="M41.5464,266.405L58.3657,254.629L94.2076,301.463L92.7564,302.546L75.6196,314.067L66.7446,315.188L54.0672,322.547L52.2543,321.058L42.5282,303.875L23.4324,274.751L35.6041,266.459L37.4502,269.076L41.5464,266.405" fill="none" stroke="#aaa" stroke-width=".15"/>
+<path d="M23.4324,274.751L12.8794,282.986L-27.5723,303.871L-41.4378,312.605L-40.9246,310.345L-39.5218,307.178L-37.3784,304.424L-32.4561,300.794L-7.37003,287.091L14.6522,274.585L31.0291,264.916L33.4354,263.267L37.8061,260.45L52.09,250.743L63.2487,241.66L77.6983,227.525L83.8991,221.467L86.3207,219.96L88.9921,218.892L95.5929,216.853L93.3273,222.81L67.3255,246.419L58.3657,254.629L41.5464,266.405L37.4502,269.076L35.6041,266.459L23.4324,274.751" fill="none" stroke="#aaa" stroke-width=".15"/>
+<path d="M-27.5723,303.871L-33.2971,313.303L-33.2964,329.348L-6.42787,359.528L10.2624,378.347L17.2447,388.308L21.3345,393.733L29.1307,402.621L32.316,399.844L34.9955,404.287L41.9576,415.962L56.0697,412.802L55.967,403.412L63.9601,378.535L68.6774,364.829L57.6925,349.173L44.7869,325.308L39.8071,326.768L15.2639,287.113L12.8794,282.986L23.4324,274.751L42.5282,303.875L52.2543,321.058L54.0672,322.547L69.9022,353.47L73.2703,360.016L77.5614,361.618L60.7551,402.06L66.0982,404.275L69.8217,405.996L94.4826,417.668L112.083,425.712L99.4997,440.75L91.219,439.284L86.4574,438.167L88.3617,428.824L66.4967,424.862L59.7775,458.685L54.7974,483.792L46.5263,509.599L35.5494,499.455L39.3636,479.463L41.0227,460.484L33.7145,427.897L29.904,418.293L-1.07835,394.152L-9.33609,376.319L-40.9245,345.685L-50.6985,338.111L-63.8971,326.724L-59.3829,323.892L-41.4378,312.605L-27.5723,303.871" fill="none" stroke="#aaa" stroke-width=".15"/>
+<path d="M102.22,241.276L80.9992,254.896L95.0085,276.724L116.23,263.104L102.22,241.276Z" fill="#f8d2d2" stroke="#d32222" stroke-width=".35"/>
+<path d="M89.2794,248.862L77.7735,245.21" fill="none" stroke="#8b4513" stroke-width=".45"/>
+<path d="M73.621,243.893L59.5452,247.222" fill="none" stroke="#8b4513" stroke-width=".45"/>
+<path d="M59.5452,247.222L23.2015,272.344" fill="none" stroke="#8b4513" stroke-width=".45"/>
+<path d="M23.2015,272.344L22.7702,276.522" fill="none" stroke="#8b4513" stroke-width=".45"/>
+<circle cx="75.6973" cy="244.551" r="2.17826" fill="#fff3e8" stroke="#8b4513" stroke-width=".3"/>
+<text x="77.6973" y="242.551" font-size="2" text-anchor="start" stroke="none" >ČOV</text>
+<circle cx="59.5452" cy="247.222" r=".65" fill="white" stroke="#8b4513"/>
+<text x="61.0452" y="245.222" font-size="1.9" text-anchor="start" stroke="none" >RŠ1</text>
+<circle cx="23.2015" cy="272.344" r=".65" fill="white" stroke="#8b4513"/>
+<text x="20.2015" y="268.344" font-size="1.9" text-anchor="end" stroke="none" >RŠ2</text>
+<path d="M20.7015 269.344L23.2015 271.544" fill="none" stroke="#777" stroke-width=".1"/>
+<circle cx="22.7702" cy="276.522" r=".65" fill="white" stroke="#8b4513"/>
+<text x="24.2702" y="280.522" font-size="1.9" text-anchor="start" stroke="none" >Napojení</text>
+</g>
+<path d="M122 240L122 231" fill="none" stroke-width=".3"/>
+<path d="M122 231l-1.5 3h3Z" fill="black"/>
+<text x="122" y="230" font-size="2.3" text-anchor="middle" stroke="none" >S</text>
+<text x="12" y="293" font-size="1.9" text-anchor="start" stroke="none" >Půdorysné schéma bez měřítka.</text>
+<text x="134" y="222" font-size="2.5" text-anchor="start" stroke="none" font-weight="bold">POZNÁMKY</text>
+<text x="134" y="228" font-size="2.3" text-anchor="start" stroke="none" >• Napojení 412,860 m Bpv a terén navazují na schválený</text>
+<text x="134" y="232.7" font-size="2.3" text-anchor="start" stroke="none" >  podklad přípojky. Trasa sleduje stávající koridor.</text>
+<text x="134" y="237.4" font-size="2.3" text-anchor="start" stroke="none" >• Spád za ČOV je navržen souvisle ke kótě napojení.</text>
+<text x="134" y="242.1" font-size="2.3" text-anchor="start" stroke="none" >• Potrubí pod základovým pasem v ochranné chráničce.</text>
+<text x="134" y="246.8" font-size="2.3" text-anchor="start" stroke="none" >• Krytí u domu 1,28 m.</text>
+<text x="134" y="251.5" font-size="2.3" text-anchor="start" stroke="none" >• Základová deska ČOV ŽB 150 mm; pochozí poklop.</text>
+<text x="134" y="256.2" font-size="2.3" text-anchor="start" stroke="none" >• Odběr vzorků v RŠ1 před smísením s ostatními vodami.</text>
+<text x="134" y="260.9" font-size="2.3" text-anchor="start" stroke="none" >• Výkop u potrubí: spodní obálka + 150 mm lože;</text>
+<text x="134" y="265.6" font-size="2.3" text-anchor="start" stroke="none" >  u ČOV po spodní líc desky. Pažení dle podmínek.</text>
+<text x="134" y="270.3" font-size="2.3" text-anchor="start" stroke="none" >• Sítě při zemních pracích chránit před poškozením.</text>
+<text x="134" y="275" font-size="2.3" text-anchor="start" stroke="none" >• Směrové změny systémovými oblouky, revize přístupně.</text>
+<text x="134" y="279.7" font-size="2.3" text-anchor="start" stroke="none" >• Osazení ČOV navazuje na řez IS01-D.2-01.</text>
+</g>
+<g class="drawing-title-block" transform="translate(330, 228)" data-width="85" data-height="64"><rect x="0" y="0" width="85" height="64" style="fill:white;stroke:none"/><rect x="0" y="6" width="85" height="58" style="fill:white;stroke:black;stroke-width:.35"/><path d="M0 11H55 M0 16H55 M0 21H55 M0 26H55 M55 6V36 M0 36H85 M55 36V64 M55 43H85 M55 50H85 M55 57H85" style="fill:none;stroke:black;stroke-width:.18"/><g class="title-block-logo" data-x="55" data-y="6" data-width="30" data-height="30"/><text x="42.5" y="4.6" style="font-family:DejaVu Sans,sans-serif;font-size:4.5px;font-weight:bold;text-anchor:middle;fill:black;stroke:none">DSP</text><text x="2" y="9.4" style="font-family:DejaVu Sans,sans-serif;font-size:1.7px;font-weight:bold;text-anchor:start;fill:black;stroke:none">AUTOR NÁVRHU:</text><text x="25" y="9.4" style="font-family:DejaVu Sans,sans-serif;font-size:2.7px;font-weight:normal;text-anchor:start;fill:black;stroke:none">Ing. Jiří Bobek</text><text x="2" y="14.4" style="font-family:DejaVu Sans,sans-serif;font-size:1.7px;font-weight:bold;text-anchor:start;fill:black;stroke:none">HL. ING. PROJEKTU:</text><text x="25" y="14.4" style="font-family:DejaVu Sans,sans-serif;font-size:2.7px;font-weight:normal;text-anchor:start;fill:black;stroke:none">Ing. Josef Chovan</text><text x="2" y="19.4" style="font-family:DejaVu Sans,sans-serif;font-size:1.7px;font-weight:bold;text-anchor:start;fill:black;stroke:none">ZOD. PROJEKTANT:</text><text x="25" y="19.4" style="font-family:DejaVu Sans,sans-serif;font-size:2.7px;font-weight:normal;text-anchor:start;fill:black;stroke:none"></text><text x="2" y="24.4" style="font-family:DejaVu Sans,sans-serif;font-size:1.7px;font-weight:bold;text-anchor:start;fill:black;stroke:none">INVESTOR:</text><text x="25" y="24.4" style="font-family:DejaVu Sans,sans-serif;font-size:2.7px;font-weight:normal;text-anchor:start;fill:black;stroke:none">Ing. Jiří Bobek</text><text x="2" y="29" style="font-family:DejaVu Sans,sans-serif;font-size:1.7px;font-weight:normal;text-anchor:start;fill:black;stroke:none">AKCE:</text><text x="2" y="34" style="font-family:DejaVu Sans,sans-serif;font-size:3.8px;font-weight:bold;text-anchor:start;fill:black;stroke:none">RD Lažánky</text><text x="2" y="39" style="font-family:DejaVu Sans,sans-serif;font-size:1.7px;font-weight:normal;text-anchor:start;fill:black;stroke:none">VÝKRES:</text><text x="2" y="44" style="font-family:DejaVu Sans,sans-serif;font-size:3px;font-weight:bold;text-anchor:start;fill:black;stroke:none">Podélný profil kanalizace</text><text x="57" y="38.5" style="font-family:DejaVu Sans,sans-serif;font-size:1.6px;font-weight:normal;text-anchor:start;fill:black;stroke:none">DATUM:</text><text x="57" y="41.9" style="font-family:DejaVu Sans,sans-serif;font-size:2.5px;font-weight:normal;text-anchor:start;fill:black;stroke:none">12/2026</text><text x="57" y="45.5" style="font-family:DejaVu Sans,sans-serif;font-size:1.6px;font-weight:normal;text-anchor:start;fill:black;stroke:none">FORMÁT:</text><text x="57" y="48.9" style="font-family:DejaVu Sans,sans-serif;font-size:2.5px;font-weight:normal;text-anchor:start;fill:black;stroke:none">A3</text><text x="57" y="52.5" style="font-family:DejaVu Sans,sans-serif;font-size:1.6px;font-weight:normal;text-anchor:start;fill:black;stroke:none">MĚŘÍTKO:</text><text x="57" y="55.9" style="font-family:DejaVu Sans,sans-serif;font-size:2.5px;font-weight:normal;text-anchor:start;fill:black;stroke:none">1:100 / 1:50</text><text x="57" y="59.5" style="font-family:DejaVu Sans,sans-serif;font-size:1.6px;font-weight:normal;text-anchor:start;fill:black;stroke:none">Č. VÝKRESU:</text><text x="57" y="62.9" style="font-family:DejaVu Sans,sans-serif;font-size:3px;font-weight:bold;text-anchor:start;fill:black;stroke:none">IS01-D.2-02</text></g>
+<metadata>{&quot;levels&quot;: {&quot;datum&quot;: 418.07, &quot;basement&quot;: 415.34, &quot;origin&quot;: 417.84999999999997, &quot;ceiling&quot;: 417.64, &quot;plate_top&quot;: 415.27, &quot;plate_bottom&quot;: 415.11999999999995, &quot;footing_bottom&quot;: 414.12, &quot;footing_height&quot;: 0.6, &quot;house_invert&quot;: 413.85999999999996, &quot;inlet&quot;: 413.6926387689854, &quot;inlet_length&quot;: 4.1840307753647386, &quot;house_pipe_cover&quot;: 1.2800000000000546, &quot;outlet&quot;: 413.61263876898533, &quot;bottom&quot;: 412.34263876898535, &quot;top&quot;: 414.01263876898537, &quot;access_height&quot;: 1.2873612310146587, &quot;base_bottom&quot;: 412.1926387689854, &quot;grade&quot;: 415.3}, &quot;nodes&quot;: [{&quot;id&quot;: &quot;HOUSE&quot;, &quot;name&quot;: &quot;Vývod SO01&quot;, &quot;station_m&quot;: 0, &quot;Y&quot;: 588804.7934474015, &quot;X&quot;: 1144312.3596047137, &quot;ground_bpv_m&quot;: 415.3, &quot;invert_bpv_m&quot;: 413.85999999999996, &quot;cover_m&quot;: 1.2800000000000546, &quot;excavation_depth_m&quot;: 1.5900000000000318}, {&quot;id&quot;: &quot;IN&quot;, &quot;name&quot;: &quot;ČOV – přítok&quot;, &quot;station_m&quot;: 4.1840307753647386, &quot;Y&quot;: 588808.6246484636, &quot;X&quot;: 1144310.6779353195, &quot;ground_bpv_m&quot;: 415.3, &quot;invert_bpv_m&quot;: 413.6926387689854, &quot;cover_m&quot;: 1.447361231014636, &quot;excavation_depth_m&quot;: 3.107361231014636}, {&quot;id&quot;: &quot;OUT&quot;, &quot;name&quot;: &quot;ČOV – odtok&quot;, &quot;station_m&quot;: 5.694030775364738, &quot;Y&quot;: 588810.0073136288, &quot;X&quot;: 1144310.07102755, &quot;ground_bpv_m&quot;: 415.3, &quot;invert_bpv_m&quot;: 413.61263876898533, &quot;cover_m&quot;: 1.527361231014677, &quot;excavation_depth_m&quot;: 3.107361231014636}, {&quot;id&quot;: &quot;RS1&quot;, &quot;name&quot;: &quot;RŠ1 / odběr vzorků&quot;, &quot;station_m&quot;: 10.707401584700197, &quot;Y&quot;: 588814.9810003391, &quot;X&quot;: 1144310.700572925, &quot;ground_bpv_m&quot;: 414.85, &quot;invert_bpv_m&quot;: 413.43941790763506, &quot;cover_m&quot;: 1.2505820923649618, &quot;excavation_depth_m&quot;: 1.560582092364939}, {&quot;id&quot;: &quot;RS2&quot;, &quot;name&quot;: &quot;RŠ2&quot;, &quot;station_m&quot;: 26.021058113905543, &quot;Y&quot;: 588828.4310289937, &quot;X&quot;: 1144318.0221031944, &quot;ground_bpv_m&quot;: 414.21, &quot;invert_bpv_m&quot;: 412.9103038892841, &quot;cover_m&quot;: 1.1396961107158996, &quot;excavation_depth_m&quot;: 1.4496961107158768}, {&quot;id&quot;: &quot;END&quot;, &quot;name&quot;: &quot;Napojení do odvodnění&quot;, &quot;station_m&quot;: 27.476956948301314, &quot;Y&quot;: 588828.7333829058, &quot;X&quot;: 1144319.4462603233, &quot;ground_bpv_m&quot;: 414.21, &quot;invert_bpv_m&quot;: 412.86, &quot;cover_m&quot;: 1.189999999999966, &quot;excavation_depth_m&quot;: 1.4999999999999432}], &quot;segments&quot;: [{&quot;start&quot;: &quot;HOUSE&quot;, &quot;end&quot;: &quot;IN&quot;, &quot;length_m&quot;: 4.1840307753647386, &quot;slope&quot;: 0.03999999999999804, &quot;kind&quot;: &quot;pipe&quot;}, {&quot;start&quot;: &quot;IN&quot;, &quot;end&quot;: &quot;OUT&quot;, &quot;length_m&quot;: 1.5099999999999998, &quot;slope&quot;: 0.052980132450358236, &quot;kind&quot;: &quot;tank&quot;}, {&quot;start&quot;: &quot;OUT&quot;, &quot;end&quot;: &quot;RS1&quot;, &quot;length_m&quot;: 5.013370809335458, &quot;slope&quot;: 0.03455177523029352, &quot;kind&quot;: &quot;pipe&quot;}, {&quot;start&quot;: &quot;RS1&quot;, &quot;end&quot;: &quot;RS2&quot;, &quot;length_m&quot;: 15.313656529205346, &quot;slope&quot;: 0.03455177523029098, &quot;kind&quot;: &quot;pipe&quot;}, {&quot;start&quot;: &quot;RS2&quot;, &quot;end&quot;: &quot;END&quot;, &quot;length_m&quot;: 1.4558988343957715, &quot;slope&quot;: 0.03455177523027796, &quot;kind&quot;: &quot;pipe&quot;}], &quot;centre_survey_yx_m&quot;: [588809.3159810462, 1144310.3744814347], &quot;house_connection_model_m&quot;: [5.194999999999999, -0.21000000000000002], &quot;total_length_m&quot;: 27.476956948301314, &quot;downstream_length_m&quot;: 21.782926172936577, &quot;downstream_slope&quot;: 0.034551775230290696, &quot;available_fall_m&quot;: 0.7526387689853209, &quot;receiving_level_status&quot;: &quot;design input adopted from the approved previous project&quot;, &quot;route_status&quot;: &quot;design layout in the approved reference connection corridor&quot;}</metadata></svg>

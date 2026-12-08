@@ -18,8 +18,7 @@ Průvodní údaje a souhrnné stavební a technologické řešení objektu
 | Zodpovědný projektant vodohospodářské části | |
 | Autorizační číslo a obor vodohospodářské části | |
 | Stupeň | Dokumentace pro povolení záměru (DSP) |
-| Datum | 7. 12. 2026 |
-| Stav zpracování | Návrh textové části; polohové a výškové řešení naváže na situaci a podélný profil |
+| Datum | 8. 12. 2026 |
 
 ## 1. Předmět a rozsah řešení
 
@@ -29,7 +28,7 @@ Označení odvodňovací příkop a dešťová kanalizace v dokumentaci popisuj�
 
 Objekt zahrnuje nádrž ČOV, její založení a osazení, přítokové a odtokové napojení, dmychadlo se vzduchovým propojením, elektrické napájení a přístupná místa kontroly a odběru vzorků. Vnitřní kanalizace domu je součástí SO01. Zachycování a využití srážkových vod je samostatným řešením; **srážkové vody nebudou přiváděny do biologické ČOV**.
 
-Společné identifikační údaje záměru, souhrnné údaje o území a koordinační situace jsou obsahem částí A, B a C. Tato zpráva rozvádí řešení objektu IS01. Přesná poloha nádrže, délky potrubí, výškové kóty a rozsah úprav stávající přípojky budou obsahem navazující výkresové části IS01.
+Společné identifikační údaje záměru, souhrnné údaje o území a koordinační situace jsou obsahem částí A, B a C. Tato zpráva rozvádí řešení objektu IS01. Polohu nádrže zachycuje C.3, osazení řez IS01-D.2-01 a výškové řešení přítoku a odtoku profil IS01-D.2-02. Přípojka navazuje na koridor a výškové řešení schváleného podkladu.
 
 ## 2. Výchozí podklady a podmínky území
 
@@ -81,39 +80,39 @@ Zařízení bude dodáno s prohlášením o vlastnostech, technickými podklady,
 
 ## 5. Stavební řešení a osazení
 
-Technologická velikost 5K je stanovena kapacitní kontrolou. Pro umístění ve zpevněném předprostoru domu se navrhuje **AS-VARIOcomp 5K/PB**, dvouplášťová plast-betonová nádrž. Dopravní zatížení se přenese odpovídající sestavou nádrže, přístupové šachty a poklopu. Samonosné provedení K se pro toto umístění nepoužije, protože doprava ovlivňuje i zeminu v okolí nádrže.
+Technologická velikost 5K je stanovena kapacitní kontrolou. Navrhuje se **AS-VARIOcomp 5K/PB**, dvouplášťová plast-betonová nádrž odpovídající navržené hloubce osazení. Technologie čištění zůstává stejné velikostní třídy 5 EO.
 
-Provedení 5K/PB má katalogový průměr **1510 mm** a výšku tělesa **1670 mm**. Předběžné osazení zachycuje řez IS01-D.2-01. Střed je 3,80 m před uliční fasádou a 0,60 m východně od roviny západní fasády; světlá vzdálenost pláště od uliční fasády je 3,045 m. Poklop naváže na zpevněnou plochu. Výška nástavce a definitivní výškové napojení budou sjednoceny s podélným profilem.
+Provedení 5K/PB má katalogový průměr **1510 mm** a výšku tělesa **1670 mm**. Osazení zachycuje řez IS01-D.2-01. Střed je 3,80 m před uliční fasádou a 0,60 m východně od roviny západní fasády; světlá vzdálenost pláště od uliční fasády je 3,045 m. Poklop naváže na zpevněnou plochu. Výška přístupové části nad tělesem je přibližně **1287 mm**.
 
-Základní K/PB není určeno pro hladinu podzemní vody nad základovou deskou. Při takové hladině se použije odpovídající provedení K/PB-SV se zajištěním proti vztlaku a upraví se rozměry i výškové osazení podle jeho podkladů.
+Nádrž se založí na **železobetonovou desku tloušťky 150 mm** na únosném, upraveném podkladu; rovinnost horního povrchu bude ±5 mm. Pracovní prostor výkopu je 600 mm na každé straně nádrže. Betonáž dvouplášťové nádrže, napouštění a zásyp se provedou postupně podle montážního postupu výrobce. Navržené provedení K/PB je určeno pro osazení bez namáhání vztlakem podzemní vody.
 
-Nádrž se založí na únosný, upravený podklad a betonovou základovou desku. Tloušťka desky, vyztužení a případné zajištění proti vztlaku budou odpovídat podloží a zvolenému provedení nádrže. Výkop nesmí narušit základy domu ani stability sousedních konstrukcí; jeho pažení a pracovní prostor se přizpůsobí hloubce a místním podmínkám.
-
-Pokud zvolené provedení připouští zásyp, použije se vhodný jemnozrnný materiál bez ostrých kamenů a stavební suti. Zásyp se provádí postupně po vrstvách se současným napouštěním nádrže vodou podle montážního postupu výrobce. Případné obetonování musí odpovídat konstrukci nádrže a nesmí ji při provádění deformovat.
-
-Poklop zůstane trvale přístupný a zabezpečený proti neoprávněnému otevření. Jeho únosnost musí odpovídat skutečnému provozu nad nádrží. Pochůzný poklop není pojízdným poklopem; případný pojezd vyžaduje odpovídající konstrukční řešení celé sestavy a přenosu zatížení.
+Přístupová šachta se uzavře **pochozím zabezpečeným poklopem**, mimo pojezdové stopy. Pojezd vozidel přes poklop je vyloučen. Poklop zůstane trvale přístupný pro obsluhu a údržbu. Provozní zatížení okolního zpevněného předprostoru přenáší plast-betonová konstrukce nádrže.
 
 ## 6. Přítok, odtok a výškové napojení
 
-Předběžná koncepce je gravitační: vnitřní kanalizace domu SO01 → přítokové potrubí → ČOV → kontrolní a vzorkovací místo → stávající přípojka → místní odvodňovací příkop a dešťová kanalizace. Čerpací stanice není v této koncepci navržena; rozhodující výškové poměry určí podélný profil.
+Řešení je gravitační: vnitřní kanalizace domu SO01 → přítokové potrubí → ČOV → kontrolní a vzorkovací místo → přípojka → městská dešťová kanalizace. Čerpací stanice se nenavrhuje. Trasa a výškové řešení navazují na schválený podklad přípojky; kóta napojení je **412,860 m Bpv**. Odvodňovací příkop a dešťová kanalizace označují v podkladech tentýž navazující systém.
 
-Výškový systém celé stavby používá **±0,000 = 418,070 m Bpv**, což odpovídá hotové podlaze 1.NP. Hotová podlaha suterénu je **415,340 m Bpv**. Kóta podlahy sama neurčuje výšku dna přítokového potrubí do ČOV; mezi domovním vývodem, ČOV a stávajícím vyústěním se musí zachovat potřebný spád.
+Výškový systém celé stavby používá **±0,000 = 418,070 m Bpv**, což odpovídá hotové podlaze 1.NP. Hotová podlaha suterénu je **415,340 m Bpv**.
 
-Pro nové venkovní vedení se předpokládá hrdlové kanalizační potrubí **PVC-U DN/OD 160**, v návaznosti na domovní vývod DN160. Katalogové označení přítokového a odtokového napojení ČOV je DN150; přípojné rozměry se sesouladí s dodanými hrdly a systémovými spojovacími prvky.
+Venkovní vedení se provede z hrdlového kanalizačního potrubí **PVC-U DN/OD 160**. Katalogové označení přítokového a odtokového napojení ČOV je DN150; přípojné rozměry se sesouladí systémovými spojovacími prvky.
 
-Potrubí bude uloženo na upravené lože se souvislým podélným spádem a obsypem chránícím potrubí před bodovým zatížením. Krytí a pevnost potrubí se přizpůsobí zatížení povrchu. Směrové změny a místa potřebné údržby musí umožnit kontrolu a čištění. Přechody mezi stavbou, nádrží a terénem se provedou vodotěsně a s ohledem na rozdílné sedání.
+Rozšíření domovní stoupačky na DN/OD 160 bude nad podlahou suterénu, před prostupem základovou deskou. Svodné potrubí projde **pod předním základovým pasem** v ochranné chráničce Ø250 mm s železobetonovou ochranou. Zatížení od základů se přenese mimo kanalizační potrubí. Horní líc DN160 je 100 mm pod spodním lícem sníženého pasu. Krytí u uliční fasády je **1,28 m**, potrubí je tak vedeno v nezámrzné hloubce.
 
-Vyústění do stávajícího systému nesmí způsobit podemílání nebo poškození příkopu. Návrh odtoku zohlední možné vzdutí v navazujícím vedení. Vzorkovací místo bude přístupné před případným smísením vyčištěné vody s ostatními vodami.
+Spád přítoku je **4 %**. Půdorysná délka diagonálního vedení od vývodu v přední stěně S.04 k plášti ČOV je **4,184 m**; odpovídá poklesu 167 mm. Při ÚT 415,300 m Bpv je spodní obálka domovního vývodu **413,860 m**, přítok ČOV **413,693 m** a odtok ČOV **413,613 m Bpv**. Krytí přítoku u ČOV je přibližně **1,447 m**.
 
-Přesné délky, spády, výšky dna potrubí, počet revizních prvků a rozsah nově prováděného odtoku stanoví situace a podélný profil IS01. Tyto údaje se nepřebírají z výškového řešení dřívějšího rodinného domu.
+Za ČOV jsou dvě přístupné revizní šachty a souvislý spád **3,46 %** po délce **21,783 m** ke kótě napojení **412,860 m Bpv**. RŠ1 slouží také ke kontrole a odběru vzorků vyčištěné vody před smísením s ostatními vodami. RŠ1 je umístěna na chodníku s odstupem od elektroměrového pilíře. Celkové staničení včetně průchodu tělesem ČOV je **27,477 m**.
+
+Potrubí bude uloženo na upravené lože se souvislým podélným spádem, bez protispádů a průhybů, s obsypem chránícím před bodovým zatížením. Přechody mezi stavbou, nádrží a terénem budou vodotěsné a umožní rozdílné sedání. Směrové změny a revizní místa zajistí možnost kontroly a čištění. Vyústění a okolí napojení se ochrání proti podemílání a poškození; odvádění bude respektovat provozní poměry městského systému.
+
+Délky, spády, výškové kóty a revizní prvky uvádí profil IS01-D.2-02; půdorysná trasa je v C.3. Rozsah provádění odpovídá navržené trase a podmínkám využití stávající přípojky.
 
 ## 7. Dmychadlo, napájení a větrání
 
-Dmychadlo se umístí mimo procesní prostor nádrže, přístupně pro kontrolu a údržbu, v prostředí chráněném proti vodě a s dostatečným přívodem chladicího vzduchu. Umístění omezí přenos hluku a vibrací do obytných místností a okolí; připojení a uložení budou pružná. Prostor musí splnit teplotní a další podmínky výrobce dodaného dmychadla.
+Dmychadlo se umístí poblíž ČOV, případně na fasádě domu, do ochranného boxu podle pokynů výrobce. Bude mimo procesní prostor nádrže, přístupné pro kontrolu a údržbu, chráněné proti vodě a s dostatečným přívodem chladicího vzduchu. Umístění omezí přenos hluku a vibrací do obytných místností a okolí; připojení a uložení budou pružná. Prostor musí splnit teplotní a další podmínky výrobce dodaného dmychadla.
 
 Referenční výbavou velikosti 5K je dmychadlo Secoh JDK-60, podle projekčních podkladů s příkonem 40 W při tlaku 20 kPa. Při nepřetržitém běhu tohoto příkonu jde orientačně o **0,96 kWh/den**; skutečná spotřeba závisí na pracovním bodu a schváleném režimu zařízení. Pro koordinaci napájení se ponechá návrhová rezerva **0,10 kW při 230 V / 50 Hz**.
 
-Profese ELE zajistí samostatně jištěný přívod s ochranným vodičem, místním odpojením a ochranami odpovídajícími zařízení a prostředí. Napájení ČOV nebude zahrnuto mezi spotřebiče odkládané proudovou prioritou vytápění. Samostatný vývod se promítne do rozvaděče a příslušného půdorysu ELE. Vzduchové vedení mezi dmychadlem a ČOV bude chráněno před poškozením a provedeno bez nepřípustných tlakových ztrát.
+Samostatný přívod **FA23 / WL23** z domovního rozvaděče je navržen v části ELE: 230 V na L2, CYKY-J 3×2,5 mm², jističochránič B10/1P+N, typ A, 30 mA. Přívod bude mít ochranný vodič a místní odpojení odpovídající zařízení a prostředí. Napájení ČOV nebude zahrnuto mezi spotřebiče odkládané proudovou prioritou vytápění. Vzduchové vedení mezi dmychadlem a ČOV bude chráněno před poškozením a provedeno bez nepřípustných tlakových ztrát.
 
 Odvětrání ČOV a přítokového vedení naváže na odvětrání domovní kanalizace nad střechou. Odpadní plyny se nevyústí u oken, nasávání větrací soustavy ani v obytných prostorech. Kanalizační větrání je nezávislé na bytové rekuperaci.
 
@@ -160,7 +159,8 @@ Vlastník převezme dokumentaci skutečného provedení, prohlášení o vlastno
 | Společné A a B | Objekt IS01, kapacita, způsob odvedení vyčištěné vody, dotčené pozemky a zpracovatelé |
 | Společná C.3 | Poloha ČOV, trasy a napojení, odstupy, stávající sítě a rozlišení nových a stávajících částí |
 | Výkresová část IS01 | Situace, podélný profil, řez osazením a konstrukční provedení nádrže |
-| IS01-D.2-01 | Příčný řez osazením ČOV; předběžná výšková koncepce a provedení K/PB |
+| IS01-D.2-01 | Příčný řez osazením ČOV; osazení na ŽB desku 150 mm a provedení K/PB |
+| IS01-D.2-02 | Podélný profil kanalizace; délky a spády, kóta napojení dle schváleného podkladu |
 | SO01 – ZTI | Poloha a kóta domovního vývodu, dimenze potrubí, větrání a oddělení druhů vod |
 | SO01 – ELE | Napájení dmychadla a ovládání, samostatný vývod a ochrany |
 | Stavebně konstrukční řešení | Založení, podzemní voda, vztlak, zatížení povrchu a ochrana základů domu |
@@ -168,6 +168,7 @@ Vlastník převezme dokumentaci skutečného provedení, prohlášení o vlastno
 
 ## 13. Technické podklady
 
+- IS01-D.3-01 – Výpočet množství odpadních vod.
 - Společné části A, B a C a stavební a profesní dokumentace objektu SO01.
 - ASIO NEW: AS-VARIOcomp 5–20, projekční a instalační podklady, platnost od 23. 5. 2023.
 - ASIO NEW: AS-VARIOcomp K, návod k obsluze a údržbě; pro realizaci se použije vydání odpovídající dodanému zařízení.

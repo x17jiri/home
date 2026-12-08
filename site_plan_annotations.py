@@ -17,6 +17,7 @@ FOREST_REFERENCE_POINTS = ('142', '143')
 METER_SURVEY_POINT = '14'  # Position identified by the investor.
 SITE_BOUNDARY_COLOR = '#40508c'
 NN_CONNECTION_COLOR = '#b30032'
+NN_ENTRY_WEST_CORNER_DISTANCE = .80  # Along the street facade from its west corner.
 
 
 def model_map_point(x, y, axes, frame, width, depth, placement=HOUSE_PLACEMENT):
@@ -47,7 +48,7 @@ def house_site_data(axes, frame, source=Path(__file__).with_name('house2.py')):
                     (width,depth,'GARDEN_WEST'),(0,depth,'GARDEN_EAST')):
         terrain.append(dict(local_m=model_map_point(x,y,axes,frame,width,depth),
                             elevation_bpv=g(f'TERRAIN_{key}_ELEVATION')))
-    entry_x = (g('THIRD_ROOM_WALL_CENTER_X')+g('STAIRWAY_WALL_CENTER_X'))/2
+    entry_x = width+insulation-NN_ENTRY_WEST_CORNER_DISTANCE
     return dict(width_m=width, depth_m=depth, floor_elevation_bpv=floor,
                 ridge_elevation_bpv=ridge, chimney_elevation_bpv=ridge+g('CHIMNEY_ABOVE_ROOF'),
                 terrain=terrain, nn_entry_local_m=model_map_point(entry_x,-insulation,axes,frame,width,depth))
