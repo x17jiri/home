@@ -80,3 +80,60 @@ def heb_profile(model, section: HEBSection):
         WebThickness=section.web, FlangeThickness=section.flange,
         FilletRadius=section.radius,
     )
+
+
+def add_heb_concrete_infill(storey, beam, section: HEBSection):
+    """Fill only the two channels between a straight HEB's flanges.
+
+    Subtract the actual steel solid, including its root fillets, from its
+    rectangular envelope. The bottom/top flanges stay exposed. Concrete is
+    insulation rather than a credited composite load-bearing component.
+    """
+    import ifcopenshell.api.pset
+    import ifcopenshell.api.style
+    import ifcopenshell.util.element
+    import ifcopenshell.util.representation
+
+    model = storey.house.model
+    steel_body = ifcopenshell.util.representation.get_representation(
+        beam, "Model", "Body", "MODEL_VIEW",
+    )
+    if len(steel_body.Items) != 1 or not steel_body.Items[0].is_a("IfcExtrudedAreaSolid"):
+        raise ValueError("HEB infill requires a straight, unclipped extruded steel beam")
+    infill = storey.beam(
+        f"Concrete infill - {beam.Name}",
+        start=beam.start, end=beam.end, size=(section.width, section.height),
+        material="Concrete", color="#c5c7c8", rotation=beam.rotation,
+        height_axis=beam.height_axis,
+    )
+    infill.ObjectType = "HEB_FIRE_INFILL"
+    infill.Description = "Betonová výplň mezi pásnicemi HEB pro R30; bez krytí spodní pásnice."
+    concrete_body = ifcopenshell.util.representation.get_representation(
+        infill, "Model", "Body", "MODEL_VIEW",
+    )
+    difference = model.create_entity(
+        "IfcBooleanResult", Operator="DIFFERENCE",
+        FirstOperand=concrete_body.Items[0],
+        SecondOperand=ifcopenshell.util.element.copy_deep(model, steel_body.Items[0]),
+    )
+    concrete_body.Items = (difference,)
+    concrete_body.RepresentationType = "CSG"
+    ifcopenshell.api.style.assign_representation_styles(
+        model, shape_representation=concrete_body,
+        styles=[storey.house._surface_style("beam", color="#c5c7c8", transparency=0)],
+    )
+    common = ifcopenshell.util.element.get_pset(infill, "Pset_BeamCommon")
+    ifcopenshell.api.pset.edit_pset(
+        model, pset=model.by_id(common["id"]), properties={"LoadBearing": False},
+    )
+    design = ifcopenshell.api.pset.add_pset(model, product=infill, name="BBIM_HEBInfill")
+    ifcopenshell.api.pset.edit_pset(model, pset=design, properties={
+        "SteelBeamGlobalId": beam.GlobalId,
+        "ProtectionMethod": "Concrete between flanges; EN 1994-1-2:2005, 4.2.2(10), Table 4.3",
+        "FireRating": "R30", "ExternalCover": 0.,
+    })
+    common = ifcopenshell.util.element.get_pset(beam, "Pset_BeamCommon")
+    ifcopenshell.api.pset.edit_pset(
+        model, pset=model.by_id(common["id"]), properties={"FireRating": "R30"},
+    )
+    return infill

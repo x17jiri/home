@@ -37,7 +37,7 @@ REFERENCE_W = {"SL600": {"low": 1200, "medium": 2160},
                "SL800": {"low": 1470, "medium": 2590}}
 COMPARISON_SELECTION = dict(confirmed_date="2026-11-28", water_c=[45, 40],
                            living_pair="SL800", hall="SL600")
-SELECTED = dict(confirmed_date="2026-11-29", water_c=[40, 35], indoor_c=20, heat_pump="PUZ-SWM80YAA",
+SELECTED = dict(confirmed_date="2026-12-08", water_c=[40, 35], indoor_c=20, heat_pump="LG HU071MR U44 + HN091MR NK5",
                 living_model="SL1000", living_count=1, hall="SL600",
                 cold_weather_operation="higher fan speed or supplementary wood stove")
 

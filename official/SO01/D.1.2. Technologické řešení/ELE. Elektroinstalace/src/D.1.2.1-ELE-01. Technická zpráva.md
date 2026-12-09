@@ -40,36 +40,36 @@ Ochrana při poruše: automatické odpojení od zdroje a ochranné pospojování
 
 ### 2.1. Bilance elektrických zatížení
 
-Hlavní jistič je **3×25 A**, odpovídající přibližně **17,32 kVA** při rovnoměrném zatížení. Rozhodující je proud jednotlivých fází. Tepelný výkon TČ 8 kW se nezaměňuje za elektrický příkon.
+Hlavní jistič je navržen **3×32 A**, přibližně **22,17 kVA** při rovnoměrném zatížení. Rozhodují proudy jednotlivých fází. Tepelný výkon TČ 7 kW se nezaměňuje za elektrický příkon.
 
-| Spotřebič / skupina | Bilanční zatížení | Rozdělení fází a podklad |
+| Spotřebič / skupina | Návrhový příkon nebo zdánlivý výkon | Fáze a proud |
 |---|---:|---|
-| Mitsubishi PUZ-SWM80YAA | ≤5,54 kVA | L1–L3; maximálně 8 A na fázi podle výrobce |
-| ERSF-YM9E, povolený záložní ohřívač BH1 | 3,00 kW | L1–L3; asi 4,33 A na fázi, BH2 6 kW zablokována |
-| Dolní patrona zásobníku QUANTUM | 2,50 kW | L3; 10,87 A, přes stykač |
-| Šest FCU | 0,30 kVA | L1; návrhová rezerva včetně elektrického panelu koupelnové jednotky |
-| HERU 100 T EC-y2, elektrický dohřev vypnut | 0,37 kVA | L1; ventilátory do 1,6 A, příslušenství zahrnuto v ostatní rezervě |
-| Dmychadlo ČOV | 0,10 kVA | L2; samostatný obvod, referenční příkon 40 W |
-| Sporák – varná deska a trouba | 10,50 kW | Jeden společný třífázový přívod; bilančně deska 2×3,5 kW na L1/L2 a trouba 3,5 kW na L3, po 15,22 A. Konečné rozložení podle výrobce. |
-| Myčka | 2,30 kW | Návrhová rezerva; L2, 10 A |
-| Pračka | 2,30 kW | Návrhová rezerva; L3, 10 A |
-| Lednice s mrazákem | 0,30 kVA | Návrhová rezerva; L3 |
-| Osvětlení | 0,30 kVA | Tři obvody podle podlaží; bilanční rezerva po 0,10 kVA na L1, L2 a L3 |
-| Obecné kuchyňské zásuvky | 2,30 kVA | L1; návrhová rezerva 10 A, mimo samostatné spotřebičové obvody |
-| Ostatní zásuvky, žaluzie a příslušenství VZT | 1,70 kVA | Zbývající rezerva rozdělená mezi fáze; zahrnuje zahradu a garáž |
-| **Nesoudobý součet návrhových zatížení** | **31,51 kVA** | Pro navržené provozní nastavení a uvedené rezervy |
+| LG HU071MR + pomocná elektronika HN091MR | 3.75 kVA | L3: 16.3 A |
+| HN091MR, povolený dohřev | 3.00 kVA | L2: 13.0 A |
+| Dolní patrona QUANTUM | 2.50 kVA | L1: 10.9 A |
+| Šest FCU | 0.30 kVA | L1: 1.3 A |
+| HERU, bez elektrického dohřevu | 0.37 kVA | L2: 1.6 A |
+| Indukční deska | 7.00 kVA | L1: 15.2 A, L2: 15.2 A |
+| Trouba | 3.50 kVA | L1: 15.2 A |
+| Myčka | 2.30 kVA | L2: 10.0 A |
+| Pračka | 2.30 kVA | L3: 10.0 A |
+| Lednice | 0.30 kVA | L3: 1.3 A |
+| Dmychadlo ČOV | 0.10 kVA | L2: 0.4 A |
+| Osvětlení | 0.30 kVA | L1: 0.4 A, L2: 0.4 A, L3: 0.4 A |
+| Kuchyňské zásuvky | 2.30 kVA | L3: 10.0 A |
+| Ostatní zásuvky a příslušenství | 1.70 kVA | L1: 2.5 A, L2: 2.5 A, L3: 2.5 A |
 
-U dosud nevybraných domácích spotřebičů jsou uvedeny návrhové rezervy. U TČ se pro dimenzování ponechává maximální proud výrobce 8 A na fázi; skutečný odběr závisí na požadovaném výkonu. Údaj hydroboxu 3 kW představuje povolený záložní ohřívač BH1, nikoli trvalý provozní odběr.
+Součet připojených návrhových rezerv je **29.72 kVA**; není to současný provozní příkon. U nevybraných spotřebičů se zachovávají rezervy 3,5 kW pro troubu a 2,3 kW pro myčku, pračku a kuchyňské zásuvky. Pro TČ se počítá nejvýše 15,7 A a navíc 0,6 A pro elektroniku/čerpadlo. Dohřev je jednofázový 3 kW na L2 a samostatná patrona TV 2,5 kW na L1. HERU pracuje bez elektrického dohřevu; příkon ventilátorů má rezervu 1,6 A na L2.
 
 ### 2.2. Rozdělení zatížení a řízení priorit
 
-Ponechává se hlavní jistič **3×25 A**. Rozdělení velkých spotřebičů mezi fáze je uvedeno v tabulce a schématu rozvaděče. Automatické proudové řízení přednostně odkládá patronu TV a následně tepelný zdroj podle kapitoly „Technická zařízení budovy“. Větrání zůstává v provozu bez elektrického dohřevu. Domácí spotřebiče se tímto řízením neodpojují.
+Velké spotřebiče jsou rozděleny: varná deska L1/L2, trouba L1, myčka a HERU L2, TČ, pračka a kuchyňské zásuvky L3. Hlavní jistič 3×32 A spolu s proudovými prioritami pokrývá návrhový provoz; libovolný souběh všech štítkových maxim se nepředpokládá. Patrona TV a následně zdroj se odkládají automaticky podle kapitoly 5; běžné spotřebiče se tímto řízením neodpojují.
 
 ### 2.3. Jištění a kabelové vývody rozvaděče
 
-Před elektroměrem je hlavní jistič B25/3P (3×25 A). Rozvaděč RD má hlavní vypínač QM01 63 A/3P a přívod CYKY-J 4×16 mm²; PEN se rozdělí před proudovými chrániči. Světelné obvody mají jištění B10 a kabel CYKY-J 3×1,5 mm², běžné zásuvkové obvody B16 a CYKY-J 3×2,5 mm². Pro dlouhý společný zásuvkový rozvod suterénu je navržen průřez 3×4 mm². Konkrétní vývody, fáze a ochrany stanoví jednopólové schéma D.1.2.2-ELE-04.
+Před elektroměrem je hlavní jistič B32/3P (3×32 A). Rozvaděč RD má hlavní vypínač QM01 63 A/3P a přívod CYKY-J 4×16 mm²; PEN se rozdělí před proudovými chrániči. Světelné obvody mají jištění B10 a kabel CYKY-J 3×1,5 mm², běžné zásuvkové obvody B16 a CYKY-J 3×2,5 mm². Pro dlouhý společný zásuvkový rozvod suterénu je navržen průřez 3×4 mm². Konkrétní vývody, fáze a ochrany stanoví jednopólové schéma D.1.2.2-ELE-04.
 
-Každý koncový obvod má vlastní ochranu 30 mA. Použijí se jističochrániče typu A; pro FCU, HERU a pračku typu F. Venkovní TČ má samostatný jistič C16/3P a chránič FI22 40 A/4P, typ B, 30 mA. Před tento vývod se nevkládá společný chránič typu A/AC. N každého vývodu prochází vlastním chráničem a za chrániči se nespojuje s jinými N ani s PE; PE se nespíná. Jističe a jističochrániče mají vypínací schopnost nejméně 10 kA. Při provádění se ověří uložení a skutečné délky kabelů, úbytky napětí, zkratové a vypínací podmínky; rozvaděč bude mít nejméně 25 % prostorové rezervy.
+Každý koncový obvod má vlastní ochranu 30 mA. Použijí se jističochrániče typu A; pro FCU, HERU a pračku typu F. Venkovní TČ má samostatný jistič C20/1P a chránič FI22 40 A/2P, typ B, 30 mA. Před tento vývod se nevkládá společný chránič typu A/AC. N každého vývodu prochází vlastním chráničem a za chrániči se nespojuje s jinými N ani s PE; PE se nespíná. Jističe a jističochrániče mají vypínací schopnost nejméně 10 kA. Při provádění se ověří uložení a skutečné délky kabelů, úbytky napětí, zkratové a vypínací podmínky; rozvaděč bude mít nejméně 25 % prostorové rezervy.
 
 Přívod z RE: CYKY-J 4×16 mm².
 
@@ -77,7 +77,7 @@ Vývod HDO: CYKY-O 3×1,5 mm² do RD.
 
 Předpokládané jištění v přípojkové skříni před RE: pojistky PHN 00 3×50 A.
 
-Jištění před elektroměrem: B25/3P (3×25 A).
+Jištění před elektroměrem: B32/3P (3×32 A).
 
 Pro přívod z RE se uvažuje délka nejvýše 50 m a návrhový úbytek napětí nejvýše 2 %. Skutečná délka a celkový úbytek včetně koncových obvodů se ověří při provádění.
 
@@ -95,23 +95,9 @@ Zemnič: základový pásek FeZn 30×4 mm podle výkresu základů; předpoklád
 
 Značení vodičů a svorek: podle ČSN EN IEC 60445 ed. 6 včetně platných změn.
 
-### 2.3.1. Příprava na případné zvýšení hlavního jističe na 3×32 A
+### 2.3.1. Přívod a proudové cesty pro 3×32 A
 
-Výchozí osazení je **B25/3P (3×25 A)**. Přívod a rozvaděče se již při realizaci připraví na případné budoucí **B32/3P (3×32 A)**, přibližně **22,17 kVA**, bez výměny nově navrženého přívodu RE–RD a hlavních proudových cest rozvaděče RD.
-
-Přívod CYKY-J 4×16 mm² se ověří pro 32 A po započtení skutečného uložení a korekčních součinitelů, úbytku napětí a vypínacích podmínek. Návrhový limit úbytku přívodu 2 % se vztahuje i na tuto rezervní variantu. Rozvaděč RD se dodá jako ověřená sestava se jmenovitým proudem InA nejméně 40 A; hlavní přípojnice a rozvodné bloky budou dimenzovány nejméně na 63 A. Vnitřní propoje a svorky se ověří podle oteplení a podmínek sestavy pro vstupní jištění 32 A. Hlavní vypínač QM01 63 A/3P a chránič FI22 40 A/4P lze ponechat; ochrany koncových obvodů B10/B16/C16 se kvůli této změně nezvyšují. Svodič F001 se ponechá při zachování jeho předepsaného předjištění.
-
-Při současné realizaci se zkoordinuje také proudová zatížitelnost stávajícího přívodu před RE, propojů elektroměrového rozvaděče, svorek, vypínače a měřicího uspořádání pro 32 A. Předpokládané pojistky 3×50 A v HDS se nezvyšují automaticky; jejich návaznost na B32 a zkratové poměry se ověří podle podmínek distributora. Koncepce rezervy neznamená již schválené navýšení rezervovaného příkonu. Vlastní přechod na 3×32 A se provede po odsouhlasení distributorem a změně smlouvy o připojení, s předepsaným ověřením změny a úpravou označení a dokumentace.
-
-Proudové priority budou nastavitelné pro obě hodnoty hlavního jističe. Do skutečného přechodu zůstávají platné meze pro 3×25 A z kapitoly 5 a části VYT. Po přechodu na 3×32 A lze při zachování navržených příkonů použít:
-
-| Nastavení proudových priorit | 3×25 A – výchozí | 3×32 A – po schválené změně |
-|---|---:|---:|
-| Odložení patrony TV po 1 s na kterékoli fázi | >23 A | >30 A |
-| Odstavení tepelného zdroje, trvá-li přetížení po odložení patrony další 2 s | >24 A | >31 A |
-| Mez pro návrat včetně rezervy odpojeného spotřebiče, stabilní 120 s | ≤21 A | ≤28 A |
-
-Minimální odstavení zdroje 10 minut, rezerva 12,35 A na každé fázi pro kompresor a BH1 a rezerva 10,9 A na L3 pro patronu TV se nemění. Měření 0–50 A vyhovuje oběma nastavením. Omezení BH1 na 3 kW a vypnutí BH2 i elektrického dohřevu HERU se zachovávají; jejich případná změna by vyžadovala novou bilanci. Při uvedení varianty 32 A do provozu se nastavení a funkční zkoušky sjednotí s částí VYT.
+Navrhuje se hlavní jistič **B32/3P**. Přívod RE–RD je CYKY-J 4×16 mm², hlavní vypínač QM01 63 A/3P, rozvaděč má jmenovitý proud nejméně 40 A a hlavní přípojnice a bloky nejméně 63 A. Zkoordinuje se stávající přívod před RE, propojky, svorky a měřicí uspořádání podle připojovacích podmínek distributora. Předpokládané pojistky 3×50 A v HDS se nezvyšují automaticky; jejich návaznost na B32 a zkratové poměry se ověří při provádění. Zvýšení rezervovaného příkonu se provede po odsouhlasení distributorem a změně smlouvy. Nastavení proudových priorit je pro 32 A podle kapitoly 5.
 
 ### 2.4. Vnější vlivy a výběr zařízení
 
@@ -154,7 +140,7 @@ Samostatná ochrana podlaží omezuje rozsah výpadku osvětlení při vybavení
 
 ## 3. Stávající stav
 
-V místě stavby se využije stávající připojení s hlavním jističem 3×25 A a dvoutarifním měřením. Elektroměrový rozvaděč RE je na hranici pozemku; stávající přívod je uložen v zemi, kabelem CYKY 4×16 mm².
+V místě stavby se využije stávající připojení a dvoutarifní měření; rezervovaný příkon se upraví na hlavní jistič 3×32 A podle podmínek distributora. Elektroměrový rozvaděč RE je na hranici pozemku, stávající zemní přívod je CYKY 4×16 mm².
 
 ## 4. Vnitřní rozvody
 
@@ -186,20 +172,22 @@ Pro dmychadlo ČOV se navrhuje samostatný obvod **FA23 / WL23**, 230 V na L2, k
 
 ### Ohřev TUV, vytápění, chlazení
 
-Vytápění, chlazení a ohřev TV zajišťuje **Mitsubishi PUZ-SWM80YAA + ERSF-YM9E**. Elektrická koordinace zahrnuje samostatné výkonové přívody a proudové řízení priorit:
+Vytápění, chlazení a ohřev TV zajišťuje **LG THERMA V Split HU071MR U44 + HN091MR NK5**:
 
-- Venkovní TČ: samostatný pevný třífázový přívod CYKY-J 5×2,5 mm², maximální proud 8 A na fázi; jistič C16/3P a samostatný chránič typu B podle kapitoly 2.3.
-- Záložní ohřívač hydroboxu: samostatný třífázový přívod; zapojena pouze banka BH1 3 kW, banka BH2 6 kW zablokována nastavením SW2-3 ON. Navrženo jištění B16/3P+N s ochranou 30 mA typu A a přívod CYKY-J 5×2,5 mm².
-- Jediná dolní patrona TV 2,5 kW: samostatný jednofázový přívod na L3 přes stykač a bezpečnostní termostat. Výstup FTC7 OUT9 ovládá oddělovací relé, nikoli výkon patrony přímo.
-- Šest FCU: společný jednofázový okruh; oddělené řídicí kontakty a sezónní volba podle části VYT. Pasivní 51l buffer nemá elektrický přívod.
+- Venkovní jednotka: **FA22 / L3**, 230 V, přívod CYKY-J 3×4 mm², venkovní část H07RN-F 3×4 mm²; C20/1P, samostatný chránič FI22 40 A/2P typu B, 30 mA. Nejvýše 15,7 A plus rezerva 0,6 A pro vnitřní elektroniku a čerpadlo. Propojení jednotek je podle LG.
+- Záložní ohřívač HN091MR: **FA07 / L2**, 230 V, CYKY-J 3×4 mm², B16/1P+N, A/30 mA. Instalováno 6 kW, povoleno pouze **3 kW**, SW2 **#6 ON / #7 OFF**. Plný výkon 6 kW není v tomto přívodu dovolen.
+- Dolní patrona QUANTUM: **FA08 / L1**, 230 V, 2,5 kW, CYKY-J 3×2,5 mm², B16/1P+N, A/30 mA; vlastní stykač a bezpečnostní termostat.
+- Šest FCU: společný okruh FA06, B10/1P+N, F/30 mA. Pasivní 51l buffer nemá elektrický přívod.
 
-Elektronika a čerpadlo hydroboxu se napájí v zapojení S1/S2/S3 podle výrobce; v bilanci se nepřidává další domnělý 9kW nebo 6kW dohřev. Uvedené přívody TČ, hydroboxu a patrony jsou ve schématu rozvaděče samostatnými obvody. Hydrobox, zásobník TV a buffer jsou umístěny v chodbě 0.04. Obecný zásuvkový obvod koupelny napájí pouze dvojzásuvku u umyvadla. Hydrobox ani patrona zásobníku se do tohoto obvodu nepřipojují; používají popsané samostatné přívody. FCU mají vlastní společný okruh a HERU vlastní zásuvku v S.04. Pasivní buffer nevyžaduje napájení.
+Hydrobox, zásobník TV a buffer jsou v chodbě 0.04. Jediná koupelnová dvojzásuvka u umyvadla nenapájí technická zařízení. HERU má samostatný okruh **FA20 / L2**, **C10/1P+N**, F/30 mA; elektrický dohřev je deaktivován.
 
-Proudové řízení sleduje True-RMS proud všech tří fází v rozsahu nejméně 0–50 A, s obnovou do 1 s. Při překročení 23 A po 1 s na kterékoli fázi odebere povolení stykače patrony TV. Trvá-li po jejím odložení proud nad 24 A po 2 s, sepne IN4 /TBI.1 1–2 v režimu Demand control = Heat source OFF. Tento vstup odstaví kompresor i záložní ohřívač. Výkonový přívod kompresoru ani elektroniky se proudovým řízením neodpojuje; IN5 se k odlehčení nepoužije.
+Proudové řízení měří True-RMS proud všech fází v rozsahu nejméně 0–50 A, s obnovou do 1 s. Při překročení **30 A po 1 s** na kterékoli fázi odloží patronu TV. Trvá-li po jejím odložení proud nad **31 A po 2 s**, odebere přes bezpotenciálové oddělovací relé povolení vstupu **LG CN_EXT**, nastaveného na **Simple operation: rozepnuto OFF, sepnuto ON**. Vstup je nízkonapěťový a nesmí na něj být přivedeno 230 V. Odstavuje se provoz zdroje, nikoli síťové napájení kompresoru či elektroniky. Ochranné funkce výrobce a doběhy zůstávají zachovány.
 
-Zdroj se znovu povolí nejdříve po 10 minutách odstavení a po 120 s stabilní rezervy: měřený proud plus rezervovaných 12,35 A na každé fázi musí zůstat nejvýše 21 A. Patrona TV se povolí teprve při rezervě pro dalších 10,9 A na L3 do 21 A po dobu 120 s. Při poruše řízení se patrona zablokuje a vyhlásí porucha. Ochranné funkce FTC zůstávají zachovány. Podrobný funkční postup a přezkoušení jsou uvedeny v části VYT.
+Zdroj se znovu povolí nejdříve po 10 minutách odstavení a 120 s stabilní rezervy: k proudům při odstaveném zdroji se přičte rezerva **L1: 0 A; L2: 13,1 A; L3: 16,3 A** a součet nesmí na žádné fázi překročit **28 A**. Patrona TV na L1 se připustí až po povolení zdroje a rezervě pro dalších **10,9 A na L1** do 28 A po dobu 120 s. Měřené proudy již běžících zařízení se neodečítají odhadem. Při povoleném zdroji je dostupný jeho omezený 3kW dohřev i pro odmrazování. Při poruše priorit se zablokuje patrona TV a vyhlásí porucha. Běžné zásuvky, osvětlení, ČOV a větrání se neodpojují. Řízení neřeší libovolný souběh všech domácích spotřebičů.
 
-Pračka, myčka a lednice mají každý vlastní zásuvkový obvod vedený z rozvaděče přes sdruženou stoupací trasu; jejich zásuvky nejsou součástí obecných zásuvkových smyček místností. Pro sporák (varnou desku a troubu) se navrhuje jediný společný přívod CYKY-J 5×2,5 mm², L1–L3, N a PE, ukončený jedním pevným připojovacím místem u sporáku. Obvod má společný jističochránič B16/3P+N, typ A, 30 mA. Konečné zakončení a případné rozdělení v systémové připojovací krabici musí odpovídat příkonu, montážním návodům zvolených spotřebičů a pravidlům pro společný vícefázový obvod; N se nesmí rozdělit mezi nezávislé proudové chrániče. Samostatný vývod pro troubu se nenavrhuje. Jištění, doplňková ochrana a průřezy musí odpovídat délce, uložení a vypínacím podmínkám.
+Pro zásobník TV se použije **LG PHLTA s čidlem PHRSTA0** v dolní jímce H ve výšce 595 mm; horní jímka F 1135 mm slouží kontrolnímu měření. Výstup LG pro třícestný ventil řídí oddělovací relé a pohon **ESBE VZD162, G1, Kvs 6, 230 V SPST**; N a trvalé L pohonu se zapojí podle jeho návodu. Výstup tankového ohřívače sady PHLTA ovládá přes oddělovací relé a povolení proudové priority samostatný stykač dolní 2,5kW patrony. Patrona má provozní i nezávislý bezpečnostní termostat; její výkon se nepřipojuje přímo k řídicí desce. Čidla a nízkonapěťové signály se oddělí od silových obvodů.
+
+Pračka, myčka a lednice mají každý vlastní zásuvkový obvod vedený z rozvaděče přes sdruženou stoupací trasu; jejich zásuvky nejsou součástí obecných zásuvkových smyček místností. Varná deska má samostatný přívod CYKY-J 5×2,5 mm², L1/L2, N a PE, s rezervním vodičem L3 bezpečně ukončeným; jističochránič B16/3P+N, typ A, 30 mA. Trouba má samostatný přívod FA24/WL24, CYKY-J 3×2,5 mm² na L1, s vlastním jističochráničem B16/1P+N, typ A, 30 mA. Každý spotřebič má samostatné připojovací místo a vlastní N za svým chráničem; tyto vodiče N se nespojují. Konečné zapojení a zakončení musí odpovídat montážním návodům zvolených spotřebičů. Jištění, doplňková ochrana a průřezy musí odpovídat délce, uložení a vypínacím podmínkám.
 
 ## 6. Uzemnění, pospojování a ochrana před přepětím
 
@@ -229,9 +217,9 @@ Krytina: skládaná střešní taška
 
 Typ LPS: střešní soustava s místně oddáleným jímačem u komína na izolačních podpěrách.
 
-Hladina ochrany : LPL III
+Hladina ochrany: LPL III
 
-Třída ochrany : LPS III
+Třída ochrany: LPS III
 
 Použitá metoda: mřížová soustava pro plochy střechy; geometrická kontrola ochrany komína metodou valící se koule R = 45 m.
 
@@ -296,14 +284,14 @@ Pro návrh a provedení se použijí příslušná ustanovení níže uvedených
 
 ### Právní předpisy
 
-- Vyhláška č. 131/2024 Sb., o dokumentaci staveb.
-- Vyhláška č. 146/2024 Sb., o požadavcích na výstavbu.
-- Zákon č. 250/2021 Sb., o bezpečnosti práce v souvislosti s provozem vyhrazených technických zařízení a o změně souvisejících zákonů.
-- Nařízení vlády č. 190/2022 Sb., o vyhrazených technických elektrických zařízeních a požadavcích na zajištění jejich bezpečnosti.
-- Nařízení vlády č. 194/2022 Sb., o požadavcích na odbornou způsobilost k výkonu činnosti na elektrických zařízeních a na odbornou způsobilost v elektrotechnice.
-- Zákon č. 309/2006 Sb., o zajištění dalších podmínek bezpečnosti a ochrany zdraví při práci.
-- Nařízení vlády č. 591/2006 Sb., o bližších minimálních požadavcích na bezpečnost a ochranu zdraví při práci na staveništích.
-- Zákon č. 541/2020 Sb., o odpadech.
-- Vyhláška č. 23/2008 Sb., o technických podmínkách požární ochrany staveb.
+- Vyhláška č. 131/2024 Sb. o dokumentaci staveb.
+- Vyhláška č. 146/2024 Sb. o požadavcích na výstavbu.
+- Zákon č. 250/2021 Sb. o bezpečnosti práce v souvislosti s provozem vyhrazených technických zařízení a o změně souvisejících zákonů.
+- Nařízení vlády č. 190/2022 Sb. o vyhrazených technických elektrických zařízeních a požadavcích na zajištění jejich bezpečnosti.
+- Nařízení vlády č. 194/2022 Sb. o požadavcích na odbornou způsobilost k výkonu činnosti na elektrických zařízeních a na odbornou způsobilost v elektrotechnice.
+- Zákon č. 309/2006 Sb. o zajištění dalších podmínek bezpečnosti a ochrany zdraví při práci.
+- Nařízení vlády č. 591/2006 Sb. o bližších minimálních požadavcích na bezpečnost a ochranu zdraví při práci na staveništích.
+- Zákon č. 541/2020 Sb. o odpadech.
+- Vyhláška č. 23/2008 Sb. o technických podmínkách požární ochrany staveb.
 
 Právní předpisy se použijí ve znění pozdějších předpisů. Podmínky připojení a měření budou odpovídat požadavkům provozovatele distribuční soustavy.

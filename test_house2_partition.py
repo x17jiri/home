@@ -102,7 +102,7 @@ class GardenPartitionTests(unittest.TestCase):
         self.assertAlmostEqual(wall_lo[1]-hi[1], .05)
         self.assertAlmostEqual(hi[1]-lo[1], self.v["ROOM_DOOR_OPENING_WIDTH"])
 
-    def test_ground_mid_walls_are_300mm_ytong_on_the_original_centrelines(self):
+    def test_ground_mid_walls_are_300mm_porfix_on_the_original_centrelines(self):
         v = self.v
         for key, expected_x in (("wall_third_room_g", 3.62), ("wall_stairway_g", 6.13)):
             wall = v[key]
@@ -111,7 +111,7 @@ class GardenPartitionTests(unittest.TestCase):
             self.assertAlmostEqual((lo[0]+hi[0])/2, expected_x)
             material = ifcopenshell.util.element.get_material(wall, should_skip_usage=True)
             self.assertEqual([layer.Material.Name for layer in material.MaterialLayers],
-                             [v["GROUND_WALL_BASE_COURSE_MATERIAL"], "Ytong Klasik"])
+                             [v["GROUND_WALL_BASE_COURSE_MATERIAL"], v["GARDEN_ROOMS_WALL_MATERIAL"]])
             support = next(w for w in v["basement_walls"] if w.source_wall == wall)
             blo, bhi = self.bounds(support)
             self.assertAlmostEqual((blo[0]+bhi[0])/2, expected_x)
@@ -199,7 +199,7 @@ class GardenPartitionTests(unittest.TestCase):
         dlo, dhi = self.bounds(drywall)
         self.assertAlmostEqual(mhi[0]-mlo[0], .30)
         material = ifcopenshell.util.element.get_material(masonry, should_skip_usage=True)
-        self.assertEqual([layer.Material.Name for layer in material.MaterialLayers], ["Ytong Klasik"])
+        self.assertEqual([layer.Material.Name for layer in material.MaterialLayers], [v["GARDEN_ROOMS_WALL_MATERIAL"]])
         ground_lo, ground_hi = self.bounds(v["wall_stairway_g"])
         self.assertAlmostEqual((mlo[0]+mhi[0])/2, (ground_lo[0]+ground_hi[0])/2)
         self.assertAlmostEqual(dhi[0]-dlo[0], .10)

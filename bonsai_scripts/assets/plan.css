@@ -262,6 +262,12 @@ text.GRID, tspan.GRID { /* 5mm */ font-size: 8.25px; }
     stroke-width: 0.04 !important;
 }
 
+.IfcBeam.material-Concrete.cut {
+    fill: #c5c7c8 !important;
+    stroke: black !important;
+    stroke-width: 0.04 !important;
+}
+
 .material-MIAKObeamceramic.cut {
     fill: #d98245 !important;
     stroke-width: 0.04 !important;
@@ -324,12 +330,15 @@ text.GRID, tspan.GRID { /* 5mm */ font-size: 8.25px; }
     fill: none !important;
 }
 
-.target-view-ELEVATIONVIEW .material-Gypsumplasterboard {
+.target-view-ELEVATIONVIEW .material-Gypsumplasterboard,
+.target-view-ELEVATIONVIEW .material-Gypsumfibreboard {
     fill: #e8e5de !important;
 }
 
 .target-view-ELEVATIONVIEW .material-Gypsumplasterboard.cut,
-.target-view-ELEVATIONVIEW .material-Gypsumplasterboard.projection {
+.target-view-ELEVATIONVIEW .material-Gypsumplasterboard.projection,
+.target-view-ELEVATIONVIEW .material-Gypsumfibreboard.cut,
+.target-view-ELEVATIONVIEW .material-Gypsumfibreboard.projection {
     stroke: black;
     stroke-width: 0.08;
 }

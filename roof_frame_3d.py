@@ -127,15 +127,15 @@ class HouseInputs:
                 return a * b
             if isinstance(node.op, ast.Div):
                 return a / b
-        # Whitelist the numeric helper used to round rafter spacing to mm.
+        # Whitelist numeric helpers for rafter spacing and roof normal offsets.
         # Match its exact syntax; never resolve attributes or run house code.
         if (isinstance(node, ast.Call) and isinstance(node.func, ast.Attribute)
                 and isinstance(node.func.value, ast.Name) and node.func.value.id == "math"
-                and node.func.attr == "floor" and len(node.args) == 1 and not node.keywords):
+                and node.func.attr in {"floor", "sqrt"} and len(node.args) == 1 and not node.keywords):
             value = self.evaluate(node.args[0], visiting)
             if type(value) not in (int, float):
-                raise ValueError("math.floor requires a numeric house expression")
-            return floor(value)
+                raise ValueError(f"math.{node.func.attr} requires a numeric house expression")
+            return floor(value) if node.func.attr == "floor" else sqrt(value)
         # Decode only these two data wrappers; never call a function from IFC.
         if isinstance(node, ast.Call) and isinstance(node.func, ast.Name) and not node.keywords:
             args = tuple(self.evaluate(arg, visiting) for arg in node.args)

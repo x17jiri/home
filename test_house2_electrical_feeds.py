@@ -96,7 +96,7 @@ class ElectricalEquipmentFeedTests(unittest.TestCase):
         self.assertEqual(feed["kind"], "socket")
         self.assertGreater(feed["route"][-1][1], y+v["RECUPERATION_SIZE"][0]/2)
         circuits = v["electrical_distribution_circuits"]()
-        self.assertEqual(len(circuits), 23)
+        self.assertEqual(len(circuits), 24)
         self.assertEqual(len({c.key for c in circuits}), len(circuits))
         self.assertEqual(next(c for c in circuits if c.key == "ventilation").kind, "socket")
         for key in ("hydrobox-backup", "dhw-booster", "ventilation", "basement-Heat pump"):
@@ -116,28 +116,32 @@ class ElectricalEquipmentFeedTests(unittest.TestCase):
         for key in ("hydrobox-backup", "dhw-booster"):
             self.assertEqual(by_key[key].room, "0.04")
         pump = by_key["basement-Heat pump"]
-        self.assertEqual(pump.protection, "C16")
+        self.assertEqual(pump.protection, "C20")
         self.assertEqual(pump.rcd_type, "B")
         self.assertTrue(pump.separate_rcd)
-        self.assertEqual(pump.phase, "L1–L3")
+        self.assertEqual(pump.phase, "L3")
         self.assertEqual(self.v["electrical_circuit_ids"]()["basement-Heat pump"], "FA22")
         self.assertEqual(self.v["electrical_circuit_ids"]()["cov-blower"], "FA23")
         cov = by_key["cov-blower"]
         self.assertEqual((cov.protection, cov.rcd_type, cov.rcd_ma), ("B10", "A", 30))
         self.assertEqual((cov.cable, cov.phase, cov.room), ("CYKY-J 3×2,5", "L2", ""))
         self.assertEqual(by_key["hydrobox-backup"].protection, "B16")
+        self.assertEqual(by_key["hydrobox-backup"].phase, "L2")
+        self.assertEqual(by_key["dhw-booster"].phase, "L1")
+        self.assertEqual(by_key["ventilation"].protection, "C10")
+        self.assertEqual(by_key["ventilation"].phase, "L2")
         for key in ("fan-coils", "ventilation", "washing-machine"):
             self.assertEqual(by_key[key].rcd_type, "F")
 
-    def test_cooker_has_one_shared_five_core_circuit_and_fixed_connection(self):
+    def test_hob_and_oven_have_separate_circuits_and_fixed_connections(self):
         v = self.v
         circuits = {c.key: c for c in v["electrical_distribution_circuits"]()}
-        self.assertNotIn("oven", circuits)
+        self.assertIn("oven", circuits)
         self.assertNotIn("oven", {a["key"] for a in v["electrical_upper_appliance_layouts"]()})
         cooker = circuits["cooker"]
-        self.assertEqual(cooker.kind, "three_phase_appliance")
+        self.assertEqual(cooker.kind, "two_phase_appliance")
         self.assertEqual(cooker.cable, "CYKY-J 5×2,5")
-        self.assertEqual(cooker.phase, "L1–L3")
+        self.assertEqual(cooker.phase, "L1+L2")
         self.assertEqual((cooker.protection, cooker.rcd_type, cooker.rcd_ma), ("B16", "A", 30))
         layout = v["electrical_upper_cooker_layout"]()
         drawing = MagicMock(name="drawing")
@@ -150,6 +154,12 @@ class ElectricalEquipmentFeedTests(unittest.TestCase):
         marker = np.asarray(lines[1].args[0])
         np.testing.assert_allclose(marker.min(axis=0)+marker.max(axis=0),
                                    2*np.asarray(layout["route"][-1]))
+        oven = circuits["oven"]
+        self.assertEqual((oven.phase, oven.cable, oven.protection), ("L1", "CYKY-J 3×2,5", "B16"))
+        self.assertEqual(self.v["electrical_circuit_ids"]()["oven"], "FA24")
+        oven_layout = self.v["electrical_upper_oven_layout"]()
+        self.assertNotEqual(oven_layout["route"][-1], layout["route"][-1])
+        self.assertEqual(oven_layout["route"][0], layout["route"][0])
         from electrical_loads import CIRCUIT_PHASES
         self.assertEqual(set(circuits), set(CIRCUIT_PHASES))
 

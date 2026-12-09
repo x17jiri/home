@@ -320,19 +320,19 @@ def report(r):
         '0,40/0,53/0,79 kW; latentní výkon tímto přepočtem určen není. Horní chodba a WC '
         'nemají vlastní FCU, místní ochlazování závisí na skutečném přenosu vzduchu.','',
         '## 5. Zdroj a závěr','',
-        f"Mitsubishi Electric PUZ-SWM80YAA má při A35/W7 referenční celkový chladicí výkon "
-        f"{r['hp_reference_cooling_a35_w7_kw']:.2f} kW a maximum 8,00 kW. Interpolace maxim "
+        f"LG THERMA V HU071MR má při A35/W7 referenční celkový chladicí výkon "
+        f"{r['hp_reference_cooling_a35_w7_kw']:.2f} kW a maximum 7,00 kW. Interpolace maxim "
         f"mezi A30 a A35 pro A32/W7 dává **{r['hp_max_cooling_a32_w7_kw']:.2f} kW**. "
         'Nejde o tichý režim ani záruku výkonu při libovolném průtoku. Proti referenčním '
-        f"7,10 kW vychází se stíněním všech oken asi {r['hp_reference_cooling_a35_w7_kw']-sh['house_peak']['total_w']/1000:.2f} kW rezervy. "
-        f"Maximum 8,30 kW vyžaduje při projektových {HP_FLOW_L_H/60:.1f} l/min spád asi "
+        f"7,00 kW vychází se stíněním všech oken asi {r['hp_reference_cooling_a35_w7_kw']-sh['house_peak']['total_w']/1000:.2f} kW rezervy. "
+        f"Maximum 7,14 kW vyžaduje při projektových {HP_FLOW_L_H/60:.1f} l/min spád asi "
         f"{HP_COOLING_A32_W7_KW*1000/(HP_FLOW_L_H*CP_WATER_WH_L_K):.2f} K; "
-        'pro přesný spád 5 K by vyžadovalo 23,8 l/min, nad dovolenými 22,9 l/min. '
+        'pro přesný spád 5 K odpovídá přibližně 20,5 l/min. '
         'Tabulkové maximum se proto nezaměňuje za garantovaný výkon při přesných 7/12 °C. '
         'Tepelný a chladicí výkon jsou odlišné provozní body. '
         'Příprava TV přerušuje chlazení; tabulka nezajišťuje její časovou rezervu.',
         f"Bez stínění vychází při RH 50 % celkem **{un['house_peak']['total_w']/1000:.2f} kW**, "
-        f"tedy nad referenčním výkonem 7,10 kW a pod tabulkovým maximem; se stíněním všech oken "
+        f"tedy nad referenčním výkonem 7,00 kW; se stíněním všech oken "
         f"**{sh['house_peak']['total_w']/1000:.2f} kW**, pod referenčním výkonem s rezervou na straně zdroje. "
         f"Obývací pokoj bez stínění vychází citelně **{un['room_sensible_peaks']['1.01']['sensible_w']/1000:.2f} kW**, "
         f"se stíněním všech oken **{sh['room_sensible_peaks']['1.01']['sensible_w']/1000:.2f} kW**; odhad maxima SL1000 je asi 2,56 kW. "

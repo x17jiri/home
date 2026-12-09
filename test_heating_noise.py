@@ -11,25 +11,28 @@ class NoiseChecks(unittest.TestCase):
 
     def test_distance_doubling_reduces_level_six_db(self):
         self.assertAlmostEqual(outdoor_level(5)-outdoor_level(10),20*log10(2))
-        self.assertAlmostEqual(outdoor_level(5),54-10*log10(2*pi*25)+3)
+        self.assertAlmostEqual(outdoor_level(5),60-10*log10(2*pi*25)+3)
         self.assertAlmostEqual(outdoor_level(5,60)-outdoor_level(5,54),6)
+
+    def test_catalogue_five_metre_conversion_excludes_our_wall_allowance(self):
+        # LG publishes rounded pressure 38/36 dBA at5m from sound power60/58.
+        self.assertAlmostEqual(outdoor_level(5,60,reflection_db=0),38,delta=.1)
+        self.assertAlmostEqual(outdoor_level(5,58,reflection_db=0),36,delta=.1)
+        # Ground half-space is already in 2*pi. Add only the separate wall allowance.
+        self.assertAlmostEqual(outdoor_level(5,60)-outdoor_level(5,60,reflection_db=0),3)
 
     def test_installed_reduction_is_an_independent_input(self):
         self.assertEqual(indoor_estimate(47,25),22)
         self.assertEqual(indoor_estimate(47,30),17)
         with self.assertRaises(ValueError):indoor_estimate(47,-1)
 
-    def test_maximum_noise_matches_exact_manufacturer_model_record(self):
-        import json
-        from pathlib import Path
-        from heating_equipment import (HP_OUTDOOR,HP_INDOOR,HP_SOUND_POWER_DB,
-            HP_MAX_STANDARD_SOUND_POWER_DB,HP_REDUCED_SOUND_POWER_DB)
-        record=json.loads(Path('manufacturer_data/mitsubishi_puz_swm80yaa_ersf_ym9e_noise.json').read_text())['manufacturer_supplied_record']
-        self.assertEqual(record['title'],f'{HP_OUTDOOR} + {HP_INDOOR}')
-        self.assertEqual(record['erpSoundPowerLevel'],HP_SOUND_POWER_DB)
-        self.assertEqual(float(record['maximumSoundPowerLevelDefaultMode'].replace(',','.')),HP_MAX_STANDARD_SOUND_POWER_DB)
-        self.assertEqual(float(record['maximumSoundPowerLevelSilentMode'].replace(',','.')),HP_REDUCED_SOUND_POWER_DB)
-        self.assertGreater(HP_MAX_STANDARD_SOUND_POWER_DB,HP_SOUND_POWER_DB)
+    def test_noise_design_envelopes_do_not_mislabel_catalogue_points_as_maxima(self):
+        from heating_equipment import (HP_SOUND_POWER_DB, HP_MAX_STANDARD_SOUND_POWER_DB,
+            HP_REDUCED_SOUND_POWER_DB, HP_DESIGN_SOUND_POWER_LIMIT_DB)
+        self.assertEqual(HP_MAX_STANDARD_SOUND_POWER_DB,HP_SOUND_POWER_DB+3)
+        self.assertEqual(HP_DESIGN_SOUND_POWER_LIMIT_DB,HP_REDUCED_SOUND_POWER_DB+3)
+        self.assertLess(outdoor_level(12.8,HP_DESIGN_SOUND_POWER_LIMIT_DB),35)
+        self.assertGreater(outdoor_level(12.8,HP_MAX_STANDARD_SOUND_POWER_DB),35)
 
     def test_equal_sound_sources_add_three_db(self):
         self.assertAlmostEqual(noise_addition(30,30),10*log10(2))

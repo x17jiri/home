@@ -12,7 +12,7 @@ import ifcopenshell.geom
 import numpy as np
 
 from heating_equipment import (HP_SOURCE, HP_SOUND_POWER_DB, HP_MAX_STANDARD_SOUND_POWER_DB,
-                              HP_REDUCED_SOUND_POWER_DB, HP_NOISE_SOURCE)
+                              HP_REDUCED_SOUND_POWER_DB, HP_DESIGN_SOUND_POWER_LIMIT_DB, HP_NOISE_SOURCE)
 GLAZING_SOURCE='https://www.saint-gobain-glass.com/STADIP-SILENCE'
 WINDOW_SOURCE='https://wohnvision.eu/wp-content/uploads/2024/10/KF-410_Kunststoff_home-pure_23-09-2024.pdf'
 VENTILATION_SOURCE='https://hluk.nrl.cz/Content/files/Metodicke-navody/mn-k-vetrani-obytnych-mistnosti.pdf'
@@ -95,6 +95,7 @@ def run(ifc=Path('house2.ifc')):
             assessment_distance_m=assessment,rated_heating_db=outdoor_level(assessment),
             maximum_standard_db=outdoor_level(assessment,HP_MAX_STANDARD_SOUND_POWER_DB),
             reduced_mode_db=outdoor_level(assessment,HP_REDUCED_SOUND_POWER_DB),
+            night_design_db=outdoor_level(assessment,HP_DESIGN_SOUND_POWER_LIMIT_DB),
             source_lw_for_35db=35+10*log10(2*pi*assessment**2)-3))
     return dict(pump_center_m=center.tolist(),window_bounds_m=[p.tolist() for p in bounds['window']],
         distance_center_m=r_center,distance_nearest_window_m=r_near,
@@ -105,12 +106,14 @@ def run(ifc=Path('house2.ifc')):
         assumptions=dict(window_closed=True,street_window_rw_plus_ctr_min_db=40,
             window_rating_scope='complete window including frame, for ordered size and opening type',
             mechanical_ventilation=True,rated_heating_sound_power_db=HP_SOUND_POWER_DB,reflection_allowance_db=3,
-            manufacturer_maximum_standard_sound_power_db=HP_MAX_STANDARD_SOUND_POWER_DB,
+            manufacturer_maximum_standard_sound_power_db=None,
+            design_day_sound_power_db=HP_MAX_STANDARD_SOUND_POWER_DB,
+            design_night_sound_power_db=HP_DESIGN_SOUND_POWER_LIMIT_DB,
             manufacturer_reduced_sound_power_db=HP_REDUCED_SOUND_POWER_DB,
-            maximum_standard_sound_power_documented=True,
+            maximum_standard_sound_power_documented=False,
             individual_cold_cooling_defrost_points_documented=False,
             effective_installed_reduction_db=[25,30],
-            status='manufacturer-declared standard maximum from BWP record 3229; no separate temperature/cooling/defrost curve; window Rw+Ctr does not alone establish whole-facade reduction',
+            status='LG rated/low-noise points with separate 3 dB engineering allowances; normal envelope 63, night quiet envelope 61; no certified all-mode maximum; Rw+Ctr is not whole-facade reduction',
             excludes='structure-borne paths, ventilation system noise, actual road background and spectral facade data'),
         cases=rows,indoor_night_limit_db=30,indoor_night_tonal_limit_db=25,
         background_addition_examples_db={str(b):noise_addition(b,max(x['rated_heating_inside_db']for x in rows)) for b in (25,30,35)},

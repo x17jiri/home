@@ -1,8 +1,8 @@
 """ELE design allowances and phase-current checks; no IFC generation.
 
 Unselected household appliances are explicit allowances, not product ratings.
-One cooker circuit supplies the hob and oven. The component allowances are
-2 x 3.5 kW for the hob on L1/L2 and 3.5 kW for the oven on L3.
+Separate circuits supply the hob and oven. The component allowances are
+2 x 3.5 kW for the hob on L1/L2 and 3.5 kW for the oven on L1.
 HERU is commissioned with its electric after-heater disabled.
 Current maxima take precedence over watts for inverter/fan equipment.
 """
@@ -19,16 +19,17 @@ CIRCUIT_PHASES = {
     "0.01-sockets": "L2", "0.02-sockets": "L3", "0.03-sockets": "L1",
     "0.05-sockets": "L2", "living-garden-sockets": "L2", "1.03-sockets": "L2",
     "basement-sockets": "L1", "garden-socket": "L2", "basement-Garage": "L1–L3",
-    "basement-Heat pump": "L1–L3",
-    "hydrobox-backup": "L1–L3",
-    "dhw-booster": "L3",
+    "basement-Heat pump": "L3",
+    "hydrobox-backup": "L2",
+    "dhw-booster": "L1",
     "fan-coils": "L1",
-    "ventilation": "L1",
-    "cooker": "L1–L3",
+    "ventilation": "L2",
+    "cooker": "L1+L2",
+    "oven": "L1",
     "dishwasher": "L2",
     "washing-machine": "L3",
     "fridge": "L3",
-    "living-street-sockets": "L1",
+    "living-street-sockets": "L3",
     "cov-blower": "L2",
 }
 
@@ -50,18 +51,18 @@ def single_phase(key, description, kw, phase, basis):
 
 def design_loads():
     return (
-        Load("heat-pump", "PUZ-SWM80YAA", sqrt(3)*400*8/1000, (8., 8., 8.),
-             "Manufacturer maximum 8 A/phase; apparent-power upper bound, not 8 kW heat output"),
-        Load("backup", "ERSF-YM9E BH1", 3., (3000/(sqrt(3)*400),)*3,
-             "Enabled 3 kW bank only; 6 kW BH2 disabled"),
-        single_phase("dhw", "QUANTUM immersion", 2.5, 3, "Selected lower 2.5 kW element"),
+        Load("heat-pump", "LG HU071MR + HN091MR auxiliaries", 230*16.3/1000, (0., 0., 16.3),
+             "Outdoor maximum 15.7 A plus indoor pump/electronics allowance 0.6 A; L3"),
+        single_phase("backup", "LG HN091MR backup, limited", 3., 2,
+             "Single-phase 3 kW on L2; installed 6 kW limited by SW2 #6/#7"),
+        single_phase("dhw", "QUANTUM immersion", 2.5, 1, "Selected lower 2.5 kW element"),
         single_phase("fan-coils", "Six FCU", .3, 1, "Design allowance including bathroom electric panel"),
-        Load("ventilation", "HERU 100 T EC-y2, after-heater disabled", 230*1.6/1000, (1.6, 0., 0.),
+        Load("ventilation", "HERU 100 T EC-y2, after-heater disabled", 230*1.6/1000, (0., 1.6, 0.),
              "Fan-only nameplate current 1.6 A; accessories in other reserve. Full-unit rating remains 6.9 A / 1.410 kW for supply protection"),
-        Load("hob", "Cooker: hob component", 7., (3500/230, 3500/230, 0.),
-             "Shared five-core cooker circuit; design allowance 2 x 3.5 kW, L1/L2; final distribution per appliance"),
-        single_phase("oven", "Cooker: oven component", 3.5, 3,
-                     "Shared cooker circuit, not another outgoing circuit; 3.5 kW allowance on L3"),
+        Load("hob", "Induction hob", 7., (3500/230, 3500/230, 0.),
+             "Dedicated five-core circuit, L1/L2; L3 spare. Design allowance 2 x 3.5 kW; final connection per appliance"),
+        single_phase("oven", "Oven", 3.5, 1,
+                     "Dedicated single-phase circuit on L1, separate from hob; 3.5 kW design allowance"),
         single_phase("dishwasher", "Dishwasher", 2.3, 2, "Agreed 10 A design allowance; appliance not selected"),
         single_phase("washer", "Washing machine", 2.3, 3, "Agreed 10 A design allowance; appliance not selected"),
         single_phase("fridge", "Fridge/freezer", .3, 3, "Unselected appliance: design allowance"),
@@ -69,7 +70,7 @@ def design_loads():
                      "Dedicated unshed supply; 0.10 kVA design allowance, reference blower 40 W"),
         Load("lighting", "Lighting: one circuit per floor", .3, (.1*1000/230,)*3,
              "100 VA allowance per floor; ground/entrance/stairs L1, upper L2, basement L3"),
-        single_phase("kitchen-sockets", "General kitchen sockets", 2.3, 1,
+        single_phase("kitchen-sockets", "General kitchen sockets", 2.3, 3,
                      "Agreed 10 A allowance, taken out of the former 4 kVA general reserve"),
         Load("other", "Other sockets, shutters and ventilation accessories", 1.7, (1700/3/230,)*3,
              "Remaining household/garden/garage reserve, excluding kitchen and separately listed appliances; no fixed large workshop load"),
@@ -98,13 +99,13 @@ def report():
             **base, "hob": 1, "oven": 1, "dishwasher": 1, "washer": 1, "kitchen-sockets": 1},
     }
     return dict(
-        nominal_main_breaker_a=25,
-        nominal_main_capacity_kva=sqrt(3)*400*25/1000,
+        nominal_main_breaker_a=32,
+        nominal_main_capacity_kva=sqrt(3)*400*32/1000,
         connected_equivalent_kva=sum(load.kva for load in design_loads()),
         loads=[vars(load) for load in design_loads()],
         circuit_phases=CIRCUIT_PHASES,
         scenarios={name: dict(phase_a=phase_currents(factors),
-                              exceeds_25a=any(i > 25 for i in phase_currents(factors)))
+                              exceeds_32a=any(i > 32 for i in phase_currents(factors)))
                    for name, factors in scenarios.items()},
         note="Example operating states, not a normative diversity calculation or proof of arbitrary simultaneous use",
     )

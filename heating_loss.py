@@ -448,11 +448,11 @@ def markdown_report(geometry, base, cases, budgets):
               "Nelze je poměrově přepočítat podle průtoku vzduchu ani tím prohlásit splnění hlukového cíle. "
               "Uvedené průtoky vody jsou orientační potřeby místností při 5 K; obtok musí nadále zajistit "
               "minimální průtok zdrojem a při chlazení mohou být potřeby jiné.", "",
-              f"Mitsubishi Electric {HP_OUTDOOR} + {HP_INDOOR} má podle výkonové tabulky při A−15/W40 **7,00 kW**. "
+              f"LG THERMA V {HP_OUTDOOR} + {HP_INDOOR} má podle výkonové tabulky při A−15/W40 **5,83 kW**. "
               f"Proti odhadu {base['total_w']/1000:.2f} kW zbývá "
               f"**{(dict(HP_CAPACITY[40])[-15]*1000-base['total_w'])/1000:.2f} kW**. "
               "Jde o tabulkový maximální provoz, nikoli doložený tichý režim; skutečné podmínky instalace "
-              "výkon ovlivňují. Výkonová třída 8 kW je vztažena k A2/W35; referenční A7/W35 je 6 kW. "
+              "výkon ovlivňují. Jmenovitá výkonová třída je 7 kW při A7/W35. "
               "Tepelné čerpadlo pro základní zjednodušený případ vychází s rezervou; nezbývá tím automaticky "
               "rezerva na souběžný ohřev TV. Soustava využívá prioritu TV a vestavěný elektrický dohřev, "
               "jejich provozní podíl však tato ustálená bilance nestanovuje.",
@@ -470,7 +470,7 @@ def markdown_report(geometry, base, cases, budgets):
               "zimní čistou účinnost větrání včetně rozvodů v suterénu, výkon FCU při přijatelném hluku "
               "a dodržení zvolené koncepce přirozeného proudění do horní chodby a temperování vnitřního WC. Změny rozměrů a skladeb vyžadují přepočet.", "",
               f"- [ASHRAE – princip ustálené zimní bilance a nevytápěné sousední prostory]({METHOD_SOURCE}).",
-              f"- [Mitsubishi Electric – Databook, maximální výkony A-94]({HP_SOURCE}).",
+              f"- [LG – Engineering Product Data Book 2022, maximální výkony]({HP_SOURCE}).",
               f"- [IVAR – technický list SL DC, 03/2026]({IVAR_SOURCE}).",
               "- Stavební část dokumentace: půdorysy, řezy a skladby konstrukcí; část VZT: normální průtok 240 m³/h a referenční účinnost HERU 77 %.", ""]
     return "\n".join(lines)

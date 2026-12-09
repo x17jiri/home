@@ -16,7 +16,7 @@ Suterén je pro hlavní kontrolu nahrazen venkovním prostředím −15 °C. Zap
 | Větrání, normální provoz | 240 m³/h |
 | Zpětné získávání tepla | 77 % – referenční hodnota HERU, předpoklad pro tuto bilanci |
 | Dodatečná provozní infiltrace | 0,10 h⁻¹; nejde o n50 |
-| Hrubý objem uvnitř obálky pro infiltraci | 429.2 m³ |
+| Hrubý objem uvnitř obálky pro infiltraci | 429.4 m³ |
 | Přirážka na tepelné mosty | ΔU = 0,05 W/(m²·K) celé hrubé obálky |
 | Okna / vstupní dveře | Uw = 1.20 / Ud = 1.20 W/(m²·K), celé výplně včetně rámu |
 | Podíl dřeva v obou střešních izolačních vrstvách | předpoklad 10 %, λ dřeva 0,18 W/(m·K) |
@@ -43,7 +43,7 @@ Prostup Q = A·U·ΔT; větrání Q = 0,34·q·(1−η)·ΔT; infiltrace Q = 0,3
 
 | Složka | Plocha [m²] | Ztráta [W] |
 |---|---:|---:|
-| Obvodové stěny bez otvorů | 150.94 | 1028 |
+| Obvodové stěny bez otvorů | 150.99 | 1028 |
 | Okna | 13.91 | 586 |
 | Vstupní dveře | 2.45 | 103 |
 | Šikmé části střechy | 70.86 | 329 |
@@ -54,7 +54,7 @@ Prostup Q = A·U·ΔT; větrání Q = 0,34·q·(1−η)·ΔT; infiltrace Q = 0,3
 | Infiltrace | — | 513 |
 | Řízené větrání po rekuperaci | — | 657 |
 | Dohřev přestupního vzduchu v koupelně | — | 102 |
-| **Celkem** | | **4777** |
+| **Celkem** | | **4778** |
 
 Zaokrouhlené řádky se mohou od celku lišit o jednotky wattů.
 
@@ -69,9 +69,9 @@ Plochy otvorů jsou převzaty z konstrukčních otvorů, nikoli z rozměru dveř
 | 0.03 Pokoj 3 | 15.78 | 25.02 | 2.18 | 657 |
 | 0.04 Chodba | 16.27 | 20.96 | 0.00 | 518 |
 | 0.05 Koupelna | 3.41 | 6.35 | 0.36 | 384 |
-| 1.01 Obývací pokoj + KK | 52.82 | 46.17 | 6.19 | 1699 |
+| 1.01 Obývací pokoj + KK | 52.82 | 46.21 | 6.19 | 1699 |
 | 1.02 Zachod | 1.20 | 0.00 | 0.00 | 18 |
-| 1.03 Chodba | 6.47 | 10.86 | 0.00 | 267 |
+| 1.03 Chodba | 6.47 | 10.87 | 0.00 | 267 |
 
 Čistá plocha chodby 0.04 v tabulce nezahrnuje samostatnou dřevěnou podlahu pod schody; její konstrukce je přesto zahrnuta do ztráty této chodby.
 
@@ -84,13 +84,13 @@ Každá přízemní místnost včetně chodby 0.04 má vlastní FCU. Horní chod
 | 0.01, SL 600 DC | 617 | 0 | 617 | 3020 | 106 |
 | 0.02, SL 600 DC | 617 | 0 | 617 | 3020 | 106 |
 | 0.03, SL 600 DC | 657 | 0 | 657 | 3020 | 113 |
-| 0.04, SL 600 DC | 518 | 267 | 785 | 3020 | 135 |
+| 0.04, SL 600 DC | 518 | 267 | 786 | 3020 | 135 |
 | 0.05, Reverso BT400 | 384 | 0 | 384 | nedoložen | 66 |
 | 1.01, SL 1000 DC | 1699 | 18 | 1717 | 4320 | 295 |
 
 Uvedené maximální výkony IVAR jsou referenční při 45/40/20 °C; Reverso BT400 se v této tabulce neodhaduje. List IVAR však nedokládá tyto výkony při nejnižších otáčkách. Nelze je poměrově přepočítat podle průtoku vzduchu ani tím prohlásit splnění hlukového cíle. Uvedené průtoky vody jsou orientační potřeby místností při 5 K; obtok musí nadále zajistit minimální průtok zdrojem a při chlazení mohou být potřeby jiné.
 
-Mitsubishi Electric PUZ-SWM80YAA + ERSF-YM9E má podle výkonové tabulky při A−15/W40 **7,00 kW**. Proti odhadu 4.78 kW zbývá **2.22 kW**. Jde o tabulkový maximální provoz, nikoli doložený tichý režim; skutečné podmínky instalace výkon ovlivňují. Výkonová třída 8 kW je vztažena k A2/W35; referenční A7/W35 je 6 kW. Tepelné čerpadlo pro základní zjednodušený případ vychází s rezervou; nezbývá tím automaticky rezerva na souběžný ohřev TV. Soustava využívá prioritu TV a vestavěný elektrický dohřev, jejich provozní podíl však tato ustálená bilance nestanovuje.
+LG THERMA V HU071MR U44 + HN091MR NK5 má podle výkonové tabulky při A−15/W40 **5,83 kW**. Proti odhadu 4.78 kW zbývá **1.05 kW**. Jde o tabulkový maximální provoz, nikoli doložený tichý režim; skutečné podmínky instalace výkon ovlivňují. Jmenovitá výkonová třída je 7 kW při A7/W35. Tepelné čerpadlo pro základní zjednodušený případ vychází s rezervou; nezbývá tím automaticky rezerva na souběžný ohřev TV. Soustava využívá prioritu TV a vestavěný elektrický dohřev, jejich provozní podíl však tato ustálená bilance nestanovuje.
 
 ## 6. Citlivost výsledku
 

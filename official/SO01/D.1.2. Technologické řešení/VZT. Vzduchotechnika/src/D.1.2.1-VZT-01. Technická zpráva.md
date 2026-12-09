@@ -94,14 +94,14 @@ Přestup vzduchu z obytných místností do prostorů s odvodem bude zajištěn 
 
 Požadovaný přívod venkovního vzduchu se stanoví vztahem **Q = 0,5 × V**, kde V je objem místnosti v m³ a Q průtok v m³/h. Skutečná intenzita větrání je **n = Q / V**. Kontrola se vztahuje k normálnímu režimu 240/240 m³/h se současně zakresleným rozdělením průtoků.
 
-Plochy vycházejí z vnitřních obrysů místností ve stavebním modelu. V přízemí je světlá výška **2,610 m**, od finální podlahy ke stropu po odečtení 15 mm pro omítku. V podkroví se objem vypočítá integrací výšky nad půdorysem místnosti; zohledněny jsou oba šikmé sádrokartonové podhledy i vodorovný podhled mezi nimi. Pro místnost 1.01 vychází průměrná světlá výška **2,672 m**. Kuchyňská i obytná část jsou zahrnuty do společného objemu 1.01 a přívod se započítává pouze jednou.
+Plochy vycházejí z vnitřních obrysů místností ve stavebním modelu. V přízemí je světlá výška **2,610 m**, od finální podlahy ke stropu po odečtení 15 mm pro omítku. V podkroví se objem vypočítá integrací výšky nad půdorysem místnosti; zohledněny jsou oba šikmé sádrovláknité podhledy Fermacell i vodorovný podhled mezi nimi. Pro místnost 1.01 vychází průměrná světlá výška **2,685 m**. Kuchyňská i obytná část jsou zahrnuty do společného objemu 1.01 a přívod se započítává pouze jednou.
 
 | Místnost | Plocha [m²] | Objem [m³] | Požadavek při 0,5 h⁻¹ [m³/h] | Navržený přívod [m³/h] | Intenzita [h⁻¹] | Výsledek |
 |---|---:|---:|---:|---:|---:|---|
 | 0.01 Pokoj 1 | 12,86 | 33,55 | 16,78 | 40 | 1,19 | Vyhovuje |
 | 0.02 Pokoj 2 | 12,86 | 33,55 | 16,78 | 40 | 1,19 | Vyhovuje |
 | 0.03 Pokoj 3 | 15,78 | 41,18 | 20,59 | 40 | 0,97 | Vyhovuje |
-| 1.01 Obývací pokoj + KK | 52,82 | 141,16 | 70,58 | 120 | 0,85 | Vyhovuje |
+| 1.01 Obývací pokoj + KK | 52,82 | 141,82 | 70,91 | 120 | 0,85 | Vyhovuje |
 
 Všechny čtyři obytné místnosti při zakreslených průtocích splňují zvolené objemové kritérium.
 
@@ -130,7 +130,7 @@ Navrhuje se jedna centrální přívodní a odvodní jednotka se zpětným získ
 
 Zvolena je nástěnná jednotka **Östberg HERU 100 T EC-y2**, se dvěma EC ventilátory a nehygroskopickým hliníkovým rotačním výměníkem. Levé nebo pravé provedení se určí podle napojení potrubí. Součástí návrhu je příslušenství **Pressure Control IQC** se snímáním na přívodní i odvodní straně, které po vyregulování kompenzuje změny odporu filtrů v pevné potrubní síti. Průtoky se při uvedení do provozu nastaví měřením.
 
-Vnitřní panely jednotky jsou z pozinkovaného ocelového plechu a výměník je hliníkový. Jednotka obsahuje také polymerní části: oběžná kola ventilátorů z PA66-GF25, těsnění a polyuretanový řemen rotoru; nejde o celokovové provedení. [Östberg – popis jednotky HERU 100 T EC-y2](https://fsp.ostberg.com/products/4984/heru-100-t-ec/?lang=en), [výrobkové materiálové prohlášení HERU 100–200 T EC-y2](https://ivl-ebvd.azurewebsites.net/BMI/Document/Export/3657/0/Pdf/en-GB).
+Vnitřní panely jednotky jsou z pozinkovaného ocelového plechu a výměník je hliníkový. Jednotka obsahuje také polymerní části: oběžná kola ventilátorů z PA66-GF25, těsnění a polyuretanový řemen rotoru; nejde o celokovové provedení.
 
 Požadují se pracovní body **240 m³/h** a **300 m³/h** na přívodu i odvodu při předběžně uvažovaném externím tlaku **150 Pa na každé vzduchové cestě**. Oba body leží v rozsahu zveřejněných ventilátorových charakteristik výrobce. Tlak 150 Pa je návrhovou rezervou, nikoli výsledkem výpočtu dosud neurčených tras. Konečné tlakové ztráty včetně tlumičů, přechodů a venkovních zakončení se ověří a pracovní body se upřesní.
 
@@ -205,13 +205,13 @@ Navržena jsou kamna **HAAS+SOHN PISA RLU na kusové dřevo** v poloze podle pů
 | Profese | Návaznost |
 |---|---|
 | Stavební a konstrukční část | Prostor a únosné uchycení jednotky, akustické oddělení, servisní přístup, rozvody, prostupy, přestupní otvory a vzduchotěsnost |
-| Elektro | Přívod 230 V na L1, elektrický dohřev deaktivován, jištění C10 A podle katalogového provedení, servisní odpojování, bezpotenciálové tlačítko boostu, Pressure Control IQC a uzavírací klapky |
+| Elektro | Přívod 230 V na L2, elektrický dohřev deaktivován, jištění C10 A podle katalogového provedení, servisní odpojování, bezpotenciálové tlačítko boostu, Pressure Control IQC a uzavírací klapky |
 | ZTI | Jednotka bez standardního kondenzátního připojení; případné odvodnění potrubních tras podle jejich konečného řešení |
 | Vytápění a chlazení | Návrhové průtoky, teploty a skutečné zpětné získávání tepla pro výpočty zátěží |
 | PENB | Shodné vstupní průtoky a režimy, účinnost rekuperace, příkony ventilátorů a případné elektrické ohřívače |
 | PBŘ | Vedení rozvodů, prostupy, přestupní otvory a případné vypnutí při požáru podle samostatného požárního řešení |
 
-Pro elektro je určena jednotka s katalogovým příkonem **1,41 kW při napájení 1 × 230 V / 50 Hz**, včetně vestavěného dohřevu 1,2 kW. Jednotka se dodává s vidlicí; přívod bude uzemněný, přístupný pro odpojení a jištěný podle instalačního návodu **C10 A**, s ověřením návazných ochran v části elektro. Elektrický dohřev je pro navržený provoz deaktivován; ventilátory mají katalogový příkon 198 W a proud do 1,6 A. Provozní bilance elektro počítá s tímto nastavením na L1. Příslušenství a pohony klapek se zahrnou do konečné elektrické bilance. Údaj PHI 0,38 Wh/m³ platí pro certifikační podmínky, nikoli automaticky pro projektovaný odpor 150 Pa na každé cestě. Příkon ventilátorů a roční spotřeba se stanoví z konečných pracovních bodů a provozních režimů; elektrický dohřev se v navrženém provozu neuplatňuje. Samotná výměna vzduchu nevyžaduje přívod pitné vody.
+Pro elektro je určena jednotka s katalogovým příkonem **1,41 kW při napájení 1 × 230 V / 50 Hz**, včetně vestavěného dohřevu 1,2 kW. Jednotka se dodává s vidlicí; přívod bude uzemněný, přístupný pro odpojení a jištěný podle instalačního návodu **C10 A**, s ověřením návazných ochran v části elektro. Elektrický dohřev je pro navržený provoz deaktivován; ventilátory mají katalogový příkon 198 W a proud do 1,6 A. Provozní bilance elektro počítá s tímto nastavením na L2. Příslušenství a pohony klapek se zahrnou do konečné elektrické bilance. Údaj PHI 0,38 Wh/m³ platí pro certifikační podmínky, nikoli automaticky pro projektovaný odpor 150 Pa na každé cestě. Příkon ventilátorů a roční spotřeba se stanoví z konečných pracovních bodů a provozních režimů; elektrický dohřev se v navrženém provozu neuplatňuje. Samotná výměna vzduchu nevyžaduje přívod pitné vody.
 
 ## 10. Montáž, uvedení do provozu a údržba
 

@@ -26,7 +26,7 @@ from ifc_utils import CutDefinition, DrawingSheet, House, offset_plane, plane_he
 from foundations import FoundationHeightMap, step_strip_footings, strip_footing_footprint
 from materials import resolve_timber_grade
 from pdf_utils import PDFFolder
-from steel_profiles import heb_profile, heb_section
+from steel_profiles import add_heb_concrete_infill, heb_profile, heb_section
 from cov_design import PIPE_CLEARANCE_BELOW_FOOTING, PIPE_OUTSIDE_DIAMETER
 from electrical_schematic import Circuit, add_distribution_board, specify_circuits
 from lightning_protection import roof_layout, add_roof_plan, add_chimney_detail
@@ -88,7 +88,7 @@ HALLWAY_DHW_POCKET_DEPTH = 1.00  # Clear distance between the two SDK wall faces
 HALLWAY_DHW_TANK_STAIRWAY_CLEARANCE = .05
 HALLWAY_DHW_TANK_BATHROOM_CLEARANCE = .05
 SHOW_HALLWAY_HYDROBOX_SERVICE_SPACE = False  # Hide the planning overlay; retain the clearance issue in TODO.md.
-HYDROBOX_SIZE = (.360, .530, .800)  # Mitsubishi ERSF-YM9E: depth X, width along the wall Y, height.
+HYDROBOX_SIZE = (.315, .490, .850)  # LG HN091MR NK5: depth X, width along wall Y, height.
 HYDROBOX_ROTATION = -90  # Local front (-X) faces the garden (+Y).
 HYDROBOX_BOTTOM_ABOVE_FLOOR = 1.36
 HALLWAY_HYDROBOX_WALL_LENGTH = .90
@@ -120,10 +120,9 @@ SOFA_SIZE = (2.5, 1.1)
 ARMCHAIR_SIZE = (1.1, 1.1)
 SEATING_WALL_GAP = 0.10
 SEATING_GAP = 0.10
-HEAT_PUMP_SIZE = (1.050, .480, 1.040)  # Mitsubishi PUZ-SWM80YAA, width, depth, height.
-HEAT_PUMP_WALL_CLEARANCE = .30  # Retain the rear air inlet clearance.
-HEAT_PUMP_GARAGE_GAP = 0.30  # Clear gap from the unit's west edge to the garage opening.
-HEAT_PUMP_HEIGHT_ABOVE_BASEMENT_FLOOR = 0.60
+HEAT_PUMP_SIZE = (.950, .330, .834)  # LG HU071MR U44: width, depth, height.
+HEAT_PUMP_CENTER = (-1.0, -1.35)  # Acoustic placement: east and streetward of the masonry corner.
+HEAT_PUMP_GROUND_CLEARANCE = .10  # Bottom of the casing above the street-east terrain.
 ROZVADEC_SIZE = (0.7, 0.3, 0.50)  # Width along X, depth, height.
 ROZVADEC_BOTTOM_ABOVE_FLOOR = 1.60
 ROZVADEC_WALL_GAP = 0.05
@@ -248,10 +247,12 @@ UPPER_MASONRY_COURSE_HEIGHT = 0.125
 UPPER_FLOOR_START = ground_floor_height+CEILING_THICKNESS
 UPPER_FINISHED_FLOOR_HEIGHT = UPPER_FLOOR_START+UPPER_FLOOR_THICKNESS
 UPPER_RING_BEAM_HEIGHT = 0.33
-NADEZDIVKA = ZAKLADACI_MALTA + 1.125 + UPPER_RING_BEAM_HEIGHT
+ROOF_BOARDING_THICKNESS = 0.024
+UNDERLAY_THICKNESS = 0.00045  # SOLITEX MENTO 3000, manufacturer thickness.
+ROOF_REFERENCE_KNEE_WALL_HEIGHT = ZAKLADACI_MALTA+1.125+UPPER_RING_BEAM_HEIGHT
+ROOF_REFERENCE_PURLIN_TOP_HEIGHT = 3.75
 WALL_PLATE_SIZE = (0.16, 0.12)
 WALL_PLATE_OVERHANG = 0.2
-WALL_PLATE_Z = UPPER_FLOOR_START+NADEZDIVKA+WALL_PLATE_SIZE[1]/2
 PURLIN_SIZE = (0.18, 0.26)
 ROOF_TIMBER_MATERIAL = resolve_timber_grade("c22").name
 PURLIN_WALL_DISTANCE = 2.95
@@ -259,7 +260,19 @@ PURLIN_X_POSITIONS = (
 	BWT+PURLIN_WALL_DISTANCE-PURLIN_SIZE[0]/2.0,
 	HOUSE_WIDTH-BWT-PURLIN_WALL_DISTANCE+PURLIN_SIZE[0]/2.0
 )
-PURLIN_CENTER_HEIGHT = 3.75  # Purlin TOP above the upper-floor datum / ceiling top (legacy name).
+ROOF_REFERENCE_SLOPE = (
+    (ROOF_REFERENCE_PURLIN_TOP_HEIGHT-ROOF_REFERENCE_KNEE_WALL_HEIGHT-WALL_PLATE_SIZE[1])
+    /(PURLIN_X_POSITIONS[0]-PURLIN_SIZE[0]/2-(BWT/2-WALL_PLATE_SIZE[0]/2))
+)
+# Preserve the existing tile planes, ridge and eaves when replacing the
+# former 15mm MDF +1mm underlay with timber boarding +MENTO 3000.
+ROOF_SUPPORT_VERTICAL_ADJUSTMENT = (
+    -(ROOF_BOARDING_THICKNESS+UNDERLAY_THICKNESS-.015-.001)
+    *math.sqrt(1+ROOF_REFERENCE_SLOPE*ROOF_REFERENCE_SLOPE)
+)
+NADEZDIVKA = ROOF_REFERENCE_KNEE_WALL_HEIGHT+ROOF_SUPPORT_VERTICAL_ADJUSTMENT
+WALL_PLATE_Z = UPPER_FLOOR_START+NADEZDIVKA+WALL_PLATE_SIZE[1]/2
+PURLIN_CENTER_HEIGHT = ROOF_REFERENCE_PURLIN_TOP_HEIGHT+ROOF_SUPPORT_VERTICAL_ADJUSTMENT
 PURLIN_Z = UPPER_FLOOR_START+PURLIN_CENTER_HEIGHT-PURLIN_SIZE[1]/2
 PURLIN_SUPPORT_SIZE = (0.16, 0.16)
 PURLIN_SUPPORT_GIRDER_HEB = 180
@@ -297,7 +310,10 @@ RAFTER_FIRST_Y = -0.125
 RAFTER_LAST_Y = HOUSE_DEPTH+0.125
 ROOF_EAVE_OVERHANG = .6
 ROOF_EAVE_DROP_BELOW_WALL_PLATE = 0.20
-ROOF_EAVE_CUT_Z = WALL_PLATE_Z-WALL_PLATE_SIZE[1]/2-ROOF_EAVE_DROP_BELOW_WALL_PLATE
+ROOF_EAVE_CUT_Z = (
+    WALL_PLATE_Z-WALL_PLATE_SIZE[1]/2-ROOF_EAVE_DROP_BELOW_WALL_PLATE
+    -ROOF_SUPPORT_VERTICAL_ADJUSTMENT
+)
 ROOF_GABLE_OVERHANG = 0.25 + 0.125
 CHIMNEY_SIZE = (0.50, 0.40)  # Outside dimensions along global X and Y.
 CHIMNEY_CEILING_INFILL_CLEARANCE = 0.03
@@ -319,13 +335,20 @@ GUTTER_WALL_THICKNESS = 0.001
 GUTTER_EDGE_GAP = 0.005  # Horizontal clearance outside the tile edge.
 GUTTER_DROP_BELOW_TILES = 0.02  # Open rim below the tile edge's underside.
 GUTTER_COLOR = "#666666"
-# Same roof build-up as house_ifc.py; offsets are normal to each slope.
+# Roof offsets are normal to each slope. The installation space stays empty.
 THERMAL_INSULATION_UNDER_RAFTERS = 0.2
-VAPOUR_BARRIER_THICKNESS = 0.015
-INSTALLATION_SPACE_THICKNESS = 0.030
-GYPSUM_PLASTERBOARD_THICKNESS = 0.025
-MDF_THICKNESS = 0.015
-UNDERLAY_THICKNESS = 0.001
+VAPOUR_BARRIER_THICKNESS = 0.00025  # INTELLO; no OSB layer.
+ROOF_LINING_BATTEN_SIZE = (0.060, 0.040)  # width, depth normal to the lining
+ROOF_LINING_BATTEN_SPACING = 0.400
+ROOF_LINING_SCREW_DIAMETER = 0.0039
+ROOF_LINING_SCREW_LENGTHS = (0.030, 0.040, 0.055)  # each layer fixed to timber
+ROOF_LINING_SCREW_SPACING = 0.200
+ROOF_LINING_MIN_EMBEDMENT = 0.020  # initial penetration; not a fire rating
+INSTALLATION_SPACE_THICKNESS = ROOF_LINING_BATTEN_SIZE[1]
+ROOF_FERMACELL_LAYER_THICKNESS = 0.010
+ROOF_FERMACELL_LAYER_COUNT = 3
+# Retain this geometry name for the ceiling-profile readers; material is gypsum fibre.
+GYPSUM_PLASTERBOARD_THICKNESS = ROOF_FERMACELL_LAYER_COUNT*ROOF_FERMACELL_LAYER_THICKNESS
 COUNTER_BATTEN_SIZE = (0.06, 0.06)
 TILE_BATTEN_SIZE = (0.06, 0.04)
 TILE_BATTEN_SPACING = 0.32
@@ -335,14 +358,13 @@ ROOF_TILE_PATTERN_WIDTH = 0.30
 THERMAL_INSULATION_UNDER_RAFTERS_BOTTOM = RAFTER_Z_OFFSET-THERMAL_INSULATION_UNDER_RAFTERS
 VAPOUR_BARRIER_BOTTOM = THERMAL_INSULATION_UNDER_RAFTERS_BOTTOM-VAPOUR_BARRIER_THICKNESS
 GYPSUM_PLASTERBOARD_BOTTOM = VAPOUR_BARRIER_BOTTOM-INSTALLATION_SPACE_THICKNESS-GYPSUM_PLASTERBOARD_THICKNESS
-MDF_BOTTOM = RAFTER_Z_OFFSET+RAFTER_HEIGHT
-UNDERLAY_BOTTOM = MDF_BOTTOM+MDF_THICKNESS
+ROOF_BOARDING_BOTTOM = RAFTER_Z_OFFSET+RAFTER_HEIGHT
+UNDERLAY_BOTTOM = ROOF_BOARDING_BOTTOM+ROOF_BOARDING_THICKNESS
 COUNTER_BATTEN_BOTTOM = UNDERLAY_BOTTOM+UNDERLAY_THICKNESS
 TILE_BATTEN_BOTTOM = COUNTER_BATTEN_BOTTOM+COUNTER_BATTEN_SIZE[1]
 ROOF_TILE_BOTTOM = TILE_BATTEN_BOTTOM+TILE_BATTEN_SIZE[1]
 # Global IDs are shared by all section sheets; each cut selects its own marks.
-# Dimensions follow the model; the separate 1 mm membrane is specified only
-# here because the IFC currently combines the OSB and vapour-barrier geometry.
+# Dimensions follow the model, including the separate thin INTELLO membrane.
 # Maximum declared insulation conductivities, W/(m K). These are procurement
 # limits; the energy assessment must apply any required design corrections.
 INSULATION_LAMBDA_D_MAX = {
@@ -359,15 +381,14 @@ CONSTRUCTION_ASSEMBLIES = {
         f"Střešní taška | {ROOF_TILE_THICKNESS*1000:g} mm",
         f"Latě {TILE_BATTEN_SIZE[1]*1000:g}×{TILE_BATTEN_SIZE[0]*1000:g} | {TILE_BATTEN_SIZE[1]*1000:g} mm",
         f"Kontralatě {COUNTER_BATTEN_SIZE[1]*1000:g}×{COUNTER_BATTEN_SIZE[0]*1000:g} | {COUNTER_BATTEN_SIZE[1]*1000:g} mm",
-        f"Pojistná hydroizolace | {UNDERLAY_THICKNESS*1000:g} mm",
-        f"MDF záklop | {MDF_THICKNESS*1000:g} mm",
+        f"SOLITEX MENTO 3000 | {UNDERLAY_THICKNESS*1000:g} mm",
+        f"Dřevěný záklop | {ROOF_BOARDING_THICKNESS*1000:g} mm",
         f"Krokve {RAFTER_SIZE[0]*1000:g}×{RAFTER_SIZE[1]*1000:g} | {RAFTER_HEIGHT*1000:g} mm",
-        f"Mezikrokevní minerální vata | {RAFTER_HEIGHT*1000:g} mm | λD ≤ {INSULATION_LAMBDA_D_MAX['roof_wool']:.3f} W/(m·K)",
-        f"Podkrokevní minerální vata | {THERMAL_INSULATION_UNDER_RAFTERS*1000:g} mm | λD ≤ {INSULATION_LAMBDA_D_MAX['roof_wool']:.3f} W/(m·K)",
-        f"OSB záklop | {VAPOUR_BARRIER_THICKNESS*1000:g} mm",
-        "Pojistná parobrzda | 1 mm",
-        f"Laťový rošt {INSTALLATION_SPACE_THICKNESS*1000:g}×50 | {INSTALLATION_SPACE_THICKNESS*1000:g} mm",
-        f"2×SDK podhled | {GYPSUM_PLASTERBOARD_THICKNESS*1000:g} mm",
+        f"Mezikrokevní kamenná vata | {RAFTER_HEIGHT*1000:g} mm | λD ≤ {INSULATION_LAMBDA_D_MAX['roof_wool']:.3f} W/(m·K)",
+        f"Podkrokevní kamenná vata | {THERMAL_INSULATION_UNDER_RAFTERS*1000:g} mm | λD ≤ {INSULATION_LAMBDA_D_MAX['roof_wool']:.3f} W/(m·K)",
+        f"Parobrzda INTELLO | {VAPOUR_BARRIER_THICKNESS*1000:g} mm",
+        f"Prázdný rošt {ROOF_LINING_BATTEN_SIZE[1]*1000:g}×{ROOF_LINING_BATTEN_SIZE[0]*1000:g} | {INSTALLATION_SPACE_THICKNESS*1000:g} mm",
+        f"3×10 mm Fermacell | {GYPSUM_PLASTERBOARD_THICKNESS*1000:g} mm",
     )},
     2: {"title": "Podlaha podkroví a strop nad 1.NP", "layers": (
         "Finální povrch podlahy | 10 mm",
@@ -457,6 +478,7 @@ for purlin_index, purlin_x in enumerate(PURLIN_X_POSITIONS, 1):
     print(f"{warning_prefix}Purlin {purlin_index} to chimney clearance: {purlin_chimney_clearance*1000:.1f} mm")
 STAIR_WAIST_THICKNESS = 0.15
 STAIR_LANDING_POST_SIZE = (0.12, 0.12)
+STAIR_LANDING_POST_GRADE = "C22"
 INTERNAL_STAIR_CONSTRUCTION = "timber"
 INTERNAL_STAIR_MATERIAL = "Wood" if INTERNAL_STAIR_CONSTRUCTION == "timber" else "Concrete"
 INTERNAL_STAIR_COLOR = "#C8B090" if INTERNAL_STAIR_CONSTRUCTION == "timber" else None
@@ -779,7 +801,7 @@ def wall_body_centreline_point(wall):
 
 
 def add_ceiling_heb(storey, name, *, start_x, end_x, axis_y, heb=180):
-    """Create an unwrapped steel HEB centred in the structural ceiling depth."""
+    """Create a centred HEB with R30 concrete infill between its flanges."""
     section = heb_section(heb)
     axis_z = storey.elevation+CEILING_THICKNESS/2
     beam = storey.beam(
@@ -793,6 +815,7 @@ def add_ceiling_heb(storey, name, *, start_x, end_x, axis_y, heb=180):
     old_profile = body.Items[0].SweptArea
     body.Items[0].SweptArea = heb_profile(storey.house.model, section)
     ifcopenshell.util.element.remove_deep2(storey.house.model, old_profile)
+    add_heb_concrete_infill(storey, beam, section)
     return beam
 
 
@@ -972,9 +995,9 @@ garden_rooms_wall_type = house.wall_type(
     color=GARDEN_ROOMS_WALL_COLOR,
 )
 mid_wall_type = house.wall_type(
-    f"Load bearing wall - Ytong Klasik {MID_WALL_THICKNESS*1000:g} mm",
-    layers=[("Ytong Klasik", MID_WALL_THICKNESS), "axis"],
-    color="#ffffff",
+    f"Load bearing wall - {GARDEN_ROOMS_WALL_MATERIAL}",
+    layers=[(GARDEN_ROOMS_WALL_MATERIAL, MID_WALL_THICKNESS), "axis"],
+    color=GARDEN_ROOMS_WALL_COLOR,
 )
 garden_partition_wall = house.wall_type(
     f"Load bearing wall - {GARDEN_ROOMS_WALL_MATERIAL}",
@@ -1137,12 +1160,14 @@ for wall in ground.walls:
     role = "load bearing" if load_bearing else "partition"
     material_set = ifcopenshell.util.element.get_material(wall, should_skip_usage=True)
     wall_material = material_set.MaterialLayers[0].Material.Name
-    if wall_material in ("Brick", "Ytong Klasik", GARDEN_ROOMS_WALL_MATERIAL):
+    if wall_material in ("Brick", GARDEN_ROOMS_WALL_MATERIAL):
         layers = [
             (GROUND_WALL_BASE_COURSE_MATERIAL, GROUND_WALL_BASE_COURSE_HEIGHT),
             (wall_material, wall.height-GROUND_WALL_BASE_COURSE_HEIGHT),
         ]
         masonry_name = "VPC" if wall_material == "Brick" else wall_material
+        if wall_material == GARDEN_ROOMS_WALL_MATERIAL:
+            wall.Description = GARDEN_ROOMS_WALL_MATERIAL
         wall.set_vertical_material_layers(
             layers,
             type_name=(f"Ground {role} wall - {wall_material} - Liapor base course"
@@ -1350,18 +1375,12 @@ garage_front_opening = wall_basement_front.add_opening(
 garage_front_door = wall_basement_front.add_garage_door(
     garage_front_opening, name="Garage sectional door", color="#ffffff",
 )
-garage_front_opening_east_x = float(ifcopenshell.util.placement.get_local_placement(
-    garage_front_opening.ObjectPlacement,
-)[0, 3])
 heat_pump = basement.furniture(
     "Tepelné\nČerpadlo", kind="USERDEFINED", size=HEAT_PUMP_SIZE, color="#ffffff",
-    center=(
-        garage_front_opening_east_x-HEAT_PUMP_GARAGE_GAP-HEAT_PUMP_SIZE[0]/2,
-        wall_basement_front.start[1]+wall_basement_front.body_offset
-            -EXTERIOR_XPS_INSULATION_THICKNESS-FACADE_THICKNESS-HEAT_PUMP_WALL_CLEARANCE-HEAT_PUMP_SIZE[1]/2),
-    start_height=BASEMENT_FLOOR_THICKNESS+HEAT_PUMP_HEIGHT_ABOVE_BASEMENT_FLOOR+0.4,
+    center=HEAT_PUMP_CENTER,
+    start_height=earth_to_z(TERRAIN_STREET_EAST_ELEVATION)+HEAT_PUMP_GROUND_CLEARANCE-basement.elevation,
 )
-heat_pump.Description = "Mitsubishi Electric Ecodan PUZ-SWM80YAA, 8 kW R32 refrigerant split, 3-phase 400 V; hydrobox ERSF-YM9E"
+heat_pump.Description = "LG THERMA V HU071MR U44, 7 kW R32 refrigerant split, single-phase 230 V; hydrobox HN091MR NK5"
 # Per-wall (width, height) overrides in metres; other strips keep the defaults.
 foundation_footing_dimensions = {
     wall_basement_east: (0.8, 0.60),
@@ -1714,7 +1733,7 @@ bathroom_hydrobox = ground.furniture(
     rotation=HYDROBOX_ROTATION,
     start_height=GROUND_FLOOR_THICKNESS+HYDROBOX_BOTTOM_ABOVE_FLOOR,
 )
-bathroom_hydrobox.Description = "Mitsubishi Electric ERSF-YM9E; heating/cooling, 10 l expansion; 9 kW three-phase backup limited to 3 kW"
+bathroom_hydrobox.Description = "LG HN091MR NK5; heating/cooling, 8 l internal plus 8 l external expansion; 6 kW single-phase backup limited to 3 kW"
 bathroom_fan_coil_center = (
     BATHROOM_LEFT_X+BATHROOM_FAN_COIL_CENTER_WALL_OFFSET,
     BATHROOM_PARTITION_Y-BATHROOM_FAN_COIL_DOOR_WALL_CLEARANCE-BATHROOM_FAN_COIL_SIZE[0]/2,
@@ -1813,6 +1832,13 @@ stair_landing_posts = tuple(
     for row_index, y in enumerate(landing_post_ys, 1)
     for column_index, x in enumerate(landing_post_xs, 1)
 )
+for post in stair_landing_posts:
+    design = ifcopenshell.api.pset.add_pset(house.model, product=post, name="BBIM_TimberDesign")
+    ifcopenshell.api.pset.edit_pset(house.model, pset=design, properties={
+        "MinimumStrengthClass": STAIR_LANDING_POST_GRADE,
+        "RequiredFireRating": "R15",
+        "SupportedStructure": "Stair landing only; not the building floors or walls",
+    })
 upper_stairs = ground.stair(
     (STAIR_UPPER_CENTER_X, STAIR_LANDING_END_Y),
     (STAIR_UPPER_CENTER_X, STAIR_UPPER_END_Y),
@@ -2674,7 +2700,7 @@ purlin_supports = tuple(
     for support_index, y in enumerate(positions, 1)
 )
 
-# Each post row has bare, vertically centred HEBs on either side of the middle wall.
+# Each post row has vertically centred, concrete-infilled HEBs beside the middle wall.
 purlin_support_girders = []
 purlin_support_girder_wall_faces = {}
 for index, y in enumerate(sorted({post.start[1] for post in purlin_supports}), 1):
@@ -2942,7 +2968,7 @@ ifcopenshell.api.pset.edit_pset(house.model, pset=common, properties={"LoadBeari
 upper_bearing_wall_region = box(
     BWT, living_room_right_wall_front_y, HOUSE_WIDTH-BWT, living_room_back_face_y,
 )
-# Centre the Ytong section over the ground wall. The bathroom drywall keeps
+# Centre the Porfix section over the ground wall. The bathroom drywall keeps
 # its existing face, stepping 30 mm in from the thicker masonry on the stair side.
 upper_technical_wall_x = STAIR_LEFT_X-DRY_WALL_WIDTH/2
 living_room_door_opening_x = HOUSE_WIDTH-BWT-LIVING_ROOM_DOOR_WEST_CLEARANCE-ROOM_DOOR_OPENING_WIDTH
@@ -2952,8 +2978,8 @@ wall_kitchen_stairway_u = upper.wall(
     wall_type=mid_wall_type, height=gable_masonry_height,
     cuts=upper_bearing_wall_cuts,
 )
-wall_kitchen_stairway_u.Name = f"Kitchen - stairway load-bearing wall - Ytong Klasik {UPPER_STAIRWAY_WALL_THICKNESS*1000:g} mm"
-wall_kitchen_stairway_u.Description = f"Ytong Klasik {UPPER_STAIRWAY_WALL_THICKNESS*1000:g} mm"
+wall_kitchen_stairway_u.Name = f"Kitchen - stairway load-bearing wall - {GARDEN_ROOMS_WALL_MATERIAL}"
+wall_kitchen_stairway_u.Description = GARDEN_ROOMS_WALL_MATERIAL
 common = ifcopenshell.api.pset.add_pset(house.model, product=wall_kitchen_stairway_u, name="Pset_WallCommon")
 ifcopenshell.api.pset.edit_pset(house.model, pset=common, properties={"LoadBearing": True})
 wall_technical_stairway_u = upper.wall(
@@ -3298,8 +3324,8 @@ collar_ties = tuple(
 roof_layer_storeys = {
     name: house.storey(f"Roof - {name}", elevation=UPPER_FLOOR_START)
     for name in (
-        "Thermal insulation under rafters", "Vapour barrier", "Gypsum plasterboard",
-        "MDF", "Roofing underlay", "Counter-battens", "Tile battens", "Roof tiles",
+        "Thermal insulation under rafters", "Vapour barrier", "Gypsum fibreboard",
+        "Timber boarding", "Roofing underlay", "Counter-battens", "Tile battens", "Roof tiles",
     )
 }
 for layer_name, layer_storey in roof_layer_storeys.items():
@@ -3393,7 +3419,7 @@ def add_timber_clearances(elements, members):
 
 
 def add_roof_build_up(plane, side, purlin_index, eave_x, inner_wall_x):
-    """Build the original house's roof stack on one of the new roof planes."""
+    """Build the timber/INTELLO roof, leaving the installation cavity empty."""
     purlin_inner_x = PURLIN_X_POSITIONS[purlin_index]+(1 if purlin_index == 0 else -1)*PURLIN_SIZE[0]/2
     inner_x = (inner_wall_x, purlin_inner_x)
     purlin_bottom_cut = ((0, 0, purlin_bottom_z),
@@ -3408,15 +3434,16 @@ def add_roof_build_up(plane, side, purlin_index, eave_x, inner_wall_x):
         ("Thermal insulation under rafters", THERMAL_INSULATION_UNDER_RAFTERS_BOTTOM,
          THERMAL_INSULATION_UNDER_RAFTERS, "Thermal insulation", "#E8D36D", 0),
         ("Vapour barrier", VAPOUR_BARRIER_BOTTOM, VAPOUR_BARRIER_THICKNESS, "Vapour barrier", "#4A90E2", 0.35),
-        ("Gypsum plasterboard", GYPSUM_PLASTERBOARD_BOTTOM, GYPSUM_PLASTERBOARD_THICKNESS,
-         "Gypsum plasterboard", "#E8E5DE", 0),
-        ("MDF", MDF_BOTTOM, MDF_THICKNESS, "MDF", "#f2b6d0", 0),
+        *(("Gypsum fibreboard", GYPSUM_PLASTERBOARD_BOTTOM+index*ROOF_FERMACELL_LAYER_THICKNESS,
+           ROOF_FERMACELL_LAYER_THICKNESS, "Gypsum fibreboard", "#E8E5DE", 0)
+          for index in range(ROOF_FERMACELL_LAYER_COUNT)),
+        ("Timber boarding", ROOF_BOARDING_BOTTOM, ROOF_BOARDING_THICKNESS, "Wood", "#f4d35e", 0),
         ("Roofing underlay", UNDERLAY_BOTTOM, UNDERLAY_THICKNESS, "Roofing underlay", "#3B4148", 0),
         ("Roof tiles", ROOF_TILE_BOTTOM, ROOF_TILE_THICKNESS, "Roof tiles", ROOF_TILE_COLOR, 0),
     )
     layers = []
     for key, offset, thickness, material, color, transparency in definitions:
-        is_inner = key in {"Thermal insulation under rafters", "Vapour barrier", "Gypsum plasterboard"}
+        is_inner = key in {"Thermal insulation under rafters", "Vapour barrier", "Gypsum fibreboard"}
         is_tile = key=="Roof tiles"
         x_limits = inner_x if is_inner else outer_x if is_tile else board_x
         y_limits = inner_y if is_inner else tile_y if is_tile else board_y
@@ -3424,8 +3451,16 @@ def add_roof_build_up(plane, side, purlin_index, eave_x, inner_wall_x):
             (roof_vertical_cut(inner_wall_x), roof_vertical_cut(purlin_inner_x), purlin_bottom_cut) if is_inner
             else () if is_tile else (roof_vertical_cut(inset_eave_x),)
         )
+        layer_name = f"{side} {key}"
+        if key == "Gypsum fibreboard":
+            index = round((offset-GYPSUM_PLASTERBOARD_BOTTOM)/ROOF_FERMACELL_LAYER_THICKNESS)+1
+            layer_name = f"{side} Fermacell {index}/{ROOF_FERMACELL_LAYER_COUNT}"
+        elif key == "Vapour barrier":
+            layer_name = f"{side} INTELLO vapour control membrane"
+        elif key == "Roofing underlay":
+            layer_name = f"{side} SOLITEX MENTO 3000"
         layer = plane.layer(
-            f"{side} {key}", outline=roof_layer_outline(plane, x_limits, y_limits, offset, thickness),
+            layer_name, outline=roof_layer_outline(plane, x_limits, y_limits, offset, thickness),
             z_offset=offset, thickness=thickness, material=material, color=color,
             transparency=transparency, extra_cuts=extra_cuts,
         )
@@ -3472,7 +3507,7 @@ flat_ceiling_plane = roof.plane(
 
 
 def add_horizontal_roof_layers():
-    """Join the sloped plasterboard undersides, preserving the horizontal stack."""
+    """Join the sloped linings with INTELLO, an empty cavity and 3x10mm Fermacell."""
     left = PURLIN_X_POSITIONS[0]+PURLIN_SIZE[0]/2
     right = PURLIN_X_POSITIONS[1]-PURLIN_SIZE[0]/2
     if left >= right:
@@ -3483,11 +3518,19 @@ def add_horizontal_roof_layers():
     for key, offset, thickness, material, color, transparency in (
         ("Vapour barrier", -VAPOUR_BARRIER_THICKNESS, VAPOUR_BARRIER_THICKNESS,
          "Vapour barrier", "#4A90E2", 0.35),
-        ("Gypsum plasterboard", FLAT_GYPSUM_PLASTERBOARD_BOTTOM_Z-FLAT_VAPOUR_BARRIER_TOP_Z,
-         GYPSUM_PLASTERBOARD_THICKNESS, "Gypsum plasterboard", "#E8E5DE", 0),
+        *(("Gypsum fibreboard", FLAT_GYPSUM_PLASTERBOARD_BOTTOM_Z-FLAT_VAPOUR_BARRIER_TOP_Z
+           +index*ROOF_FERMACELL_LAYER_THICKNESS, ROOF_FERMACELL_LAYER_THICKNESS,
+           "Gypsum fibreboard", "#E8E5DE", 0)
+          for index in range(ROOF_FERMACELL_LAYER_COUNT)),
     ):
+        if key == "Gypsum fibreboard":
+            index = round((offset-FLAT_GYPSUM_PLASTERBOARD_BOTTOM_Z+FLAT_VAPOUR_BARRIER_TOP_Z)
+                          /ROOF_FERMACELL_LAYER_THICKNESS)+1
+            name = f"Horizontal Fermacell {index}/{ROOF_FERMACELL_LAYER_COUNT}"
+        else:
+            name = "Horizontal INTELLO vapour control membrane"
         layer = flat_ceiling_plane.layer(
-            f"Horizontal {key}", outline=outline, z_offset=offset, thickness=thickness,
+            name, outline=outline, z_offset=offset, thickness=thickness,
             material=material, color=color, transparency=transparency,
         )
         roof_layer_storeys[key].add(layer)
@@ -3501,7 +3544,7 @@ roof_layers = (
     *add_roof_build_up(roof_west, "West", 1, west_eave_x, HOUSE_WIDTH-BWT),
     *horizontal_roof_layers,
 )
-# The masonry wall already ends below the purlins; only SDK needs a timber pocket.
+# The masonry wall already ends below the purlins; the lining needs a timber pocket.
 cut_roof_layer_at_purlin(wall_technical_cross_u, 1)
 add_timber_clearances((wall_living_room_back_u, wall_kitchen_stairway_u, wall_technical_stairway_u,
                        wall_toilet_end_u, wall_technical_cross_u), purlin_supports)
@@ -3510,7 +3553,7 @@ add_timber_clearances(
      wall_living_room_chimney_front_u, wall_living_room_chimney_back_u, wall_living_room_back_u,
      wall_kitchen_stairway_u, wall_technical_stairway_u, wall_toilet_end_u, wall_technical_cross_u,
      *(layer for layer in roof_layers if layer.material_name in
-       {"Thermal insulation", "Vapour barrier", "Gypsum plasterboard"})),
+       {"Thermal insulation", "Vapour barrier", "Gypsum fibreboard"})),
     (*purlin_connection_beams, *purlin_saddles, *collar_ties),
 )
 roof_tiles_top_z = max(
@@ -3592,6 +3635,22 @@ def add_facade_insulation(drawing, walls=None):
             material="rockwool",
             **endpoints,
         )
+
+
+def add_finished_plan_dimensions(drawing, masonry_bounds, insulation_thickness):
+    """Dimension the finished envelope, outside the garden and east walls."""
+    finish_offset = insulation_thickness+FACADE_THICKNESS
+    x0, y0, x1, y1 = map(float, masonry_bounds)
+    x0, y0, x1, y1 = (x0-finish_offset, y0-finish_offset,
+                      x1+finish_offset, y1+finish_offset)
+    drawing.add_dimension(
+        (x0, y1), (x1, y1), offset=.9,
+        name=f"{drawing.name} Overall width including insulation and facade",
+    )
+    drawing.add_dimension(
+        (x0, y0), (x0, y1), offset=1.15,
+        name=f"{drawing.name} Overall depth including insulation and facade",
+    )
 
 
 def add_perimeter_insulation(drawing):
@@ -4609,7 +4668,7 @@ def electrical_ground_equipment_layouts():
     tank_end = (tx-DHW_TANK_SIZE[0]/2, ty)
     feeds = []
     for key, port_name, end, entry_y, clearance, color, label in (
-        ("hydrobox-backup", "hydrobox_backup", hydrobox_end, top-.12, .20, "red", "Hydrobox 400 V 3~"),
+        ("hydrobox-backup", "hydrobox_backup", hydrobox_end, top-.12, .20, "blue", "Hydrobox 230 V"),
         ("dhw-booster", "dhw_booster", tank_end, top-.26, .10, "blue", "TV 230 V"),
     ):
         port = ports[port_name]
@@ -4717,14 +4776,27 @@ def electrical_upper_living_street_socket_layout():
 
 
 def electrical_upper_cooker_layout():
-    """One five-core feed for the hob and oven, ending at a cooker connection box."""
+    """Dedicated five-core hob feed; only L1/L2 are used."""
     origin = electrical_trunk_layout()["up"]
     diagonal = (origin[0]-.20, origin[1]+.20)
     cooker = sewer_fixture_center(kitchen_cooker)
     connection = (kitchen_wall_face_x-ELECTRICAL_SOCKET_WALL_OFFSET-.14, cooker[1])
     return dict(key="cooker", kind="fixed", color="red",
                 route=(origin, diagonal, (connection[0], diagonal[1]), connection),
-                label="Sporák 400/230 V", label_position=(connection[0]-.24, connection[1]+.14),
+                label="Varná deska L1/L2", label_position=(connection[0]-.24, connection[1]+.14),
+                alignment="right", compact_label=True)
+
+
+def electrical_upper_oven_layout():
+    """Independent 230 V oven feed beside the hob, without joining its circuit."""
+    origin = electrical_trunk_layout()["up"]
+    cooker = electrical_upper_cooker_layout()
+    hob_end = cooker["route"][-1]
+    connection = (hob_end[0]-.14, hob_end[1]-.22)
+    diagonal = (origin[0]-.32, origin[1]+.32)
+    return dict(key="oven", kind="fixed", color="blue",
+                route=(origin, diagonal, (connection[0], diagonal[1]), connection),
+                label="Trouba 230 V", label_position=(connection[0]-.24, connection[1]-.16),
                 alignment="right", compact_label=True)
 
 
@@ -4934,7 +5006,7 @@ def electrical_distribution_circuits():
         room_socket_circuit("1.NP", room, layout)
     circuits.extend((
         Circuit("fan-coils", "1.NP", "Společný okruh", "fan_coil", "1.NP + podkroví"),
-        Circuit("hydrobox-backup", "1.NP", "Hydrobox, dohřev max. 3 kW", "three_phase_appliance", "0.04"),
+        Circuit("hydrobox-backup", "1.NP", "Hydrobox, dohřev max. 3 kW", "appliance", "0.04"),
         Circuit("dhw-booster", "1.NP", "Patrona TV 2,5 kW", "appliance", "0.04"),
     ))
     circuits.append(Circuit("upper-lighting", "Podkroví", "Celé podlaží", "light", "1.01–1.03"))
@@ -4942,8 +5014,8 @@ def electrical_distribution_circuits():
         circuits.append(Circuit(f"living-{side}-sockets", "Podkroví", f"Obývací pokoj {label}",
                                 "socket", living_room.room_id))
     room_socket_circuit("Podkroví", upper_hallway, electrical_upper_hallway_layout())
-    circuits.append(Circuit("cooker", "Podkroví", "Sporák – deska a trouba",
-                            "three_phase_appliance", living_room.room_id))
+    circuits.append(Circuit("cooker", "Podkroví", "Varná deska",
+                            "two_phase_appliance", living_room.room_id))
     for appliance in electrical_upper_appliance_layouts():
         circuits.append(Circuit(appliance["key"], "Podkroví", appliance["label"],
                                 "socket", appliance["room"]))
@@ -4957,9 +5029,11 @@ def electrical_distribution_circuits():
     for name, _, _, _ in electrical_basement_three_phase_layout():
         description, room = {"Garage": ("Garáž", "S.03"), "Heat pump": ("Tepelné čerpadlo", "venku")}[name]
         circuits.append(Circuit(f"basement-{name}", "Suterén", description,
-                                "three_phase" if name == "Garage" else "three_phase_appliance", room))
+                                "three_phase" if name == "Garage" else "appliance", room))
     circuits.append(Circuit("cov-blower", "Suterén", "ČOV – dmychadlo",
                             "appliance"))
+    # Append to preserve all existing FA/FI/WL tags, including heat pump and ČOV.
+    circuits.append(Circuit("oven", "Podkroví", "Trouba", "appliance", living_room.room_id))
     return specify_circuits(circuits)
 
 
@@ -5017,7 +5091,7 @@ def add_sewer_floor_change(drawing, point, direction, name):
 if "basement" in sys.argv:
     drawing1 = house.add_drawing(
         "basement", x=HOUSE_WIDTH/2, y=HOUSE_DEPTH/2,
-        # Keep the cut just above the heat pump's coplanar bottom/plan footprint.
+        # Cut through the basement openings and the outdoor heat-pump casing.
         z=BASEMENT_FINISHED_FLOOR_HEIGHT+1.01,
         radius=7, storeys=[basement], right_panel_width=60,
         door_annotations=False, automatic_plan_annotations=True,
@@ -5134,6 +5208,9 @@ if "basement" in sys.argv:
     drawing1.add_dimension(
         start=tuple(float(v) for v in basement_plan_min),
         end=(float(basement_plan_min[0]), float(basement_plan_max[1])), offset=.7,
+    )
+    add_finished_plan_dimensions(
+        drawing1, (*basement_plan_min, *basement_plan_max), EXTERIOR_XPS_INSULATION_THICKNESS,
     )
     drawing1.add_dimension(
         start=(float(basement_plan_max[0])+.6, float(basement_plan_min[1])),
@@ -5535,6 +5612,9 @@ if "ground" in sys.argv:
     drawing1.add_dimension(start=(0, 0), end=(HOUSE_WIDTH, 0), offset=-1.75)
 	# hloubka domu (bez izolace)
     drawing1.add_dimension(start=(0, 0), end=(0, HOUSE_DEPTH), offset=0.7)
+    add_finished_plan_dimensions(
+        drawing1, (0, 0, HOUSE_WIDTH, HOUSE_DEPTH), FACADE_INSULATION_THICKNESS,
+    )
 	# hloubka mistnosti do zahrady
     drawing1.add_dimension(
         start=(BWT+0.5, GARDEN_ROOMS_WALL_Y+GARDEN_ROOMS_WALL_THICKNESS),
@@ -5879,7 +5959,7 @@ if "ceiling2" in sys.argv:
         f"0.03: nosníky {ROOM3_CEILING_BEAM_LENGTH*1000:.0f} mm; uložení obvod {ROOM3_CEILING_EAST_BEARING*1000:.0f} mm / střed {ROOM3_CEILING_MIDDLE_BEARING*1000:.0f} mm.",
         f"0.05: nosníky {BATHROOM_CEILING_BEAM_LENGTH*1000:.0f} mm; uložení {BATHROOM_CEILING_BEARING*1000:.0f} mm na obou koncích.",
         "Uložení nosníků je nutné upravit podle stěn v 1.NP.",
-        f"Pod sloupky vaznic: dělené HEB{PURLIN_SUPPORT_GIRDER_HEB} bez obetonování, výškově vystředěné ve stropě; uložení {PURLIN_SUPPORT_GIRDER_BEARING*1000:.0f} mm na všech stěnách.",
+        f"Pod sloupky vaznic: HEB{PURLIN_SUPPORT_GIRDER_HEB} s betonovou výplní mezi pásnicemi pro R30; uložení {PURLIN_SUPPORT_GIRDER_BEARING*1000:.0f} mm na všech stěnách.",
         f"Otvor schodiště: {(ceiling_stair_opening_end_y-FRONT_WALL_THICKNESS)*1000:.0f} mm od vnitřního líce uliční stěny.",
         f"Schodiště: HEB180 s uložením {STAIRWAY_HEB_BEARING*1000:.0f} mm.",
         f"0.03: dvě samostatné skladby, odstup od HEB {ROOM3_CEILING_HEB_CLEARANCE*1000:g} mm na obou stranách.",
@@ -6189,6 +6269,9 @@ if "upper" in sys.argv:
         )
     drawing1.add_dimension(start=(0, 0), end=(HOUSE_WIDTH, 0), offset=-1.75)
     drawing1.add_dimension(start=(0, 0), end=(0, HOUSE_DEPTH), offset=0.7)
+    add_finished_plan_dimensions(
+        drawing1, (0, 0, HOUSE_WIDTH, HOUSE_DEPTH), FACADE_INSULATION_THICKNESS,
+    )
     drawing1.add_dimension(
         start=(BWT, HOUSE_DEPTH-UPPER_BACK_WALL_THICKNESS-0.95),
         end=(HOUSE_WIDTH-BWT, HOUSE_DEPTH-UPPER_BACK_WALL_THICKNESS-0.95),
@@ -6781,8 +6864,8 @@ def add_house_section(cut, name, pdf):
             )
     drawing.add_material_legend([
         ("wood-solid", "Dřevo"),
-        ("mdf-solid", "MDF záklop"),
-        ("vapour-barrier-solid", "OSB záklop + parobrzda"),
+        ("vapour-barrier-solid", "Parobrzda INTELLO"),
+        ("solid-white", "Sádrovláknitý podhled Fermacell"),
         ("solid-white", "Nosná zeď - VPC Cihla 240 mm"),
         ("ytong-klasik", f"Nosná zeď - {GARDEN_ROOMS_WALL_MATERIAL}"),
         ("vpc-240-10-18-solid", f"Nosná zeď - {UPPER_EXTERIOR_WALL_MATERIAL}"),
@@ -7098,6 +7181,11 @@ def add_exterior_elevation_marks(drawing, name, terrain_profile):
 def add_exterior_view(name, camera, direction, *, drawing_name=None,
                       scale=POHLEDY_SCALE, street_uphill_endpoint=None, elevation_marks=False):
     """Create a complete elevation for the shared exterior-view sheet."""
+    if name == "pohled_ulice":
+        # The relocated outdoor unit projects beyond the old camera plane.
+        # Keep the whole casing in front of the camera in both street views.
+        pump_y = sewer_fixture_center(heat_pump)[1]
+        camera = (camera[0], min(camera[1], pump_y-HEAT_PUMP_SIZE[1]/2-.5))
     view_top = max(roof_tiles_top_z, chimney.storey.elevation+chimney.end_height)
     terrain_profile = list(TERRAIN_PROFILES[name])
     radius = 6.5
@@ -7334,7 +7422,7 @@ if "kanal" in sys.argv or "kanal_schematic" in sys.argv:
         ("Přízemí - hotová podlaha", 0.0),
         ("Přízemí - hotový podhled", sewer_schematic_ground_ceiling),
         ("Podkroví - hotová podlaha", sewer_schematic_upper_floor),
-        ("Podkroví - vodorovný sádrokarton", FLAT_GYPSUM_PLASTERBOARD_BOTTOM_Z-sewer_schematic_datum),
+        ("Podkroví - vodorovný podhled Fermacell", FLAT_GYPSUM_PLASTERBOARD_BOTTOM_Z-sewer_schematic_datum),
         ("Střecha - horní líc krytiny", sewer_schematic_roof_height),
     )
     sewer_schematic_line_start, sewer_schematic_line_end = -1.0, 12.0
@@ -8114,8 +8202,8 @@ if "elektro" in sys.argv or "elektro_basement" in sys.argv:
         if is_heat_pump:
             pump = sewer_fixture_center(heat_pump)
             add_electrical_equipment_feed(elektro_basement, dict(
-                key="basement-Heat pump", kind="fixed", color="red", route=route,
-                label="TČ 400 V 3~", alignment="left",
+                key="basement-Heat pump", kind="fixed", color="blue", route=route,
+                label="TČ 230 V / L3", alignment="left",
                 label_position=(pump[0]+HEAT_PUMP_SIZE[0]/2+.12, pump[1]),
             ))
             continue
@@ -8132,7 +8220,7 @@ if "elektro" in sys.argv or "elektro_basement" in sys.argv:
     elektro_basement.add_notes([
         f"{equipment_circuits['basement-lighting']}: společný světelný obvod celého 1.PP, L3, B10, A/30 mA. Růžové trasy jsou větve tohoto obvodu.",
         f"{equipment_circuits['ventilation']}: samostatná zásuvka 230 V pro HERU; elektrický dohřev jednotky deaktivován.",
-        f"{equipment_circuits['basement-Heat pump']}: samostatný pevný přívod 400 V k venkovní jednotce TČ. Čtvereček označuje pevné připojení.",
+        f"{equipment_circuits['basement-Heat pump']}: samostatný pevný přívod 230 V / L3 k venkovní jednotce TČ. Čtvereček označuje pevné připojení.",
     ])
     elektro_basement.render(WORK_DIR / "elektro_basement.svg", pdf=PDF_ELEKTRO_BASEMENT)
 
@@ -8217,7 +8305,7 @@ if "elektro" in sys.argv or "elektro_ground" in sys.argv:
     equipment_circuits = electrical_circuit_ids()
     elektro_ground.add_notes([
         f"{equipment_circuits['ground-lighting']}: společný světelný obvod 1.NP včetně vstupu a schodiště s mezipodestou, L1, B10, A/30 mA. Růžové trasy jsou větve tohoto obvodu.",
-        f"{equipment_circuits['hydrobox-backup']}: samostatný pevný přívod hydroboxu 400 V, dohřev omezen na 3 kW. {equipment_circuits['dhw-booster']}: samostatný přívod patrony TV 230 V / 2,5 kW přes stykač v rozvaděči.",
+        f"{equipment_circuits['hydrobox-backup']}: samostatný pevný přívod hydroboxu 230 V / L2, dohřev omezen na 3 kW. {equipment_circuits['dhw-booster']}: samostatný přívod patrony TV 230 V / 2,5 kW přes stykač v rozvaděči.",
         "Čtvereček označuje pevné připojení. Okolní zásuvky koupelny patří do obecného zásuvkového obvodu, nikoli do těchto přívodů.",
     ])
     elektro_ground.render(WORK_DIR / "elektro_ground.svg", pdf=PDF_ELEKTRO_GROUND)
@@ -8232,7 +8320,7 @@ if "elektro" in sys.argv or "elektro_upper" in sys.argv:
         {"color": ELECTRICAL_LIGHT_CIRCUIT_COLOR, "line_width": ELECTRICAL_LINE_WIDTH,
          "description": "Světelný okruh"},
         {"color": "blue", "line_width": ELECTRICAL_LINE_WIDTH, "description": "Zásuvkový okruh"},
-        {"color": "red", "line_width": ELECTRICAL_LINE_WIDTH, "description": "Přívod sporáku 400/230 V"},
+        {"color": "red", "line_width": ELECTRICAL_LINE_WIDTH, "description": "Přívod varné desky L1/L2"},
         {"color": ELECTRICAL_FAN_COIL_CIRCUIT_COLOR, "line_width": ELECTRICAL_LINE_WIDTH,
          "description": "Okruh Fancoily"},
     ))
@@ -8258,11 +8346,12 @@ if "elektro" in sys.argv or "elektro_upper" in sys.argv:
     })
     add_room_socket_routes(elektro_upper, f"{living_room.room_id} street-side", electrical_upper_living_street_socket_layout())
     add_electrical_equipment_feed(elektro_upper, electrical_upper_cooker_layout())
+    add_electrical_equipment_feed(elektro_upper, electrical_upper_oven_layout())
     elektro_upper.add_notes([
         f"{electrical_circuit_ids()['upper-lighting']}: společný světelný obvod 2.NP, L2, B10, A/30 mA. Růžové trasy místností jsou větve tohoto obvodu.",
         f"Světlo schodišťové mezipodesty a jeho ovládání patří k obvodu {electrical_circuit_ids()['ground-lighting']} (1.NP, L1); jeho N se nespojuje s N obvodu 2.NP.",
-        "Sporák: jeden společný přívod CYKY-J 5×2,5 mm² pro varnou desku a troubu, L1–L3, N a PE; společné jištění B16/3P+N a RCD typu A, 30 mA.",
-        "Čtvereček označuje pevné připojení. Konečné připojení sporáku nebo rozdělení v připojovací krabici dle zvolených spotřebičů a jejich montážních návodů.",
+        "Varná deska: samostatný CYKY-J 5×2,5 mm², L1/L2, N a PE; L3 rezerva. B16/3P+N, typ A/30 mA, dle montážního návodu desky.",
+        "Trouba: samostatný CYKY-J 3×2,5 mm², L1, B16/1P+N, typ A/30 mA. Čtvereček označuje pevné připojení; zakončení dle spotřebiče.",
     ])
     appliance_circuit_ids = electrical_circuit_ids()
     for appliance in electrical_upper_appliance_layouts():

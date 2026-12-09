@@ -1,4 +1,4 @@
-"""Winter checks of the selected Mitsubishi/IVAR heating system; no drawing regeneration.
+"""Winter checks of the selected LG/IVAR heating system; no drawing regeneration.
 
 Uses the geometry in cache/heating_loss.json, verifies its fingerprints, and
 keeps estimates distinct from manufacturer ratings and commissioning tests.
@@ -194,11 +194,11 @@ def equipment_clearance(ifc_path, ceiling_z, floor_z=0):
     return dict(equipment_plan_gap_m=float(gap),
                 # This checks only the stated dimensions, not the door sweep,
                 # side access, support structure or the complete service envelope.
-                checked_dimensions_pass=bool(top_gap >= .20
+                checked_dimensions_pass=bool(top_gap >= .30
                             and (basin_gap is None or basin_gap >= .50)
                             and b0[2] >= t1[2]),
                 service_access_verified=False,
-                top_gap_m=top_gap, required_top_gap_m=.20,
+                top_gap_m=top_gap, required_top_gap_m=.30,
                 basin_vertical_gap_m=basin_gap, required_basin_vertical_gap_m=.50,
                 hydrobox_bottom_above_floor_m=float(h0[2]-floor_z),
                 hydrobox_top_above_floor_m=float(h1[2]-floor_z),
@@ -317,8 +317,8 @@ def run_checks(source=Path("house2.py"), ifc=Path("house2.ifc"), daily_mixed_l=3
                cold_point_dhw_water_max_kw=dict(HP_CAPACITY[55])[-15])
     winter_capacity = dict(HP_CAPACITY[40])[-15]
     electric = dict(compressor_kw_at_minus15_w40=winter_capacity/HP_COP_A_MINUS15_W40,
-                    backup_kw=9, proposed_backup_limit_kw=3, dhw_booster_kw=2.5,
-                    coincident_input_kw=winter_capacity/HP_COP_A_MINUS15_W40+9+2.5,
+                    backup_kw=6, proposed_backup_limit_kw=3, dhw_booster_kw=2.5,
+                    coincident_input_kw=winter_capacity/HP_COP_A_MINUS15_W40+6+2.5,
                     proposed_coincident_input_kw=winter_capacity/HP_COP_A_MINUS15_W40+3+2.5,
                     coordination=electrical_assessment())
     return dict(source_hashes=cached["input_sha256"], assumptions=dict(
@@ -403,7 +403,7 @@ def accessory_report(estimates):
         f"Denních 12,05 kWh odpovídá v tomto pouze početním modelu ochlazení celých 400 l "
         f"z 55 °C na **{tank['equivalent_mixed_start_c']:.1f} °C**. Není to předpověď "
         'skutečného rozvrstvení po sprchování. Za mírného počasí se zkouší přívod 60 °C '
-        'a tabulkové maximum A7/W60 6,8 kW; za −15 °C přívod 55 °C / zdroj nejvýše 5,7 kW, '
+        'a tabulkové maximum A7/W60 7,0 kW; za −15 °C přívod 55 °C / zdroj nejvýše 5,32 kW, '
         'dosažení 50 °C a následné dokončení elektrickou patronou.','',
         '| UA [kW/K] | Denní obnova na 55 °C, přívod 60 °C [h TČ] | Denní zimní obnova na 50 °C, přívod 55 °C [h TČ] | Studený start 10→55 °C, přívod 60 °C [h TČ] |',
         '|---:|---:|---:|---:|']
@@ -414,7 +414,7 @@ def accessory_report(estimates):
         'patronou 2,5 kW. Ta může běžet v době, kdy kompresor opět vytápí dům. '
         'Dolní osazení v přírubě M ve výšce 320 mm umožňuje ohřev větší části nádrže '
         'přirozeným prouděním; časy nadále vycházejí z idealizovaného promíchaného objemu. '
-        'Při zprovoznění se funkční zkouškou nastaví čidla a řízení Mitsubishi '
+        'Při zprovoznění se funkční zkouškou nastaví čidla a řízení LG '
         'a zaznamenají teploty ve spodní i horní části nádrže při hygienickém cyklu.',
         'Přesné výsledky zkoušené citlivosti jsou v tabulce; v návrhovém mrazu následuje '
         'po dosažení 50 °C dokončení patronou. '
@@ -437,9 +437,9 @@ def report(r):
     selected=cases[1]
     lines=[
         '# D.1.2.1-VYT-03. Technické ověření vytápění a přípravy TV','',
-        '**RD Lažánky – aktualizace 7. 12. 2026**','',
+        '**RD Lažánky – aktualizace 8. 12. 2026**','',
         '## 1. Zvolená soustava a výsledek','',
-        f'Mitsubishi Electric Ecodan {HP_OUTDOOR} + {HP_INDOOR}, šest paralelních FCU: 4× IVAR.SL DC600 '
+        f'LG THERMA V {HP_OUTDOOR} + {HP_INDOOR}, šest paralelních FCU: 4× IVAR.SL DC600 '
         '(pokoje 0.01–0.03 a chodba 0.04), 1× IVAR.SL DC1000 (obývací pokoj 1.01) '
         'a 1× Reverso BT400 (koupelna 0.05). Zásobník TV QUANTUM Q7-400-WWM, 400 l pro čtyři osoby.',
         'Návrh vytápění: +20 °C, koupelna +25 °C, venku −15 °C, voda 40/35 °C. '
@@ -448,9 +448,9 @@ def report(r):
         '0.01–0.03; u chodby, koupelny a obývacího pokoje jsou přípustné vyšší '
         'otáčky podle potřebného výkonu. Kamna nejsou započtena jako automatický zdroj.',
         f"Při suterénu +5 °C je ztráta **{selected['heat_loss']['total_w']/1000:.2f} kW** "
-        f"a Mitsubishi při A−15/W40 poskytuje **{selected['capacity_kw']['40']:.2f} kW**, rezerva **{selected['capacity_kw']['40']-selected['heat_loss']['total_w']/1000:.2f} kW**. "
-        'Investorem je zvolen třífázový model Power Inverter výkonové třídy 8 kW (A2/W35). '
-        'Vestavěný 9kW třífázový dohřev se pro přívod 3×25 A navrhuje omezit na 3 kW; pro společné prostory je přijata níže uvedená koncepce předání tepla '
+        f"a LG při A−15/W40 poskytuje **{selected['capacity_kw']['40']:.2f} kW**, rezerva **{selected['capacity_kw']['40']-selected['heat_loss']['total_w']/1000:.2f} kW**. "
+        'Investorem je zvolen jednofázový model THERMA V výkonové třídy 7 kW (A7/W35). '
+        'Vestavěný 6kW jednofázový dohřev se pro přívod 3×32 A navrhuje omezit na 3 kW; pro společné prostory je přijata níže uvedená koncepce předání tepla '
         'do místností bez těles. Přesný čas nabíjení TV závisí na skutečném provedení. Jde o předběžné technické ověření, nikoli normový výpočet ČSN EN 12831-1.','',
         '## 2. Ztráty a zdroj','',
         'Použita je aktuální geometrie VYT-02 a návrhová citlivost vodivostí: minerální vata '
@@ -458,14 +458,14 @@ def report(r):
         'vrstev; nezapočítávají se slunce, osoby ani kamna. Větrání 240 m³/h, účinnost 77 %, '
         'dodatečná infiltrace 0,10 h⁻¹ a přirážka tepelných mostů ΔU 0,05 W/(m²·K). '
         'Vlastní ztráty suterénu se k jeho podlaze nepřičítají podruhé.','',
-        '| Venku / suterén [°C] | 1.NP [kW] | 2.NP [kW] | Celkem [kW] | Mitsubishi W40 [kW] | Rezerva [kW] |',
+        '| Venku / suterén [°C] | 1.NP [kW] | 2.NP [kW] | Celkem [kW] | LG W40 [kW] | Rezerva [kW] |',
         '|---|---:|---:|---:|---:|---:|']
     for c in cases:
         loss=c['heat_loss']['total_w']/1000
         lines.append(f"| {c['outdoor_c']:+g} / {c['basement_c']:+g} | {c['floor_kw']['0.']:.2f} | {c['floor_kw']['1.']:.2f} | {loss:.2f} | {c['capacity_kw']['40']:.2f} | {c['capacity_kw']['40']-loss:.2f} |")
-    lines += ['', 'Výkony jsou tabulková maxima Mitsubishi, nikoli tichý režim. Výrobce zahrnuje '
-        'odmrazování do šedě vyznačených bodů tabulky (−7 a +2 °C); nelze tento údaj zobecnit '
-        f"na každou buňku. Při hypotetickém suterénu −15 °C zbývá asi {cases[0]['capacity_kw']['40']-cases[0]['heat_loss']['total_w']/1000:.2f} kW; "
+    lines += ['', 'Výkony jsou tabulková maxima LG, nikoli tichý režim. Výrobce zahrnuje '
+        'odmrazování do maximální výkonové tabulky; provozní podmínky ovlivňují '
+        f"dosažený výkon. Při hypotetickém suterénu −15 °C zbývá asi {cases[0]['capacity_kw']['40']-cases[0]['heat_loss']['total_w']/1000:.2f} kW; "
         'nejde o zaručenou horní mez skutečné ztráty. '
         'Změna infiltrace na 0,20 h⁻¹, účinnosti větrání nebo tepelných mostů může rezervu vyčerpat. '
         'Přesný návrhový stav se koordinuje se stavební částí a energetickým hodnocením.','',
@@ -524,7 +524,7 @@ def report(r):
         'zachovává spouštěcí práh vodní sondy Reverso nad 35 °C.','',
         '## 4. Hydraulika a objem','',
         'Šest větví: pět IVAR s ventilovou sadou IVAR.139 V20139 a ECA644II; jedna samostatně '
-        'koordinovaná jednotka Reverso BT400. Vestavěné čerpadlo Mitsubishi, společná potrubí 32×3 mm, větve SL600 '
+        'koordinovaná jednotka Reverso BT400. Vestavěné čerpadlo LG, společná potrubí 32×3 mm, větve SL600 '
         '20×2 mm a SL1000 32×3 mm. Větev Reverso BT400 20×2 mm, přechody na G 3/4 vpravo. '
         'Kontrolní délky jsou 20 m společných a 30 m každé větve, vždy součet přívodu a zpátečky; '
         'nejde o zaměřené trasy ani délku schématických šipek.','',
@@ -535,7 +535,7 @@ def report(r):
     lines += ['', f"Součet větví **{h['total_branch_l_h']:.0f} l/h**, zdroj **{HP_FLOW_L_H:.0f} l/h**; "
         f"obtok přibližně **{h['bypass_l_h']:.0f} l/h**. Nejvyšší kontrolní cesta "
         f"**{h['maximum_route_kpa']:.1f} kPa** proti konzervativně odečteným **{h['available_head_kpa']:.1f} kPa** "
-        'z křivky ERSF při rychlosti 5 a zvoleném průtoku (B-123). '
+        'z křivky čerpadla HN091MR při 100% nastavení a zvoleném průtoku. '
         f"Při přívodu 40 °C je smíšená zpátečka asi **{h['controlled_return_c']:.1f} °C**. "
         'Spád 5 K je návrhový na větvích; obtok mění spád zdroje. Ztráty zahrnují Darcyho '
         'výpočet vody přibližně 10 °C, 50 % potrubních odporů na tvarovky a 20 kPa na společné '
@@ -546,29 +546,29 @@ def report(r):
         'ventilů a kontrolu letního průtoku obsahuje VYT-05. Konečné vyvážení '
         'respektuje skutečné armatury a délky.',
         'Regulus PS50ZC, 51 l sériově na zpátečce prostorového okruhu; Caleffi519500 před bufferem '
-        'zajistí průtok při zavřených místních ventilech. Dovolený rozsah je 7,2–22,9 l/min; '
-        'projektový průtok je 22,0 l/min. Konzervativní požadavek tabulky pro '
-        'chladnější klima je 5 l uvnitř + 29 l dodatečně, tedy 34 l i v obtokovém režimu. '
+        'zajistí průtok při zavřených místních ventilech. Projektový rozsah je 15–25 l/min; '
+        'projektový průtok je 22,0 l/min. Požadavek '
+        'LG je 20 l s dostupným elektrickým dohřevem, tedy i v obtokovém režimu. Bez dohřevu výrobce požaduje 80 l. Při proudovém odlehčení se proto odstaví celý zdroj; při povoleném zdroji zůstává 3kW dohřev dostupný. '
         'Nastavení obtoku přibližně 35 kPa je počáteční, '
         'potvrzuje se měřením všech provozních stavů. Větev výměníku TV buffer obchází, a proto '
         'musí samostatně splnit objem i průtok.',
         f"Známý objem pěti IVAR je **6,32 l**, Reverso BT400 má **0,52 l**. Kontrolní potrubí má "
-        f"**{v['pipe_allowance_l']:.1f} l**, hydrobox **{v['hydrobox_internal_l']:.1f} l**, prostorová větev včetně všech šesti jednotek "
+        f"**{v['pipe_allowance_l']:.1f} l**, nezapočítaný vnitřní objem hydroboxu **{v['hydrobox_internal_l']:.1f} l** (zahrnutý do 10l rezervy), prostorová větev včetně všech šesti jednotek "
         f"**{v['space_circuit_l']:.1f} l**. S horní návrhovou mezí 30 l spirály TV a 10l rezervou "
         f"je kontrolní součet **{v['total_design_max_l']:.1f} l**, "
-        f"vestavěná topná expanze má **{v['available_expansion_l']:.0f} l**. Při předtlaku 1 bar "
+        f"celková topná expanze (8 l vestavěná + 8 l přídavná) má **{v['available_expansion_l']:.0f} l**. Při předtlaku 1 bar "
         f"a nejvyšším pracovním přetlaku 2,5 bar je přijímaný objem asi **{v['expansion_acceptance_l']:.2f} l**. "
         f"Kontrola s objemovou roztažností 2,3 % (10→70 °C) a 0,5l rezervou potřebuje "
         f"**{v['expansion_required_l']:.2f} l**, tedy méně než dostupný přijímaný objem. "
         'Soustava se provede v této objemové a teplotní obálce; '
         'předtlak a plnicí tlak se nastaví při zprovoznění podle statické výšky.',
         f"51l buffer při rozdílu 5 K uchová **{v['buffer_energy_at5k_kwh']:.3f} kWh**, "
-        'asi 18 minut proti přebytku 1 kW nebo 6 minut proti 3 kW. Minimum A7/W35 je 2,4 kW; '
+        'asi 18 minut proti přebytku 1 kW nebo 6 minut proti 3 kW. Při malém odběru může zdroj cyklovat; '
         'při menší okamžité potřebě se očekává cyklování. Četnost závisí na hysterezi, '
         'aktivním objemu a aktuální teplotě vody, nikoli jen na katalogovém minimu.','',
         '51l nádrž má s izolací průměr 480 mm, výšku 579 mm a hmotnost prázdná asi 38 kg, '
         's vodou nejméně 89 kg. Ponechává se 51 l: samotná stále průtočná nádoba překračuje '
-        'konzervativní požadavek 34 l pro zvolený model. '
+        'požadavek 20 l pro zvolený model s dostupným dohřevem. '
         'Při 5K využitelném rozdílu teplot je energie 0,297 kWh, při ilustračním přebytku '
         '2 kW asi 8,9 min. Větší 97l provedení by uchovalo asi 0,564 kWh, tedy 16,9 min; '
         'jde o ilustraci, nikoli počet startů. Větší nádrž má smysl při doložené potřebě '
@@ -584,18 +584,18 @@ def report(r):
     for c in cases:
         b=c['daily']['40']
         lines.append(f"| {c['outdoor_c']:+g} / {c['basement_c']:+g} | {b['charging_h']:.2f} | {24-b['charging_h']:.2f} | {b['space_backup_kwh']:.2f} |")
-    lines += ['', 'Jde o ideální denní dostupnost: stálý výkon Mitsubishi podle tabulky, bez přepínacích '
+    lines += ['', 'Jde o ideální denní dostupnost: stálý výkon LG podle tabulky, bez přepínacích '
         'ztrát a omezení přenosu výměníku; nulový deficit nepotvrzuje skutečné nabití. '
-        'Při A−15/W55 je dostupné maximum 5,70 kW; bod A−15/W60 tabulka neuvádí. Voda 55 °C sama nezaručuje '
+        'Při A−15/W55 je dostupné maximum 5,32 kW; bod A−15/W60 tabulka neuvádí. Voda 55 °C sama nezaručuje '
         'dokončení celého zásobníku na 55 °C. Návrh proto zahrnuje dolní '
         'elektrickou patronu a řídí nabíjení i hygienický cyklus podle VYT-05. '
         'Studený start 400 l z 10 na 55 °C '
         f"vyžaduje **{d['whole_cold_start_kwh']:.2f} kWh**, nejde o běžný denní odběr.",
         f"Navržená 2,5kW patrona dodá denních 12,05 kWh asi za **{d['booster_only_h']:.2f} h**. "
         'V návrhovém mrazu může ohřívat TV a ponechat kompresoru čas na vytápění. '
-        'Vnitřní automatická záloha je pro přívod 3×25 A navržena s omezením na 3 kW z instalovaných 9 kW. '
-        'Čidlo Mitsubishi PAC-TH011TK2-E (THW5B), externí přepínací ventil OUT4 a stykač patrony '
-        'ovládaný OUT9 se koordinují s řízením jediné Dražice TJ6/4, 2,5 kW, v dolní '
+        'Vnitřní automatická záloha je pro přívod 3×32 A navržena s omezením na 3 kW z instalovaných 6 kW. '
+        'Sada LG PHLTA s čidlem PHRSTA0, externí přepínací ventil přes relé a stykač patrony '
+        'ovládaný výstupem tankového ohřívače sady PHLTA se koordinují s řízením jediné Dražice TJ6/4, 2,5 kW, v dolní '
         'přírubě Quantum ve výšce 320 mm; horní hrdlo 895 mm bude zaslepeno. '
         'Volba výkonové třídy zdroje sama neřeší '
         'nabíjecí charakteristiku zásobníku.','',
@@ -630,20 +630,16 @@ def report(r):
         'Zásobník používá spodní anodu v revizní přírubě; horní druhá anoda je '
         'volitelná a neosazuje se. Přístup ke spodní přírubě se zachová i s '
         'dolní topnou patronou. Pitná expanze se osadí na přístupný studený přívod.',
-        '- Elektro: potvrzeno 3×25 A. Venkovní jednotka 3~400 V, nejvýše 8 A/fázi, '
-        'doporučené jištění 3×16 A. Hydrobox má samostatný třífázový přívod pro 9kW dohřev '
-        '(13 A/fázi); SW2-3 ponechá jen 3kW banku BH1, asi 4,35 A/fázi. '
-        'Patrona TV 2,5 kW zůstává samostatně 230 V, asi 10,9 A. Řídit proudové priority '
-        'všech fází a zabránit nevhodným souběhům s vařením a dalšími spotřebiči. '
-        'Rozdělení fází, přívody a ochrany stanoví část ELE včetně rezervy pro '
-        'budoucích 3×32 A. Při provádění se doplní skutečné délky, kabelové '
-        'výpočty a svorkové zapojení řízení; nastavení se sjednotí s ELE.',
+        '- Elektro: navrženo 3×32 A. Venkovní LG 230 V na L3: 15,7 A plus '
+        '0,6 A rezerva vnitřní elektroniky; samostatný přívod 3×4 mm², C20. '
+        'Dohřev 230 V na L2: instalováno 6 kW, povoleno 3 kW (SW2 #6 ON / #7 OFF), '
+        'přívod 3×4 mm², B16. Patrona TV 2,5 kW na L1 přes stykač. '
+        'Proudové odlehčení nejprve odloží patronu TV, potom přes CN_EXT celý zdroj. '
+        'Nevypíná se síťové napájení. Podrobnosti jsou v ELE a VYT-05.',
         '- Všechna uliční okna: Rw + Ctr ≥40 dB za celé okno včetně rámu, doložené pro '
         'objednané rozměry a způsob otevírání; běžné větrání mechanické při zavření. Pro pokoj 0.03 '
-        'podmíněný odhad vzduchem přenášeného příspěvku TČ používá nově doložené '
-        'výrobcem deklarované maximum normálního provozu 60 dB(A) a '
-        'samostatně předpokládaný účinný rozdíl venek–vnitř 25–30 dB; nejde o odpočet '
-        'Rw + Ctr ani paušální montážní ztrátu. Viz kap. 4.3.2 hlavní zprávy. '
+        'odhad vzduchem přenášeného příspěvku TČ a jeho výpočtové předpoklady '
+        'stanovuje kapitola 4.3.2 hlavní technické zprávy. '
         'Konečné dimenze a měření průtoku ve všech režimech '
         'zůstávají podle technické zprávy; měření při zprovoznění není dopředu provedenou zkouškou.',
         '', 'Funkční hydrauliku, výchozí seřízení, řízení TV, proudové priority a výkonové '

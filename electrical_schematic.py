@@ -30,17 +30,21 @@ def specify_circuits(circuits):
             protection, cable = "B10", "CYKY-J 3×1,5"
         elif circuit.kind == "fan_coil":
             protection, cable = "B10", "CYKY-J 3×1,5"
-        elif circuit.kind in ("three_phase", "three_phase_appliance"):
+        elif circuit.kind in ("three_phase", "three_phase_appliance", "two_phase_appliance"):
             protection, cable = "B16", "CYKY-J 5×2,5"
         else:
             protection, cable = "B16", "CYKY-J 3×2,5"
         rcd_type = "F" if circuit.key in ("fan-coils", "ventilation", "washing-machine") else "A"
-        if circuit.key in ("fridge", "ventilation", "cov-blower"):
+        if circuit.key in ("fridge", "cov-blower"):
             protection = "B10"
+        if circuit.key == "ventilation":
+            protection = "C10"
+        if circuit.key == "hydrobox-backup":
+            cable = "CYKY-J 3×4"  # LG specifies 4 mm²; heater configured to half capacity.
         if circuit.key == "basement-sockets":
             cable = "CYKY-J 3×4"  # Long shared perimeter route.
         if circuit.key == "basement-Heat pump":
-            protection, rcd_type = "C16", "B"
+            protection, cable, rcd_type = "C20", "CYKY-J 3×4", "B"
         result.append(replace(
             circuit, cable=cable, protection=protection,
             phase=CIRCUIT_PHASES[circuit.key], rcd_type=rcd_type,
@@ -137,7 +141,7 @@ def add_distribution_board(house, circuits):
     line(20, 80, 20, 22, "Incoming cable")
     rectangle(16, 18, 24, 22, "RE Meter-board symbol")
     line(17, 20, 23, 20, "RE Meter-board bar", thickness=.65)
-    text(20, 10, "RE · 3×25 A/B", "Incoming source", size=1.8)
+    text(20, 10, "RE · 3×32 A/B", "Incoming source", size=1.8)
     text(20, 4, "Hlavní jistič\npřed elektroměrem", "Upstream main breaker", size=1.8)
 
     circle(45, 180, "F001 Supply junction")
@@ -182,7 +186,9 @@ def add_distribution_board(house, circuits):
         x = first_x+(index-1)*pitch
         identifier, cable_id = f"FA{index:02}", f"WL{index:02}"
         three_phase = circuit.kind in ("three_phase", "three_phase_appliance")
-        poles = "3P+N" if three_phase else "1P+N"
+        two_phase = circuit.kind == "two_phase_appliance"
+        # A standard 3P+N device supplies L1/L2; the third phase core is spare.
+        poles = "3P+N" if three_phase or two_phase else "1P+N"
         line(x, 180, x, 167, f"{identifier} Phase supply")
         circle(x, 180, f"{identifier} Supply junction")
         line(x-1.5, 174, x-1.5, 167, f"{identifier} Neutral supply before RCD", thickness=.13)
@@ -197,13 +203,13 @@ def add_distribution_board(house, circuits):
         text(x-.8, 152.5, "Δ", f"{identifier} Differential release", size=1.5)
         if circuit.separate_rcd:
             # Dedicated type-B RCCB, followed by the heat-pump overcurrent breaker.
-            text(x+2, 166, f"FI{index:02}\n40 A / 4P\nB / {circuit.rcd_ma} mA",
+            text(x+2, 166, f"FI{index:02}\n40 A / {'4P' if three_phase else '2P'}\nB / {circuit.rcd_ma} mA",
                  f"{identifier} Separate RCD specification", size=1.65, align="left")
             line(x, 150, x, 143, f"{identifier} Breaker input")
             line(x, 136, x-.8, 142, f"{identifier} Breaker contact")
             line(x, 136, x, 94, f"{identifier} Breaker output")
             rectangle(x-1.6, 134, x+.8, 144, f"{identifier} Overcurrent breaker")
-            text(x+2, 139, f"{identifier}\n{circuit.protection} / 3P\n{circuit.phase}",
+            text(x+2, 139, f"{identifier}\n{circuit.protection} / {'3P' if three_phase else '1P'}\n{circuit.phase}",
                  f"{identifier} Protection specification", size=1.7, align="left")
         else:
             line(x, 150, x, 94, f"{identifier} RCBO phase output")
@@ -227,11 +233,12 @@ def add_distribution_board(house, circuits):
                 text(x, 15, "3~", f"{identifier} Three-phase load", size=1.8)
         else:
             rectangle(x-3.5, 18, x+3.5, 24, f"{identifier} Equipment load")
-            text(x, 21, "FCU" if circuit.kind == "fan_coil" else "400 V" if three_phase else "230 V",
+            text(x, 21, "FCU" if circuit.kind == "fan_coil" else "2~" if two_phase else "400 V" if three_phase else "230 V",
                  f"{identifier} Equipment symbol label", size=1.8)
         purpose = {"light": "Světla", "socket": "Zásuvky", "three_phase": "3f přívod",
                    "fan_coil": "Fancoily", "appliance": "Pevný přívod",
-                   "three_phase_appliance": "3f pevný přívod"}[circuit.kind]
+                   "three_phase_appliance": "3f pevný přívod",
+                   "two_phase_appliance": "2f pevný přívod"}[circuit.kind]
         description_lines = wrap(circuit.description, width=13)
         for row in range(1, len(description_lines)):
             # Bonsai treats leading '+' as a bullet; keep 'pokoj + KK' together.
@@ -248,10 +255,10 @@ def add_distribution_board(house, circuits):
 
     for row, note in enumerate((
         "QM01: hlavní vypínač. Vývody mají vlastní jističochrániče (RCBO), 30 mA; venkovní TČ má oddělený jistič a chránič dle vývodu.",
-        "Venkovní TČ: jistič C16/3P + chránič 40 A/4P, typ B, 30 mA. Bez společného předřazeného chrániče typu A/AC.",
-        "N každého vývodu prochází vlastním chráničem; za chrániči se N nespojují. PE se nespíná. Sporák: jeden přívod pro desku i troubu, L1–L3.",
+        "Venkovní TČ: jistič C20/1P + chránič 40 A/2P, typ B, 30 mA. Bez společného předřazeného chrániče typu A/AC.",
+        "N každého vývodu prochází vlastním chráničem; za chrániči se N nespojují. PE se nespíná. Deska a trouba mají samostatné obvody.",
         "Jističe a RCBO: Icn ≥ 10 kA. Cu vodiče. Při provádění ověřit délky, uložení, úbytky napětí a vypínací podmínky. Rezerva rozvaděče min. 25 %.",
-        "Nyní 3×25 A; příprava na 3×32 A dle zprávy ELE 2.3.1. RD: InA ≥ 40 A, hlavní přípojnice/bloky ≥ 63 A. QM01 63 A. Ověřit i RE.",
+        "Navrženo 3×32 A dle zprávy ELE 2.3.1. RD: InA ≥ 40 A, hlavní přípojnice/bloky ≥ 63 A. QM01 63 A. Ověřit i RE.",
     )):
         text(2, -20-row*4.5, note, f"Design note {row+1}", size=1.9, align="left")
     return drawing

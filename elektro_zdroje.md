@@ -1,5 +1,18 @@
 # Elektro – pracovní podklady a rozhodnutí
 
+## Aktivní návrh – 8. 12. 2026: LG a 3×32 A
+
+Na pokyn stavebníka nahrazujeme Mitsubishi sestavou LG HU071MR U44 + HN091MR NK5 z cenových důvodů. Původní důvod přechodu na třífázový Mitsubishi (omezení zátěže jedné fáze) zůstává historickou poznámkou; nově je přijat jednofázový LG a hlavní jistič 3×32 A. Předchozí výpočty a zdroje níže nejsou aktuálním výběrem.
+
+LG databook 2022 MFL66101127: PDF s.5 vnitřní rozměry / 8 l / 2×3 kW / přívod 4 mm²; s.8 kompatibilita PHLTA, PHRSTA0 a PHDPC; s.14 charakteristika čerpadla; s.35 maximum při −15/W40 5,83 kW, COP 2,06, při −15/W55 5,32 kW; chladicí tabulka HU071MR A30/W7 7,23 a A35/W7 7,00 kW. Nezapočtený vnitřní objem hydroboxu je pokryt 10l rezervou expanze. Přídavná topná expanze 8 l, celkem16 l. Pitná expanze zůstává DD25.
+
+Akustika: katalog61 dB(A), tichý58, nikoli certifikovaná maxima všech režimů. Návrhová nejistota +3 dB dává denní64/noční61. Noc22–06 tichý režim, dodávka musí dodržet emisní obálku; nejistota není výrobní garance výkonu v tichém režimu. Propagace zahrnuje i další3 dB pro odrazy, oddělené od zdrojové nejistoty. Noční výkony výrobce nejsou doloženy samostatnou tabulkou; omezený3kW dohřev zůstává dostupný.
+
+Přijaté řízení: LG SW2 #6 ON / #7 OFF (poloviční3kW dohřev). CN_EXT Simple operation, rozepnuto OFF. Vstup5–12 V DC pouze bezpotenciálovým kontaktem, nezavádět230 V, kabel max10 m dle návodu. Priorita nejprve odloží2,5kW patronuL1, potom celý zdroj; při povoleném zdroji je dohřev dostupný. Objem51 l splňuje20 l požadovaných s elektrickým dohřevem, nesmí se zaměnit za80 l pro zdroj bez dohřevu.
+
+Výrobní podklady a kontrolní součty jsou v manufacturer_data/lg/sources.json. Technické přílohy přepočítány z aktuálního IFC; návrhové domácí rezervy (trouba3,5kW, myčka/pračka/kuchyň2,3kW) se nepřevádějí bez podkladů na nižší proudy z orientační tabulky stavebníka. Libovolný souběh všech maxim se32 A negarantuje.
+
+
 Tento soubor není součástí vydávané technické zprávy. Aktualizace 7. 12. 2026.
 
 ## Koordinace půdorysných přívodů – 4. 12. 2026
@@ -303,3 +316,16 @@ Ověření rezervy 32 A: dva cílené testy schématu prošly, včetně zachová
 ## ČOV – samostatný obvod, 8. 12. 2026
 
 Doplněn FA23/WL23, L2, B10/1P+N, typ A, 30 mA, CYKY-J 3×2,5 mm². Vývod je přidán na konec seznamu, aby se neměnily značky stávajících obvodů ani FI22 tepelného čerpadla. Dmychadlo je součástí dodávky ČOV; umístění zůstává obecné jako v původním projektu (ochranný box poblíž ČOV, případně na fasádě), bez zakreslení pevné polohy nebo nové půdorysné trasy. Rezerva 0,10 kVA je v bilanci i ve všech provozních stavech, ČOV se neodkládá proudovými prioritami vytápění. Nový nesoudobý součet 31,51 kVA nahrazuje starší hodnoty 31,41 kVA v historii níže/uvedené dříve. Regeneruje se pouze rozvaděč a zprávy ELE a IS01.
+
+
+## Návrat k LG a samostatná trouba — 8. 12. 2026
+
+Stavebník z cenových důvodů vybral návrat k **LG HU071MR U44 + HN091MR NK5**, případně s hlavním jističem 3×32 A. Předložená tabulka fází je návrhem k posouzení, nikoli výčtem všech spotřebičů. Vydané části VYT a základní výpočet zatím popisují Mitsubishi; převod všech profesí je samostatnou koordinovanou revizí, nikoli pouhou záměnou názvu.
+
+LG Engineering Product Data Book 2019 pro HU071MR uvádí maximum 15,7 A a Peak Control 14 A. Novější LG databook2021 opakuje Peak Control 14 A, jmenovité proudy 6,3/6,9 A a jistič 20 A; 13 A ve stejné tabulce patří velikosti 5 kW. Do předběžné kontroly použito konzervativně15,7 A; nevykládat údaj Peak Control jako ověřený libovolně nastavitelný limit 13 A. Hydrobox má samostatný jednofázový dohřev 3+3 kW, katalogově 25 A, který není obsažen v proudu venkovní jednotky. Při ponechání jen 3 kW by šlo přibližně o 13 A; způsob a funkční podmínky omezení se musí přenavázat z Mitsubishi na LG. Samostatná patrona TV 2,5 kW přidá přibližně10,9 A. Základní dokumentace zatím není přepnuta na 32 A ani na nové LG kontakty.
+
+Při ostatních hodnotách z tabulky stavebníka a HERU 1,6 A namísto 1 A vyjdou mezisoučty **29,0 /26,3 /34,0 A**, bez běžných zásuvek, osvětlení, FCU, ČOV a elektrických ohřívačů. Ani tyto hodnoty nepředstavují běžný trvalý provoz. Nová tabulka neslibuje neomezený souběh na 3×32 A. Výkon trouby 13 A je předpoklad stavebníka; dosavadní 3,5kW návrhová rezerva znamená přibližně 15,2 A a zůstává, dokud nebude výkon spotřebiče nebo návrhové omezení změněno.
+
+**Schválená samostatná změna nyní provedena:** původní společný přívod sporáku rozdělen. FA13/WL13 varná deska, L1/L2, CYKY-J 5×2,5, B16/3P+N, A/30 mA, L3 rezervní. Nový FA24/WL24 trouba, L1, CYKY-J 3×2,5, B16/1P+N, A/30 mA. Každý vlastní N za chráničem. Ostatní čísla včetně FA22/FI22 pro současné TČ a FA23 pro ČOV zachována. Horní elektro, rozvaděč a zpráva ELE aktualizovány; celkem 24 obvodů. Při dosavadních návrhových příkonech se nemění součet 31,51 kVA, pouze fáze trouby a samostatné jištění. Předchozí pokyn ke společnému sporáku je touto změnou nahrazen.
+
+Primární/manufakturní podklady a číselné zadání: `manufacturer_data/lg_hu071mr_hn091mr_electrical.json`. LG oficiální leták uvádí pro −15 °C/W40 tabulkový výkon 5,83 kW včetně odmrazování, proti současné orientační ztrátě 4,50 kW. To není nové ověření všech režimů, hydrauliky a akustiky. Je třeba přenavázat napájení, řízení priorit, příslušenství, expanzi, chladivové vedení, montážní rozměry a hluk; změnu předat PENB/PBŘ.

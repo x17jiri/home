@@ -1,5 +1,74 @@
 # House drawing helpers
 
+## Preliminary fire separation study
+
+Run `.venv-pdf/bin/python pbr_distances.py` to generate the preliminary
+radiation calculation **D.3-02** and north-up situation **D.3-03** in
+`official/SO01/D.3. Požárně bezpečnostní řešení/`. Editable Markdown and SVG
+are saved in `src`; numerical results are in `build/house2/pbr_odstupy.json`.
+It reads current construction openings from `house2.ifc`, checks that the
+IFC is no older than `house2.py`, and does not run Blender. The study sums
+simultaneous radiation from all exterior openings, including multiple
+floors, with 40/45/55 kg/m² sensitivity and a 100 mm numerical allowance.
+It is conditional on closed wall/roof surfaces and is **not the final PNP**;
+roof performance and reverse exposure from neighbours remain
+for the PBŘ specialist. See `pbr_zdroje.md` and the focused K1–K4 review list in
+the editable **D.3-01** draft. Numerical checks:
+`.venv-pdf/bin/python -m unittest test_pbr_distances`.
+
+Run `.venv-pdf/bin/python pbr_plans.py` to assemble **D.3-04**, an A3 sheet
+with the three proposed fire layouts, escape arrows, extinguishers, smoke
+alarms and main electrical isolation. It reuses the existing architectural
+SVGs in `build/house2`; regenerate those first after floor-plan changes.
+It does not regenerate IFC or determine fire ratings or escape widths.
+The source SVG is retained next to the PDF in `src`.
+
+Ceiling HEBs now have concrete only between their flanges, using the R30
+insulation detail in EN 1994-1-2:2005, 4.2.2(10), Table 4.3. Steel positions
+and ceiling depth are unchanged. `test_heb_infill` checks geometry and volume.
+Run `.venv-pdf/bin/python pbr_landing_posts.py` for the separate conservative
+C22 landing-post axial fire check; results are saved in
+`build/house2/pbr_landing_posts.json`. It includes buckling and four-sided
+charring, but does not check connections or overall lateral stability.
+
+## Current roof assembly (9 December 2026)
+
+`house2.py` now uses SOLITEX MENTO 3000 (0.45 mm), 24 mm timber boarding,
+200 mm wool between rafters +200 mm below, INTELLO (0.25 mm), an **empty
+40 mm installation cavity formed by 40×60 mm timber battens**, and three separately modelled 10 mm Fermacell
+layers. The former MDF and OSB layers are removed. Tiles, battens and the
+ventilated counter-batten cavity retain their dimensions.
+
+`ROOF_SUPPORT_VERTICAL_ADJUSTMENT` lowers the wall plates and purlins by
+about 10.44 mm to preserve the tile planes, ridge, eave clipping and floor
+levels. Lowest finished-ceiling clearance becomes about **1222 mm**, following the change from a 30 to a 40 mm cavity. The historical `GYPSUM_PLASTERBOARD_*` geometry names remain
+for the restricted ceiling-profile readers; the roof material is gypsum
+fibreboard, not plasterboard. The three sections share the revised SK1. Each board layer is specified as fixed directly to the battens with Fermacell Ø3.9 mm screws, lengths 30/40/55 mm, at ≤200 mm centres and initial timber embedment ≥20 mm. Batten centres are ≤400 mm; their mechanical attachment to the rafters through the under-rafter insulation remains part of the fire/structural detailing. These are specifications, not individually modelled battens or screws and not an assigned REI classification.
+
+`test_house2_roof_assembly.py` checks the exterior profile, three physical
+lining layers, membrane/boarding thicknesses, empty cavity and input-reader
+agreement. `planovane_zmeny.md` records the implemented revision and the
+remaining specialist coordination. Earlier HAMOPY runs used different wool
+distributions; no new moisture simulation is implied by this model revision.
+
+Run `.venv-pdf/bin/python pbr_roof_lining.py` for the separate lining-batten
+check and connection actions, using the actual 1005 mm maximum rafter gap.
+See [the calculation scope and results](pbr_roof_lining_check.md) and
+[the prepared, unsent manufacturer query](pbr_fermacell_dotaz.md).
+This checks the batten section; it does not certify the suspension or complete
+roof R15. No unverified suspension detail has been added to the house model.
+
+## Outdoor heat-pump placement
+
+`HEAT_PUMP_CENTER = (-1.0, -1.35)` in `house2.py` places the outdoor LG
+unit east and streetward of the outside masonry corner. Its casing bottom
+is `HEAT_PUMP_GROUND_CLEARANCE = .10` above `TERRAIN_STREET_EAST_ELEVATION`;
+the IFC height is converted from this survey datum, independently of the
+basement floor. Electrical feed, heating arrow and street-view fan symbol
+follow the furniture placement. This matches the position assessed in VYT-01.
+Street-view cameras also stay at least 0.5 m in front of the casing so the
+unit remains fully visible in elevations and the neighbour comparison.
+
 ## Current documentation folders
 
 Published documents are under `official`: shared A, B and C; house technical
@@ -696,25 +765,23 @@ previous centre in the bottom zone, leaving 95 mm to the inner stairway wall
 face. `BATHROOM_TUV_REFERENCE_DIAMETER` retains the former 700 mm placement
 reference. The 400 l DHW cylinder has a 4.7 m² coil and a declared standing
 heat loss of 66 W (class B); it is separate from any heating buffer. The
-Mitsubishi Electric ERSF-YM9E hydrobox uses its 530 × 800 × 360 mm dimensions:
-360 mm along X, 530 mm along Y, and 800 mm high. It sits 50 mm from the
-stairway wall, with 200 mm clearance from the DHW tank (150 mm required).
-The basin edge is 1000 mm from the hallway wall; the WC stays in place.
-Its position updates the heating arrows and dashed upper-floor projection.
-`HYDROBOX_BOTTOM_ABOVE_FLOOR = 1.36 m` leaves 510 mm above the basin,
-against 500 mm required below the hydrobox. Its top is 2.16 m above the
-finished floor, with 465 mm to the structural ceiling (200 mm required).
-The outdoor PUZ-SWM80YAA measures 1050 × 480 × 1040 mm (X/Y/Z), retains
-300 mm rear and garage-opening gaps, and projects 245 mm past the east corner.
-It has a three-phase 400 V compressor. The ERSF-YM9E 9 kW backup heater
-is also three-phase and is limited to its balanced 3 kW BH1 bank with SW2-3.
-Both equipment feeds are fixed three-phase circuits in the distribution-board
-schematic; the DHW element remains a separate single-phase 2.5 kW circuit.
-The selected-source tables and manufacturer references live in
-`heating_equipment.py`; rated heating sound power is 54 dB(A). Manufacturer-supplied BWP record 3229
-now documents 60 dB(A) maximum normal operation and 54 dB(A) reduced mode;
-the detailed cold/cooling/defrost operating points are not specified. `heating_noise.py` recomputes distances from the
-current equipment and cadastral placement without rendering a drawing.
+LG THERMA V Split uses outdoor HU071MR U44 (950 × 330 × 834 mm)
+and indoor HN091MR NK5 (490 × 850 × 315 mm width/height/depth).
+`HYDROBOX_SIZE` stores depth/width/height in the unit's local axes. Placement
+and feeds derive from the casing geometry, preserving the hallway arrangement
+and the outdoor unit's 300 mm rear and garage-opening clearances.
+The house supply is 3×32 A. Outdoor/auxiliaries use L3, the separately supplied
+6 kW backup is limited to 3 kW on L2, and the separate 2.5 kW DHW element uses L1.
+LG CN_EXT handles source admission without switching compressor mains;
+VYT-05 and ELE specify priorities and delayed reconnection.
+`heating_equipment.py` shares LG capacity, flow, expansion and electrical inputs.
+`heating_noise.py` distinguishes rated 60 dB(A)/quiet 58 dB(A) from design
+allowances: 63 by day, 61 at night with quiet mode, each including 3 dB
+source uncertainty. These are not verified all-mode manufacturer maxima.
+The hydraulic circuit retains the 51 l buffer and adds 8 l expansion to LG's
+internal 8 l. LG PHLTA/PHRSTA0 replaces the Mitsubishi tank interface;
+PHDPC provides hydrobox condensate collection. Historical manufacturer files
+are retained as references, not active equipment selections.
 IVAR SL 600 / 400 / 1000 consoles use casing widths
 1135 / 935 / 1535 mm, 129 mm depth and 579 mm casing height; the shared
 `FAN_COIL_FOOT_HEIGHT = .080 m` gives 659 mm overall height. The
@@ -5907,7 +5974,7 @@ Sources:
 
 The user requested (outside to inside): outer diffusion-open membrane,
 optional 28 mm solid timber boarding, 200 + 200 mm mineral wool, inner
-membrane directly below all wool, 30 mm installation cavity, and three
+membrane directly below all wool, 40 mm installation cavity formed by 40×60 mm timber battens, and three
 10 mm Fermacell gypsum-fibre boards. This is a separate experiment; no
 house geometry or official assembly specification is changed. The outer
 membrane is the recent Sunflex Contact PRO proxy, sd = 0.045 m. The inner

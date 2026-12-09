@@ -1,5 +1,42 @@
 # Vytápění a chlazení – pracovní zdroje
 
+
+## Aktuální akustické posouzení – 8. 12. 2026
+
+VYT-01 nyní používá pouze běžný režim LG, LWA = 60 dB(A). Posouzená poloha je x = −1 m, y = −1,35 m; spodní hrana 100 mm nad odhadnutým terénem. Poloha z akustické varianty je nyní převzata také do modelu, půdorysů a pohledů; souřadnice určuje HEAT_PUMP_CENTER a osazení 100 mm nad východním uličním terénem HEAT_PUMP_GROUND_CLEARANCE v house2.py. Prostý odhad vzdáleností dává přibližně 29 dB(A) u obou sousedů. Prostorový výpočet dává 30,5 dB(A) pro levý RD (maximum sítě) a 18,7 dB(A) před skutečným oknem pravého RD; u vlastního okna 0.03 asi 41,0 dB(A). Samostatná +3dB rezerva zdroje není v těchto hodnotách. Starší zdrojové obálky, noční tichý režim a paušální +3 dB za odrazy v následujících historických záznamech nejsou aktuálním zněním vydané zprávy.
+
+Podklady výpočtu: `heating_noise_paths.py`, varianta `cache/heating_noise_paths_x-1_y-1p35.json`. Referenční okno je sdílené s výpočtem stínění (`survey_points.neighbour_window_point`), nikoli blízký zaměřený parapet bodu 60, který je půdorysně přibližně o 0,57 m vedle. Katastrální obrys a 1,5m výškový rozsah okna jsou geometrickým přiblížením; výška kamenné stěny 418,0 m Bpv je scénář odvozený z pohledů. Výpočet zahrnuje konečné zrcadlové odrazy do čtvrtého řádu a vybrané difrakční cesty, nikoli úplnou implementaci ISO 9613-2. Směrovost konkrétního LG nebyla doložena a nezapočítává se.
+
+- [MZ – chráněný venkovní prostor a chráněný venkovní prostor staveb, zejména s. 3](<https://hluk.nrl.cz/Content/files/Metodicke-navody/mn-chvp-a-chvps.pdf>)
+- [NV 272/2011 Sb., § 2 písm. r), § 12 a příloha č. 3](<https://www.zakonyprolidi.cz/cs/2011-272>)
+- [IEA HPT – směrovost hluku ventilátoru](<https://heatpumpingtechnologies.org/publications/impact-of-heat-pump-installation-on-the-sound-perceived-by-theowner/>)
+
+
+## Oprava akustického vstupu – 8. 12. 2026
+
+Aktuální [specifikace LG HU071MR](<https://www.lg.com/uk/business/hvac/residential-solutions/air-to-water-heat-pump/split/hn091mr-nk5-hu071mr-u44/>) uvádí **akustický výkon60/58 dB(A)** (jmenovitě/tichý) a odvozený **akustický tlak38/36 dB(A) v5 m**. Nadpis překladu „tlak60/58“ je chybný; anglické LG uvádí Sound Power Level. Novější údaj60 nahrazuje61 z dosavadního výpočtu. Samostatná nejistota+3 dB dává denní zdrojovou obálku63, noční zůstává58+3=61. Poloprostorový přepočet2πr² již zahrnuje odraz od země; další+3 dB je projektový příspěvek odrazů od okolních pevných ploch, nikoli druhé započtení samotné země. Není to detailní model kamenné stěny a fasád. Při nominálu bez zdrojové nejistoty vychází obě sousední místa32,9/32,8 dB(A); s nejistotou35,9/35,8. Tichý režim s nejistotou33,9/33,8. Výrobce neuvádí touto dvojicí garantované maximum všech provozních stavů. Dřívější číselné záznamy níže jsou historií.
+
+
+## Aktivní návrh – 8. 12. 2026: LG a 3×32 A
+
+Na pokyn stavebníka nahrazujeme Mitsubishi sestavou LG HU071MR U44 + HN091MR NK5 z cenových důvodů. Původní důvod přechodu na třífázový Mitsubishi (omezení zátěže jedné fáze) zůstává historickou poznámkou; nově je přijat jednofázový LG a hlavní jistič 3×32 A. Předchozí výpočty a zdroje níže nejsou aktuálním výběrem.
+
+LG databook 2022 MFL66101127: PDF s.5 vnitřní rozměry / 8 l / 2×3 kW / přívod 4 mm²; s.8 kompatibilita PHLTA, PHRSTA0 a PHDPC; s.14 charakteristika čerpadla; s.35 maximum při −15/W40 5,83 kW, COP 2,06, při −15/W55 5,32 kW; chladicí tabulka HU071MR A30/W7 7,23 a A35/W7 7,00 kW. Nezapočtený vnitřní objem hydroboxu je pokryt 10l rezervou expanze. Přídavná topná expanze 8 l, celkem16 l. Pitná expanze zůstává DD25.
+
+Akustika: katalog61 dB(A), tichý58, nikoli certifikovaná maxima všech režimů. Návrhová nejistota +3 dB dává denní64/noční61. Noc22–06 tichý režim, dodávka musí dodržet emisní obálku; nejistota není výrobní garance výkonu v tichém režimu. Propagace zahrnuje i další3 dB pro odrazy, oddělené od zdrojové nejistoty. Noční výkony výrobce nejsou doloženy samostatnou tabulkou; omezený3kW dohřev zůstává dostupný.
+
+Přijaté řízení: LG SW2 #6 ON / #7 OFF (poloviční3kW dohřev). CN_EXT Simple operation, rozepnuto OFF. Vstup5–12 V DC pouze bezpotenciálovým kontaktem, nezavádět230 V, kabel max10 m dle návodu. Priorita nejprve odloží2,5kW patronuL1, potom celý zdroj; při povoleném zdroji je dohřev dostupný. Objem51 l splňuje20 l požadovaných s elektrickým dohřevem, nesmí se zaměnit za80 l pro zdroj bez dohřevu.
+
+Výrobní podklady a kontrolní součty jsou v manufacturer_data/lg/sources.json. Technické přílohy přepočítány z aktuálního IFC; návrhové domácí rezervy (trouba3,5kW, myčka/pračka/kuchyň2,3kW) se nepřevádějí bez podkladů na nižší proudy z orientační tabulky stavebníka. Libovolný souběh všech maxim se32 A negarantuje.
+
+
+## Nová volba zdroje — 8. 12. 2026
+
+Stavebník vybral z cenových důvodů návrat k **LG THERMA V Split 7 kW HU071MR U44 + HN091MR NK5**, s ochotou navýšit hlavní jistič na 3×32 A. Historický důvod přechodu na třífázové Mitsubishi níže je překonán touto novou volbou. Zatím jde o vybranou náhradu: model, tepelná ověření a vydaná dokumentace se musí převést jako koordinovaná revize. Střešní experimenty zůstávají oddělené a nepřepisují skladby předané specialistům.
+
+Předběžná kontrola oficiální LG tabulky: při −15°C a výstupní vodě 40 °C **5,83 kW** včetně vlivu odmrazování, proti současné zjednodušené ztrátě přibližně 4,50 kW. Elektrické maximum/Peak Control a samostatné jednofázové dohřevy jsou rozlišeny v `manufacturer_data/lg_hu071mr_hn091mr_electrical.json` a v novém zápisu `elektro_zdroje.md`. Návrhová tabulka 13 A není doloženým maximem 7kW LG. Při převodu nepřebírat specifikaci kontaktů FTC7, objem expanze ani akustické maximum Mitsubishi jako vlastnost LG.
+
+
 Interní seznam podkladů a internetových odkazů. Není součástí vydávané technické zprávy ani jejích příloh. Zachovává i dřívější podklady pro pozdější dohledání; jejich uvedení neznamená potvrzení aktuálního návrhu.
 
 ## Důvod změny tepelného čerpadla – 29. 11. 2026
@@ -124,3 +161,25 @@ Plocha vnějších dveří vytápěné části v modelu 2,446875 m²; snížení
 ## Referenční a maximální výkony Mitsubishi – 29. 11. 2026
 
 Ověřeno v Mitsubishi Electric Ecodan Databook V6.0, A-14 (PDF strana 18) a A-94 (PDF strana 98). Pro PUZ-SWM80YAA: referenční A2/W35 8,00 kW, příkon 2,16 kW, COP 3,70, zkušební průtok 22,9 l/min; referenční A7/W35 6,00 kW, příkon 1,20 kW, COP 5,02, zkušební průtok 17,2 l/min. V podrobné výkonové tabulce jde o body řádku Part load 1. Maximální tabulka při W35: A2 9,3 kW /COP 3,38, A7 8,9 kW /COP 4,66. Rozdíl referenčních 8/6 kW tedy není rozdílem maximální dosažitelné kapacity. Ani skutečná maximální křivka není mezi +2 a +7 přesně monotónní; tabulka sama neudává konkrétní regulační nebo provozní omezení, které způsobuje tento menší pokles. Nelze tvrdit, že maximum při +7 je 6 kW nebo že jednotka při +7 nedokáže dodat 8 kW.
+
+## D.1.2.1-VYT-02. Zjednodušený výpočet tepelné ztráty
+
+- [LG – Engineering Product Data Book 2022, maximální výkony](<https://www.intechna.cz/fotky81432/katalog/LG-ThermaV-Split-5-9%20kW-2022.pdf>)
+
+## B. Souhrnná technická zpráva
+
+- [Schiedel – technický list ABSOLUT](<https://www.schiedel.com/downloads/cs-CZ/Projek%C4%8Dn%C3%AD%20podklady/2023-05-technicky-list-absolut-2019%20.pdf>)
+- [montážní návod ABSOLUT, 09/2026](<https://www.schiedel.com/downloads/cs-CZ/Mont%C3%A1%C5%BEn%C3%AD%20n%C3%A1vody/montazni-navod-absolut-tisk-a3-2026.pdf>)
+
+## D.1.2.1-VZT-01. Technická zpráva
+
+- [Östberg – popis jednotky HERU 100 T EC-y2](<https://fsp.ostberg.com/products/4984/heru-100-t-ec/?lang=en>)
+- [výrobkové materiálové prohlášení HERU 100–200 T EC-y2](<https://ivl-ebvd.azurewebsites.net/BMI/Document/Export/3657/0/Pdf/en-GB>)
+
+## Revize střešní skladby – 9. 12. 2026
+
+Zvoleny: SOLITEX MENTO 3000 0,45 mm, dřevěný záklop 24 mm, vata 200 +200 mm, INTELLO 0,25 mm, prázdná instalační mezera 30 mm, 3×10 mm Fermacell. Geometrie podpěr je snížena při zachování vnějšího střešního profilu; nejnižší podhled cca 1234 mm. Žádné automatické převzetí vlhkostních nebo požárních výsledků odlišné skladby.
+
+- [SOLITEX MENTO 3000 – tloušťka 0,45 mm, sd 0,05 m](https://int.proclima.com/products/external-sealing/solitex-mento-3000/technical-specs)
+- [INTELLO – tloušťka 0,25 mm, vlhkostně proměnný sd](https://www.proclima.com/products/internal-sealing/intello/technical-specs)
+- [Fermacell – použití a požární vlastnosti systémů](https://www.fermacell.com/cz-cs/reseni/drevostavby)

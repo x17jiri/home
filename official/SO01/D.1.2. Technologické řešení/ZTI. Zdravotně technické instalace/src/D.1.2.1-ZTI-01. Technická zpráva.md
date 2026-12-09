@@ -42,9 +42,9 @@ Vnitřní rozvod požární vody není dle požární zprávy v objektu požadov
 
 #### 4.1.3 Příprava teplé vody
 
-Teplá voda bude připravována v potvrzeném samostatném nepřímo vytápěném zásobníku **QUANTUM Q7-400-WWM, 400 l pro čtyři uživatele**, připojeném přes výměník k sestavě **Mitsubishi Electric PUZ-SWM80YAA + ERSF-YM9E**. Zásobník má průměr včetně izolace 710 mm, výšku 1670 mm, plochu výměníku 4,7 m² a statickou tepelnou ztrátu podle energetického štítku 66 W, třída B. Zásobník obsahuje pitnou vodu a není akumulační nádobou otopné soustavy. Normální nastavení je 55 °C, obnova ohřevu při poklesu o 5 K. Hygienický cyklus 65 °C jednou za 7 dní, výdrž 30 minut, nejvýše 5 hodin; na výstupu TV směšování proti opaření na 45 °C. Řízení FTC, THW5B v dolní jímce a jedinou dolní 2,5kW patronu stanovuje VYT-05. Skutečné parametry spirály a prohřátí zásobníku se doloží podle přejímacích podmínek VYT. Cirkulace TV se nenavrhuje; krátké větve budou tepelně izolované. [QUANTUM – výrobkový list Q7-WWM](https://quantumas.cz/files/2024/06/quantum_produktove-listy_q7-wwm-2.pdf).
+Teplá voda bude připravována v potvrzeném samostatném nepřímo vytápěném zásobníku **QUANTUM Q7-400-WWM, 400 l pro čtyři uživatele**, připojeném přes výměník k sestavě **LG THERMA V Split HU071MR U44 + HN091MR NK5**. Zásobník má průměr včetně izolace 710 mm, výšku 1670 mm, plochu výměníku 4,7 m² a statickou tepelnou ztrátu podle energetického štítku 66 W, třída B. Zásobník obsahuje pitnou vodu a není akumulační nádobou otopné soustavy. Normální nastavení je 55 °C, obnova ohřevu při poklesu o 5 K. Hygienický cyklus 65 °C jednou za 7 dní, výdrž 30 minut, nejvýše 5 hodin; na výstupu TV směšování proti opaření na 45 °C. Řízení LG PHLTA, čidlo PHRSTA0 v dolní jímce a jedinou dolní 2,5kW patronu stanovuje VYT-05. Skutečné parametry spirály a prohřátí zásobníku se doloží podle přejímacích podmínek VYT. Cirkulace TV se nenavrhuje; krátké větve budou tepelně izolované.
 
-Na studeném přívodu zásobníku bude samostatné zabezpečení pitné vody: předběžně redukce tlaku na **3 bar**, zpětná armatura, pojistný ventil **6 bar** a průtočná expanzní nádoba **25 l** mezi zpětnou armaturou a zásobníkem. Výchozí návrh pokrývá 400 l vody ohřívané z 10 na 65 °C; konečné tlaky se ověří proti skutečnému tlaku vodovodu a štítku zásobníku. Referenční nádoba Refix DD 25 je určena do studeného přívodu; předtlak se upraví podle redukovaného tlaku. Vestavěná 10l nádoba hydroboxu slouží pouze topné vodě a tuto funkci nenahrazuje. Na výstupu TV se navrhne termostatické směšování proti opaření, pojistný odvod bude kontrolovatelný a bezpečně zaústěný.
+Na studeném přívodu zásobníku bude samostatné zabezpečení pitné vody: předběžně redukce tlaku na **3 bar**, zpětná armatura, pojistný ventil **6 bar** a průtočná expanzní nádoba **25 l** mezi zpětnou armaturou a zásobníkem. Výchozí návrh pokrývá 400 l vody ohřívané z 10 na 65 °C; konečné tlaky se ověří proti skutečnému tlaku vodovodu a štítku zásobníku. Referenční nádoba Refix DD 25 je určena do studeného přívodu; předtlak se upraví podle redukovaného tlaku. Vestavěná 8l a přídavná 8l nádoba topného okruhu slouží pouze topné vodě a tuto funkci nenahrazuje. Na výstupu TV se navrhne termostatické směšování proti opaření, pojistný odvod bude kontrolovatelný a bezpečně zaústěný.
 
 #### 4.1.4 Provedení tlakové zkoušky
 
@@ -71,7 +71,7 @@ Kanalizace je navržena podle ČSN EN 12056-1, ČSN EN 12056-2, ČSN EN 12056
 
 Kanalizace je navržená z plastů. Svody pod podlahou v rostlém terénu budou z hrdlových trubek PVC typu KG. Svody budou uloženy na pískové lože a obsypány pískem do výše 200 mm nad vrchol trouby. Odpady budou z trubek polypropylénových PPs hrdlových. Z téhož materiálu bude i připojovací potrubí. Připojovací potrubí bude v minimálním spádu 3%, vzdálenost od odpadu by neměla přesáhnout 3 m. Podlahové vpusti a odpadní prvky jsou navrženy plastové s nerezovými doplňky. Trubky se upevní objímkami dodávanými s potrubím, každá trubka se upevní pod hrdlem, odpady se kotví ve vzdálenostech do D 50 1.5 m, nad D 50 maximálně 2 m Odvětrávací potrubí bude z trub PPs a bude vyvedeno minimálně 500 mm nad rovinu střechy. Potrubí kanalizace bude izolováno proti šíření hluku návlekovou PE izolací.
 
-Při letním chlazení se odvede kondenzát **od všech šesti fan-coilů (pět IVAR a jeden Reverso BT400)** a z vestavěného odvodu kondenzátu **ERSF-YM9E (VP20)**. Preferuje se gravitační vedení se souvislým spádem podle montážního návodu; skutečné výšky odtoků a napojení se dopracují do výkresů. Kde gravitační odvod není možný, doplní se přístupné čerpadlo s poruchovým blokováním chlazení příslušné jednotky. Napojení bude chráněno proti zápachu i při dlouhodobém vyschnutí a přístupné pro čištění. Tyto odtoky nelze nahradit jediným napojením v místě větrací jednotky. Voda z odmrazování venkovního TČ se řeší samostatně s ochranou proti zamrzání a namrzání přístupových ploch.
+Při letním chlazení se odvede kondenzát **od všech šesti fan-coilů (pět IVAR a jeden Reverso BT400)** a z doplňkové vaničky **LG PHDPC** pod hydroboxem HN091MR. Preferuje se gravitační vedení se souvislým spádem podle montážního návodu; skutečné výšky odtoků a napojení se dopracují do výkresů. Kde gravitační odvod není možný, doplní se přístupné čerpadlo s poruchovým blokováním chlazení příslušné jednotky. Napojení bude chráněno proti zápachu i při dlouhodobém vyschnutí a přístupné pro čištění. Tyto odtoky nelze nahradit jediným napojením v místě větrací jednotky. Voda z odmrazování venkovního TČ se řeší samostatně s ochranou proti zamrzání a namrzání přístupových ploch.
 
 Větrací jednotka **HERU 100 T EC-y2 v S.04** má rotační výměník bez standardně předepsaného kondenzátního připojení. Potrubí se opatří parotěsnou izolací podle části VZT; případné potřebné odvodnění potrubních tras se určí podle jejich konečného provedení.
 
@@ -91,8 +91,8 @@ V celém objektu jsou uvažovány zařizovací předměty běžného standardu. 
 
 | zařízení | výška horní hrany | výška osy baterie | výška osy odpadu |
 | --- | --- | --- | --- |
-| umyvadlo | +0,850 | +0,580 (stojánková - ; - rohové ventily) | +0,530 |
-| dřez | +0,850 | +0,500 (stojánková - ; - rohové ventily) | +0,470 |
+| umyvadlo | +0,850 | +0,580 (stojánková -; - rohové ventily) | +0,530 |
+| dřez | +0,850 | +0,500 (stojánková -; - rohové ventily) | +0,470 |
 | sprcha | +0,050 | +1,250 | -0,100 |
 | klozet závěsný | +0,400 | +1,000 | +0,230 |
 | pračkový / myčkový vývod |  | +0,600 | +0,600 |
@@ -127,4 +127,4 @@ V celém objektu jsou uvažovány zařizovací předměty běžného standardu. 
 | jmenovitý výtok | 0.2 | 0.2 | 0.2 | 0.2 | 0.3 | 0.2 | 0.1 | 0.6 |
 | počet |  | 2 | 1 |  | 1 | 1 | 2 |  |
 |  | 0 | 0.08 | 0.04 | 0 | 0.09 | 0.04 | 0.02 | 0 |
-| Qᵈ | ![](<assets/zti-report/media/image2.svg>) ; l/s |  |  |  | 0.52 |  |  |  |
+| Qᵈ | ![](<assets/zti-report/media/image2.svg>); l/s |  |  |  | 0.52 |  |  |  |

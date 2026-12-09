@@ -40,7 +40,7 @@ def volume_under_ceiling(footprint, floor_z, profile):
 
 
 def upper_ceiling_profile(inputs):
-    """Finished SDK underside: two roof slopes and the flat section between them."""
+    """Finished ceiling underside: two roof slopes and the flat section between them."""
     g = inputs.get
     width = g("HOUSE_WIDTH")
     plate_width, plate_height = g("WALL_PLATE_SIZE")

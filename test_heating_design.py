@@ -7,14 +7,19 @@ from heating_equipment import HP_MAX_FLOW_L_MIN, HP_FLOW_L_H
 
 
 class DesignTests(unittest.TestCase):
-    def test_restore_reserves_both_loads_and_avoids_oscillation(self):
+    def test_restore_reserves_each_phase_and_prioritises_source(self):
         r=admission([7,7,7])
         self.assertTrue(r['source_allowed'])
-        self.assertFalse(r['rod_allowed'])
-        self.assertLess(7+r['source_reservation_a'],21)
-        self.assertGreater(7+r['source_reservation_a']+r['rod_reservation_a'],25)
-        self.assertFalse(admission([10,2,2])['source_allowed'])
-        self.assertTrue(admission([12,12,8],source_running=True)['rod_allowed'])
+        self.assertTrue(r['rod_allowed'])
+        self.assertEqual(r['source_reservation_a'][0],0)
+        self.assertAlmostEqual(r['source_reservation_a'][1]*230,3000)
+        self.assertAlmostEqual(r['source_reservation_a'][2],16.3)
+        self.assertFalse(admission([2,2,12])['source_allowed'])
+        self.assertFalse(admission([2,2,12])['rod_allowed'])
+        self.assertTrue(admission([20,2,2])['source_allowed'])
+        self.assertFalse(admission([20,2,2])['rod_allowed'])
+        self.assertTrue(admission([12,12,20],source_running=True)['rod_allowed'])
+        with self.assertRaises(ValueError):admission([-1,0,0])
 
     def test_initial_balancing_flows_match_source_and_allow_cooling_spread(self):
         self.assertEqual(sum(BRANCH_FLOWS.values()),HP_FLOW_L_H)

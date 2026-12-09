@@ -10,7 +10,7 @@ Dokumentace pro povolení záměru
 
 Jedná se o novostavbu rodinného domu.
 
-2)  **charakteristika území a stavebního pozemku, dosavadní využití a zastavěnost území, poloha vzhledem k záplavovému území a poddolovanému území apod.,**
+2)  **charakteristika území a stavebního pozemku, dosavadní využití a zastavěnost území, poloha vzhledem k záplavovému území a poddolovanému území apod.**
 
 Lokalita se nachází v Blansku, městské části Lažánky. Jedná se o zastavěnou část obce. Na pozemku stojí budova s povolením k demolici.
 
@@ -113,7 +113,7 @@ Celková hodnota je zaokrouhlena ze součtu nezaokrouhlených ploch místností.
     \
     **Napojení na sítě sdělovacích vedení** - investor v tuto chvíli neuvažuje s připojením nemovitosti na sítě elektronických komunikací ani na lokálního provozovatele kabelové televize.
 
-12) **limitní bilance stavby – potřeby a spotřeby medií a hmot, hospodaření se srážkovou vodou, celkové produkované množství, druhy a kategorizace odpadů a emisí apod.,**
+12) **limitní bilance stavby – potřeby a spotřeby medií a hmot, hospodaření se srážkovou vodou, celkové produkované množství, druhy a kategorizace odpadů a emisí apod.**
 
 Roční bilance srážkových vod vychází z půdorysného průmětu střechy včetně přesahů, **9,94 × 9,74 m**, a ze zpevněných ploch podle C.3, celkem **91,61 m²**. Část zpevněných ploch pod přesahy střechy, **1,95 m²**, se podruhé nezapočítává. Pro střechu i zámkovou dlažbu se uvažuje roční odtokový součinitel **0,9**, pro bilanci je ponechán návrhový srážkový úhrn **602 mm/rok**.
 
@@ -150,7 +150,7 @@ Přesné údaje o množství vznikajících odpadů ze stavební činnosti budou
 
 Odvoz a řádnou likvidaci odpadů vznikajících během stavebních prací zabezpečí zhotovitel stavby v souladu s příslušnými předpisy.
 
-Veškeré nakládání s odpady až do doby jejich využití, příp. odstranění bude prováděno v souladu se zákonem č. 541/2020 Sb., o odpadech a jeho prováděcími vyhláškami.
+Veškeré nakládání s odpady až do doby jejich využití, příp. odstranění bude prováděno v souladu se zákonem č. 541/2020 Sb. o odpadech a jeho prováděcími vyhláškami.
 
 ***Odpady vznikající z provozu***
 
@@ -194,19 +194,19 @@ Rodinný dům SO 01 je podsklepená zděná stavba s přízemím a obytným podk
 
 Rodinný dům je navržen jako zděná stavba založená na základových pasech v nezámrzné hloubce.
 
-Rodinný dům bude napojen na elektrickou energii. Elektroměrný pilíř je umístěn na hranici pozemku. Uvnitř objektu budou provedeny zásuvkové a světelné obvody. V rodinném domě bude osazen samostatný domovní rozvaděč a bude proveden hromosvod. Potvrzený hlavní jistič je **3×25 A**. Pro Mitsubishi Electric PUZ-SWM80YAA + ERSF-YM9E se navrhují samostatné třífázové přívody venkovní jednotky a záložního ohřívače hydroboxu; vestavěný dohřev 9 kW (3+6 kW) bude omezen na třífázovou 3kW banku BH1. Samostatná patrona TV má 2,5 kW. Rozdělení fází a řízení proudových priorit se koordinují podle části D.1.2 VYT, kapitoly 11.2, a konečného návrhu ELE.
+Rodinný dům využije připojení NN s elektroměrným pilířem na hranici pozemku. Navržený hlavní jistič je **3×32 A**, zvýšení rezervovaného příkonu naváže na podmínky distributora. Domovní rozvaděč je v chodbě 0.04. Venkovní LG HU071MR má samostatný přívod 230 V na L3; záložní ohřívač HN091MR má samostatný přívod 230 V na L2, instalováno 6 kW, povoleno 3 kW. Samostatná dolní patrona TV 2,5 kW je na L1. Proudové priority nejprve odkládají patronu TV, potom provoz zdroje; síťové napájení zdroje zůstává zachováno. Jištění, rozdělení fází a řízení stanovují části ELE a VYT. Objekt bude vybaven hromosvodem a základovým zemničem.
 
 Zásobování pitnou vodou bude zajištěno využitím stávajícího připojení na veřejný vodovod. Navazující vedení z PE100 RC d32×3,0 mm bude upraveno pro novostavbu a přivedeno do místnosti S.04 v 1.PP, kde bude u vstupních dveří umístěna přístupná vodoměrná sestava. Potrubí a vodoměrná sestava budou chráněny proti zamrznutí.
 
 Pro splaškové vody je uvažováno s vybudováním domovní čistírny odpadních vod s kapacitou pro 5 ekvivalentních obyvatel s tím, že přečištěné vody budou odváděny stávajícící přípojkou do dešťové kanalizační stoky.
 
-Vytápění a chlazení objektu zajistí potvrzená splitová sestava **Mitsubishi Electric Ecodan PUZ-SWM80YAA + ERSF-YM9E**, vzduch/voda. Vnitřní rozvod bude napojen na šest fan-coil jednotek. Návrhový teplotní spád vytápění je **40/35 °C** při požadavku 20 °C v místnostech, v koupelně 25 °C, a zimní návrhové venkovní teplotě −15 °C, s ekvitermním snižováním teploty vody; pro chlazení se uvažuje **7/12 °C**. Výkonové pokrytí jednotlivých místností se ověří výpočtem. Pro doplňkové lokální vytápění jsou navržena kamna **HAAS+SOHN PISA RLU na kusové dřevo**, bez teplovodního výměníku, o jmenovitém výkonu Pnom 5,0 kW, v obývacím pokoji v poloze podle půdorysu 2.NP. Spaliny budou odváděny systémovým komínem **Schiedel ABSOLUT**. Kamna budou mít samostatný těsný přívod spalovacího vzduchu z venkovního prostoru. Konečný průměr průduchu a napojení kouřovodu Ø 150 mm se ověří výpočtem spalinové cesty a podle výrobních podkladů; přesné osazení, ochrana podlahy a bezpečné odstupy se zkoordinují s PBŘ a větráním.
+Vytápění a chlazení objektu zajistí potvrzená splitová sestava **LG THERMA V Split HU071MR U44 + HN091MR NK5**, vzduch/voda. Vnitřní rozvod bude napojen na šest fan-coil jednotek. Návrhový teplotní spád vytápění je **40/35 °C** při požadavku 20 °C v místnostech, v koupelně 25 °C, a zimní návrhové venkovní teplotě −15 °C, s ekvitermním snižováním teploty vody; pro chlazení se uvažuje **7/12 °C**. Výkonové pokrytí jednotlivých místností se ověří výpočtem. Pro doplňkové lokální vytápění jsou navržena kamna **HAAS+SOHN PISA RLU na kusové dřevo**, bez teplovodního výměníku, o jmenovitém výkonu Pnom 5,0 kW, v obývacím pokoji v poloze podle půdorysu 2.NP. Spaliny budou odváděny systémovým komínem **Schiedel ABSOLUT**. Kamna budou mít samostatný těsný přívod spalovacího vzduchu z venkovního prostoru. Konečný průměr průduchu a napojení kouřovodu Ø 150 mm se ověří výpočtem spalinové cesty a podle výrobních podkladů; přesné osazení, ochrana podlahy a bezpečné odstupy se zkoordinují s PBŘ a větráním.
 
 V objektu bude systém výměny vzduchu pomocí rekuperace. Větrací jednotka bude umístěná v nevytápěném 1.PP, v místnosti S.04 a pomocí rozvodů ve šachtě a podhledech bude zajišťovat čerstvý a čistý vzduch v objektu.
 
 ### B.3.2 Zásady bezpečnosti při užívání stavby
 
-Při všech úkonech, které souvisejí s bezpečností a ochranou zdraví při práci je nutné postupovat v souladu se zákonem č. 309/2006 Sb., o zajištění dalších podmínek bezpečnosti a ochrany zdraví při práci, Nařízení vlády č. 591/2006 Sb., o bližších minimálních požadavcích na bezpečnost a ochranu zdraví při práci na staveništích, (dále pouze zákon 309/2006 Sb., a jeho prováděcí předpisy), především vytvoření správných podmínek pro dodržení příslušných předpisů, tj. proškolení zaměstnanců, dohledu nad používáním bezpečnostních předpisů, skutečností, aby příslušné práce vykonávaly osoby, které k ní mají kvalifikaci, dodržení platných postupů, jištění, zabezpečení apod.
+Při všech úkonech, které souvisejí s bezpečností a ochranou zdraví při práci je nutné postupovat v souladu se zákonem č. 309/2006 Sb. o zajištění dalších podmínek bezpečnosti a ochrany zdraví při práci, Nařízení vlády č. 591/2006 Sb. o bližších minimálních požadavcích na bezpečnost a ochranu zdraví při práci na staveništích, (dále pouze zákon 309/2006 Sb. a jeho prováděcí předpisy), především vytvoření správných podmínek pro dodržení příslušných předpisů, tj. proškolení zaměstnanců, dohledu nad používáním bezpečnostních předpisů, skutečností, aby příslušné práce vykonávaly osoby, které k ní mají kvalifikaci, dodržení platných postupů, jištění, zabezpečení apod.
 
 Budou používána a zabudována pouze ta zařízení, která jsou ve vyhovujícím technickém stavu, s odpovídající dokumentací, technickými prohlídkami, ověření, zda jsou podrobena potřebným revizím a obsluhují je kvalifikovaní pracovníci.
 
@@ -244,10 +244,10 @@ Uliční část pasů je výškově snížena o 400 mm. Mezi sníženými pasy a
 | 1.PP – obvodové a vnitřní nosné stěny | Ztracené bednění vyplněné betonem, 300 mm |
 | 1.NP – obvodové nosné stěny | Vápencopískové zdivo VPC (10-2,0), 240 mm |
 | 1.NP – příčná stěna mezi zahradními a uličními místnostmi a stěna mezi pokoji 0.01 a 0.02 | Porfix P2-440 PDK, 300 mm |
-| 1.NP – dvě podélné nosné stěny po stranách koupelny, směrem k pokoji 0.03 a ke schodišti | Ytong Klasik, 300 mm |
+| 1.NP – dvě podélné nosné stěny po stranách koupelny, směrem k pokoji 0.03 a ke schodišti | Porfix P2-440 PDK, 300 mm |
 | 2.NP – obvodové nosné stěny | Vápencopískové zdivo VPC (10-1,8), 240 mm |
 | 2.NP – příčná nosná stěna nad příčnou stěnou 1.NP | Porfix P2-440 PDK, 300 mm |
-| 2.NP – nosná stěna mezi kuchyní a schodištěm | Ytong Klasik, 300 mm |
+| 2.NP – nosná stěna mezi kuchyní a schodištěm | Porfix P2-440 PDK, 300 mm |
 | 1.NP a 2.NP – nenosné příčky | Sádrokartonové příčky, celková tloušťka 100 mm |
 
 První řada nosného zdiva 1.NP je provedena z liaporových tvárnic výšky 125 mm na zakládací maltě tl. 20 mm. Nosné stěny a jejich podpory jsou uspořádány v návaznosti na suterénní stěny a základové pasy. Polohy a otvory určují půdorysy **D.1.1.2-01 až D.1.1.2-03**. Pro otvory v nosném zdivu jsou navrženy systémové nosné překlady podle tabulek ve výkresech.
@@ -256,7 +256,7 @@ První řada nosného zdiva 1.NP je provedena z liaporových tvárnic výšky 12
 
 Stropy nad 1.PP a 1.NP tvoří keramobetonová konstrukce MIAKO celkové tloušťky 210 mm. Nosníky, vložky, otvory a uložení jsou určeny výkresy **D.2.3-02 až D.2.3-05**. Na nosných stěnách jsou ve výšce stropů železobetonové věnce výšky 210 mm; věnce pod pozednicemi v podkroví mají výšku 300 mm. Jejich šířka navazuje na podporující zdivo, vyztužení určí stavebně konstrukční část.
 
-Pod sloupky vaznic a při hranách schodišťových otvorů jsou navrženy ocelové nosníky **HEB 180 bez obetonování**, výškově vystředěné ve stropní konstrukci tl. 210 mm. Požární odolnost konstrukcí a případná ochrana ocelových a dřevěných prvků se stanoví v samostatném PBŘ v koordinaci se statickým řešením.
+Pod sloupky vaznic a při hranách schodišťových otvorů jsou navrženy ocelové nosníky **HEB 180 s betonovou výplní mezi pásnicemi pro R 30**, výškově vystředěné ve stropní konstrukci tl. 210 mm. Spodní pásnice zůstává bez spodního betonového krytí; výplň má požárně ochrannou funkci a nezapočítává se jako zvýšení nosnosti spřažením. Podrobnosti výplně a jejího zajištění se provedou podle PBŘ a statického řešení. Dřevěné podpory schodišťové podesty 120 × 120 mm budou z konstrukčního dřeva nejméně C22, s požadavkem R 15 včetně spojů.
 
 Vnitřní schodiště z 1.NP do podkroví je dřevěné, dvouramenné s mezipodestou. Mezipodestu podporuje šest dřevěných sloupků průřezu 120 × 120 mm, vedených od základové desky. Sloupky pod vaznicemi v podkroví mají průřez 160 × 160 mm. Venkovní vstup do 1.NP je přístupný po dřevěném vstupním schodišti s betonovou podestou a zábradlím podle půdorysu a řezů.
 
@@ -266,9 +266,9 @@ Schodiště mezi 1.PP a 1.NP není součástí nynějšího návrhu. Rezervovan�
 
 Střecha je sedlová se sklonem přibližně 36°, s dřevěným vaznicovým krovem podle výkresu **D.2.3-06 – Krov**. Krokve mají průřez 80 × 200 mm, pozednice 160 × 120 mm a vaznice 180 × 260 mm. Krytinu tvoří skládaná střešní taška v červené barvě.
 
-Skladba střešního pláště SK1 od exteriéru: taška tl. 30 mm, latě 40 × 60 mm s výškou 40 mm, kontralatě 60 × 60 mm, pojistná hydroizolace, MDF záklop tl. 15 mm, krokve s mezikrokevní minerální vatou tl. 200 mm a podkrokevní minerální vata tl. 200 mm, obě s λD ≤ 0,040 W/(m·K), OSB záklop tl. 15 mm, parobrzda, instalační rošt výšky 30 mm a dvojitý sádrokartonový podhled celkové tl. 25 mm. Celková tloušťka minerální izolace je 400 mm. Typ desek, upevnění a souvrství budou koordinovány s požadavky PBŘ.
+Skladba střešního pláště SK1 od exteriéru: Střešní taška 30 mm; latě 40 mm; kontralatě 60 mm s odvětranou mezerou; SOLITEX MENTO 3000 tl. 0,45 mm (sd = 0,05 m); dřevěný záklop 24 mm; krokve 80 × 200 mm s 200 mm mezikrokevní kamenné vaty; 200 mm podkrokevní kamenné vaty; vlhkostně proměnná parobrzda INTELLO tl. 0,25 mm; prázdný instalační rošt z latí 40 × 60 mm, hloubka 40 mm; 3 × 10 mm sádrovláknité desky Fermacell. Latě v osové vzdálenosti nejvýše 400 mm se mechanicky kotví k nosnému krovu, u šikmin ke krokvím; kotvení přenáší tíhu celého opláštění přes podkrokevní izolaci. Každá vrstva desek se kotví přímo do latí šrouby Fermacell Ø3,9 mm délky 30/40/55 mm, s roztečí nejvýše 200 mm a nominálním zakotvením nejméně 20 mm do dřeva. Celkem 400 mm minerální vaty, vše na vnější straně INTELLO, s λD ≤ 0,040 W/(m·K). OSB záklop se nepoužívá. Provedení spojů a kotvení podhledu a požární odolnost celé skladby se koordinují s PBŘ.
 
-Navržen je systémový komín **Schiedel ABSOLUT**. Současné výkresy zachycují předběžné těleso 500 mm ve směru X × 400 mm ve směru Y a průduch Ø 200 mm; tato geometrie není potvrzeným rozměrem zvolené výrobkové sestavy. Konečný průměr, varianta s přívodem spalovacího vzduchu a odpovídající rozměry tělesa, základu a prostupů se zkoordinují po dimenzování spalinové cesty. Montážní návod požaduje odstup nejméně 30 mm od nehořlavých konstrukcí a 50 mm od dřeva, s předepsanou úpravou prostupů. Tyto mezery se posuzují odděleně od odstupů kamen a kouřovodu od hořlavých materiálů. [Schiedel – technický list ABSOLUT](https://www.schiedel.com/downloads/cs-CZ/Projek%C4%8Dn%C3%AD%20podklady/2023-05-technicky-list-absolut-2019%20.pdf), [montážní návod ABSOLUT, 09/2026](https://www.schiedel.com/downloads/cs-CZ/Mont%C3%A1%C5%BEn%C3%AD%20n%C3%A1vody/montazni-navod-absolut-tisk-a3-2026.pdf).
+Navržen je systémový komín **Schiedel ABSOLUT**. Současné výkresy zachycují předběžné těleso 500 mm ve směru X × 400 mm ve směru Y a průduch Ø 200 mm; tato geometrie není potvrzeným rozměrem zvolené výrobkové sestavy. Konečný průměr, varianta s přívodem spalovacího vzduchu a odpovídající rozměry tělesa, základu a prostupů se zkoordinují po dimenzování spalinové cesty. Montážní návod požaduje odstup nejméně 30 mm od nehořlavých konstrukcí a 50 mm od dřeva, s předepsanou úpravou prostupů. Tyto mezery se posuzují odděleně od odstupů kamen a kouřovodu od hořlavých materiálů.
 
 **Podlahy a spodní povrchy stropů**
 
@@ -304,7 +304,7 @@ Na pozemku je objekt určený k demolici. Na hranici pozemku jsou přivedeny pit
 
 2)  **popis navrženého řešení**
 
-Rodinný dům bude napojen na elektrickou energii. Elektroměrný pilíř je umístěn na hranici pozemku p.č. 105. Uvnitř objektu budou provedeny zásuvkové a světelné obvody. V rodinném domě bude osazen samostatný domovní rozvaděč a bude proveden hromosvod. Potvrzený hlavní jistič je **3×25 A**. Pro Mitsubishi Electric PUZ-SWM80YAA + ERSF-YM9E se navrhují samostatné třífázové přívody venkovní jednotky a záložního ohřívače hydroboxu; vestavěný dohřev 9 kW (3+6 kW) bude omezen na třífázovou 3kW banku BH1. Samostatná patrona TV má 2,5 kW. Rozdělení fází a řízení proudových priorit se koordinují podle části D.1.2 VYT, kapitoly 11.2, a konečného návrhu ELE.
+Rodinný dům využije připojení NN s elektroměrným pilířem na hranici pozemku. Navržený hlavní jistič je **3×32 A**, zvýšení rezervovaného příkonu naváže na podmínky distributora. Domovní rozvaděč je v chodbě 0.04. Venkovní LG HU071MR má samostatný přívod 230 V na L3; záložní ohřívač HN091MR má samostatný přívod 230 V na L2, instalováno 6 kW, povoleno 3 kW. Samostatná dolní patrona TV 2,5 kW je na L1. Proudové priority nejprve odkládají patronu TV, potom provoz zdroje; síťové napájení zdroje zůstává zachováno. Jištění, rozdělení fází a řízení stanovují části ELE a VYT. Objekt bude vybaven hromosvodem a základovým zemničem.
 
 Zásobování pitnou vodou bude zajištěno využitím stávajícího připojení na veřejný vodovod. Navazující vedení z PE100 RC d32×3,0 mm bude upraveno pro novostavbu a přivedeno do místnosti S.04 v 1.PP, kde bude u vstupních dveří umístěna přístupná vodoměrná sestava. Potrubí a vodoměrná sestava budou chráněny proti zamrznutí.
 
@@ -312,9 +312,9 @@ Pro splaškové vody je uvažováno s vybudováním domovní čistírny odpadní
 
 Dešťové vody ze střechy a odvodňovaných zpevněných ploch budou po zachycení hrubých nečistot a splavenin svedeny do podzemní akumulační nádrže o užitném objemu 10 m³ pro zálivku zahrady. Po naplnění nádrže bude přebytek odváděn bezpečnostním přepadem do stávající dešťové kanalizace přípojkou před domem.
 
-Vytápění a chlazení objektu zajistí potvrzená splitová sestava **Mitsubishi Electric Ecodan PUZ-SWM80YAA + ERSF-YM9E**, vzduch/voda. Vnitřní rozvod bude napojen na šest fan-coil jednotek. Návrhový teplotní spád vytápění je **40/35 °C** při požadavku 20 °C v místnostech, v koupelně 25 °C, a zimní návrhové venkovní teplotě −15 °C, s ekvitermním snižováním teploty vody; pro chlazení se uvažuje **7/12 °C**. Výkonové pokrytí jednotlivých místností se ověří výpočtem. Pro doplňkové lokální vytápění jsou navržena kamna **HAAS+SOHN PISA RLU na kusové dřevo**, bez teplovodního výměníku, o jmenovitém výkonu Pnom 5,0 kW, v obývacím pokoji v poloze podle půdorysu 2.NP. Spaliny budou odváděny systémovým komínem **Schiedel ABSOLUT**. Kamna budou mít samostatný těsný přívod spalovacího vzduchu z venkovního prostoru. Konečný průměr průduchu a napojení kouřovodu Ø 150 mm se ověří výpočtem spalinové cesty a podle výrobních podkladů; přesné osazení, ochrana podlahy a bezpečné odstupy se zkoordinují s PBŘ a větráním.
+Vytápění a chlazení objektu zajistí potvrzená splitová sestava **LG THERMA V Split HU071MR U44 + HN091MR NK5**, vzduch/voda. Vnitřní rozvod bude napojen na šest fan-coil jednotek. Návrhový teplotní spád vytápění je **40/35 °C** při požadavku 20 °C v místnostech, v koupelně 25 °C, a zimní návrhové venkovní teplotě −15 °C, s ekvitermním snižováním teploty vody; pro chlazení se uvažuje **7/12 °C**. Výkonové pokrytí jednotlivých místností se ověří výpočtem. Pro doplňkové lokální vytápění jsou navržena kamna **HAAS+SOHN PISA RLU na kusové dřevo**, bez teplovodního výměníku, o jmenovitém výkonu Pnom 5,0 kW, v obývacím pokoji v poloze podle půdorysu 2.NP. Spaliny budou odváděny systémovým komínem **Schiedel ABSOLUT**. Kamna budou mít samostatný těsný přívod spalovacího vzduchu z venkovního prostoru. Konečný průměr průduchu a napojení kouřovodu Ø 150 mm se ověří výpočtem spalinové cesty a podle výrobních podkladů; přesné osazení, ochrana podlahy a bezpečné odstupy se zkoordinují s PBŘ a větráním.
 
-Přípravu pitné teplé vody pro čtyři uživatele zajistí tepelné čerpadlo přes výměník samostatného zásobníku **QUANTUM Q7-400-WWM**, o objemu **400 l**, umístěného v koupelně 0.05. Rozměry včetně izolace jsou Ø710 × 1670 mm, plocha výměníku 4,7 m², energetická třída B a statická tepelná ztráta podle štítku 66 W. Zásobník není akumulační nádobou otopné soustavy. Navrženo je 55 °C bez cirkulace TV; hygienický cyklus 65 °C jednou za 7 dní s výdrží 30 minut a maximálním časem 5 hodin. Na výstupu bude směšování proti opaření na 45 °C. Jedinou dolní 2,5kW patronu a řízení stanovují části VYT a ZTI, včetně přejímacích podmínek dodávky a ověření prohřátí při zprovoznění. [QUANTUM – výrobkový list Q7-WWM](https://quantumas.cz/files/2024/06/quantum_produktove-listy_q7-wwm-2.pdf).
+Přípravu pitné teplé vody pro čtyři uživatele zajistí tepelné čerpadlo přes výměník samostatného zásobníku **QUANTUM Q7-400-WWM**, o objemu **400 l**, umístěného v koupelně 0.05. Rozměry včetně izolace jsou Ø710 × 1670 mm, plocha výměníku 4,7 m², energetická třída B a statická tepelná ztráta podle štítku 66 W. Zásobník není akumulační nádobou otopné soustavy. Navrženo je 55 °C bez cirkulace TV; hygienický cyklus 65 °C jednou za 7 dní s výdrží 30 minut a maximálním časem 5 hodin. Na výstupu bude směšování proti opaření na 45 °C. Jedinou dolní 2,5kW patronu a řízení stanovují části VYT a ZTI, včetně přejímacích podmínek dodávky a ověření prohřátí při zprovoznění.
 
 V objektu bude systém výměny vzduchu pomocí rekuperace. Větrací jednotka bude umístěná v nevytápěném 1.PP, v místnosti S.04 a pomocí rozvodů v šachtě a podhledech bude zajišťovat čerstvý a čistý vzduch v objektu.
 
@@ -534,7 +534,7 @@ Bez dopadu.
 
 5)  **požadavky na ochranu životního prostředí při výstavbě - zejména opatření k minimalizaci dopadů při provádění stavby na životní prostředí, popis přítomnosti nebezpečných látek při výstavbě, předcházení vzniku odpadů, třídění materiálů pro recyklaci za účelem materiálového využití, včetně popisu opatření proti kontaminaci materiálů, stavby a jejího okolí, opatření při nakládání s azbestem, opatření na snížení hluku ze stavební činnosti a opatření proti prašnosti,**
 
-Podle stavebního zákona č.283/2021 Sb., je třeba vytvořit při stavbě podmínky odpovídající zájmům ochrany životního prostředí. Je třeba dbát zejména na:
+Podle stavebního zákona č.283/2021 Sb. je třeba vytvořit při stavbě podmínky odpovídající zájmům ochrany životního prostředí. Je třeba dbát zejména na:
 
 - **omezení hlučnosti** na stavbě, kde je třeba dodržovat nařízení platných hygienických vyhlášek, týkajících se hodnot hluku.
 

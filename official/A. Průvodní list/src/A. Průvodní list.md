@@ -79,7 +79,7 @@ Obestavěný prostor tvoří základové konstrukce 39,6 m³, suterén 215,7 m³
 
 ### Způsob vytápění a přípravy teplé vody
 
-Hlavním zdrojem vytápění a chlazení je splitové tepelné čerpadlo vzduch/voda **Mitsubishi Electric Ecodan PUZ-SWM80YAA + ERSF-YM9E**, napojené na šest vodních fan-coilů. Návrhový teplotní spád vytápění je 40/35 °C, chlazení 7/12 °C; provozní podmínky stanovuje část VYT.
+Hlavním zdrojem vytápění a chlazení je splitové tepelné čerpadlo vzduch/voda **LG THERMA V Split HU071MR U44 + HN091MR NK5**, napojené na šest vodních fan-coilů. Návrhový teplotní spád vytápění je 40/35 °C, chlazení 7/12 °C; provozní podmínky stanovuje část VYT.
 
 Přípravu teplé vody pro čtyři osoby zajišťuje zásobník **QUANTUM Q7-400-WWM, 400 l**, ohřívaný tepelným čerpadlem, bez cirkulace teplé vody. Doplňkovým zdrojem jsou kamna **HAAS+SOHN PISA RLU na kusové dřevo**, bez teplovodního výměníku, v podkroví, s komínem Schiedel ABSOLUT.
 
@@ -92,7 +92,7 @@ Obytná podlaží mají centrální rovnotlaké větrání se zpětným získáv
 | Vodovod | Využití stávajícího připojení na veřejný vodovod. Navazující vedení PE100 RC d32×3,0 mm bude upraveno pro novostavbu a přivedeno k přístupné vodoměrné sestavě v S.04 v 1.PP. Potrubí a vodoměrná sestava budou chráněny proti zamrznutí. |
 | Splaškové vody | Domovní ČOV pro 5 ekvivalentních obyvatel; odvod přečištěné vody stávající přípojkou do dešťové kanalizace podle koncepce B. |
 | Srážkové vody | Voda ze střechy a odvodňovaných zpevněných ploch do akumulační nádrže 10 m³ pro zálivku. Po naplnění nádrže přepad do stávající dešťové kanalizace. |
-| Elektrická energie NN | Využití stávajícího elektroměrného pilíře na hranici pozemku, přívod do domovního rozvaděče v chodbě 0.04. Hlavní jistič **3×25 A**. |
+| Elektrická energie NN | Využití stávajícího elektroměrného pilíře na hranici pozemku, přívod do domovního rozvaděče v chodbě 0.04. Hlavní jistič **3×32 A**. |
 | Plyn | Plynová přípojka se nenavrhuje. |
 | Dopravní napojení | Dva stávající sjezdy z místní komunikace před pozemkem. Sjezdy budou zachovány beze změny. |
 

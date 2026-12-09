@@ -7,24 +7,24 @@ from heating_equipment import (HP_CAPACITY,HP_FLOW_L_H,HP_COOLING_A32_W7_KW,
 
 
 class EquipmentChecks(unittest.TestCase):
-    def test_three_phase_backup_shares_power_and_coincident_load_still_matters(self):
+    def test_single_phase_heaters_have_separate_reserved_phases(self):
         r=electrical_assessment()
-        self.assertLess(r['full_backup_current_a'],25)
-        self.assertLess(r['limited_backup_current_a'],25)
-        self.assertAlmostEqual(r['limited_backup_current_a']*230*3,3000)
-        self.assertAlmostEqual(r['full_backup_current_a']*230*3,9000)
+        self.assertEqual((r['outdoor_phases'],r['backup_phases']),(1,1))
+        self.assertEqual(r['main_breaker_a_per_phase'],32)
+        self.assertAlmostEqual(r['limited_backup_current_a']*230,3000)
+        self.assertAlmostEqual(r['full_backup_current_a']*230,6000)
         self.assertAlmostEqual(r['dhw_booster_current_a']*230,2500)
-        self.assertAlmostEqual(r['limited_backup_current_a']+r['backup_phase_remaining_a'],25)
-        self.assertGreater(8+r['full_backup_current_a']+r['dhw_booster_current_a'],25)
-        self.assertLess(r['outdoor_plus_limited_backup_plus_dhw_a_on_dhw_phase'],25)
-        self.assertFalse(electrical_assessment(32)['full_backup_exceeds_main'])
+        self.assertAlmostEqual(r['limited_backup_current_a']+r['backup_phase_remaining_a'],32)
+        self.assertTrue(electrical_assessment(25)['full_backup_exceeds_main'])
+        self.assertFalse(r['full_backup_exceeds_main'])
+        self.assertIn('L3',r['phase_allocation'])
         with self.assertRaises(ValueError):electrical_assessment(voltage_v=0)
 
     def test_selected_model_operating_points(self):
-        self.assertEqual(dict(HP_CAPACITY[40])[-15],7.0)
-        self.assertEqual(dict(HP_CAPACITY[55])[-15],5.7)
+        self.assertEqual(dict(HP_CAPACITY[40])[-15],5.83)
+        self.assertEqual(dict(HP_CAPACITY[55])[-15],5.32)
         self.assertEqual(HP_FLOW_L_H,1320)
-        self.assertAlmostEqual(HP_COOLING_A32_W7_KW,8.3)
+        self.assertAlmostEqual(HP_COOLING_A32_W7_KW,7.138)
 
     def test_lmtd_equal_temperatures_and_invalid_approach(self):
         self.assertEqual(lmtd(20,20),20)
