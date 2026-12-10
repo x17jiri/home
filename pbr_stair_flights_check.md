@@ -111,6 +111,18 @@ Podlaha1.NP má220mm nad horním lícem stropu (150mm izolace +70mm potěr/povrc
 
 Přírůstek kolmé vzdálenosti je150cos33,641°≈124,9mm. Projekce kritického rohu vychází2039,7mm; kontrola všech dosahovaných IFC dílců dává ve středu spodního ramene2040,5mm (odchylka vzorkování). MIAKO ani spodní líc podlahové skladby se přitom nestávají nižší překážkou. Přes šířku stále rozhodují původní šikmé dřevěné nosníky s1981mm; nad horním ramenem zůstává HEB podesty1987mm. Tyto dvě úpravy jsou samostatné. Zvednutí stropního HEB je jen zkouška kopie trojúhelníků `calculate(ceiling_heb_upward_shift=.15)`, není zapracováno do modelu/výkresuCC ani jeho kóty1915mm. Podélný posun stropního HEB k zahradě by pro podobný zisk vyžadoval přibližně200–250mm a zasáhl by do koncového MIAKO pole, proto je zvednutí vhodnější první varianta k rozpracování.
 
+### Alternativa stavebníka – dolní schody s kosými stupni na podlaze
+
+Stavebník odmítl těsnou koordinaci výšky/posunu stropního HEB a navrhl ponechat levou polovinu suterénní podesty, pravou nahradit zakřivenými dolními schody. Upřesnil, že stupně mohou pokračovat i do původního pravého ramene. Provedeny pouze geometrické zkoušky, nikoli změna modelu/PBŘ.
+
+`basement_winder_option.py` zkouší vyvážené kosé stupně s plynule zakřivenou výstupní čarou. Zachovává7 výšek po179,667mm (6 nášlapů a výstup na ponechanou podestu), 270mm tětivové šířky na výstupní čáře a150mm na úzkých koncích; levá podesta má1100×1050mm. Schody zabírají pravou polovinu od uliční stěnyY0,27 doY2,22 místo původního dolního ramene začínajícího ažY2,94. Ponechané horní rameno se nemění. Zkouška s45° obloukem výstupní čáry navazuje na původní příchozí osuX téměř bez stranového posunu; konečné otočení směru se dokončí na rovné levé podestě. Nejde o sedm radiálních výsečí s nulovými špičkami ani o úplné90° otočení výstupní čáry uvnitř čtverce.
+
+Přímé paprsky do skutečných IFC konstrukcí, tentokrát včetně stěn a s různým směrem kolmice podél křivky, dávají pro45° variantu svisle nejméně2754,8mm pod horní podestou a kolmo2366,9mm u stropního HEB S.05. Kontrola je zatím jen na výstupní čáře, nikoli hotový průkaz celého průchodného profilu, zábradlí či konstrukce. Pro30° variantu vychází minimum kolmo2317,6mm. Úplná data a schémata: `build/house2/basement_winder_option.json`, `basement_winder_option_45.svg/.pdf/.png`. Vzájemné nepřekrývání stupňů, ponechání levé podesty, průchod výstupní čáry všemi hranami a270mm tětivy jsou ověřeny dvěma testy v `test_basement_winder_option.py` včetně nezávislého testu šikmého paprsku proti stěně.
+
+Nezměněné horní suterénní rameno má stále1987mm pod HEB horní podesty; to je samostatný bod k řešení. Podlahové uložení nové schodišťové skříně musí zohlednit80mm PIR a20mm suchou sádrovláknitou podlahu v S.05: nejde o odkrytou železobetonovou desku, zatížení nelze bez detailu připsat libovolným bodovým nožkám. Výkres45° varianty je k diskusi, ne součást vydávané dokumentace.
+
+Navrhovaný celoplošný požární obklad je vhodná návrhová cesta pro uzavřenou nosnou skříň. Stručný požadavek do PBŘ může znít: „Nosná konstrukce schodiště bude z požárně namáhaných stran chráněna souvislým systémovým obkladem pro dosažení nejméně R15, včetně spojů a podpor.“ Toto je požadavek, nikoli doložení hotové skladby. Pro definitivní řešení určit materiál a tloušťku/počet vrstev, návaznost na stupnice, spáry a upevnění; samotné označení „protipožární desky“ požární odolnost neprokazuje. Podklad: [Promat – ochrana dřevěných prvků](https://www.promatpraha.cz/wp-content/uploads/2018/07/6371.pdf); jeho tabulku jednotlivě obložených prvků automaticky nepřenášet na celou dutou schodišťovou skříň.
+
 ## Reprodukce a zdroje
 
 - `.venv-pdf/bin/python pbr_stair_flights.py` → `build/house2/pbr_stair_flights.json`.
