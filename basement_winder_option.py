@@ -1,8 +1,9 @@
-"""Explore floor-supported balanced basement winders; no model/report edits.
+"""Compare balanced basement winder walking lines; no model/report edits.
 
-Seven existing rises: six treads followed by the retained half-landing. The
-walking curve and balanced riser lines are a geometric trial, not a classified
-stair assembly or a completed guardrail/structural design.
+Seven existing rises: six treads followed by the retained half-landing.
+These are historical 30/45-degree trials. house2.py now uses the rounded
+quarter-turn with a walking line located from the outside guardrail.
+This comparison is not a classified stair assembly or a completed design.
 """
 from pathlib import Path
 from contextlib import redirect_stdout
@@ -18,6 +19,7 @@ import ifcopenshell.util.shape
 import numpy as np
 from shapely.geometry import Polygon, LineString
 from ifc_utils import House
+from stair_components import balanced_winder_layout as layout
 
 ROOT = Path(__file__).resolve().parent
 
@@ -44,62 +46,6 @@ def rays(points, directions, meshes):
     return best, names
 
 
-def layout(v, degrees=30):
-    x0, y0, x1, y1 = v['basement_stair_room'].bounds
-    split = (x0+x1)/2
-    width = x1-split
-    landing_end = v['basement_landing_end_y']
-    exit_y = y0+.40
-    count = v['BASEMENT_STAIR_LOWER_RISERS']-1
-    angle = math.radians(degrees)
-    # Equal chord going on the curved walking line, approximately 270 mm.
-    radius = v['STAIR_TREAD_LENGTH']/(2*math.sin(angle/count/2))
-    exit_x = split
-    start_x = exit_x+radius*(1-math.cos(angle))
-    start_y = exit_y+radius*math.sin(angle)
-    centre_x = start_x-radius
-    boundaries = []
-    walk_noses = []
-    for i, t in enumerate(np.linspace(0, angle, count+1)):
-        walk = np.array((centre_x+radius*math.cos(t), start_y-radius*math.sin(t)))
-        inner = np.array((split, landing_end+(count-i)*.15))
-        if i == count:
-            outer = np.array((split, y0))
-        else:
-            direction = walk-inner
-            candidates = []
-            for axis, value in ((0, x1), (1, y0)):
-                if abs(direction[axis]) > 1e-10:
-                    factor = (value-inner[axis])/direction[axis]
-                    p = inner+factor*direction
-                    if factor > 0 and split-1e-8 <= p[0] <= x1+1e-8 and p[1] >= y0-1e-8:
-                        candidates.append((factor, p))
-            outer = min(candidates, key=lambda row: row[0])[1]
-        boundaries.append((inner, outer))
-        walk_noses.append(walk)
-    polygons = []
-    for first, last in zip(boundaries, boundaries[1:]):
-        points = [first[0], first[1]]
-        # A step turning around the outer rectangular corner has five sides.
-        if first[1][0] > x1-1e-8 and last[1][1] < y0+1e-8:
-            points.append(np.array((x1, y0)))
-        points.extend((last[1], last[0]))
-        polygon = Polygon(points)
-        if not polygon.is_valid or polygon.area <= 0:
-            raise ValueError('Invalid balanced tread')
-        polygons.append(polygon)
-    r = v['BASEMENT_STAIR_RISER_HEIGHT']
-    z0 = v['BASEMENT_ROOM_FINISHED_FLOOR_HEIGHTS']['S.05']
-    t = np.linspace(0, angle, 601)
-    xyz = np.column_stack((centre_x+radius*np.cos(t), start_y-radius*np.sin(t),
-                           z0+r+count*r*t/angle))
-    pitch = math.atan(count*r/(radius*angle))
-    normals = np.column_stack((math.sin(pitch)*np.sin(t), math.sin(pitch)*np.cos(t),
-                               np.full(len(t), math.cos(pitch))))
-    return dict(polygons=polygons, boundaries=boundaries, walk_noses=np.array(walk_noses),
-                xyz=xyz, normals=normals, retained=Polygon(((x0,y0),(split,y0),
-                    (split,landing_end),(x0,landing_end))),
-                pitch=pitch, radius=radius, angle=angle)
 
 
 def calculate():
@@ -153,8 +99,9 @@ def draw(v, trial, degrees):
     fig, ax = plt.subplots(figsize=(6,8))
     x0,y0,x1,y1=v['basement_stair_room'].bounds
     ax.plot([x0,x0,x1,x1], [3.7,y0,y0,3.7], color='black', linewidth=2)
-    old=v['basement_lower_stairs']
-    ax.plot([old.start[0],old.end[0]],[old.start[1],old.end[1]],'--',color='0.7',label='Original lower flight centreline')
+    ax.plot([v['basement_lower_center_x']]*2,
+            [v['basement_lower_start_y'],v['basement_landing_end_y']],
+            '--',color='0.7',label='Original lower flight centreline')
     ax.add_patch(Patch(np.array(trial['retained'].exterior.coords),facecolor='#e0eddf',edgecolor='black'))
     for i,p in enumerate(trial['polygons'],1):
         ax.add_patch(Patch(np.array(p.exterior.coords),facecolor='#f4ddaa',edgecolor='black'))

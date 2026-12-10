@@ -15386,10 +15386,12 @@ class Drawing:
         stair_storey = ifcopenshell.util.element.get_container(stair)
         if not self._includes_storey_element(stair_storey):
             if isinstance(stair, CustomStair):
-                for tread in stair.tread_elements:
-                    self._include_model_element(tread)
+                for component in stair.components:
+                    self._include_model_element(component)
             else:
                 self._include_model_element(stair.flight)
+                for component in getattr(stair, "components", ()):
+                    self._include_model_element(component)
 
         annotation_name = (
             _name(name, "name")
@@ -22678,7 +22680,7 @@ class Storey:
         tread_thickness: Number = 0.04,
         stringer_thickness: Number = 0.05,
         stringer_height: Number = 0.30,
-        stringer_position: Literal["side", "under"] = "side",
+        stringer_position: Literal["side", "under", "none"] = "side",
         stringer_inset: Number = 0.10,
         name: str | None = None,
         color: str | None = None,
@@ -22714,6 +22716,8 @@ class Storey:
         the treads' underside back corners. Beam heels/seats are clipped at
         ``slab_height``; their final bearing/connection detail is not designed
         by this geometric representation.
+        ``stringer_position="none"`` creates only the full-width timber
+        treads, for a separately modelled steel support frame.
         """
         start_x, start_y = _point(start, "start")
         end_x, end_y = _point(end, "end")
@@ -22740,8 +22744,8 @@ class Storey:
         stringer_thickness = _number(stringer_thickness, "stringer_thickness")
         stringer_height = _number(stringer_height, "stringer_height")
         stringer_inset = _number(stringer_inset, "stringer_inset")
-        if stringer_position not in {"side", "under"}:
-            raise ValueError("stringer_position must be 'side' or 'under'")
+        if stringer_position not in {"side", "under", "none"}:
+            raise ValueError("stringer_position must be 'side', 'under' or 'none'")
         if width <= 0:
             raise ValueError("width must be greater than zero")
         if height <= 0:
@@ -23178,7 +23182,7 @@ class Storey:
     ) -> CustomStair:
         """Create an open stair from explicitly shaped tread polygons.
 
-        ``step_polygons`` contains one four-point XY polygon per tread.  Points
+        ``step_polygons`` contains one XY polygon of at least four points per tread. Points
         follow the polygon perimeter clockwise or counter-clockwise, and the
         polygons are ordered from bottom to top.  The treads are distributed
         evenly through ``height``: with N polygons and a final rise to the
@@ -23207,25 +23211,25 @@ class Storey:
         ):
             if isinstance(supplied_polygon, (str, bytes)):
                 raise TypeError(
-                    f"step polygon {polygon_index} must contain four points"
+                    f"step polygon {polygon_index} must contain at least four points"
                 )
             try:
                 supplied_points = list(supplied_polygon)
             except TypeError as error:
                 raise TypeError(
-                    f"step polygon {polygon_index} must contain four points"
+                    f"step polygon {polygon_index} must contain at least four points"
                 ) from error
-            if len(supplied_points) != 4:
+            if len(supplied_points) < 4:
                 raise ValueError(
-                    f"step polygon {polygon_index} must contain exactly four points"
+                    f"step polygon {polygon_index} must contain at least four points"
                 )
             points = tuple(
                 _point(point, f"step polygon {polygon_index} point {point_index}")
                 for point_index, point in enumerate(supplied_points, start=1)
             )
-            if len(set(points)) != 4:
+            if len(set(points)) != len(points):
                 raise ValueError(
-                    f"step polygon {polygon_index} must contain four distinct points"
+                    f"step polygon {polygon_index} must contain distinct points"
                 )
             twice_area = sum(
                 point[0] * next_point[1] - next_point[0] * point[1]

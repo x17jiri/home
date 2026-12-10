@@ -18,6 +18,7 @@ import ifcopenshell.geom
 import ifcopenshell.util.shape
 import numpy as np
 from ifc_utils import House
+from basement_winder_option import rays
 
 ROOT = Path(__file__).resolve().parent
 
@@ -55,6 +56,23 @@ def vertical_hits(points, triangles):
     return result-points[:, 2], names
 
 
+def profile_hits(points, directions, profile, names):
+    """Intersect rays with a ceiling polyline in a developed vertical section."""
+    best=np.full(len(points),np.inf); hit_names=np.full(len(points),'',dtype=object)
+    for i,(a,b) in enumerate(zip(profile,profile[1:])):
+        if not np.all(np.isfinite((a,b))):continue
+        segment=b-a; delta=a-points
+        det=directions[:,0]*segment[1]-directions[:,1]*segment[0]
+        valid=np.abs(det)>1e-10
+        t=np.divide(delta[:,0]*segment[1]-delta[:,1]*segment[0],det,
+                    out=np.full(len(points),np.inf),where=valid)
+        u=np.divide(delta[:,0]*directions[:,1]-delta[:,1]*directions[:,0],det,
+                    out=np.full(len(points),np.inf),where=valid)
+        take=valid&(t>.01)&(t<best)&(u>=-1e-9)&(u<=1+1e-9)
+        best[take]=t[take];hit_names[take]=names[i]
+    return best,hit_names
+
+
 def calculate(*, landing_girder_streetward_shift=0., ceiling_heb_upward_shift=0.):
     """Optionally translate a landing girder or ceiling HEB virtually only."""
     if landing_girder_streetward_shift < 0:
@@ -71,7 +89,7 @@ def calculate(*, landing_girder_streetward_shift=0., ceiling_heb_upward_shift=0.
     settings = ifcopenshell.geom.settings()
     settings.set(settings.USE_WORLD_COORDS, True)
     triangles = []
-    for kind in ('IfcStairFlight', 'IfcSlab', 'IfcBeam', 'IfcCovering'):
+    for kind in ('IfcStairFlight', 'IfcSlab', 'IfcBeam', 'IfcCovering', 'IfcBuildingElementPart'):
         for element in v['house'].model.by_type(kind):
             if not element.Representation:
                 continue
@@ -94,6 +112,46 @@ def calculate(*, landing_girder_streetward_shift=0., ceiling_heb_upward_shift=0.
     result = {}
     for key in ('basement_lower_stairs', 'basement_upper_stairs'):
         stair = v[key]
+        if hasattr(stair, 'walking_points'):
+            # The winder result is scoped to its curved walking line. The
+            # straight-flight result below also samples the complete width.
+            points = stair.walking_points
+            tangent_ray, tangent_names = rays(points, stair.walking_normals, triangles)
+            vertical, vn = vertical_hits(points, triangles)
+            trial=v['basement_winder_layout']
+            if 'walking_stations' in trial:
+                # Develop the vertical curtain following the walking line.
+                # A straight 3D tangent normal exits the curved passage and
+                # can hit a perimeter ring beam inside its enclosing wall.
+                # Keep that diagnostic, but do not label it curved headroom.
+                stations=trial['walking_stations']
+                sample_s=np.linspace(0,stations[0]+4.,2401)
+                xy=np.array([trial['point_and_tangent'](s)[0] for s in sample_s])
+                z=np.interp(sample_s,stations[::-1],
+                    points[0,2]+stair.riser_height*np.arange(len(stations)-1,-1,-1))
+                query=np.column_stack((xy,z))
+                ceiling,ceiling_names=vertical_hits(query,triangles)
+                actual_s=np.linspace(stations[0],0,len(points))
+                section_points=np.column_stack((actual_s,points[:,2]))
+                directions=np.column_stack((np.linalg.norm(stair.walking_normals[:,:2],axis=1),
+                                              stair.walking_normals[:,2]))
+                perpendicular,pn=profile_hits(section_points,directions,
+                    np.column_stack((sample_s,ceiling+z)),ceiling_names)
+            else:
+                perpendicular,pn=tangent_ray,tangent_names
+            i, j = np.argmin(vertical), np.argmin(perpendicular)
+            angle = v['basement_winder_layout']['pitch']
+            result[key] = dict(centreline=dict(clearance_mm=float(vertical[i]*1000),
+                point_m=points[i].tolist(), obstruction=vn[i],
+                perpendicular_clearance_mm=float(perpendicular[j]*1000),
+                perpendicular_point_m=points[j].tolist(), perpendicular_obstruction=pn[j]),
+                scope='Curved walking line only; overhead structural bodies; no full-width assessment',
+                perpendicular_method='Developed vertical section following the curved walking line',
+                tangent_ray_diagnostic_mm=float(np.min(tangent_ray)*1000),
+                tangent_ray_obstruction=tangent_names[np.argmin(tangent_ray)],
+                slope_degrees=float(np.degrees(angle)),
+                perpendicular_formula_requirement_mm=750+1500*cos(angle))
+            continue
         along = np.linspace(.001, stair.length-.001, 601)
         # 20 mm inside the tread edges, including each under-beam strip.
         across = np.unique(np.r_[np.linspace(-stair.width/2+.02, stair.width/2-.02, 33),
@@ -125,13 +183,24 @@ def calculate(*, landing_girder_streetward_shift=0., ceiling_heb_upward_shift=0.
         rows['slope_degrees'] = float(np.degrees(angle))
         rows['perpendicular_formula_requirement_mm'] = 750+1500*cos(angle)
         result[key] = rows
+    upper = v['basement_upper_stairs']
+    angle = atan(upper.riser_height/upper.tread_length)
+    origin = np.array((upper.start[1], upper.storey.elevation+upper.start_height+upper.riser_height))
+    corner = np.array((v['landing_girder_ys'][1]+v['landing_section'].width/2+v['landing_board'],
+                       v['landing_girder_bottom_z']-v['landing_board']))
+    exact_upper = float((corner-origin)@np.array((-sin(angle), cos(angle))))
     return dict(method='Vertical and perpendicular clearance above continuous basement stair nosing lines; '
-                'sampled every <=3.2 mm along run and across walking width; structural bodies only',
+                'straight flight sampled every <=3.2 mm along run and across width; winders on curved walking line; structural bodies only',
                 source_sha256=hashlib.sha256(source.read_bytes()).hexdigest(),
+                component_source_sha256=hashlib.sha256((ROOT/'stair_components.py').read_bytes()).hexdigest(),
+                walking_line_geometry={key: np.asarray(v['basement_winder_layout'][key]).tolist() for key in
+                    ('going','main_lead_deg','outer_axes','main_axes','inner_axes','nosing_lengths',
+                     'minimum_nose_distances','minimum_edge_spacing')},
+                exact_upper_flight_girder_corner_clearance_mm=exact_upper*1000,
                 virtual_landing_girder_streetward_shift_mm=landing_girder_streetward_shift*1000,
                 virtual_ceiling_heb_upward_shift_mm=ceiling_heb_upward_shift*1000,
                 geometry={key: {field: getattr(v[key], field) for field in
-                    ('width', 'length', 'riser_height', 'tread_length', 'treads')}
+                    ('width', 'length', 'riser_height', 'tread_length', 'treads') if hasattr(v[key], field)}
                     for key in ('basement_lower_stairs', 'basement_upper_stairs', 'lower_stairs', 'upper_stairs')},
                 flights=result, landing_under_protected_HEB_mm=v['landing_girder_clearance']*1000)
 

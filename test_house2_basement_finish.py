@@ -62,6 +62,29 @@ class BasementCeilingFinishTests(unittest.TestCase):
         self.assertFalse(any(e.Name == "CC rockwool below stair-opening timber board"
                              for e in v["house"].model.by_type("IfcAnnotation")))
 
+    def test_elliptical_stairs_and_extended_landing_match_the_actual_ifc(self):
+        v=self.v
+        layout=v['basement_winder_layout']
+        stair=v['basement_lower_stairs']
+        self.assertAlmostEqual(stair.tread_length,.28)
+        self.assertEqual(stair.flight.NumberOfRisers,7)
+        np.testing.assert_allclose(layout['minimum_nose_distances'],.14,atol=1e-8)
+        self.assertGreater(layout['clear_width'],.915)
+        # Check the physical posts/handrails, including their mitered corners,
+        # rather than inferring the passage solely from rail centre lines.
+        self.assertGreater(self.footprint(v['basement_winder_railing']).distance(
+            self.footprint(v['basement_winder_outer_railing'])),.90)
+        self.assertLess(self.footprint(v['basement_middle_stair_landing']).symmetric_difference(layout['retained']).area,1e-8)
+        for tread,polygon in zip(stair.tread_elements,layout['polygons']):
+            self.assertLess(self.footprint(tread).symmetric_difference(polygon).area,1e-8)
+        props=element.get_pset(stair,'BBIM_StairWalkingLine')
+        self.assertEqual(props['MainLeadDegrees'],4.)
+        self.assertAlmostEqual(props['ChordGoing'],.28)
+        self.assertAlmostEqual(props['MainSemiAxisX'],.8)
+        self.assertAlmostEqual(props['MainSemiAxisY'],1.4)
+        self.assertNotIn('WalkingRadius',props)
+        self.assertNotIn('OffsetFromOuterGuardInnerFace',props)
+
     def test_former_sk7_is_absent_from_assembly_grid_and_section_markers(self):
         v = self.v
         self.assertNotIn(7, v["CONSTRUCTION_ASSEMBLIES"])
@@ -132,7 +155,7 @@ class BasementCeilingFinishTests(unittest.TestCase):
 
     def test_cc_measures_perpendicular_to_basement_nosings_at_ceiling_heb(self):
         v = self.v
-        name = "CC perpendicular basement stair clearance below ceiling HEB"
+        name = "CC perpendicular upper basement stair clearance below landing HEB"
         for drawing in (d for d in v["house"]._drawings if d.name in {"aa", "bb", "cc"}):
             matches = [obj for rel in drawing.group.IsGroupedBy for obj in rel.RelatedObjects
                        if obj.Name == name]
@@ -141,13 +164,13 @@ class BasementCeilingFinishTests(unittest.TestCase):
                 continue
             properties = element.get_pset(matches[0], "BBIM_DimensionSource")
             start, end = (np.array(json.loads(properties[key])) for key in ("Start", "End"))
-            stair, beam = v["basement_lower_stairs"], v["basement_s05_edge_heb"]
-            pitch_direction = np.array((-stair.tread_length, stair.riser_height))
+            stair = v["basement_upper_stairs"]
+            pitch_direction = np.array((stair.tread_length, stair.riser_height))
             self.assertAlmostEqual(float((end-start)@pitch_direction), 0)
             origin = np.array((stair.start[1], stair.storey.elevation+stair.start_height+stair.riser_height))
             self.assertAlmostEqual(float(np.linalg.det(np.stack((start-origin, pitch_direction)))), 0)
-            np.testing.assert_allclose(end, (beam.start[1]-beam.width/2, beam.start[2]-beam.height/2))
-            self.assertAlmostEqual(properties["Length"], 1.9147752005165423)
+            np.testing.assert_allclose(end, (v["landing_girder_ys"][1]+v["landing_section"].width/2+v["landing_board"], v["landing_girder_bottom_z"]-v["landing_board"]))
+            self.assertAlmostEqual(properties["Length"], 2.0410773688367385)
             self.assertIn("fill-bg", element.get_pset(matches[0], "EPset_Annotation", "Classes"))
 
     def test_ceiling_layout_bounds_follow_physical_wall_centres(self):

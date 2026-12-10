@@ -1,9 +1,17 @@
 import unittest
 import numpy as np
-from stair_headroom import vertical_hits, within_headroom_region
+from stair_headroom import vertical_hits, within_headroom_region, profile_hits
 
 
 class HeadroomTests(unittest.TestCase):
+    def test_developed_section_intersects_ceiling_at_the_expected_normal_distance(self):
+        points=np.array([[0.,0.], [1.,1.]])
+        directions=np.tile([.6,.8],(2,1))
+        profile=np.array([[-1.,3.],[4.,3.]])
+        distances,names=profile_hits(points,directions,profile,['ceiling','ceiling'])
+        np.testing.assert_allclose(distances,[3/.8,2/.8])
+        self.assertEqual(list(names),['ceiling','ceiling'])
+
     def test_slanted_ray_obstructions_beyond_stair_exit_are_retained(self):
         # Regression: the ceiling HEB starts at y3.24 while the flight ends
         # at y3.21. Vertical-only filtering incorrectly removed it.

@@ -123,6 +123,166 @@ Nezměněné horní suterénní rameno má stále1987mm pod HEB horní podesty; 
 
 Navrhovaný celoplošný požární obklad je vhodná návrhová cesta pro uzavřenou nosnou skříň. Stručný požadavek do PBŘ může znít: „Nosná konstrukce schodiště bude z požárně namáhaných stran chráněna souvislým systémovým obkladem pro dosažení nejméně R15, včetně spojů a podpor.“ Toto je požadavek, nikoli doložení hotové skladby. Pro definitivní řešení určit materiál a tloušťku/počet vrstev, návaznost na stupnice, spáry a upevnění; samotné označení „protipožární desky“ požární odolnost neprokazuje. Podklad: [Promat – ochrana dřevěných prvků](https://www.promatpraha.cz/wp-content/uploads/2018/07/6371.pdf); jeho tabulku jednotlivě obložených prvků automaticky nepřenášet na celou dutou schodišťovou skříň.
 
+### Zapracovaná varianta – 10. 12. 2026
+
+Tato revize nahrazuje výše popsané přímé spodní suterénní rameno a dřevěné šikmé nosníky. Studie45° je zapracována do IFC: šest60mm kosých stupnic, sedmá výška na ponechanou levou podestu1100×1050mm,270mm tětivy a150mm úzké konce. Nová skříň má roznášecí základ18mm, dřevěné rámy a souvislý PROMATECT-H15mm na bocích, podstupnicích, pod stupnicemi a zespodu. Jde o geometrický návrh s požadavkemR15; tabulka jednotlivě chráněných prvků neklasifikuje automaticky celou skříň. Zatížení přes PIR80mm/suchou podlahu20mm a spoje jsou součástíK2/D.2.
+
+Zbývající tři přímá ramena mají dvojiceIPE120S235 (osy100mm od kraje),60mm dřevěné stupnice, příčnéRHS50×50×5 u každého stupně a chráněná sedla. ČtyřstrannýPROMATECT-20015mm a5mm mezera dávají obálku160×104mm. IPE120: h120,b64,tw4,4,tf6,3,r7mm,A13,2cm²; obálkovýAp/V s mezerou přibližně310m⁻¹. Pro tento rozsah poskytuje systém245 R30 při450°C s15mm. Nejde o průkaz spojů, uložení či celé schodišťové sestavy.
+
+ZahradníHEB180 pod horní podestou se posunul100mm k ulici (osaY1,085m místo1,185m); výška a200mm uložení se nemění. StropníHEB180S.05 zůstává na původním místě. Přímé paprsky proti novým IFC tělesům včetně oceli, obkladů, příčných vazeb a podlahových skříní dávají:
+
+| Místo | Svisle | Kolmo k výstupní čáře |
+|---|---:|---:|
+| Dolní kosé stupně, výstupní čára |2755mm|2367mm|
+| Horní suterénní rameno, vzorkovaná šířka |2482mm|2043mm|
+| Horní suterénní rameno, přesná projekce rohuHEB |—|2041,1mm|
+| Ponechaná podesta pod chráněnýmHEB |2545mm|—|
+
+Vzorek po délce má rozteč přibližně3,2mm, proto je přesná projekce rohu o1,6mm nižší. VCC je nově kóta2041mm pro horní suterénní rameno; původní1915mm již nepatří nové geometrii. Srovnávací vztah750+1500cosα dává1999mm. U kosých stupňů je zatím prověřena výstupní čára, nikoli celý profil včetně zábradlí. Paprsky pro tento přepočet zahrnují stropní, schodišťová a ochranná tělesa, ne svislé stěny. Historická studie45° zahrnovala na výstupní čáře také stěny a vyšla stejně2367/2755mm.
+
+Aktuální geometrie: `stair_components.py`, `house2.py`. Kontrola: `.venv-pdf/bin/python stair_headroom.py` → `build/house2/stair_headroom.json`. Starší skripty `pbr_stair_flights.py` a `pbr_stair_underbeams.py` popisují dřevěné varianty, nejsou výpočtem nových ocelových schodnic.
+
+Zdroje pro novou variantu: [Promat245](https://www.promatpraha.cz/wp-content/uploads/dokumenty/Katalogovy_list_245.pdf), [Promat–dřevěné prvky](https://www.promatpraha.cz/wp-content/uploads/2018/07/6371.pdf), [ArcelorMittal–IPE](https://orangebook.arcelormittal.com/node/232).
+
+### Oprava polohy výstupní čáry – zaoblený vnější okraj
+
+Předchozí45° výstupní čára byla volena volně; stejných270mm na ní neprokazovalo její správnou polohu vůči vnějšímu okraji. Od vnějších zdí měla místy495–772mm. Tato varianta je nahrazena čtvrtkruhovým vnějším okrajem a vnějším zábradlím, které stavebník odsouhlasil. Levá podesta1100×1050mm a7+8 výšek se nemění.
+
+Vnější poloměr dřevěných stupnic je1050mm, středX7,42/Y1,32m. Osa vnějšího zábradlí je30mm od kraje, jeho sloupky mají60mm; pro polohu čáry se používá vnitřní líc, nikoli osa zábradlí či vnější hrana dřeva. Minimální navržená průchodná šířka je980mm (v přímé části1100mm minus dvě60mm zóny zábradlí). Výstupní čára je327mm od vnitřního líce vnějšího zábradlí, tedy v1/3 této průchodné šířky; poloměr oblouku čáry663,33mm. V oblouku je přibližně387mm od dřevěného vnějšího okraje. Modelová aproximace zábradlí po5° se od ideálního odsazení liší nejvýše1,1mm.
+
+Čára je určena jako první. Poté se po ní odzadu hledají průsečíky sousedních hran s přesnou270mm tětivou; nevyužívají se pouze270mm délky oblouků. Vyvážené přímé hrany dále zachovávají150mm na vnitřních koncích, šest stupnic se nepřekrývá a zaoblený vnější roh zůstává mimo nášlapy. Vnější madlo má vodorovné prodloužení150mm na obou koncích; prodloužení u nástupu je podepřeno na podlaze, nikoli ve výšce první stupnice.
+
+Podklady k umístění a měření čáry: [ČVUT, str.13](https://kps.fsv.cvut.cz/upload/files/ps01-14-schodit1.pdf), [geometrická přesnost schodišť – měření tětiv](https://imaterialy.cz/rubriky/clanky/geometricka-presnost-schodist_42571-html/). Stručné internetové přehledy zaměňují některé varianty300/400mm a1/3 šířky; zde je výslovně použita1/3 navržené průchodné šířky.
+
+Kontrola výstupní čáry dává svisle2755mm. U zakřiveného ramene se doplňková kolmá kontrola nyní počítá v rozvinutém svislém řezu sledujícím půdorysnou čáru: přibližně2516mm. Původní přímý3D paprsek kolmý k místní tečně opouští zakřivený průchod a zasahuje obvodový věnec uvnitř boční zdi; jeho1513mm je ponecháno vJSON jako diagnostika, nikoli označeno za kolmou výšku nad zakřiveným průchodem. Metoda rozvinutého řezu je doplňková geometrická kontrola, nikoli autorizované ověření úplného normového průchodného profilu. Horní přímé suterénní rameno a jeho kóta2041mm se nemění. Dřívější2367mm patří nahrazené45° čáře.
+
+Regresní testy kontrolují umístění čáry vůči vnějšímu zábradlí, všech šest270mm tětiv,150mm úzké konce, nepřekrývání stupnic, ponechání levé podesty a nepronikání mimo místnost. Skutečné IFC podpory, ochranné desky a zábradlí jsou zahrnuty v modelových testech. Statické a požární návaznostiK2 se touto geometrickou opravou neuzavírají.
+
+### Studie předotočené podesty – dva horní nášlapy, 10. 12. 2026
+
+Stavebník upozornil na špičaté horní stupnice. Dosavadní150mm kontrolovalo vzdálenosti podél přímé vnitřní hranyX7,37m; nejkratší vzdálenosti konečných úseček sousedních nosů jsou postupně134/124/114/101/80/49mm. Jde o odlišné geometrické veličiny. Předchozí kontrola150mm nedokládala stejnou minimální šířku napříč ostrou špičkou. Ve veřejných podkladech je uváděno130mm v nejužším místě ([VUT, stupně](https://www.fce.vutbr.cz/PST/kacalek.p/BH003/prednaska/03%20uvod_schodiste_rozdeleni.pdf)); studie volí konzervativnější geometrický požadavek150mm jako nejkratší vzdálenost mezi samotnými nosy, bez tvrzení, že jde o samostatný normový průkaz.
+
+`rounded_winder_layout(v, landing_steps=2, minimum_nose_distance=.15)` rozšíří vodorovnou podestu přes půdorysy dvou původních horních stupnic. Horní výška podesty, levá obdélníková část a horní přímé rameno se nemění. Dole přibudou dva nášlapy, takže rameno stále obsahuje šest nášlapů a sedm výšek po179,667mm. Po přestavení hran zůstávají všechny tětivy270mm, odsazení výstupní čáry327mm a průchodný pás980mm. Místo stejného150mm dělení vnitřní hrany se její uzly hledají tak, aby všech šest skutečných nejkratších mezer nosů bylo150mm; rozteče po vnitřní hraně vycházejí179/190/200/210/219/238mm.
+
+| Veličina | Dosavadní model | Varianta dvou nášlapů |
+|---|---:|---:|
+| Plocha vodorovné podesty |1,155m²|1,666m²|
+| Nejmenší geometrická vzdálenost nosů |49mm|150mm|
+| Nástup výstupní čáryY |1,855m|2,395m|
+| NejvětšíY stupnic |2,220m|2,856m|
+| Svislá výška na výstupní čáře |2755mm|2672mm|
+| Doplňková kolmá kontrola v rozvinutém řezu |2516mm|2218mm|
+| Svislá výška ve vzorkovaných vnitřcích podesty |2545mm|2399mm|
+
+Podesta přebírá přesně půdorysy původních dvou horních stupnic, včetně původních bodů aproximovaného oblouku. V ploše se nepřekrývá se šesti přebalancovanými stupnicemi. Chodící čára a nové celé plochy jsou porovnány se stávajícími nadzemními IFC konstrukcemi; původní spodní rameno a jeho podesty/podpory jsou z překážek vyjmuty. Doplněné vzorkování vnitřků ploch má25mm rastr a60mm odstup od jejich krajů; nenahrazuje průkaz úplného normového průchodného profilu, zábradlí, spojů neboR15. Svislé minimum ve vzorkovaných vnitřcích stupnic vychází2387mm. Horní přímé rameno a jeho2041mm podHEB se nemění.
+
+**Studie není zapracována do oficiálního modelu ani zpráv.** Je připravena k přenesení: polygonální plocha vyšší podesty, její nosná skříň, vnitřní L zábradlí mezi rameny a navazující anotace se musí upravit společně. Výpočet a porovnání: `.venv-pdf/bin/python basement_landing_option.py` → `build/house2/basement_landing_option.json/.svg/.pdf/.png`. Sedm cílených testů pokrývá tětivy, nejkratší mezery, nezměněné výšky, zahrnutí obou horních půdorysů do podesty, odsazení od zábradlí a nepřekrývání.
+
+### Vnitřní kout předotočené podesty – půdorysná studie
+
+Stavebník upozornil na koutX7,37/Y1,32m mezi levou původní podestou a jejím pravým rozšířením. Jeho námitku150mm mezery mezi nosy neřeší: ty posuzují jednotlivé stupnice, ne pohodlný obrat a navázání zábradlí. Ilustrační krátká trasa, která u vnitřního okraje hned odbočí vlevo, má k ose ostrého L zábradlí jen118mm; nelze z ní odvozovat pohodlné míjení rohu.
+
+V půdorysu je mezi koncem horního rameneX7,25m a dělicí hranouX7,37m mezera120mm. Ověřeno doplnění plochy podesty v tomto koutě se zaoblenímR100mm, při20mm odstupu od půdorysu horního ramene. Nejde o přesun nebo oříznutí horních stupňů ani o změnu vnějšího oblouku. Přidaná plocha je jen0,00215m². Osa navrženého madla30mm uvnitř okraje má v obloukuR130mm. Detail spoje a výškového napojení do stoupajícího madla horního ramene zatím není navržen.
+
+Jako ilustrace je zobrazen600mm široký půdorysný koridor: nejprve se pokračuje na rovnou část podesty a pak se obrací vlevo. Jeho střed vede po půlelipse meziX7,74m aX6,76m, s krajnímiY1,00m a spodnímY0,70m. Koridor zůstává v půdorysu podesty a navazujících stupnic; odstup jeho obalu od30mm poloviny průřezu navrženého vnitřního zábradlí je přibližně171mm. Část obalu u konců je nad navazujícími stupnicemi, nikoli výhradně nad rovnou podestou.600mm je ilustrační šířka, nikoli doklad minimální normové průchodné šířky, úplný lidský pohybový model nebo průkaz všech tras těsně u vnitřního okraje. Zde se nedělala nová výšková ani požární kontrola drobného doplnění.
+
+Studie podporuje zaoblení či sražení návratu zábradlí a využití rovné části pro otočení. **Neuzavírá celý přechod a není zapracována do oficiální dokumentace.** Před přijetím varianty řešit vnitřní madlo, návaznost na první horní stupeň a souvislý průchodný profil, ne pouze jednu ideální čáru. Výstupy: `build/house2/basement_landing_corner_option.pdf/.svg/.png/.json`; generuje `basement_landing_option.py`. Regresní test kontroluje přidanou plochu,20mm odstup, nezúžení původní podesty a umístění ilustračního koridoru.
+
+### Pokus se třemi soustřednými elipsami – 10. 12. 2026
+
+Na návrh stavebníka připraven samostatný parametrický půdorysný experiment `basement_ellipse_study.py`. Z celkových220cm poX je levému hornímu rameni ponecháno100cm a pravé polovině elipsy120cm. Vnější poloosy jsou120cm a150cm (druhá je ladicí), hlavní elipsa má obě poloosy o33cm menší a vnitřní o100cm menší. Jde přesně o odečítání poloos, nikoli náhradu za geometricky rovnoběžné křivky.
+
+Ponecháno šest nášlapů a sedm výšek jako pracovní předpoklad. Poslední hlavní i vnitřní bod je ukotven na90° kvůli přímému napojení do levé podesty. Hlavní body se hledají odzadu tak, aby všech šest tětiv bylo290mm. Vnitřní polární úhly se volí optimalizací součtu čtverců odchylek od hlavních úhlů, při minimálních vnitřních rozměrech a zachování pořadí hran. Použity skutečné směrové úhly od společného středu, nikoli excentrický parametr elipsy; jejich číselné odchylky se liší. Tři deterministické startySLSQP snižují závislost na počátečním bodu, nejde o důkaz globálního minima.
+
+Každý přímý nos vede z bodu na vnitřní elipse přes odpovídající hlavní bod až k průsečíku s vnější elipsou. Při korekci vnitřního úhlu se proto vnější průsečík přepočítá; hrany se nelámou v hlavním bodě. Použité vnitřní i vnější oblouky jsou souvislé, stupnice se plošně nepřekrývají a jejich půdorys zůstává meziX1,0 a2,2m v lokální soustavě. Šedé horní rameno a podesta jsou v grafu schematické, nejsou převzatým realizačním řešením.
+
+Ověřeny dva rozdílné požadavky:
+
+- **Varianta podle vnitřních tětiv:** při vnějšímr2=150cm mají všechny tětivy na vnitřní elipse nejméně130mm a hlavní tětivy290mm. Nejkratší vzdálenost samotných přímých nosů je přesto jen104,6mm. Rozlišení obou měr je stejné jako při předchozí kontrole špičatých stupnic.
+- **Konzervativní varianta podle nejkratších vzdáleností nosů:** všech šest nejkratších mezer má nejméně130mm. Vyžaduje větší úhlovou korekci, zejména u nástupních stupňů; nelze zůstat jen u čtvrtiny vnitřní elipsy. Záporný úhel označuje protažení vnitřního vstupu k zahradě za úroveň středu elipsy.
+
+| Vnějšír2 | Největší korekce skutečného vnitřního úhlu | Vnitřní počáteční úhel | Nejmenší mezera nosů | Nejkratší rozestup použitých elips | Poloměr křivosti vnitřního oblouku u podesty |
+|---|---:|---:|---:|---:|---:|
+|150cm|72,8°|−81,7°|130mm|976mm|80mm|
+|165cm|57,9°|−58,4°|130mm|957mm|62mm|
+|180cm|47,1°|−39,1°|130mm|938mm|50mm|
+
+Vnitřní čtvrtina původní elipsy20×50cm má délku jen575mm, zatímco šest130mm tětiv vyžaduje nejméně780mm délky křivky. Proto původní radiální rozdělení čtvrtiny s těmito počty nemůže být bez korekce dostačující. Delšír2 dává vnitřní křivce větší délku a menší požadovanou korekci v nalezené variantě, ale současně zužuje normálovou vzdálenost mezi elipsami a zmenšuje poloměr křivosti vnitřního konce. Hlavní křivka je od vnější ve skutečné nejkratší vzdálenosti přibližně327–330mm /325–330mm /321–330mm pro uvedené varianty, nikoli všude přesně330mm.
+
+Vnitřní elipsa se na konci dotýká vodorovné hrany podesty tečně: nevzniká původní ostrý L kout. To samo ale neověřuje průchod osoby těsně u vnitřního madla. Všechny výsledky jsou **geometrická studie**, bez odečtů pro zábradlí, bez kontroly výšek, napojení do skutečného horního ramene, požární ochrany a statiky. V oficiálním modelu ani výkresech nebyla tato varianta použita.
+
+Výstupy: `build/house2/basement_ellipse_study.pdf` (porovnání definic130mm a laděnír2), `.svg`, `.png`, `_radius_sweep.svg/.png`, `.json` a tabulka úhlů a šířek `.csv`. Reprodukce: `.venv-pdf/bin/python basement_ellipse_study.py --r2 1.5 --compare-r2 1.65 1.8 --going .29`. Cílené testy: `.venv-pdf/bin/python -m unittest test_basement_ellipse_study` ověřují příslušnost bodů k elipsám, přímé hrany přes hlavní body, stejné290mm tětivy, rozlišení vnitřní tětivy a mezery nosů, nekolizní půdorysy a vliv laděnír2.
+
+### Zkrácení nosů eliptických stupnic na1000mm z vnitřní strany
+
+Na další návrh stavebníka připraven `basement_ellipse_clipping_study.py`. Vnější konce a hlavní výstupní čára zůstávají na místě; příliš dlouhé nosy se od vnitřního konce zkrátí na1000mm. Kratší nos by se touto operací neprodlužoval. Každá stupnice se protne s vnější polorovinou vymezenou novými vnitřními konci sousedních nosů. Jde výhradně o odebírání materiálu: průnik ponechá i části původního vnitřního oblouku tam, kde by pouhé spojení konců přímou tětivou přidalo plochu do původního otvoru.
+
+Množiny bodů na jednotlivých nosech se při zkracování jen zmenšují. Nejkratší vzdálenost mezi nimi proto nemůže klesnout; zvětší se pouze tam, kde byly původní nejbližší body odstraněny. Zkrácení tedy nezaručuje ostré zlepšení každé mezery. Například u dřívější varianty s130mm nejkratšími mezerami zůstává celkové minimum130mm i po řezu.
+
+Upřesnění úhlů: při stejném excentrickém parametru v souřadnicích(a cos t,b sin t) je vzdálenost odpovídajících bodů vnější a vnitřní elipsy skutečně1000mm. Při stejném skutečném polárním směru od středu, který používá poslední pokus, to neplatí: např. pro vnější poloosy120×150cm vychází při45° asi1063mm. Změna vnitřního úhlu může nos prodloužit i zkrátit podle směru; u existujících vypočtených variant jsou všechny nosy nejméně1000mm dlouhé.
+
+| Vnějšír2 | Minimum nosů před řezem u varianty130mm vnitřních tětiv | Po samotném řezu | Po novém vyvážení se započtením řezu | Největší korekce vodicích úhlů bez řezu pro130mm mezeru | S řezem pro130mm mezeru |
+|---|---:|---:|---:|---:|---:|
+|150cm|104,6mm|114,3mm|130mm|72,8°|44,1°|
+|165cm|101,7mm|112,4mm|130mm|57,9°|28,4°|
+|180cm|84,6mm|113,6mm|130mm|47,1°|11,3°|
+
+První tři sloupce šířek vycházejí z původní varianty podle vnitřních tětiv. Sloupce úhlů naproti tomu porovnávají dva návrhy se stejnou konečnou130mm nejkratší mezerou, bez řezu a s řezem; nejde o srovnání různých cílových mezer. Optimalizace nového návrhu používá130mm přímo na konečných zkrácených nosech, nikoli na později odstraňovaném vnitřním vedení. Vodicí body stále leží na původní vnitřní elipse; skutečné nové konce nosů už nikoli. Například u150cm je největší korekce vodicích úhlů44,1°, ale odchylka skutečného nového vnitřního bodu od hlavního směru38,9°.
+
+Ve všech nově vyvážených variantách zůstává šest hlavních tětiv290mm a všech sedm nosů má1000mm. Polygony stupnic se nepřekrývají, po řezu zůstávají podmnožinami původních polygonů a celá vzorkovaná hlavní křivka je stále pokryta. **1000mm je délka přímého nosu, ne automaticky1000mm normové průchodné šířky kolmo k chůzi nebo mezi madly.** Nová vnitřní hranice je kombinací řezů a zachovaných částí oblouku; návaznost madel a skutečný průchodný profil se musí řešit podle ní.
+
+Oficiální model ani výkresy nebyly změněny. [Porovnávací PDF](build/house2/basement_ellipse_clipping_study.pdf), `.svg/.png/.json`; reprodukce: `.venv-pdf/bin/python basement_ellipse_clipping_study.py --r2 1.5 --width 1.0`. Pět cílených testů v `test_basement_ellipse_clipping_study.py` ověřuje neprodlužování nosů, zachování vnějších a hlavních bodů, nezmenšení mezer, skutečné odebírání ploch, společné hrany a130mm omezení po novém vyvážení.
+
+### Dodatečná varianta r2=160cm s ořezem
+
+Na další požadavek stavebníka vygenerována varianta vnějších poloos120×160cm, znovu vyvážená s ořezem na1000mm. Zachovává šest290mm hlavních tětiv a nejkratší mezery nosů130mm; největší korekce vodicích úhlů je34,5°. Půdorysy jsou platné a bez plošných překryvů. Jde stále pouze o studii mimo oficiální model. [Samostatný zvětšený výkres](build/house2/basement_ellipse_clipping_r2_160_balanced.pdf); `.svg/.png/.json` mají stejný název. Celé porovnání a vstupní data: `build/house2/basement_ellipse_clipping_r2_160.pdf/.json`, generováno `basement_ellipse_clipping_study.py --r2 1.6 --output build/house2/basement_ellipse_clipping_r2_160`.
+
+### Dodatečná varianta r2=170cm, nejkratší mezery140mm
+
+Na další požadavek stavebníka připravena varianta vnějších poloos120×170cm, s ořezem nosů na1000mm a minimem140mm mezi hotovými nosy. Všech šest nejkratších mezer vychází140mm a šest hlavních tětiv290mm. Největší korekce vodicích úhlů je40,7°. Polygony jsou platné a bez plošných překryvů. [Samostatný výkres](build/house2/basement_ellipse_clipping_r2_170_gap_140_balanced.pdf), `.svg/.png/.json`; oficiální model nezměněn. Reprodukce: `.venv-pdf/bin/python basement_ellipse_clipping_study.py --r2 1.7 --min-gap .14 --single --output build/house2/basement_ellipse_clipping_r2_170_gap_140_balanced`. Generátor nyní podporuje samostatné nastavení nejkratší mezery a zvětšený výstup pouze vyvážené varianty.
+
+### Dodatečná varianta r2=180cm, nejkratší mezery140mm
+
+Varianta vnějších poloos120×180cm zachovává šest290mm hlavních tětiv a sedm1000mm nosů. Všech šest nejkratších mezer mezi hotovými nosy vychází140mm. Největší korekce vodicích úhlů klesla na27,8°. Polygony jsou platné a bez plošných překryvů. [Samostatný výkres](build/house2/basement_ellipse_clipping_r2_180_gap_140_balanced.pdf), `.svg/.png/.json`; oficiální model nezměněn. Reprodukce: `.venv-pdf/bin/python basement_ellipse_clipping_study.py --r2 1.8 --min-gap .14 --single --output build/house2/basement_ellipse_clipping_r2_180_gap_140_balanced`.
+
+### Předtočení hlavní křivky o20° u podesty
+
+Na žádost stavebníka připravena varianta r2=180cm s hlavním bodem u podesty předtočeným o20° směrem do pravého ramene. Vnitřní koncový bod zůstává(1,1)m, tj. místní nula u podesty; v původní soustavě polárních úhlů je vnitřní úhel90° a hlavní70°. Zbývající hlavní body jsou znovu odměřeny šesti290mm tětivami. Zelená podesta se rozšiřuje až k novému šikmému koncovému nosu. Ten má při zachování vnitřního bodu délku963,8mm; ostatních šest nosů má1000mm. Nejkratší mezery jsou140/140/140/140/140/272,1mm. Nejde tedy o zachování1000mm délky všech nosů. Studie neověřuje průchodnou šířku mezi madly ani výšku průchodu.
+
+[Výkres s předtočením20°](build/house2/basement_ellipse_clipping_r2_180_gap_140_lead_20.pdf), `.svg/.png/.json`; oficiální model nezměněn. Reprodukce: `.venv-pdf/bin/python basement_ellipse_clipping_study.py --r2 1.8 --min-gap .14 --main-lead 20 --single --output build/house2/basement_ellipse_clipping_r2_180_gap_140_lead_20`. Kontrola ověřuje zachování vnitřního bodu,290mm tětivy, nejméně140mm mezi nosy, platné polygony bez překryvu a společnou hranu stupně s rozšířenou podestou.
+
+### Oprava velké mezery u podesty po předtočení
+
+Stavebník správně upozornil, že předchozí20° varianta má u podesty mezeru272,1mm, přestože ostatní měří140mm. Původní optimalizace hlídala jen minimum a současně požadovala všechny nosy kromě posledního alespoň1000mm. To spolu s pevným vnitřním bodem vyvolalo nevhodný skok úhlu. Opravená studie vynucuje všech šest mezer140mm a jako cílový úhlový posun používá i zadané20° předtočení. Povoluje výslovně kratší nosy s minimem940mm: skutečné délky jsou1000/1000/1000/986,9/959,4/941,1/963,8mm. Hlavní tětivy zůstávají290mm. Vnitřní vodicí úhly od podesty jsou90/82,09/75,99/68,53/57,81/40,71/13,00°, tedy bez původního rychlého předběhnutí hlavního úhlu hned u podesty.
+
+[Opravená studie se stejnými140mm mezerami](build/house2/basement_ellipse_clipping_r2_180_gap_140_lead_20_even.pdf), `.svg/.png/.json`; oficiální model nezměněn. Reprodukce: `.venv-pdf/bin/python basement_ellipse_clipping_study.py --r2 1.8 --min-gap .14 --main-lead 20 --equal-gaps --minimum-nose-length .94 --single --output build/house2/basement_ellipse_clipping_r2_180_gap_140_lead_20_even`. Délky nosů nejsou dokladem normové průchodné šířky. Kontrola ověřuje i platnost polygonů, společné hrany a nepřekrývání stupňů s podestou.
+
+### Zmenšení předtočení na5°
+
+Další studie zachovává r2=180cm, ale zmenšuje předtočení hlavního bodu u podesty z20° na5° (hlavní polární úhel85°, vnitřní90°). Všech šest nejkratších mezer zůstává140mm a hlavní tětivy290mm. Prvních šest nosů má1000mm, koncový nos995,6mm. Polygony stupňů a rozšířené podesty jsou platné, bez plošných překryvů a mají společné hrany. [Studie s5° předtočením](build/house2/basement_ellipse_clipping_r2_180_gap_140_lead_05_even.pdf), `.svg/.png/.json`; oficiální model nezměněn. Reprodukce: `.venv-pdf/bin/python basement_ellipse_clipping_study.py --r2 1.8 --min-gap .14 --main-lead 5 --equal-gaps --minimum-nose-length .94 --single --output build/house2/basement_ellipse_clipping_r2_180_gap_140_lead_05_even`.
+
+### Zapracování eliptické varianty do modelu
+
+Na pokyn stavebníka je5° varianta zapracována do `house2.py` pomocí `ellipse_winder_layout` ve `stair_components.py`. Model počítá geometrii přímo z parametrů; nečte studijní JSON ani jiný soubor z `build`. Vnější poloosy1200/1800mm, hlavní870/1470mm a vnitřní200/800mm. Zůstává šest290mm tětiv, šest140mm mezer a nosy1000/1000/1000/1000/1000/1000/995,6mm. Souřadnice studie se posouvají k levému uličnímu vnitřnímu rohu S.05. Levá obdélníková část podesty má1000×1050mm, aby navazovala na nezměněné horní980mm rameno; rozšířená podesta má1,146m². Stupnice, nosné skříně, obklad, obě zábradlí i výstupní čára používají nové skutečné půdorysy. Křivky jsou pro IFC aproximovány do0,5mm při zachování každého konce nosu.
+
+Původní vnitřní odsazení zábradlí30mm by po odečtení60mm profilů nechalo přibližně798mm mezi líci. Zábradlí jsou proto umístěna **vně nášlapné plochy s bočním kotvením**; kontrola os s odečtením šířek dává918,7mm. Samostatný test skutečných půdorysných IFC sítí sloupků i madel, včetně pokosů, ověřil odstup větší než900mm. Délka nosů ani tento odstup nejsou úplným normovým průkazem průchodného profilu a polohy výstupní čáry; konečné kotvení a přechod na horní rameno zůstávají v konstrukční koordinaci.
+
+Kontrola výšky na nové výstupní čáře: nejméně2754,8mm svisle a2400,5mm v rozvinutém svislém řezu podél elipsy. Horní rameno se nepřesunulo: přesná kolmá projekce rohu chráněného HEB2041,1mm, vzorkování2042,7mm; svisle přes šířku2482,2mm. Výška ani poloha stropního HEB S.05 nebyla změněna. Upraveny související popisy B/PBŘ a půdorysné poznámky. Při ověřování exportu byla odstraněna numericky duplicitní souřadnice na špici podesty a její IFC profil je výslovně uzavřen; tím je odstraněn pád nativního SVG exportéru Bonsai.
+
+### Nová studie: hlavní poloosy o40cm menší, nášlap280mm
+
+Na další požadavek stavebníka připravena samostatná studie s vnějšími poloosami1200/1800mm, hlavními800/1400mm a vnitřními200/800mm. Zachováno5° předtočení a šest140mm nejkratších mezer; šest hlavních tětiv nyní měří280mm. Délky nosů jsou přibližně999,9/1000/1000/1000/1000/1000/995,0mm. Největší rozdíl vodicího vnitřního a hlavního úhlu je17,6°. Pouhé odečtení400mm od poloos nevytváří přesnou paralelní křivku: nejkratší vzdálenost hlavní čáry od vnější elipsy se na použitém úseku pohybuje389–400mm. Studie tedy nepředstavuje průkaz konstantního400mm odsazení od skutečného zábradlí.
+
+[Nový experimentální PDF](build/house2/basement_ellipse_clipping_r2_180_offset_40_going_280_lead_05.pdf), `.svg/.png/.json`. Reprodukce: `.venv-pdf/bin/python basement_ellipse_clipping_study.py --r2 1.8 --main-offset .40 --going .28 --min-gap .14 --main-lead 5 --equal-gaps --minimum-nose-length .94 --single --output build/house2/basement_ellipse_clipping_r2_180_offset_40_going_280_lead_05`. **Tato varianta není zapracována do modelu.** Model dál používá33cm a290mm; nezměnění jeho bodů, zábradlí a souboru IFC bylo ověřeno.
+
+### Aktuální model:40cm zmenšení hlavních poloos,280mm nášlap,4° předtočení
+
+Stavebník vybral40cm variantu a snížil předtočení z5° na4°. Do modelu jsou zapracovány hlavní poloosy800/1400mm při nezměněných vnějších1200/1800mm a vnitřních200/800mm. Šest hlavních tětiv měří280mm; šest nejkratších mezer nosů140mm. Prvních šest nosů má1000mm, koncový996,8mm. Podesta má1,131m². Výška všech stupňů i horní přímé rameno se nemění. Zábradlí zůstávají kotvena z boků vně stupnic; půdorysná kontrola os s odečtením šířek dává915,5mm a test skutečných IFC sítí potvrdil více než900mm. Dřívější33cm/290mm/5° a studijní40cm/280mm/5° varianty jsou tím nahrazeny; jejich historické záznamy výše nejsou popisem aktuálního modelu.
+
+Kontrola nové výstupní čáry z aktuálních IFC těles dává2388,2mm v rozvinutém řezu a2754,8mm svisle. Přesná kolmá projekce rohu HEB nad nezměněným horním ramenem zůstává2041,1mm. Výsledek `build/house2/stair_headroom.json` je svázán kontrolními součty s aktuálními zdroji modelu.
+
+[Aktuální geometrická studie](build/house2/basement_ellipse_clipping_r2_180_offset_40_going_280_lead_04.pdf), `.svg/.png/.json`. Reprodukce: `.venv-pdf/bin/python basement_ellipse_clipping_study.py --r2 1.8 --main-offset .40 --going .28 --min-gap .14 --main-lead 4 --equal-gaps --minimum-nose-length .99 --single --output build/house2/basement_ellipse_clipping_r2_180_offset_40_going_280_lead_04`. Model, poznámky, B/PBŘ a dotčené půdorysy/řezy používají tyto nové rozměry. Odečtení40cm od poloos stále není přesnou paralelní křivkou vůči hraně ani zábradlí; úplná kontrola výstupní čáry, průchodného profilu, spojů aR15 zůstává uvedena vTODO.
+
 ## Reprodukce a zdroje
 
 - `.venv-pdf/bin/python pbr_stair_flights.py` → `build/house2/pbr_stair_flights.json`.

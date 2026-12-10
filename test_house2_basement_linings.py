@@ -147,9 +147,31 @@ class BasementLiningTests(unittest.TestCase):
                                v["GROUND_FLOOR_THICKNESS"])
         lo, hi = self.bounds(v["basement_middle_stair_landing"])
         np.testing.assert_allclose(lo[:2], (6.27, .27))
-        np.testing.assert_allclose(hi[:2], (8.47, 1.32))
+        np.testing.assert_allclose(hi[:2], (7.37, 1.32))
         self.assertAlmostEqual(hi[2], lower.end_height+v["basement"].elevation)
         self.assertAlmostEqual(hi[2], upper.start_height+v["basement"].elevation)
+
+    def test_winders_and_protected_steel_frames_have_real_meshes(self):
+        v = self.v
+        trial = v['basement_winder_layout']
+        self.assertEqual(len(v['basement_lower_stairs'].tread_elements), 6)
+        np.testing.assert_allclose(np.linalg.norm(np.diff(trial['walk_noses'], axis=0), axis=1), .27)
+        self.assertAlmostEqual(v['landing_girder_ys'][1], 1.085)
+        self.assertEqual(len(v['basement_winder_supports']) > 0, True)
+        flights = (v['basement_upper_stairs'], v['lower_stairs'], v['upper_stairs'])
+        for flight in flights:
+            self.assertEqual(flight.stringer_position, 'none')
+            self.assertEqual(len(flight.steel_beams), 2)
+            self.assertAlmostEqual(flight.tread_thickness, .06)
+            props = element.get_pset(flight, 'BBIM_SteelStairFrame')
+            self.assertAlmostEqual(props['BoxDepth'], .16)
+            self.assertEqual(props['ProtectedSides'], 4)
+            for beam in flight.steel_beams:
+                self.assertEqual(beam.ObjectType, 'IPE120')
+        for part in (*v['basement_winder_supports'], *v['steel_stair_frame_components']):
+            lo, hi = self.bounds(part)
+            self.assertTrue(np.all(np.isfinite(lo)))
+            self.assertTrue(np.all(hi-lo > 1e-8), part.Name)
 
     def test_landing_girders_replace_posts_and_have_two_200mm_wall_bearings(self):
         v = self.v

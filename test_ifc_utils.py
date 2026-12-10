@@ -5909,7 +5909,7 @@ class HouseTests(unittest.TestCase):
 
         with self.assertRaisesRegex(ValueError, "at least one step"):
             ground.custom_stair((), height=1)
-        with self.assertRaisesRegex(ValueError, "exactly four points"):
+        with self.assertRaisesRegex(ValueError, "at least four points"):
             ground.custom_stair((valid_step[:3],), height=1)
         with self.assertRaisesRegex(ValueError, "distinct points"):
             ground.custom_stair(
