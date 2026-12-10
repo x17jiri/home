@@ -483,10 +483,9 @@ class GardenPartitionTests(unittest.TestCase):
     def test_s04_and_s05_reference_the_chimney_and_heb_independently(self):
         v = self.v
         garden_lo, _ = self.bounds(v["basement_ceiling_s05"].beam_shells[-1])
-        _, street_hi = self.bounds(v["basement_ceiling_s05_front"].beam_shells[0])
         heb_lo, heb_hi = self.bounds(v["basement_s05_edge_heb"])
         self.assertAlmostEqual(garden_lo[1]-heb_hi[1], .05)
-        self.assertAlmostEqual(heb_lo[1]-street_hi[1], .05)
+        self.assertAlmostEqual(heb_lo[1]-v["basement_upper_end_y"], .03)
         first_lo, _ = self.bounds(v["basement_ceiling_s04"].beam_shells[0])
         _, chimney_hi = self.bounds(v["chimney"])
         self.assertAlmostEqual(first_lo[1]-chimney_hi[1], .03)
@@ -511,7 +510,7 @@ class GardenPartitionTests(unittest.TestCase):
             self.assertAlmostEqual(r3[0]-lo[0], .15)
             self.assertLessEqual(hi[0], room4.start[0]+1e-9)
         self.assertAlmostEqual(room3.length, 3.5)
-        for slab in (v["basement_ceiling_s05"], v["basement_ceiling_s05_front"]):
+        for slab in v["basement_ceilings_by_room"]["S.05"]:
             self.assertAlmostEqual(slab.length, 2.5)
             for beam in slab.beam_shells:
                 lo, hi = self.bounds(beam)
@@ -589,7 +588,7 @@ class GardenPartitionTests(unittest.TestCase):
         self.assertAlmostEqual(self.v["ceiling_pokoj1"].width-modified["ceiling_pokoj1"].width, .125)
         for key in ("ceiling_pokoj2", "ceiling_room3", "ceiling_bathroom", "ceiling_stairway",
                     "basement_ceiling_s01", "basement_ceiling_s02", "basement_ceiling_s03",
-                    "basement_ceiling_s04", "basement_ceiling_s05", "basement_ceiling_s05_front"):
+                    "basement_ceiling_s04", "basement_ceiling_s05"):
             self.assertEqual(modified[key].structure, self.v[key].structure)
             np.testing.assert_allclose(modified[key].beam_centerlines, self.v[key].beam_centerlines)
 

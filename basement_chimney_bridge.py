@@ -1,11 +1,15 @@
 """Preliminary 2D heat-flow study at the basement wall junction behind the chimney.
 
 Run with .venv-pdf/bin/python basement_chimney_bridge.py.
+For a different temperature case, reuse the archived normalized field with
+.venv-pdf/bin/python basement_chimney_bridge.py --warm 15 --cold 5.
 No house model or official document is changed. This finite-volume solver has
 analytical checks and mesh/domain checks, but is not ISO 10211 certified.
 """
 from __future__ import annotations
 
+import argparse
+import hashlib
 import json
 from dataclasses import dataclass, replace
 from math import exp, log
@@ -237,4 +241,80 @@ def run():
     print('Floor',results['floor'],flush=True)
 
 
-if __name__=='__main__':run()
+def temperature_scenario(warm_c, cold_c):
+    """Rescale the verified linear solution; retain the original 20/5 results.
+
+    Constant conductivities and fixed surface resistances make this an exact
+    temperature-boundary transformation of the existing numerical model.
+    """
+    if warm_c <= cold_c:
+        raise ValueError('This winter scenario requires warm > cold')
+    source=Path('build/house2/basement_chimney_bridge.json')
+    original=json.loads(source.read_text())
+    delta=warm_c-cold_c
+    rows=[]
+    for r in original['fine_rows']:
+        ts=cold_c+delta*r['min_warm_surface_factor']
+        tc=cold_c+delta*r['min_behind_chimney_factor']
+        rows.append(dict(name=r['name'],return_length_m=r['return_length_m'],
+            return_thickness_mm=r['return_thickness_mm'],
+            garage_return_length_m=r['garage_return_length_m'],
+            coldest_warm_surface_c=ts,behind_chimney_c=tc,
+            additional_partition_heat_w=r['additional_conductance_from_partition_W_mK']*delta*2.3,
+            surface_rh_at_room_rh={str(rh):dict(coldest_pct=100*rh*saturation(warm_c)/saturation(ts),
+                behind_chimney_pct=100*rh*saturation(warm_c)/saturation(tc)) for rh in (.5,.6,.7)},
+            maximum_room_rh_for_surface80_pct=80*saturation(ts)/saturation(warm_c),
+            return_net_area_m2=r['return_net_area_m2']))
+    shadow_c=cold_c+delta*original['blocked_gap_sensitivity']['min_factor']
+    same_air=[]
+    for upper_c, upper_rh in ((20,.4),(20,.5),(20,.6)):
+        pv=saturation(upper_c)*upper_rh
+        same_air.append(dict(source_room_c=upper_c,source_room_rh_pct=upper_rh*100,
+            warm_basement_rh_pct=100*pv/saturation(warm_c),
+            coldest_surface_rh_pct=100*pv/saturation(rows[0]['coldest_warm_surface_c']),
+            behind_chimney_surface_rh_pct=100*pv/saturation(rows[0]['behind_chimney_c']),
+            poorer_air_circulation_surface_rh_pct=100*pv/saturation(shadow_c)))
+    planar_U=1/(.25+.3/2.3+.16/.047+.13)
+    result=dict(status='Linear rescaling of the original 2D screening model, not a normative approval or moisture-transport simulation',
+        warm_room_c=warm_c,cold_rooms_c=cold_c,
+        geometry=original['geometry'],assumptions={**original['assumptions'],
+            'warm_air_C':warm_c,'cold_room_C':[cold_c]},
+        humidity_note='Relative humidity is a separate scenario, not predicted; lowering temperature at unchanged vapour pressure increases room RH',
+        source=str(source),source_sha256=hashlib.sha256(source.read_bytes()).hexdigest(),
+        method='Tnew = Tcold + (Twarm-Tcold)*normalized_T; heat flow proportional to temperature difference',
+        original_solver_verification=original['verification'],
+        flat_wall_warm_surface_c=warm_c-delta*planar_U*.25,
+        critical_surface_temperature_c_for80pct={str(rh):dewpoint(saturation(warm_c)*rh/.8) for rh in (.5,.6,.7)},
+        room_dewpoint_c={str(rh):dewpoint(saturation(warm_c)*rh) for rh in (.5,.6,.7)},
+        rows=rows,
+        poor_air_circulation_behind_chimney=dict(R_m2K_W=.5,surface_c=shadow_c,
+            surface_rh_pct_at_room_rh60=60*saturation(warm_c)/saturation(shadow_c),
+            maximum_room_rh_for_surface80_pct=80*saturation(shadow_c)/saturation(warm_c)),
+        same_absolute_humidity_as_upstairs=same_air,
+        model_changed=False)
+    # Verify the transformation against the archived reference temperatures.
+    for r in original['fine_rows']:
+        if abs(5+15*r['min_behind_chimney_factor']-r['behind_chimney_C_at_cold']['5'])>1e-10:
+            raise AssertionError('Reference temperature reconstruction failed')
+    result['temperature_transform_reference_check']='passed'
+    token=lambda t:f'{t:g}'.replace('-','m').replace('.','p')
+    dest=source.parent/f'basement_chimney_bridge_{token(warm_c)}_{token(cold_c)}.json'
+    dest.write_text(json.dumps(result,ensure_ascii=False,indent=2)+'\n')
+    for r in rows:
+        print(r['name'],f"min {r['coldest_warm_surface_c']:.3f} C; behind {r['behind_chimney_c']:.3f} C; "
+              f"surfaceRH at room60 {r['surface_rh_at_room_rh']['0.6']['coldest_pct']:.2f}%; "
+              f"extra heat {r['additional_partition_heat_w']:.2f} W")
+    print('Critical',result['critical_surface_temperature_c_for80pct'])
+    print('Poor circulation',result['poor_air_circulation_behind_chimney'])
+    print('Same air as upstairs',same_air)
+    print('Saved',dest)
+    return result
+
+
+if __name__=='__main__':
+    parser=argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--warm',type=float,help='Rescale the archived solution to this warm-room temperature')
+    parser.add_argument('--cold',type=float,default=5,help='Cold-room temperature for rescaling (default 5)')
+    args=parser.parse_args()
+    if args.warm is None:run()
+    else:temperature_scenario(args.warm,args.cold)

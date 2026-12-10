@@ -14,18 +14,20 @@ class Inputs:
     def get(self, key):
         return {
             "INSULATION_LAMBDA_D_MAX": dict(roof_wool=.04, facade_wool=.04,
-                floor_eps=.04, floor_wool=.04, stair_floor_wool=.04),
+                floor_eps=.04, floor_wool=.04, stair_floor_wool=.04, perimeter_xps=.04),
             "FACADE_INSULATION_THICKNESS": .20,
             "RAFTER_HEIGHT": .20, "THERMAL_INSULATION_UNDER_RAFTERS": .20,
             "GROUND_FLOOR_INSULATION_THICKNESS": .15,
             "GROUND_STAIR_OPENING_INSULATION_THICKNESS": .20,
+            "EXTERIOR_XPS_INSULATION_THICKNESS": .12, "FACADE_THICKNESS": .01,
+            "BASEMENT_LINING_CONTINUOUS_WOOL": .10,
         }[key]
 
 
 def room_geometry(**overrides):
     data = dict(name="Test", wall_net_m2=20, window_m2=2, door_m2=1,
                 roof_sloped_m2=0, roof_flat_m2=10, floor_regular_m2=8,
-                floor_stair_m2=2, wall_gross_m2=23, gross_volume_m3=30,
+                floor_stair_m2=0, wall_gross_m2=23, gross_volume_m3=30,
                 clear_floor_area_m2=10)
     return dict(data, **overrides)
 
@@ -60,7 +62,7 @@ class HeatingLossTests(unittest.TestCase):
         result = calculate(geometry, Assumptions(infiltration_ach=0, bridge_delta_u=0,
                                                ventilation_m3_h=0, timber_fraction=0, door_u=1.5))
         expected = 35*(20/(5+.17) + 2*1.2 + 1*1.5 + 10/(5+.14)
-                       + 8/(.15/.04+.34) + 2/(5+.34))
+                       + 8/(.15/.04+.34))
         self.assertAlmostEqual(result["total_w"], expected)
 
     def test_basement_temperature_changes_only_floor_conduction(self):
@@ -109,6 +111,21 @@ class HeatingLossTests(unittest.TestCase):
         no_transfer=calculate(dict(inputs=Inputs(),rooms=geom['rooms']),Assumptions(bathroom_c=25))
         self.assertAlmostEqual(warm['total_w'],no_transfer['total_w'])
         self.assertGreater(warm['total_w'],uniform['total_w'])
+
+    def test_warm_s05_loss_and_emitter_assignment_conserve_energy(self):
+        rooms = {r: room_geometry() for r in ('0.01','0.02','0.03','0.04','0.05','1.01','1.02','1.03')}
+        geometry = dict(inputs=Inputs(), rooms=rooms, warm_basement=dict(
+            wall_gross_m2=17, internal_door_m2=4, gross_area_m2=14, gross_volume_m3=38))
+        result = calculate(geometry, Assumptions(basement_c=5))
+        budgets = emitter_budgets(geometry,result)
+        self.assertAlmostEqual(sum(b['budget_w'] for b in budgets.values()),result['total_w'])
+        self.assertEqual(budgets['0.04']['own_w'],result['rooms']['S.05']['total_w'])
+        s05=result['rooms']['S.05']['components_w']
+        self.assertAlmostEqual(s05['cold_internal_walls'],13*result['u_w_m2k']['basement_lined_wall']*15)
+        self.assertEqual(s05['cold_internal_doors'],4*1.2*15)
+        colder=calculate(geometry,Assumptions(basement_c=0))['rooms']['S.05']['components_w']
+        for key in ('wall_net','floor_regular','infiltration'):
+            self.assertEqual(s05[key],colder[key])
 
     def test_invalid_inputs_rejected(self):
         for change in (dict(recovery=1.1), dict(infiltration_ach=-.1), dict(window_u=0),

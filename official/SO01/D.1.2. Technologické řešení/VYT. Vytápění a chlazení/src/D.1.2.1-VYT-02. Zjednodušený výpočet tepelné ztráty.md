@@ -1,117 +1,101 @@
 # D.1.2.1-VYT-02. Zjednodušený výpočet tepelné ztráty
 
-**RD Lažánky – orientační ustálená zimní bilance**
+**RD Lažánky – aktualizace 10. 12. 2026**
 
-Výsledná ztráta při 20 °C v místnostech, 25 °C v koupelně, venku a v suterénu −15 °C je **4.78 kW**. Jde o konzervativní kontrolu velikosti zdroje a otopných těles, nikoli o výpočet podle ČSN EN 12831-1. Zvolená míra infiltrace, tepelné mosty, účinnost větrání a U dveří nejsou změřené ani konečně doložené; výsledek proto není zaručenou horní mezí skutečné ztráty.
+## 1. Hranice a metoda
 
-## 1. Hranice a předpoklady
+Vytápěnou část tvoří 1.NP, obytné podkroví a S.05. Otevřené schodiště propojuje S.05 s chodbami 0.04 a 1.03. Uzavření pod schody skladbou SK7 se neuvažuje. S.01–S.04 jsou mimo vytápěnou obálku; oddělení S.05 tvoří dveře, zateplené stěny a podlaha. Garáž S.03 je propojena s S.04 volným otvorem.
 
-Obálku tvoří půdorys vnějšího líce zdiva 8.74 × 8.99 m (78.57 m²), obvodové stěny a dvě šikmé části podhledu s vodorovným středem. Střešní přesahy neleží nad vytápěným prostorem a nezvětšují plochu tepelné obálky. Stěna mezi podlažími není venkovní konstrukcí; výška mezistropu je započtena v obvodové stěně 1.NP.
+Jde o ustálenou orientační bilanci pro kontrolu zařízení, nikoli normový výpočet ČSN EN 12831-1 ani průkaz PENB. Q = A·U·ΔT; infiltrace Q = 0,34·n·V·ΔT; větrání Q = 0,34·q·(1−η)·ΔT. Tepelné zisky se nezapočítávají.
 
-Suterén je pro hlavní kontrolu nahrazen venkovním prostředím −15 °C. Započítává se proto ztráta podlahou nad suterénem, nikoli znovu jeho obvodovými stěnami a základovou deskou. Pod schody je samostatně zohledněna izolovaná dřevěná podlaha. Vnitřní schodiště mezi vytápěnými podlažími není venkovním otvorem. Předpokladem je vzduchové oddělení nevytápěného suterénu; netěsný nebo otevřený průchod by vyžadoval další bilanci proudění.
+| Předpoklad | Hodnota |
+|---|---|
+| Teplota místností / koupelny 0.05 | 20 / 25 °C |
+| Venkovní teplota / zemina pod S.05 | −15 / 0 °C |
+| Studená část suterénu, hlavní konzervativní případ | −15 °C |
+| Větrání / zpětné získávání tepla | 240 m³/h / 77 % |
+| Infiltrace / přirážka na mosty | 0,10 h⁻¹ / ΔU = 0,05 W/(m²·K) |
+| Okna / dveře v tepelné obálce | Uw / Ud ≤ 1,20 W/(m²·K), včetně rámů |
 
-| Parametr | Hodnota |
+Suterénní teplota je předpoklad, nikoli výsledek teplotní bilance. Tabulka citlivosti zahrnuje +5, 0 a další teploty studené části. Obvodové stěny S.05 jsou konzervativně celé vystaveny venkovní teplotě, i jejich zakopané části. U podlahy S.05 se nezapočítává příznivý odpor zeminy. Podlahy 1.NP nad S.05 ani schodišťový otvor nejsou druhým prostupem do studeného suterénu.
+
+## 2. Zjednodušené součinitele prostupu
+
+Hodnoty slouží výkonové bilanci. U stěn obytných podlaží se vynechává kladný odpor zdiva; u střechy se používá účinná vodivost 0,9λ vaty + 0,1λ dřeva (λ dřeva 0,18). Nad vodorovným podhledem se uvažuje studená dutina. V bilanci vnitřních stěn S.05 se konzervativně započítává pouze 100 mm souvislé vaty a vynechává 50 mm v ocelovém roštu. Posouzení skutečné skladby včetně roštu je samostatnou tepelnětechnickou kontrolou.
+
+| Konstrukce | U [W/(m²·K)] |
 |---|---:|
-| Vnitřní / venkovní teplota | +20 °C, koupelna +25 °C / −15 °C |
-| Větrání, normální provoz | 240 m³/h |
-| Zpětné získávání tepla | 77 % – referenční hodnota HERU, předpoklad pro tuto bilanci |
-| Dodatečná provozní infiltrace | 0,10 h⁻¹; nejde o n50 |
-| Hrubý objem uvnitř obálky pro infiltraci | 429.4 m³ |
-| Přirážka na tepelné mosty | ΔU = 0,05 W/(m²·K) celé hrubé obálky |
-| Okna / vstupní dveře | Uw = 1.20 / Ud = 1.20 W/(m²·K), celé výplně včetně rámu |
-| Podíl dřeva v obou střešních izolačních vrstvách | předpoklad 10 %, λ dřeva 0,18 W/(m·K) |
+| Obvodová stěna obytných podlaží | 0.193 |
+| Šikmá střecha | 0.132 |
+| Vodorovný podhled | 0.260 |
+| Podlaha 1.NP nad studeným suterénem | 0.244 |
+| Obvodová stěna S.05, 120 mm XPS | 0.302 |
+| Vnitřní stěna S.05 – konzervativní výkonová bilance | 0.340 |
+| Podlaha S.05, 80 mm PIR + 20 mm suchý podlahový prvek | 0.263 |
 
-Objem pro infiltraci je záměrně hrubý, tedy včetně vnitřního zdiva a mezistropu; nejde o čistý vzduchový objem používaný při kontrole větrání. Nezapočítávají se tepelné zisky od osob, spotřebičů, slunce, zásobníku TV ani kamen. Není přidána další paušální výkonová rezerva. Bilance neobsahuje ohřev TV, zátop po útlumu ani samostatné ztráty potrubí a VZT vedených suterénem.
+## 3. Ztráty po místnostech
 
-## 2. Skladby a zjednodušené U
+Plochy obytných podlaží jsou rozděleny podle čistých polygonů místností; zdivo a zbytkové pruhy připadnou nejbližší místnosti. Schodišťové otvory patří chodbám. S.05 je vymezena středy vnitřních a vnějšími líci obvodových stěn. Hrubý objem pro infiltraci zahrnuje konstrukce. Koupelně se přičítá dohřev přestupního vzduchu a přestup do sousedních 20°C místností; stejné vnitřní přestupy se sousedům odečtou, takže nezvyšují ztrátu domu dvakrát.
 
-Pro izolace se přebírají aktuální požadavky modelu. Deklarované λ jsou zde použity jako výpočtový předpoklad; konečný návrhový přepočet podle vlhkosti a provedení není proveden. Kladný odpor zdiva, potěrů, MIAKO, dřevěných desek, omítek a vzduchových vrstev je vynechán, což zvyšuje odhad prostupu tepla. U = 1 / (Rsi + Σ d/λ + Rse). U vrstvy s dřevem se používá konzervativní účinná vodivost 0,9λ izolace + 0,1λ dřeva.
-
-| Konstrukce | Započtená izolace | U [W/(m²·K)] |
-|---|---|---:|
-| Obvodová stěna | 200 mm minerální vaty, λ 0.040 | 0.193 |
-| Šikmá střecha | 200 + 200 mm vaty, λ 0.040; dřevo 10 % | 0.132 |
-| Vodorovný podhled | 200 mm vaty, λ 0.040; dřevo 10 % | 0.260 |
-| Podlaha nad suterénem | 120 mm EPS, λ 0.040 + 30 mm vaty, λ 0.040 | 0.244 |
-| Podlaha pod schody | 200 mm vaty, λ 0.040 | 0.187 |
-
-Povrchové odpory: stěny 0,13 + 0,04; střecha 0,10 + 0,04; podlaha mezi vytápěným a nevytápěným vzduchem 0,17 + 0,17 m²·K/W. Nad vodorovným podhledem se konzervativně předpokládá studená větraná dutina; izolace mezi krokvemi nad touto dutinou se proto nepřičítá. Tepelná přirážka ΔU se vztahuje na plochu včetně otvorů, nikoli pouze neprůsvitné konstrukce; i u podlahy zůstává vztažena k rozdílu místnost–venek (35 K, v koupelně 40 K) v citlivostních případech s teplejším suterénem.
-
-## 3. Celková bilance
-
-Prostup Q = A·U·ΔT; větrání Q = 0,34·q·(1−η)·ΔT; infiltrace Q = 0,34·n·V·ΔT. Hodnota 0,34 má jednotku Wh/(m³·K). Odvodní průtoky nejsou k přívodním přičteny podruhé. Ztráta větráním se přiřazuje přívodním místnostem, odkud přestupuje vzduch do odvodních místností.
-
-| Složka | Plocha [m²] | Ztráta [W] |
+| Místnost | Čistá podlaha [m²] | Ztráta [W] |
 |---|---:|---:|
-| Obvodové stěny bez otvorů | 150.99 | 1028 |
-| Okna | 13.91 | 586 |
-| Vstupní dveře | 2.45 | 103 |
-| Šikmé části střechy | 70.86 | 329 |
-| Vodorovný podhled | 21.22 | 193 |
-| Běžná podlaha nad suterénem | 75.67 | 653 |
-| Podlaha pod schody | 2.90 | 19 |
-| Tepelné mosty | — | 594 |
-| Infiltrace | — | 513 |
-| Řízené větrání po rekuperaci | — | 657 |
-| Dohřev přestupního vzduchu v koupelně | — | 102 |
-| **Celkem** | | **4778** |
+| 0.01 | 12.86 | 617 |
+| 0.02 | 12.86 | 617 |
+| 0.03 | 15.78 | 657 |
+| 0.04 | 12.47 | 380 |
+| 0.05 | 3.41 | 383 |
+| 1.01 | 52.82 | 1695 |
+| 1.02 | 1.20 | 18 |
+| 1.03 | 6.47 | 266 |
+| S.05 | 10.89 | 732 |
+| **Celkem** | | **5365** |
 
-Zaokrouhlené řádky se mohou od celku lišit o jednotky wattů.
+Čistá plocha podlahy neobsahuje otvory schodišť; jejich tepelná obálka se však neztrácí z bilance.
 
-## 4. Orientační rozdělení po místnostech
-
-Plochy otvorů jsou převzaty z konstrukčních otvorů, nikoli z rozměru dveřního křídla. Obvodové plochy se přiřazují podle polohy místností. Zbývající pruhy pod vnitřním zdivem a u vnějších líců se přiřazují nejbližší místnosti na síti nejvýše 100 mm. Schodiště patří chodbám. Tím jsou zahrnuty i konstrukce mimo čisté podlahové polygony a součet odpovídá celé obálce. Síť ovlivňuje pouze rozdělení mezi místnosti, nikoli celkovou ztrátu. Koupelna má 25 °C, ostatní prostory 20 °C. Přestupy do sousedních místností se přičtou koupelně a jako stejné zisky odečtou sousedním prostorům; součet domu se jimi nezvyšuje. Pro vnitřní konstrukce se konzervativně uvažuje U ≤1,0 u 300mm pórobetonu, 2,5 u SDK včetně dveří a 1,2 W/(m²·K) u horního stropu. Dohřev 60 m³/h přestupního vzduchu z 20 na 25 °C je 102 W. Dodatečné zpětné získání tepla z teplejšího odtahu se ve prospěch bilance nezapočítává.
-
-| Místnost | Čistá podlaha [m²] | Stěna bez otvorů [m²] | Okna [m²] | Ztráta [W] |
-|---|---:|---:|---:|---:|
-| 0.01 Pokoj 1 | 12.86 | 20.79 | 2.59 | 617 |
-| 0.02 Pokoj 2 | 12.86 | 20.79 | 2.59 | 617 |
-| 0.03 Pokoj 3 | 15.78 | 25.02 | 2.18 | 657 |
-| 0.04 Chodba | 16.27 | 20.96 | 0.00 | 518 |
-| 0.05 Koupelna | 3.41 | 6.35 | 0.36 | 384 |
-| 1.01 Obývací pokoj + KK | 52.82 | 46.21 | 6.19 | 1699 |
-| 1.02 Zachod | 1.20 | 0.00 | 0.00 | 18 |
-| 1.03 Chodba | 6.47 | 10.87 | 0.00 | 267 |
-
-Čistá plocha chodby 0.04 v tabulce nezahrnuje samostatnou dřevěnou podlahu pod schody; její konstrukce je přesto zahrnuta do ztráty této chodby.
-
-## 5. Kontrola zařízení
-
-Každá přízemní místnost včetně chodby 0.04 má vlastní FCU. Horní chodba 1.03 se bilančně přičítá přízemní chodbě, odkud se podle návrhové koncepce vytápí přirozeným prouděním otevřeným schodištěm. Vnitřní WC 1.02 se temperuje z okolních místností; jeho malá ztráta je připsána obývacímu pokoji. Koupelna používá Reverso BT400; přepočet jeho vlastních referenčních dat na 40/35/25 °C je ve VYT-03.
-
-| FCU | Vlastní místnost [W] | Podíl společných prostor [W] | Rozpočtový výkon [W] | Max. katalog 45/40/20 [W] | Voda při ΔT 5 K [l/h] |
-|---|---:|---:|---:|---:|---:|
-| 0.01, SL 600 DC | 617 | 0 | 617 | 3020 | 106 |
-| 0.02, SL 600 DC | 617 | 0 | 617 | 3020 | 106 |
-| 0.03, SL 600 DC | 657 | 0 | 657 | 3020 | 113 |
-| 0.04, SL 600 DC | 518 | 267 | 786 | 3020 | 135 |
-| 0.05, Reverso BT400 | 384 | 0 | 384 | nedoložen | 66 |
-| 1.01, SL 1000 DC | 1699 | 18 | 1717 | 4320 | 295 |
-
-Uvedené maximální výkony IVAR jsou referenční při 45/40/20 °C; Reverso BT400 se v této tabulce neodhaduje. List IVAR však nedokládá tyto výkony při nejnižších otáčkách. Nelze je poměrově přepočítat podle průtoku vzduchu ani tím prohlásit splnění hlukového cíle. Uvedené průtoky vody jsou orientační potřeby místností při 5 K; obtok musí nadále zajistit minimální průtok zdrojem a při chlazení mohou být potřeby jiné.
-
-LG THERMA V HU071MR U44 + HN091MR NK5 má podle výkonové tabulky při A−15/W40 **5,83 kW**. Proti odhadu 4.78 kW zbývá **1.05 kW**. Jde o tabulkový maximální provoz, nikoli doložený tichý režim; skutečné podmínky instalace výkon ovlivňují. Jmenovitá výkonová třída je 7 kW při A7/W35. Tepelné čerpadlo pro základní zjednodušený případ vychází s rezervou; nezbývá tím automaticky rezerva na souběžný ohřev TV. Soustava využívá prioritu TV a vestavěný elektrický dohřev, jejich provozní podíl však tato ustálená bilance nestanovuje.
-
-## 6. Citlivost výsledku
-
-Každý řádek mění jen uvedený předpoklad vůči hlavnímu případu; kombinovaný případ mění účinnost na 65 %, infiltraci na 0,20 h⁻¹, ΔU na 0,10 a λ izolací zvyšuje o 10 %. Nejde o pravděpodobnostní interval ani o vzájemně současně platné výsledky.
-
-| Případ | Ztráta [kW] |
+| Složka | Ztráta [W] |
 |---|---:|
-| Suterén -15 °C | 4.78 |
-| Suterén +0 °C | 4.49 |
-| Suterén +5 °C | 4.40 |
-| Suterén +10 °C | 4.30 |
-| Boost 300 m³/h | 4.97 |
-| Rekuperace pouze 65 % | 5.12 |
-| Infiltrace 0,20 h⁻¹ | 5.29 |
-| Tepelné mosty ΔU = 0,10 | 5.37 |
-| Vodivosti izolací +10 % | 4.97 |
-| Kombinovaný nepříznivý případ | 6.42 |
-| Bez zpětného získávání tepla | 6.98 |
+| Obvodové stěny | 1215 |
+| Okna | 586 |
+| Vstupní dveře | 103 |
+| Šikmá střecha | 329 |
+| Vodorovný podhled | 193 |
+| Podlahy nad studeným suterénem a podlaha S.05 | 631 |
+| Tepelné mosty | 656 |
+| Infiltrace | 557 |
+| Řízené větrání | 657 |
+| Dohřev vzduchu koupelny | 102 |
+| Stěny S.05 ke studeným místnostem | 166 |
+| Dveře S.05 ke studeným místnostem | 169 |
 
-## 7. Rozsah použití a podklady
+## 4. Přiřazení těles
 
-Výpočet poskytuje podklad pro rozhodnutí o vytápění a zpřesnění projektu. Nevyčísluje letní chladicí zátěž, roční spotřebu, samostatný bod bivalence ani normovou tepelnou ztrátu místností. Pro konečné potvrzení je třeba ověřit zejména těsnost stavby, tepelné mosty, provedení a návrhové U skladeb, venkovní dveře, zimní čistou účinnost větrání včetně rozvodů v suterénu, výkon FCU při přijatelném hluku a dodržení zvolené koncepce přirozeného proudění do horní chodby a temperování vnitřního WC. Změny rozměrů a skladeb vyžadují přepočet.
+Čtyři SL600 obsluhují pokoje 0.01–0.03 a schodiště S.05; Reverso BT400 koupelnu a SL1000 obývací pokoj. Společná větev označená 0.04 má těleso fyzicky v S.05. Zahrnuje S.05 a obě chodby; předání tepla výše je navrženo přirozeným prouděním otevřeným schodištěm. Nejde o výpočet proudového pole. WC 1.02 se temperuje ze sousedních místností a jeho ztráta se přičítá obývacímu pokoji.
 
-- Stavební část dokumentace: půdorysy, řezy a skladby konstrukcí; část VZT: normální průtok 240 m³/h a referenční účinnost HERU 77 %.
+| Větev / FCU | Vlastní prostor [W] | Společné prostory [W] | Potřeba [W] | Voda při 5 K [l/h] |
+|---|---:|---:|---:|---:|
+| 0.01, SL 600 DC | 617 | 0 | 617 | 106 |
+| 0.02, SL 600 DC | 617 | 0 | 617 | 106 |
+| 0.03, SL 600 DC | 657 | 0 | 657 | 113 |
+| S.05 (větev 0.04), SL 600 DC | 732 | 646 | 1378 | 237 |
+| 0.05, Reverso BT400 | 383 | 0 | 383 | 66 |
+| 1.01, SL 1000 DC | 1695 | 18 | 1713 | 295 |
+
+LG THERMA V HU071MR U44 + HN091MR NK5: tabulkový maximální výkon při A−15/W40 je **5.83 kW**, proti této konzervativní bilanci zbývá **0.46 kW**. Provozní kontrolu s návrhovými λ a studenými místnostmi při +5 °C obsahuje VYT-03. Příprava TV má prioritu a její vliv na denní bilanci i elektrický dohřev se posuzují tamtéž.
+
+## 5. Citlivost
+
+| Změna proti hlavnímu případu | Ztráta [kW] |
+|---|---:|
+| Suterén -15 °C | 5.37 |
+| Suterén +0 °C | 4.99 |
+| Suterén +5 °C | 4.86 |
+| Suterén +10 °C | 4.73 |
+| Boost 300 m³/h | 5.56 |
+| Rekuperace pouze 65 % | 5.71 |
+| Infiltrace 0,20 h⁻¹ | 5.92 |
+| Tepelné mosty ΔU = 0,10 | 6.02 |
+| Vodivosti izolací +10 % | 5.59 |
+| Kombinovaný nepříznivý případ | 7.14 |
+| Bez zpětného získávání tepla | 7.56 |
+
+Změny teplot suterénu se týkají jen studené části S.01–S.04. S.05 zůstává vytápěná a zemina pod její podlahou má ve všech případech 0 °C. Kombinovaná varianta mění rekuperaci na 65 %, infiltraci na 0,20 h⁻¹, ΔU na 0,10 a λ izolací o +10 %. Výsledek neprokazuje povrchové teploty a vlhkost v detailech, roční energii ani soulad celé budovy s PENB. Vnitřní dveře S.05 musejí být těsné, včetně prahu. Tepelné mosty a provedení izolací jsou samostatnou stavební kontrolou.

@@ -82,6 +82,7 @@ _ROWS = (
     ProjectDrawing("vetrani_basement", "D.1.2.2-VZT-03", "Řízené větrání – půdorys 1.PP", VZT, f"{_OLD_VZT}/D1.6.3. Řízené větrání - Půdorys suterénu.pdf"),
     ProjectDrawing("vytapeni_ground", "D.1.2.2-VYT-01", "Vytápění a chlazení – půdorys 1.NP", VYT, f"{_OLD_VYT}/D1.7.1. Vytápění - Půdorys 1.NP.pdf"),
     ProjectDrawing("vytapeni_upper", "D.1.2.2-VYT-02", "Vytápění a chlazení – půdorys 2.NP", VYT, f"{_OLD_VYT}/D1.7.2. Vytápění - Půdorys podkroví.pdf"),
+    ProjectDrawing("vytapeni_basement", "D.1.2.2-VYT-03", "Vytápění a chlazení – půdorys 1.PP", VYT, f"{_OLD_VYT}/D1.7.3. Vytápění - Půdorys suterénu.pdf"),
     ProjectDrawing("situace_prehled", "C.1-C.2", "Přehledová a katastrální situace", SITUATION, f"{_OLD_SITE}/C1.1. Přehledová a katastrální mapa.pdf"),
     ProjectDrawing("situace", "C.3", "Koordinační situační výkres", SITUATION, f"{_OLD_SITE}/C1.2. Koordinační Situace.pdf"),
     ProjectDrawing("zastineni", "C.4-01", "Posouzení odstupového úhlu stínění", SITUATION, f"{_OLD_ARCH}/D1.1.17. Zastínění sousedního RD.pdf"),

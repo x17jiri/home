@@ -40,7 +40,7 @@ Zdroj: `house2.py` a již regenerovaný `house2.ifc`, skladby v `skladby.md`, `v
 - Okna a dveře byly ověřeny i přes skutečné `IfcOpeningElement`, nikoli pouze přes jmenovité šířky křídel. Vstupní stavební otvor má 1 125 × 2 175 mm, výrobek má jmenovitou šířku 900 mm. Garážový otvor má nyní 2 275 × 2 050 mm, nikoli historických 2 300 mm.
 - Dvě zahradní okna 1.NP jsou aktuálně 1 250 × 2 075 mm. Nepřebírat starší uživatelské zadání „1,5 m“ jako současnou geometrii.
 - 1.03 je nyní chodba s pračkou; aktuální model nemá další místnost 1.04. V textu je současné číslování.
-- V chodbě 0.04 jsou hydrobox, QUANTUM 400 l a buffer 51 l. HERU je v S.04. Nevracet přístroje do původní koupelny/části pod schody podle starších verzí.
+- V chodbě 0.04 jsou hydrobox, QUANTUM 400 l a buffer 51 l. HERU je v zahradním levém rohu S.05, mimo schodišťová ramena a dveřní průchody. Nevracet přístroje do původní koupelny/části pod schody podle starších verzí.
 - Šest dřevěných podpěr podesty 120 × 120 mm vede od základové desky, HEB180 jsou bez obetonování. Návrh ochrany nesmí opomenout podporující prvky.
 - SK7 je 2,899 m², dřevo 50 mm + minerální vata 200 mm + SDK 12,5 mm a vzduchové mezery; není automaticky požárním stropem MIAKO. Propojení suterénu s přízemím zůstává odložené.
 - Nová střecha k 9. 12.: MENTO 3000 / záklop 24 / vata 200+200 / INTELLO / **prázdná** mezera 30 / 3×10 mm Fermacell. Bez OSB, DHF a vaty na vnitřní straně membrány. Detail DIN 4109 je akustický, nikoli požární klasifikace.
@@ -258,3 +258,37 @@ Jde o **návrh k výběru, nikoli změnu modelu nebo uzavřený posudek skutečn
 - Konkrétní doporučená koncepce: celkem 50 mm dřeva tvoří **20mm dřevěný nášlap nad 30mm nosnými fošnami na polodrážku** (aby nosná deska odpovídala katalogové variantě); samostatné trámy předběžně **C24 80×200 mm po nejvýše 400 mm**, vedené mezi zděnými bočními stěnami přes šířku cca 2,2 m; 200 mm kamenné vaty; zbývající dutina a systémový kovový rošt; **RF (DF) 12,5 mm** ve stávající výšce podhledu. Nosné trámy nepřenášejí další zařízení, zdivo ani schodišťovou podestu. Přesná rozteč/uložení se navrhne podle nosné cesty a průchodů stávajících sloupků.
 - Šest sloupků podesty nesmí být bez nového výpočtu přidáno jako podpory podlahy R30. Dnes prochází oblastí SK7; lemování a ochrana kolem průchodů musí být součástí skutečného návrhu. Samotné jméno PK21 neřeší otvory, výměny, zatížení, uložení a napojení. **Předběžná velikost trámů výše není dokončeným výpočtem únosnosti nebo ověřením těchto detailů.**
 - Před přijetím lze místo toho zvolit malou samostatnou železobetonovou desku, pokud bude výhodnější nehořlavá nosná konstrukce. Tato alternativa zde nebyla dimenzována a nebyla přidána do modelu.
+
+
+### Zarovnání dveří suterénu – 10. 12. 2026
+
+Otvor S.03–S.04 byl přesunut o 1950 mm k zahradě na stejný interval Y
+3,220–4,220 m jako otvor S.04–S.05. Obálka komína je X 4,120–4,620 m,
+Y 4,770–5,170 m. Podélný odstup od zahradního ostění je 550 mm;
+nejmenší půdorysná vzdálenost zavřené zárubně včetně obložek vyšla
+531,8 mm a čar stávajícího dveřního oblouku/křídla 608,3 mm.
+Odstup tedy není problémem pro příslušné provedení Schiedel ABSOLUT T400
+G50 podle výše uvedeného technického listu. Nejde o nový výpočet teplot
+ani o ověření konkrétního nemodelovaného vybíracího otvoru; přístup k němu
+musí zůstat volný. Podlaha v S.04 je betonová. Stejné změně odpovídají
+nová trasa úniku v D.3-04 a poloha garážového vypínače, odvozená od dveří.
+Nosné překlady nad zarovnanými otvory jsou návazností statického řešení.
+
+
+Následná úprava 10. 12. 2026: dveře S.03–S.04 včetně zárubně byly
+odstraněny; zachován je nevyplněný otvor 1000 mm ve stejném místě a překlad.
+Výše uvedená měření zárubně/křídla popisují předchozí variantu. Dveře
+S.04–S.05 zůstávají. Vodoměr v S.04 byl přesunut přibližně o 605 mm
+k zahradě; jeho obálka je 150 mm za koncem půdorysného oblouku uličních
+dveří a 50 mm od dokončené předstěny.
+
+### Dřevěná schodišťová ramena – podklady k pokračování 10. 12. 2026
+
+Dřevěné schodiště je možné: dosavadní návrhový požadavek R15 DP3 připouští hořlavé nosné dřevo. [ČKAIT TP1.7](https://profesis.ckait.cz/dokumenty-ckait/tp-1-7/) uvádí jak příklady masivního dřevěného schodiště R15, tak úlevu pro schodiště na únikové cestě sloužící méně než10 osobám. U počtu osob odkazuje na ČSN730818 (návrhový počet s koeficientem1,5 nebo plošné obsazení). Stejná pomůcka v jiné části obecně uvádí15 minut pro schodiště RD; aktualizace pomůcky je2019. Úlevu tedy nejprve ověřit v aktuálním úplném znění ČSN730802 čl.8.9 a v návaznosti na ČSN730833 a skutečný normový počet evakuovaných osob. Samotné zadání čtyř obyvatel ani čistá plocha místností automaticky není takovým průkazem. Dosavadní R15 z oficiálního návrhu zatím nevypouštět a ochranu HEB neměnit.
+
+Při zachování R15 lze postupovat výpočtem únosnosti zbytkových průřezů, spojů a podpor podle ČSN EN1995-1-2, výrobkovým dokladem schodiště nebo navrženou požární ochranou. Opláštění spodku otevřených stupňů není automaticky úplným zakrytím jejich všech požárně exponovaných ploch. Model nyní přebírá výchozí stupnice40 mm a schodnice50×300 mm z `Storey.stair`; není to doložená R15 sestava. Podesty a připojení je nutné řešit jako součást nosné cesty. [ČKAIT TP1.6.1](https://profesis.ckait.cz/dokumenty-ckait/tp-1-6-1/) shrnuje možnosti průkazu odolnosti výpočtem a tabulkami.
+
+
+### Výsledek kontroly ramen R15 – 10. 12. 2026
+
+Na pokyn stavebníka prověřena nejprve skutečná geometrie bez využití možné úlevy pro počet osob. Zvoleno smrk/jiné jehličnaté dřevo; pro kladný průřezový výsledek předpoklad min.C22. Shrnutí a zdroje: [pbr_stair_flights_check.md](pbr_stair_flights_check.md).40mm otevřené stupnice nevyhovují konzervativnímu požáru ze všech přístupných stran. Schodnice50×300 podmíněně vyhovují ohybu/smyku, nikoli neprokázanému bočnímu zajištění. Model ani oficiální výkresy se nemění.

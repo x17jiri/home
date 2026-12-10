@@ -72,23 +72,23 @@ Nejsou navrhována ani nevznikají žádná ochranná a bezpečnostní pásma.
 
 Zastavěná plocha hlavního objemu domu včetně zateplení je návrhově **86,20 m²** (obrys 9,16 × 9,41 m, shodně s C.3). Pro tuto bilanci se k rozměrům nosného zdiva 8,74 × 8,99 m připočítává na každé straně 200 mm izolace a souhrnně 10 mm vnějšího fasádního souvrství.
 
-Základní obestavěný prostor hlavního objemu domu podle ČSN 73 4055 je **813,3 m³**, včetně základových konstrukcí a celého suterénu, tedy i jeho části pod terénem.
+Základní obestavěný prostor hlavního objemu domu podle ČSN 73 4055 je **816,1 m³**, včetně základových konstrukcí a celého suterénu, tedy i jeho části pod terénem.
 
 | Část stavby | Obestavěný prostor [m³] |
 |---|---:|
 | Základové pasy a komínová patka, doplňující základové stěny a základová deska | 39,6 |
-| Spodní stavba – suterén po horní líc nosného stropu | 215,7 |
-| Vrchní stavba včetně zastřešení | 558,0 |
-| Celkem | **813,3** |
+| Spodní stavba – suterén po horní líc nosného stropu | 217,6 |
+| Vrchní stavba včetně zastřešení | 558,9 |
+| Celkem | **816,1** |
 
-Základy jsou započteny skutečným objemem konstrukcí po odečtení vzájemných průniků, nikoli objemem výkopu. Suterén je vymezen vnějším obrysem 9,02 × 9,27 m včetně perimetrické izolace a fasádního souvrství a výškou 2,58 m od horního líce základové desky po horní líc stropu. Vrchní stavba je počítána v návrhovém obrysu 9,16 × 9,41 m od této úrovně po vnější plochy střešní krytiny. Fasádní souvrství je pro obě části uvažováno souhrnnou návrhovou tloušťkou 10 mm vně tepelné izolace. Volně přesahující střešní římsy a komín nad střechou se nezapočítávají; samostatné venkovní schodiště a opěrné stěny nejsou součástí uvedeného hlavního objemu. Nejde o vytápěný objem ani energeticky vztažnou plochu pro PENB; energetické hodnocení samostatně vymezí vytápěná podlaží a nevytápěný suterén.
+Základy jsou započteny skutečným objemem konstrukcí po odečtení vzájemných průniků, nikoli objemem výkopu. Suterén je vymezen vnějším obrysem 9,06 × 9,31 m včetně perimetrické izolace a fasádního souvrství a výškou 2,58 m od horního líce základové desky po horní líc stropu. Vrchní stavba je počítána v návrhovém obrysu 9,16 × 9,41 m od této úrovně po vnější plochy střešní krytiny. Fasádní souvrství je pro obě části uvažováno souhrnnou návrhovou tloušťkou 10 mm vně tepelné izolace. Volně přesahující střešní římsy a komín nad střechou se nezapočítávají; samostatné venkovní schodiště a opěrné stěny nejsou součástí uvedeného hlavního objemu. Nejde o vytápěný objem ani energeticky vztažnou plochu pro PENB; energetické hodnocení samostatně vymezí obytná podlaží a vytápěnou S.05 odděleně od studených místností S.01–S.04.
 
-Součet čistých půdorysných ploch místností podle půdorysů: **184,65 m²**, v tomto členění:
+Součet čistých půdorysných ploch místností podle půdorysů: **179,13 m²**, v tomto členění:
 
 | Podlaží | Plocha místností |
 |---|---:|
-| 1.PP – skladovací prostory a garáž | 62,90 m² |
-| 1.NP – pokoje, koupelna a chodba | 61,26 m² |
+| 1.PP – skladovací prostory a garáž | 61,27 m² |
+| 1.NP – pokoje, koupelna a chodba | 57,38 m² |
 | 2.NP – obytné podkroví | 60,49 m² |
 
 Celková hodnota je zaokrouhlena ze součtu nezaokrouhlených ploch místností. Jde o půdorysné plochy uvedené v legendách; nejsou v nich zahrnuty konstrukce stěn ani venkovní schodiště a podesta.
@@ -200,9 +200,9 @@ Zásobování pitnou vodou bude zajištěno využitím stávajícího připojen�
 
 Pro splaškové vody je uvažováno s vybudováním domovní čistírny odpadních vod s kapacitou pro 5 ekvivalentních obyvatel s tím, že přečištěné vody budou odváděny stávajícící přípojkou do dešťové kanalizační stoky.
 
-Vytápění a chlazení objektu zajistí potvrzená splitová sestava **LG THERMA V Split HU071MR U44 + HN091MR NK5**, vzduch/voda. Vnitřní rozvod bude napojen na šest fan-coil jednotek. Návrhový teplotní spád vytápění je **40/35 °C** při požadavku 20 °C v místnostech, v koupelně 25 °C, a zimní návrhové venkovní teplotě −15 °C, s ekvitermním snižováním teploty vody; pro chlazení se uvažuje **7/12 °C**. Výkonové pokrytí jednotlivých místností se ověří výpočtem. Pro doplňkové lokální vytápění jsou navržena kamna **HAAS+SOHN PISA RLU na kusové dřevo**, bez teplovodního výměníku, o jmenovitém výkonu Pnom 5,0 kW, v obývacím pokoji v poloze podle půdorysu 2.NP. Spaliny budou odváděny systémovým komínem **Schiedel ABSOLUT**. Kamna budou mít samostatný těsný přívod spalovacího vzduchu z venkovního prostoru. Konečný průměr průduchu a napojení kouřovodu Ø 150 mm se ověří výpočtem spalinové cesty a podle výrobních podkladů; přesné osazení, ochrana podlahy a bezpečné odstupy se zkoordinují s PBŘ a větráním.
+Vytápění a chlazení objektu zajistí potvrzená splitová sestava **LG THERMA V Split HU071MR U44 + HN091MR NK5**, vzduch/voda. Vnitřní rozvod bude napojen na šest fan-coil jednotek. Návrhový teplotní spád vytápění je **40/35 °C** při požadavku 20 °C v místnostech, v koupelně 25 °C, a zimní návrhové venkovní teplotě −15 °C, s ekvitermním snižováním teploty vody; pro chlazení se uvažuje **7/12 °C**. Vytápěné jsou obytné místnosti a S.05; její SL600 pod schody slouží také chodbám 0.04 a 1.03 přirozeným prouděním otevřeným schodištěm. S.01–S.04 jsou mimo vytápěnou obálku. Výkonová bilance je uvedena v části VYT. Pro doplňkové lokální vytápění jsou navržena kamna **HAAS+SOHN PISA RLU na kusové dřevo**, bez teplovodního výměníku, o jmenovitém výkonu Pnom 5,0 kW, v obývacím pokoji v poloze podle půdorysu 2.NP. Spaliny budou odváděny systémovým komínem **Schiedel ABSOLUT**. Kamna budou mít samostatný těsný přívod spalovacího vzduchu z venkovního prostoru. Konečný průměr průduchu a napojení kouřovodu Ø 150 mm se ověří výpočtem spalinové cesty a podle výrobních podkladů; přesné osazení, ochrana podlahy a bezpečné odstupy se zkoordinují s PBŘ a větráním.
 
-V objektu bude systém výměny vzduchu pomocí rekuperace. Větrací jednotka bude umístěná v nevytápěném 1.PP, v místnosti S.04 a pomocí rozvodů ve šachtě a podhledech bude zajišťovat čerstvý a čistý vzduch v objektu.
+V objektu bude systém výměny vzduchu pomocí rekuperace. Větrací jednotka bude umístěná v temperovaném schodišťovém prostoru S.05 v 1.PP, propojeném s obytnou částí a pomocí rozvodů ve šachtě a podhledech bude zajišťovat čerstvý a čistý vzduch v objektu.
 
 ### B.3.2 Zásady bezpečnosti při užívání stavby
 
@@ -256,11 +256,11 @@ První řada nosného zdiva 1.NP je provedena z liaporových tvárnic výšky 12
 
 Stropy nad 1.PP a 1.NP tvoří keramobetonová konstrukce MIAKO celkové tloušťky 210 mm. Nosníky, vložky, otvory a uložení jsou určeny výkresy **D.2.3-02 až D.2.3-05**. Na nosných stěnách jsou ve výšce stropů železobetonové věnce výšky 210 mm; věnce pod pozednicemi v podkroví mají výšku 300 mm. Jejich šířka navazuje na podporující zdivo, vyztužení určí stavebně konstrukční část.
 
-Pod sloupky vaznic a při hranách schodišťových otvorů jsou navrženy ocelové nosníky **HEB 180 s betonovou výplní mezi pásnicemi pro R 30**, výškově vystředěné ve stropní konstrukci tl. 210 mm. Spodní pásnice zůstává bez spodního betonového krytí; výplň má požárně ochrannou funkci a nezapočítává se jako zvýšení nosnosti spřažením. Podrobnosti výplně a jejího zajištění se provedou podle PBŘ a statického řešení. Dřevěné podpory schodišťové podesty 120 × 120 mm budou z konstrukčního dřeva nejméně C22, s požadavkem R 15 včetně spojů.
+Pod sloupky vaznic a při hranách schodišťových otvorů jsou navrženy ocelové nosníky **HEB 180 s betonovou výplní mezi pásnicemi pro R 30**, výškově vystředěné ve stropní konstrukci tl. 210 mm. Spodní pásnice zůstává bez spodního betonového krytí; výplň má požárně ochrannou funkci a nezapočítává se jako zvýšení nosnosti spřažením. Podrobnosti výplně a jejího zajištění se provedou podle PBŘ a statického řešení. Podpory schodišťové podesty jsou řešeny samostatně ocelovými nosníky s deskovým protipožárním obkladem podle následujícího odstavce.
 
-Vnitřní schodiště z 1.NP do podkroví je dřevěné, dvouramenné s mezipodestou. Mezipodestu podporuje šest dřevěných sloupků průřezu 120 × 120 mm, vedených od základové desky. Sloupky pod vaznicemi v podkroví mají průřez 160 × 160 mm. Venkovní vstup do 1.NP je přístupný po dřevěném vstupním schodišti s betonovou podestou a zábradlím podle půdorysu a řezů.
+Vnitřní schodiště z 1.NP do podkroví je dřevěné, dvouramenné s mezipodestou. Mezipodestu podporují dva příčné nosníky HEB180 z oceli S235, délky 2630 mm, s uložením 200 mm na každé straně do přízemních bočních zdí přes betonové roznášecí bloky. Nosníky jsou ve světlém rozpětí 2230 mm čtyřstranně chráněny deskami PROMATECT-200 tl. 15 mm, včetně horní strany pod dřevěnou podestou. Původní šestice dřevěných sloupků se nepoužívá. Sloupky pod vaznicemi v podkroví mají průřez 160 × 160 mm. Venkovní vstup do 1.NP je přístupný po dřevěném vstupním schodišti s betonovou podestou a zábradlím podle půdorysu a řezů.
 
-Schodiště mezi 1.PP a 1.NP není součástí nynějšího návrhu. Rezervované místo nad S.05 je uzavřeno dřevěnou podlahovou deskou tl. 50 mm. Pod ní je minerální vata tl. 200 mm, λD ≤ 0,040 W/(m·K), a sádrokartonový podhled tl. 12,5 mm, výškově navazující na spodní líc ostatních dokončených stropů suterénu; skladba obsahuje také vzduchové mezery. Toto místo je řešeno samostatnou skladbou SK7 v řezu **D.1.1.2-06 – Řez C–C**.
+Mezi 1.PP a 1.NP je v S.05 navrženo dřevěné dvouramenné schodiště. Obě ramena mají šířku 980 mm, mezera mezi nimi je 240 mm, nášlap 270 mm a celkem 7 + 8 výšek po 179,67 mm. Mezipodesta má půdorys 2200 × 1050 mm. Původní uzavření otvoru skladbou SK7 se ruší. Schodišťový otvor a návaznosti stropu se koordinují se statickou částí D.2 a PBŘ.
 
 **Střecha**
 
@@ -275,22 +275,24 @@ Navržen je systémový komín **Schiedel ABSOLUT**. Současné výkresy zachycu
 | Skladba | Vrstvy od horního povrchu směrem dolů |
 |---|---|
 | SK2 – podlaha 2.NP a strop nad 1.NP | Finální povrch 10 mm; cementový potěr 60 mm; kročejová minerální vata 30 mm, λD ≤ 0,040 W/(m·K); MIAKO 210 mm; omítka 15 mm |
-| SK3 – podlaha 1.NP a strop nad 1.PP, mimo SK7 | Finální povrch 10 mm; cementový potěr 60 mm; kročejová minerální vata 30 mm, λD ≤ 0,040 W/(m·K); podlahový polystyren EPS 120 mm, λD ≤ 0,040 W/(m·K); MIAKO 210 mm; omítka 15 mm |
-| SK4 – podlaha 1.PP | Cementový potěr 65 mm; hydroizolace 5 mm; železobetonová deska 150 mm |
+| SK3 – podlaha 1.NP a strop nad 1.PP, mimo schodišťový otvor | Finální povrch 10 mm; cementový potěr 60 mm; kročejová minerální vata 30 mm, λD ≤ 0,040 W/(m·K); podlahový polystyren EPS 120 mm, λD ≤ 0,040 W/(m·K); MIAKO 210 mm; omítka 15 mm |
+| SK4 – podlaha 1.PP, S.01, S.02, S.04 | Betonový potěr 60 mm; EPS 20 mm; hydroizolace 5 mm; železobetonová deska 150 mm |
+| SK8 – podlaha 1.PP, S.05 | Sádrovláknitý podlahový prvek 20 mm; podlahový PIR 80 mm, λD ≤ 0,023 W/(m·K), CS(10) ≥ 200 kPa; hydroizolace 5 mm; železobetonová deska 150 mm |
+| SK9 – podlaha garáže S.03 | Betonový potěr 70 mm; hydroizolace 5 mm; železobetonová deska 150 mm |
 
-Podlahová skladba 1.NP nad MIAKO má celkovou tloušťku 220 mm, v podkroví 100 mm. Suterénní podlaha není tepelně izolována. Na spodním líci běžných stropů suterénu je navržena omítka tl. 15 mm; podstropní tepelná izolace ani sádrokartonový podhled se zde neuvažují. Výjimkou je samostatná skladba SK7 uvedená výše. Podlahové potěry jsou odděleny od svislých konstrukcí obvodovými dilatačními pásky. Finální povrchy obytných podlaží tvoří keramická dlažba a vinyl; stěny hygienických místností budou opatřeny keramickým obkladem.
+Podlahová skladba 1.NP nad MIAKO má celkovou tloušťku 220 mm, v podkroví 100 mm. Podlahy suterénu mají nad společnou základovou deskou tloušťku 85 mm v S.01/S.02/S.04, 105 mm v S.05 a 75 mm v garáži. Výškový rozdíl 20 mm u vstupů do S.05 je řešen v prahu dveří. Suchá podlaha S.05 je tvořena systémovým prvkem Rigidur E20 nebo rovnocenným, celoplošně podepřeným podlahovou izolací na rovném podkladu. Spojení polodrážek a okraje se provedou podle montážního předpisu systému. Na spodním líci běžných stropů suterénu je navržena omítka tl. 15 mm; podstropní tepelná izolace ani sádrokartonový podhled se zde neuvažují. Podlahové potěry jsou odděleny od svislých konstrukcí obvodovými dilatačními pásky. Finální povrchy obytných podlaží tvoří keramická dlažba a vinyl; stěny hygienických místností budou opatřeny keramickým obkladem.
 
 Uvedené hodnoty λD jsou nejvyšší přípustné deklarované tepelné vodivosti izolací, nikoli výsledné hodnoty U skladeb. Pro PENB se použijí odpovídající návrhové hodnoty se zohledněním podmínek použití, nehomogenních vrstev a tepelných mostů. Ostatní materiálové vlastnosti se převezmou z podkladů výrobce zdiva a dalších výrobků nebo z příslušných návrhových tabulek.
 
 **Obvodový plášť a výplně otvorů**
 
-Obvodové stěny obytných podlaží jsou zatepleny fasádní minerální vatou tl. 200 mm, λD ≤ 0,040 W/(m·K), s armovací vrstvou a finální fasádní omítkou tl. 5 mm v bílé barvě. Vnitřní omítka zdiva je uvažována tl. 5 mm. Obvodové konstrukce suterénu a navazující základové konstrukce jsou z vnější strany opatřeny perimetrickou izolací z extrudovaného polystyrenu tl. 100 mm, λD ≤ 0,040 W/(m·K), v rozsahu vyznačeném v půdorysech a řezech. V suterénu se vnitřní omítka stěn nenavrhuje. Skladby SK5 a SK6 jsou uvedeny ve výkresech **D.1.1.2-04 až D.1.1.2-06**.
+Obvodové stěny obytných podlaží jsou zatepleny fasádní minerální vatou tl. 200 mm, λD ≤ 0,040 W/(m·K), s armovací vrstvou a finální fasádní omítkou tl. 5 mm v bílé barvě. Vnitřní omítka zdiva je uvažována tl. 5 mm. Obvodové konstrukce suterénu a navazující základové konstrukce jsou z vnější strany opatřeny perimetrickou izolací z extrudovaného polystyrenu tl. 120 mm, λD ≤ 0,040 W/(m·K), v rozsahu vyznačeném v půdorysech a řezech. V suterénu se vnitřní omítka stěn nenavrhuje. Oddělení S.05 od studených místností tvoří na studené straně 100 mm souvislé minerální vaty a 50 mm v CW roštu s 12,5 mm SDK, bez parozábrany na studeném líci. Předstěna je v S.04 na celé stěně k S.05 s návratem po zahradní stěně až k odstupu od komína a v S.02 na celé stěně k S.05. Ocelový rošt zůstane v předsazené 50mm vrstvě; souvislou 100mm izolaci nesmějí přerušovat průběžné ocelové profily. Oboje dveře S.05 budou mít Ud ≤ 1,20 W/(m²·K) včetně rámu a obvodové i spodní těsnění. Tepelnětechnické dopracování paty stěn a návrhové vodivosti perimetrické izolace naváže na energetické hodnocení. Skladby SK5 a SK6 jsou uvedeny ve výkresech **D.1.1.2-04 až D.1.1.2-06**.
 
 Okna jsou navržena z plastových profilů s izolačním trojsklem. Pro všechna okna uliční fasády se předepisuje **Rw + Ctr ≥ 40 dB za celé zavřené okno včetně rámu**. Dodavatel doloží úplný zápis Rw(C; Ctr) pro skutečné rozměry a způsob otevírání. Připojovací spáry a prostupy musí zachovat akustickou ochranu; běžné větrání obytných prostor zajišťuje mechanická soustava při zavřených oknech. Pro okna je předepsán součinitel prostupu tepla celého okna **Uw ≤ 1,20 W/(m²·K)**; nejde o hodnotu samotného zasklení Ug. Pro předběžné energetické hodnocení se uvažuje Uw = 1,20 W/(m²·K). Solární činitel g a podíl rámu se doloží pro zvolený výrobek; jejich hodnoty tímto požadavkem nejsou určeny. Vstupní dveře budou z plastového profilu, částečně prosklené izolačním trojsklem. Vnitřní dveře a obložkové zárubně budou zvoleny podle požadovaných rozměrů a případných požárních požadavků. Klempířské konstrukce budou z povrchově upraveného pozinkovaného plechu, vnější parapety hliníkové.
 
-Světlá výška běžných místností 1.NP po dokončení stropní omítky je 2,610 m, v 1.PP 2,285 m. V podkroví se výška mění podle šikmých a vodorovných podhledů; rozhodující úrovně jsou uvedeny v řezech. Výškové osazení stavby je **±0,000 = 418,070 m Bpv**, úroveň podlahy 1.PP je 415,340 m Bpv a podlahy 2.NP 421,005 m Bpv.
+Světlá výška běžných místností 1.NP po dokončení stropní omítky je 2,610 m, v 1.PP 2,270 m v S.01/S.02/S.04, 2,250 m v S.05 a 2,280 m v garáži. V podkroví se výška mění podle šikmých a vodorovných podhledů; rozhodující úrovně jsou uvedeny v řezech. Výškové osazení stavby je **±0,000 = 418,070 m Bpv**, úrovně podlah 1.PP jsou 415,355 m Bpv v S.01/S.02/S.04, 415,375 m Bpv v S.05 a 415,345 m Bpv v garáži a podlahy 2.NP 421,005 m Bpv.
 
-Veškeré obytné prostory jsou větrány centrální jednotkou HERU 100 T EC-y2 v nevytápěném 1.PP, v místnosti S.04 na stěně společné s S.05. Sání i výfuk jsou na zahradní straně domu; suterén a garáž nemají přívodní ani odvodní vyústky. Řešení větrání je popsáno v části **D.1.2-VZT**. Doplňková kamna v podkroví budou mít samostatný přívod spalovacího vzduchu.
+Veškeré obytné prostory jsou větrány centrální jednotkou HERU 100 T EC-y2 v temperovaném prostoru S.05 v 1.PP na stěně společné s S.04. Sání i výfuk jsou na zahradní straně domu; suterén a garáž nemají přívodní ani odvodní vyústky. Řešení větrání je popsáno v části **D.1.2-VZT**. Doplňková kamna v podkroví budou mít samostatný přívod spalovacího vzduchu.
 
 **Výkopy**
 
@@ -312,11 +314,11 @@ Pro splaškové vody je uvažováno s vybudováním domovní čistírny odpadní
 
 Dešťové vody ze střechy a odvodňovaných zpevněných ploch budou po zachycení hrubých nečistot a splavenin svedeny do podzemní akumulační nádrže o užitném objemu 10 m³ pro zálivku zahrady. Po naplnění nádrže bude přebytek odváděn bezpečnostním přepadem do stávající dešťové kanalizace přípojkou před domem.
 
-Vytápění a chlazení objektu zajistí potvrzená splitová sestava **LG THERMA V Split HU071MR U44 + HN091MR NK5**, vzduch/voda. Vnitřní rozvod bude napojen na šest fan-coil jednotek. Návrhový teplotní spád vytápění je **40/35 °C** při požadavku 20 °C v místnostech, v koupelně 25 °C, a zimní návrhové venkovní teplotě −15 °C, s ekvitermním snižováním teploty vody; pro chlazení se uvažuje **7/12 °C**. Výkonové pokrytí jednotlivých místností se ověří výpočtem. Pro doplňkové lokální vytápění jsou navržena kamna **HAAS+SOHN PISA RLU na kusové dřevo**, bez teplovodního výměníku, o jmenovitém výkonu Pnom 5,0 kW, v obývacím pokoji v poloze podle půdorysu 2.NP. Spaliny budou odváděny systémovým komínem **Schiedel ABSOLUT**. Kamna budou mít samostatný těsný přívod spalovacího vzduchu z venkovního prostoru. Konečný průměr průduchu a napojení kouřovodu Ø 150 mm se ověří výpočtem spalinové cesty a podle výrobních podkladů; přesné osazení, ochrana podlahy a bezpečné odstupy se zkoordinují s PBŘ a větráním.
+Vytápění a chlazení objektu zajistí potvrzená splitová sestava **LG THERMA V Split HU071MR U44 + HN091MR NK5**, vzduch/voda. Vnitřní rozvod bude napojen na šest fan-coil jednotek. Návrhový teplotní spád vytápění je **40/35 °C** při požadavku 20 °C v místnostech, v koupelně 25 °C, a zimní návrhové venkovní teplotě −15 °C, s ekvitermním snižováním teploty vody; pro chlazení se uvažuje **7/12 °C**. Vytápěné jsou obytné místnosti a S.05; její SL600 pod schody slouží také chodbám 0.04 a 1.03 přirozeným prouděním otevřeným schodištěm. S.01–S.04 jsou mimo vytápěnou obálku. Výkonová bilance je uvedena v části VYT. Pro doplňkové lokální vytápění jsou navržena kamna **HAAS+SOHN PISA RLU na kusové dřevo**, bez teplovodního výměníku, o jmenovitém výkonu Pnom 5,0 kW, v obývacím pokoji v poloze podle půdorysu 2.NP. Spaliny budou odváděny systémovým komínem **Schiedel ABSOLUT**. Kamna budou mít samostatný těsný přívod spalovacího vzduchu z venkovního prostoru. Konečný průměr průduchu a napojení kouřovodu Ø 150 mm se ověří výpočtem spalinové cesty a podle výrobních podkladů; přesné osazení, ochrana podlahy a bezpečné odstupy se zkoordinují s PBŘ a větráním.
 
-Přípravu pitné teplé vody pro čtyři uživatele zajistí tepelné čerpadlo přes výměník samostatného zásobníku **QUANTUM Q7-400-WWM**, o objemu **400 l**, umístěného v koupelně 0.05. Rozměry včetně izolace jsou Ø710 × 1670 mm, plocha výměníku 4,7 m², energetická třída B a statická tepelná ztráta podle štítku 66 W. Zásobník není akumulační nádobou otopné soustavy. Navrženo je 55 °C bez cirkulace TV; hygienický cyklus 65 °C jednou za 7 dní s výdrží 30 minut a maximálním časem 5 hodin. Na výstupu bude směšování proti opaření na 45 °C. Jedinou dolní 2,5kW patronu a řízení stanovují části VYT a ZTI, včetně přejímacích podmínek dodávky a ověření prohřátí při zprovoznění.
+Přípravu pitné teplé vody pro čtyři uživatele zajistí tepelné čerpadlo přes výměník samostatného zásobníku **QUANTUM Q7-400-WWM**, o objemu **400 l**, umístěného v chodbě 0.04 v nice mezi koupelnovou příčkou a krátkou zesílenou SDK stěnou. Hydrobox je na zahradní straně této krátké stěny, čelem k zahradě; 51l buffer je nad zásobníkem na straně obrácené k nice. Rozměry včetně izolace jsou Ø710 × 1670 mm, plocha výměníku 4,7 m², energetická třída B a statická tepelná ztráta podle štítku 66 W. Zásobník není akumulační nádobou otopné soustavy. Navrženo je 55 °C bez cirkulace TV; hygienický cyklus 65 °C jednou za 7 dní s výdrží 30 minut a maximálním časem 5 hodin. Na výstupu bude směšování proti opaření na 45 °C. Jedinou dolní 2,5kW patronu a řízení stanovují části VYT a ZTI, včetně přejímacích podmínek dodávky a ověření prohřátí při zprovoznění.
 
-V objektu bude systém výměny vzduchu pomocí rekuperace. Větrací jednotka bude umístěná v nevytápěném 1.PP, v místnosti S.04 a pomocí rozvodů v šachtě a podhledech bude zajišťovat čerstvý a čistý vzduch v objektu.
+V objektu bude systém výměny vzduchu pomocí rekuperace. Větrací jednotka bude umístěná v temperovaném schodišťovém prostoru S.05 v 1.PP, propojeném s obytnou částí a pomocí rozvodů v šachtě a podhledech bude zajišťovat čerstvý a čistý vzduch v objektu.
 
 3)  **energetické výpočty**
 
@@ -328,7 +330,7 @@ Energetické výpočty jsou součástí průkazu energetické náročnosti budov
 
 Obestavěný prostor
 
-SO 01: **813,3 m³**, základní obestavěný prostor hlavního objemu včetně základových konstrukcí a suterénu podle ČSN 73 4055; členění a vymezení jsou uvedeny v kapitole B.1 bodu 10.
+SO 01: **816,1 m³**, základní obestavěný prostor hlavního objemu včetně základových konstrukcí a suterénu podle ČSN 73 4055; členění a vymezení jsou uvedeny v kapitole B.1 bodu 10.
 
 Výška stavby
 
@@ -348,7 +350,7 @@ SO 01: **86,20 m²**, hlavní objem včetně zateplení.
 
 Podlahová plocha
 
-SO 01: **184,65 m²**, součet čistých půdorysných ploch místností v 1.PP, 1.NP a 2.NP podle kapitoly B.1 bodu 10.
+SO 01: **179,13 m²**, součet čistých půdorysných ploch místností v 1.PP, 1.NP a 2.NP podle kapitoly B.1 bodu 10.
 
 Předpokládaná kapacita počtu osob ve stavbě
 

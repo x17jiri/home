@@ -38,7 +38,7 @@ ROOM_POSITIONS = {
     'upper': [('1.01',2.4,7.8),('1.02',5.65,3.4),('1.03',7.25,4.0)],
 }
 ROUTES = {
-    'basement': [[(2.22,7),(2.22,5),(2.22,1.77),(4.65,1.77),(5.27,1.05),(5.27,-.8)],
+    'basement': [[(2.22,7),(2.22,5),(2.22,3.72),(4.65,3.72),(5.27,1.05),(5.27,-.8)],
                  [(6.5,7),(7.47,6.1),(7.47,3.72),(5.27,3.72),(5.27,1.05)]],
     'ground': [[(2.7,6.7),(3.50,6.0),(3.50,4.6),(7.9,4.6),(9.8,4.6)],
                [(6.2,6.7),(5.25,6.0),(5.25,4.6)],
@@ -121,7 +121,7 @@ def generate():
             dx,dy=label_at or (3.4,-3)
             text(x+dx,y+dy,tag,2.1,True,color=color)
         if name=='basement':
-            marker('PHP-2',(3.20,2.20),'#b00030','php',(-9,-4))
+            marker('PHP-2',(3.20,3.00),'#b00030','php',(-9,-4))
             marker('AD-3',(5.0,4.7),'#bd7800',label_at=(0,7))
         elif name=='ground':
             marker('PHP-1',(8.15,3.8),'#b00030','php',(-13,5))
@@ -137,7 +137,7 @@ def generate():
         text(left,164,'Stěny / stropy: min. R 30; poslední NP R 15.',2.25)
         text(left,169,'Schodiště R 15; HEB180 s ochranou R 30.',2.25)
         if name=='basement':
-            text(left,174,'SK7 a dřevěné podpory: cílená kontrola K2.',2.25,True)
+            text(left,174,'Schodiště, podesty a spoje: kontrola K2.',2.25,True)
         elif name=='ground':
             text(left,174,'Trvale volný průchod 900 mm; dveře 800 mm.',2.25,True)
         else:
@@ -151,7 +151,7 @@ def generate():
     text(10,226,'* Jeden společný PÚ RD, II. SPB: 1.PP + 2 NP; požární výška h = 2,935 m.',2.5,True)
     text(10,233,'Suterén je podzemním podlažím podle výšky přilehlé zahrady v pásmu 3 m; viz D.3-01.',2.4)
     text(10,240,'Rozhraní podlaží uvnitř společného PÚ nejsou vyznačena jako hranice samostatných úseků.',2.4)
-    text(10,247,'Konstrukční klasifikace, SK7, podpory a střecha: D.3-01, kapitoly 5 a 11. Odstupy: D.3-02/03.',2.4)
+    text(10,247,'Konstrukční klasifikace, schodiště, podesty a střecha: D.3-01, kapitoly 5 a 11. Odstupy: D.3-02/03.',2.4)
     text(10,254,'Vnější požární voda: odběrní místo cca 360 m, Q = 6 l/s; současné údaje k potvrzení.',2.4)
     text(10,267,'Měřítko při tisku 100 %: 1:100. Rozměry a polohy podle stavebních půdorysů.',2.4)
     text(10,274,'Odborné dokončení a autorizace: zpracovatel PBŘ.',2.4)

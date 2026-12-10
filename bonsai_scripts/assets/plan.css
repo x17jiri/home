@@ -238,6 +238,21 @@ text.GRID, tspan.GRID { /* 5mm */ font-size: 8.25px; }
     fill: white !important;
 }
 
+/* Layered floor slabs retain a whole-slab cut below their material layers.
+ * Keep that background white so transparent insulation hatches stay legible. */
+.IfcSlab {
+    fill: white !important;
+}
+.IfcSlab.cut {
+    stroke-width: 0.05 !important;
+}
+
+.IfcSlab.cut.layer-material-Gypsumfibreboard {
+    fill: white !important;
+    stroke: black;
+    stroke-width: 0.05 !important;
+}
+
 .material-Ceilingfinish {
     fill: white !important;
 }
@@ -291,6 +306,17 @@ text.GRID, tspan.GRID { /* 5mm */ font-size: 8.25px; }
     stroke-width: 0.04 !important;
 }
 
+.IfcCovering.material-PROMATECT200.cut {
+    fill: #eeeeee !important;
+    stroke: black;
+    stroke-width: 0.05 !important;
+}
+.IfcBuildingElementPart.material-Landingbearingconcrete.cut {
+    fill: #c5c7c8 !important;
+    stroke: black;
+    stroke-width: 0.05 !important;
+}
+
 .IfcBeam.material-Girderconcrete.cut {
     fill: #c5c7c8 !important;
     stroke: black !important;
@@ -311,6 +337,13 @@ text.GRID, tspan.GRID { /* 5mm */ font-size: 8.25px; }
 /* Insulated wall cores stay unhatched until section batting is added. */
 .IfcWall.cut.layer-material-Thermalinsulation {
     fill: white !important;
+}
+
+/* Mineral-wool lining on the cold faces of the S.05 enclosure. */
+.IfcWall.cut.layer-material-Basementliningmineralwool {
+    fill: url(#thermal-impact-insulation) !important;
+    stroke: black;
+    stroke-width: 0.05 !important;
 }
 
 /* Simplified west gable: cross hatch in cuts, opaque white in views. */
@@ -609,8 +642,17 @@ text.GRID, tspan.GRID { /* 5mm */ font-size: 8.25px; }
 }
 
 .cut.layer-material-Polystyrene,
-.cut.material-Polystyrene {
+.cut.material-Polystyrene,
+.cut.layer-material-PIR,
+.cut.material-PIR {
     fill: url(#polystyrene-transparent) !important;
+    stroke: black;
+    stroke-width: 0.05 !important;
+}
+
+.IfcSlab.material-Waterproofing.cut,
+.IfcSlab.cut.layer-material-Waterproofing {
+    fill: #333 !important;
     stroke: black;
     stroke-width: 0.05 !important;
 }

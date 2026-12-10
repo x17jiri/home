@@ -1,6 +1,8 @@
 # D.1.2.1-VYT-04. Orientační odhad letní chladicí zátěže
 
-**RD Lažánky – 7. 12. 2026**
+**RD Lažánky – 10. 12. 2026**
+
+FCU společných prostor je nyní v S.05. Tato bilance hodnotí obytná podlaží; S.05 se aktivně nechladí a pro chodby 0.04/1.03 se neslibuje dosažení 25 °C prouděním chladu od suterénní jednotky. Jejich orientační zisky zůstávají v celkové rezervě zdroje, předání chladu do chodeb je pasivní ze sousedních místností.
 
 Jde o transparentní předběžný odhad z aktuální obálky domu, nikoli dynamický výpočet nebo potvrzení dosažení 25 °C. Hodnotí se současná zátěž zdroje a samostatná maxima místností. VYT-01 a VYT-05 předepisují venkovní stínění všech oken, nikoli číselný solární faktor skla nebo stínění. Následující hodnoty jsou výpočtové předpoklady a citlivosti, nikoli požadavky objednávky.
 
@@ -26,17 +28,17 @@ Citelný prostup Q = A·U·ΔT, pro osluněné neprůsvitné plochy s výše uve
 
 | Varianta | Citelná [kW] | Latentní [kW] | Celkem [kW] |
 |---|---:|---:|---:|
-| Srovnání: bez stínění, g 0,50, RH 50 % | 5.86 | 1.72 | 7.59 |
-| Srovnání: všechna okna, g 0,50 / F 0,25 / RH 50 % | 3.84 | 1.72 | 5.56 |
-| Hlavní odhad: g 0,60 / F 0,35 / RH 50 % | 4.30 | 1.72 | 6.02 |
-| g 0,60 / F 0,35 / RH 40 % | 4.30 | 1.00 | 5.30 |
-| g 0,60 / F 0,35 / RH 60 % | 4.30 | 2.46 | 6.75 |
-| g 0,55 / F 0,25 / RH 50 % | 3.91 | 1.72 | 5.63 |
-| g 0,60 / F 0,25 / RH 50 % | 3.97 | 1.72 | 5.70 |
-| g 0,65 / F 0,25 / RH 50 % | 4.04 | 1.72 | 5.77 |
-| g 0,65 / F 0,35 / RH 50 % | 4.39 | 1.72 | 6.12 |
-| g 0,60 / F 0,50 / RH 50 % | 4.78 | 1.72 | 6.51 |
-| g 0,65 / F 0,50 / RH 50 % | 4.92 | 1.72 | 6.64 |
+| Srovnání: bez stínění, g 0,50, RH 50 % | 5.84 | 1.72 | 7.57 |
+| Srovnání: všechna okna, g 0,50 / F 0,25 / RH 50 % | 3.82 | 1.72 | 5.55 |
+| Hlavní odhad: g 0,60 / F 0,35 / RH 50 % | 4.28 | 1.72 | 6.00 |
+| g 0,60 / F 0,35 / RH 40 % | 4.28 | 1.00 | 5.28 |
+| g 0,60 / F 0,35 / RH 60 % | 4.28 | 2.46 | 6.73 |
+| g 0,55 / F 0,25 / RH 50 % | 3.89 | 1.72 | 5.61 |
+| g 0,60 / F 0,25 / RH 50 % | 3.96 | 1.72 | 5.68 |
+| g 0,65 / F 0,25 / RH 50 % | 4.02 | 1.72 | 5.75 |
+| g 0,65 / F 0,35 / RH 50 % | 4.37 | 1.72 | 6.10 |
+| g 0,60 / F 0,50 / RH 50 % | 4.76 | 1.72 | 6.49 |
+| g 0,65 / F 0,50 / RH 50 % | 4.90 | 1.72 | 6.62 |
 
 Latentní výkon odvlhčuje vzduch; nelze jej zaměňovat s citelným výkonem, který snižuje teplotu. Součty místních maxim nejsou maximem celého domu.
 
@@ -47,7 +49,7 @@ Latentní výkon odvlhčuje vzduch; nelze jej zaměňovat s citelným výkonem, 
 | 0.01 | 1.13 | 0.72 |
 | 0.02 | 1.05 | 0.65 |
 | 0.03 | 1.06 | 0.70 |
-| 0.04 | 0.21 | 0.21 |
+| 0.04 | 0.19 | 0.19 |
 | 0.05 | 0.20 | 0.14 |
 | 1.01 | 2.92 | 2.23 |
 | 1.02 | 0.02 | 0.02 |
@@ -70,6 +72,6 @@ Reverso BT400 má podle návodu MIU.REBATH.015.22 celkový/citelný chladicí v�
 
 ## 5. Zdroj a závěr
 
-LG THERMA V HU071MR má při A35/W7 referenční celkový chladicí výkon 7.00 kW a maximum 7,00 kW. Interpolace maxim mezi A30 a A35 pro A32/W7 dává **7.14 kW**. Nejde o tichý režim ani záruku výkonu při libovolném průtoku. Proti referenčním 7,00 kW vychází se stíněním všech oken asi 0.98 kW rezervy. Maximum 7,14 kW vyžaduje při projektových 22.0 l/min spád asi 4.65 K; pro přesný spád 5 K odpovídá přibližně 20,5 l/min. Tabulkové maximum se proto nezaměňuje za garantovaný výkon při přesných 7/12 °C. Tepelný a chladicí výkon jsou odlišné provozní body. Příprava TV přerušuje chlazení; tabulka nezajišťuje její časovou rezervu.
-Bez stínění vychází při RH 50 % celkem **7.59 kW**, tedy nad referenčním výkonem 7,00 kW; se stíněním všech oken **6.02 kW**, pod referenčním výkonem s rezervou na straně zdroje. Obývací pokoj bez stínění vychází citelně **2.92 kW**, se stíněním všech oken **2.23 kW**; odhad maxima SL1000 je asi 2,56 kW. Zvolená sestava proto tímto odhadem nezaručuje 25 °C bez dalších podmínek. Při nedostatečné rezervě má smysl nejprve prověřit venkovní stínění, skutečné g oken, vlhkost a provozní zisky. Silnější tepelné čerpadlo samo nezvyšuje výkon jediného obývacího fan-coilu nebo neřeší rozvod vzduchu za příčkami.
+LG THERMA V HU071MR má při A35/W7 referenční celkový chladicí výkon 7.00 kW a maximum 7,00 kW. Interpolace maxim mezi A30 a A35 pro A32/W7 dává **7.14 kW**. Nejde o tichý režim ani záruku výkonu při libovolném průtoku. Proti referenčním 7,00 kW vychází se stíněním všech oken asi 1.00 kW rezervy. Maximum 7,14 kW vyžaduje při projektových 22.0 l/min spád asi 4.65 K; pro přesný spád 5 K odpovídá přibližně 20,5 l/min. Tabulkové maximum se proto nezaměňuje za garantovaný výkon při přesných 7/12 °C. Tepelný a chladicí výkon jsou odlišné provozní body. Příprava TV přerušuje chlazení; tabulka nezajišťuje její časovou rezervu.
+Bez stínění vychází při RH 50 % celkem **7.57 kW**, tedy nad referenčním výkonem 7,00 kW; se stíněním všech oken **6.00 kW**, pod referenčním výkonem s rezervou na straně zdroje. Obývací pokoj bez stínění vychází citelně **2.92 kW**, se stíněním všech oken **2.23 kW**; odhad maxima SL1000 je asi 2,56 kW. Zvolená sestava proto tímto odhadem nezaručuje 25 °C bez dalších podmínek. Při nedostatečné rezervě má smysl nejprve prověřit venkovní stínění, skutečné g oken, vlhkost a provozní zisky. Silnější tepelné čerpadlo samo nezvyšuje výkon jediného obývacího fan-coilu nebo neřeší rozvod vzduchu za příčkami.
 V dokumentaci se předepisuje venkovní stínění všech oken bez závazného solárního faktoru zasklení či stínění. Volnější specifikace umožňuje uvedený odhad a citlivosti, nikoli neomezenou záruku 25 °C pro libovolnou kombinaci skla, rámu a polohy lamel. Další zpřesnění vyžaduje klimatické podmínky, skutečné vnitřní zisky a výběr jednotek při 25 °C včetně citelné a latentní složky. Zpráva nenahrazuje dynamické posouzení letní stability ani výpočet roční potřeby chladu.

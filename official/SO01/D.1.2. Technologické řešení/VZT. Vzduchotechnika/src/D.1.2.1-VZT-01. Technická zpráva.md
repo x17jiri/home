@@ -66,7 +66,7 @@ Výchozími normovými podklady pro dopracování jsou ČSN EN 15665 včetně zm
 | 0.05 Koupelna | Odvod | 1 | 0 | 60 |
 | **Celkem 1.NP** | | **4** | **120** | **60** |
 
-Chodba 0.04 a schodiště slouží jako přestupní prostor; samostatná vyústka v nich není v tomto návrhu určena.
+Vytápěná S.05, chodba 0.04 a schodiště slouží jako přestupní prostor; samostatná vyústka v nich není v tomto návrhu určena.
 
 ### 3.2. Podkroví – 2.NP
 
@@ -126,7 +126,7 @@ Při boostu je součet přívodu i odvodu **300 m³/h**. Bilanční přestup z p
 
 ## 4. Rekuperační jednotka
 
-Navrhuje se jedna centrální přívodní a odvodní jednotka se zpětným získáváním tepla, filtrací a regulací. Bude umístěna v nevytápěném suterénu, v místnosti **S.04 na stěně společné s S.05**, v uliční části před průchodem do S.05. Spodní hrana jednotky je 800 mm nad hotovou podlahou, s odstupem 50 mm od líce stěny a 200 mm od hrany průchodu. Umístění a servisní prostor jsou zachyceny ve výkresu D.1.2.2-VZT-03. Jednotka HERU T je podle instalačního návodu výrobce vhodná pro teplé i chladné vnitřní prostory.
+Navrhuje se jedna centrální přívodní a odvodní jednotka se zpětným získáváním tepla, filtrací a regulací. Bude umístěna v temperovaném schodišťovém prostoru **S.05 v 1.PP**, propojeném s obytnou částí domu. Jednotka je v zahradním levém rohu, na stěně společné s S.04, čelem doprava do S.05. Spodní hrana je 800 mm nad hotovou podlahou S.05, skříň má odstup 50 mm od podpěrné betonové stěny a 50 mm od zahradní stěny. Od zahradní hrany průchodu S.04–S.05 zbývá 154 mm. Závěs jednotky bude kotven do betonové nosné stěny; izolační předstěna zůstává na opačné straně v S.04. Umístění a servisní prostor jsou zachyceny ve výkresu D.1.2.2-VZT-03. Jednotka HERU T je podle instalačního návodu výrobce vhodná pro teplé i chladné vnitřní prostory.
 
 Zvolena je nástěnná jednotka **Östberg HERU 100 T EC-y2**, se dvěma EC ventilátory a nehygroskopickým hliníkovým rotačním výměníkem. Levé nebo pravé provedení se určí podle napojení potrubí. Součástí návrhu je příslušenství **Pressure Control IQC** se snímáním na přívodní i odvodní straně, které po vyregulování kompenzuje změny odporu filtrů v pevné potrubní síti. Průtoky se při uvedení do provozu nastaví měřením.
 
@@ -152,11 +152,11 @@ Požadují se pracovní body **240 m³/h** a **300 m³/h** na přívodu i odvodu
 | Hlavní připojovací hrdla | 4 × Ø 125 mm, horní napojení |
 | Rozměry a hmotnost | 796 × 492 × 759 mm (šířka × hloubka × celková výška), 66 kg |
 
-Pro koordinaci se ponechává servisní prostor nejméně **800 mm před přístupným čelem** a prostor přibližně **300 mm nad hrdly** pro napojení potrubí. Při osazení v S.04 se zachová volný servisní prostor a přístup k průchodu do S.05; horní napojení se zkoordinuje s přechody a tlumiči. Musí být možné otevřít čelo, vyměnit filtry a vyjmout rotor i ventilátory. Uchycení bude opatřeno prvky omezujícími přenos vibrací; nosnost podkladu musí odpovídat hmotnosti zařízení. Uchycení bude na suterénní stěně, mimo schodiště a podpěry podesty.
+Pro koordinaci se ponechává servisní prostor nejméně **800 mm před přístupným čelem** a prostor přibližně **300 mm nad hrdly** pro napojení potrubí. Při osazení v S.05 se zachová volný servisní prostor před čelem směrem doprava a přístup k oběma dveřím; horní napojení se zkoordinuje s přechody a tlumiči. Musí být možné otevřít čelo, vyměnit filtry a vyjmout rotor i ventilátory. Uchycení bude opatřeno prvky omezujícími přenos vibrací; nosnost podkladu musí odpovídat hmotnosti zařízení. Uchycení bude na suterénní betonové stěně, v zahradní části místnosti mimo ramena a mezipodestu schodiště. Nad skříní zbývá přibližně 690 mm ke spodnímu líci dokončeného stropu.
 
 ## 5. Rozvody a koncové prvky
 
-Systém bude mít oddělené větve venkovního vzduchu, přívodu do místností, odvodu z místností a výfuku do venkovního prostoru. Přívod a odvod obytných podlaží se propojí s jednotkou v S.04 svislými rozvody a těsnými prostupy stropem. Hlavní trasy, rozdělovače a propojení podlaží se dopracují v návaznosti na instalační prostory domu. Dosavadní půdorysy určují polohu jednotky a koncových prvků, nikoli úplný návrh potrubní sítě.
+Systém bude mít oddělené větve venkovního vzduchu, přívodu do místností, odvodu z místností a výfuku do venkovního prostoru. Přívod a odvod obytných podlaží se propojí s jednotkou v S.05 svislými rozvody a těsnými prostupy stropem. Hlavní trasy, rozdělovače a propojení podlaží se dopracují v návaznosti na instalační prostory domu. Dosavadní půdorysy určují polohu jednotky a koncových prvků, nikoli úplný návrh potrubní sítě.
 
 Sání venkovního vzduchu i výfuk odpadního vzduchu budou umístěny na zahradní straně domu. Tato strana je zvolena s ohledem na klidnější prostředí oproti uličnímu průčelí. Obě oddělená potrubí budou vedena od jednotky přes suterén k zahradnímu průčelí; napojení do venkovního prostoru se provede těsnými prostupy obvodovou konstrukcí.
 
@@ -174,7 +174,7 @@ Vnitřní průměr distribučního systému se pro předběžnou kontrolu uvažu
 
 V hlavních úsecích je splněn předběžný rychlostní cíl do 3 m/s i při boostu. Koncové větve se posoudí podle tlakových ztrát a akustických vlastností konkrétního distribučního systému, boxů a vyústek. Použití jedné trubky Ø 90 pro pokoje 0.01, 0.02 a 0.03 je podmíněno splněním požadavku na příspěvek celé soustavy VZT nejvýše **25 dB(A) v každém pokoji při normálním průtoku 40 m³/h**, podle kapitoly 6. Při nesplnění se upraví průřez nebo počet trubek, koncové prvky či tlumení; požadovaný průtok se kvůli hluku nesníží. Potrubí bude těsné, přístupné v místech údržby a vhodně upevněné. Prostupy obálkou se vzduchotěsně utěsní. Prostupy nosnými konstrukcemi a případná požární opatření se koordinují se stavební, statickou a požární částí.
 
-Potrubí procházející nevytápěným suterénem a chladné úseky sání a výfuku budou opatřeny souvislou tepelnou izolací **nejméně 50 mm**, s deklarovanou tepelnou vodivostí nejvýše **0,040 W/(m·K)** a utěsněnou parotěsnou vnější vrstvou. Parotěsnost se zachová i na spojích, závěsech a prostupech. Jde o předběžně předepsanou minimální tloušťku; kondenzační posouzení podle skutečných teplot a vlhkostí může vyžadovat její zvětšení. Vytápěným interiérem vedené teplé větve se izolují podle akustických a tepelných požadavků konkrétní trasy.
+Potrubí procházející studenými místnostmi S.01–S.04 a chladné úseky sání a výfuku budou opatřeny souvislou tepelnou izolací **nejméně 50 mm**, s deklarovanou tepelnou vodivostí nejvýše **0,040 W/(m·K)** a utěsněnou parotěsnou vnější vrstvou. Parotěsnost se zachová i na spojích, závěsech a prostupech. Jde o předběžně předepsanou minimální tloušťku; kondenzační posouzení podle skutečných teplot a vlhkostí může vyžadovat její zvětšení. Vytápěným interiérem vedené teplé větve se izolují podle akustických a tepelných požadavků konkrétní trasy.
 
 ## 6. Kondenzát, hluk a vibrace
 
@@ -229,7 +229,7 @@ Jednotka HERU 100 T EC-y2 je vybrána; dopracování rozvodů a koordinace osaze
 2. Ověření konečných pracovních bodů vybrané jednotky podle tlakových ztrát sítě a charakteristik výrobce, včetně příkonů a hluku. Normální režim 240 m³/h spadá do certifikace PHI; boost 300 m³/h se ověří samostatně podle výrobce.
 3. Podrobné trasy a průřezy rozvodů a propojení podlaží. Pro sání i výfuk je určena zahradní strana a vedení suterénem; doplní se přesné polohy, výšky a vzájemná koordinace venkovních zakončení.
 4. Ověření předběžných průřezů, izolace 50 mm a tlumičů výpočtem tlakových ztrát, kondenzace a hluku. Požadavek na přestup vzduchu je stanoven v kapitole 3.3; konkrétní prvky a dimenze se dopracují v prováděcí dokumentaci s ohledem i na boost.
-5. Koordinace jednotky v S.04 včetně volby levého či pravého provedení, horních přípojek, přechodů, tlumičů, izolací a servisního přístupu. Ověřit přenos hluku z technického prostoru do obytných podlaží. Případné odvodnění potrubních tras řešit podle kondenzačního posouzení.
+5. Koordinace jednotky v S.05 včetně volby levého či pravého provedení, horních přípojek, přechodů, tlumičů, izolací a servisního přístupu. Ověřit přenos hluku do obytných podlaží včetně cesty otevřeným schodištěm. Případné odvodnění potrubních tras řešit podle kondenzačního posouzení.
 6. Koordinace recirkulační digestoře s obecným větráním kuchyně, souběh větrání s kamny, elektro a požární návaznosti.
 7. Koordinované podklady pro PENB a vytápění a doplnění autorizačních údajů příslušných projektantů v identifikační části dokumentace.
 

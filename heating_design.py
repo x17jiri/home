@@ -10,6 +10,7 @@ from pathlib import Path
 from xml.sax.saxutils import escape
 
 from heating_checks import CP_WATER, FCU_DATA, pipe_loss, water_energy
+from math import exp, log
 from heating_equipment import (HP_FLOW_L_H, HP_AVAILABLE_HEAD_KPA,
     HP_MIN_FLOW_L_MIN, HP_MAX_FLOW_L_MIN, HP_DIVERTING_VALVE_KVS,
     HP_DIVERTING_VALVE_SOURCE, HP_DESIGN_SOUND_POWER_LIMIT_DB, HP_SOURCE,
@@ -72,6 +73,14 @@ def hydraulic_design(winter, summer):
             heating_delta_k=heat_w/(CP_WATER*flow), cooling_delta_k=cool_w/(CP_WATER*flow),
             coil_kpa=coil, valve_kpa=valve, velocity_m_s=pipe['velocity_m_s'],
             path_kpa=total, head_margin_kpa=HP_AVAILABLE_HEAD_KPA-total)
+        if room == '0.04':
+            # Constant-UA screen with finite water flow; not an IVAR selection.
+            ref_lmtd=5/log(25/20)
+            water_capacity=CP_WATER*flow
+            branches[room]['physical_room']='S.05'
+            branches[room]['estimated_output_at_40C_20C_w']={
+                speed:water_capacity*20*(1-exp(-(reference/ref_lmtd)/water_capacity))
+                for speed,reference in (('low',1200),('medium',2160),('maximum',3020))}
     return dict(branches=branches, sum_branch_l_h=sum(BRANCH_FLOWS.values()),
         source_flow_l_h=HP_FLOW_L_H, available_head_kpa=HP_AVAILABLE_HEAD_KPA,
         diverting_valve_kpa=diverting,
@@ -176,7 +185,7 @@ def diagram():
 
 def report(r):
     h=r['hydraulics']; t=r['tank_acceptance']; d=r['dhw_settings']
-    lines=[f'# {TITLE}','','**RD Lažánky – 8. 12. 2026**','',
+    lines=[f'# {TITLE}','','**RD Lažánky – 10. 12. 2026**','',
         'Tato příloha stanovuje zapojení, výchozí seřízení a přejímací parametry dodávky. '
         'Výpočtové předpoklady nepředstavují naměřené parametry zařízení. Zimní a letní '
         'bilance vycházejí z VYT-03 a VYT-04.','',
@@ -218,6 +227,14 @@ def report(r):
         'termostaty řídí odběr podle potřeby. Bilanční zimní průtoky VYT-03 nejsou '
         'nastavením regulačních šroubení. Návrhových 40/35 a 7/12 °C je referenční '
         'teplotní pár; při menším zatížení může být skutečný spád menší.',
+        'Větev označená 0.04 má jednotku fyzicky v S.05 a obsluhuje také chodby 0.04 a 1.03. '
+        'Výchozích 135 l/h se zachovává; skutečný zimní spád této větve je uveden v tabulce '
+        'a nemusí být 5 K. Bilanční požadavek při 5 K ve VYT-03 není novým nastavením průtoku.',
+        f"Při 135 l/h, vstupní vodě 40 °C a vzduchu 20 °C dává orientační model konstantního UA "
+        f"pro SL600 přibližně {h['branches']['0.04']['estimated_output_at_40C_20C_w']['medium']/1000:.2f} kW středně "
+        f"a {h['branches']['0.04']['estimated_output_at_40C_20C_w']['maximum']/1000:.2f} kW na maximum. "
+        'V chladných dnech jsou pro tuto společnou větev přípustné vyšší otáčky. '
+        'Výpočet není výrobkovou výkonovou křivkou ani průkazem cirkulace tepla mezi podlažími.',
         'Větev obývacího pokoje je zesílena na 32 × 3 mm pro letní průtok. '
         'Výchozí průtok koupelny 100 l/h zachovává rezervu proti minimálnímu '
         'bilančnímu průtoku. Odpor ventilové sady Reverso má přejímací mez '

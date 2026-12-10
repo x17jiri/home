@@ -56,7 +56,7 @@ CONDENSATE_ROUTES = {
     '0.01': 'Prostup stropem do suterénu, dále do S.04 ke kanalizaci.',
     '0.02': 'Prostup stropem do suterénu, dále do S.04 ke kanalizaci.',
     '0.03': 'Přes nejbližší stěnu do koupelny 0.05 ke kanalizaci.',
-    '0.04': 'Přes nejbližší stěnu do koupelny 0.05 ke kanalizaci.',
+    '0.04': 'FCU v S.05: prostup stěnou do S.04 a gravitačně ke kanalizaci.',
     '0.05': 'Místní kanalizační napojení v blízkosti sprchy.',
     '1.01': 'Prostup stropem do chodby 0.04, dále do koupelny 0.05 ke kanalizaci.',
 }

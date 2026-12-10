@@ -5743,6 +5743,36 @@ class HouseTests(unittest.TestCase):
             bounding_box_volume / 3,
         )
 
+    def test_timber_underbeams_have_normal_depth_full_width_treads_and_seats(self) -> None:
+        house = House("Under-beam stairs")
+        storey = house.storey("Ground", elevation=0)
+        stair = storey.stair((0, 0), (1.89, 0), width=1.15, height=1.4675,
+            risers=8, construction="timber", tread_thickness=.06,
+            stringer_thickness=.12, stringer_height=.20,
+            stringer_position="under", stringer_inset=.10)
+        body = ifcopenshell.util.representation.get_representation(
+            stair.flight, "Model", "Body", "MODEL_VIEW")
+        coordinates = np.array(body.Items[0].Coordinates.CoordList)
+        slope = stair.riser_height/stair.tread_length
+        vertical_depth = .20*hypot(1, slope)
+        # A beam back end retains its 200 mm NORMAL depth, below the tread.
+        end = coordinates[np.isclose(coordinates[:, 0], stair.length)]
+        expected = stair.treads*stair.riser_height-.06-vertical_depth
+        self.assertAlmostEqual(float(end[:, 2].min()), expected)
+        self.assertTrue(any(np.isclose(end[:, 1], -.535)))
+        self.assertTrue(any(np.isclose(end[:, 1], -.415)))
+        # Treads span the entire width; beams are inset, rather than at edges.
+        self.assertAlmostEqual(float(coordinates[:, 1].min()), -.575)
+        self.assertAlmostEqual(float(coordinates[:, 1].max()), .575)
+        self.assertAlmostEqual(float(coordinates[:, 2].min()), 0)
+        shape = ifcopenshell.geom.create_shape(ifcopenshell.geom.settings(), stair.flight)
+        self.assertGreater(ifcopenshell.util.shape.get_volume(shape.geometry), .1)
+        self.assertEqual(stair.stringer_position, "under")
+        with self.assertRaisesRegex(ValueError, "stringer_inset"):
+            storey.stair((0, 0), (1.89, 0), width=1.15, height=1.4675,
+                risers=8, construction="timber", stringer_thickness=.12,
+                stringer_position="under", stringer_inset=.03)
+
     def test_creates_custom_stair_from_explicit_step_polygons(self) -> None:
         house = House("My house", colors={"stair": "#C8B090"})
         ground = house.storey("Ground floor", elevation=0.1)

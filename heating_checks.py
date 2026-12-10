@@ -216,7 +216,7 @@ def run_checks(source=Path("house2.py"), ifc=Path("house2.ifc"), daily_mixed_l=3
         if hashlib.sha256(path.read_bytes()).hexdigest() != expected:
             raise ValueError("Heat-loss geometry is stale; run heating_loss.py first")
     inputs = HouseInputs(source)
-    geometry = dict(inputs=DesignInputs(inputs), rooms=cached["geometry"],
+    geometry = dict(inputs=DesignInputs(inputs), rooms=cached["geometry"], warm_basement=cached["warm_basement"],
         bathroom_internal_conductances_w_k=cached.get('bathroom_internal_conductances_w_k',{}))
     use_kwh = water_energy(daily_mixed_l, 10, 40)
     dhw_kwh = use_kwh+.066*24
@@ -226,7 +226,7 @@ def run_checks(source=Path("house2.py"), ifc=Path("house2.ifc"), daily_mixed_l=3
         capacities = {str(t): interpolate(HP_CAPACITY[t], outside) for t in (35, 40, 45, 50, 55)}
         cases.append(dict(outdoor_c=outside, basement_c=basement, heat_loss=loss,
                           floor_kw={prefix: sum(v["total_w"] for r, v in loss["rooms"].items() if r.startswith(prefix))/1000
-                                    for prefix in ("0.", "1.")},
+                                    for prefix in ("S.", "0.", "1.")},
                           capacity_kw=capacities,
                           daily={str(t): daily_balance(loss["total_w"]/1000, capacities[str(t)], capacities["55"], dhw_kwh)
                                  for t in (40, 45)}))
@@ -259,11 +259,11 @@ def run_checks(source=Path("house2.py"), ifc=Path("house2.ifc"), daily_mixed_l=3
                                   own_load_w=budgets[room]["own_w"],
                                   cold_basement_load_w=cases[0]['heat_loss']['rooms'][room]['total_w'])
                       for room in ("0.01", "0.02", "0.03")}
-    hall_ids = ("0.04", "1.03")
+    hall_ids = ("S.05", "0.04", "1.03")
     hall_loss = sum(design["rooms"][room]["total_w"] for room in hall_ids)
     halls = dict(rooms={room: design["rooms"][room]["total_w"] for room in hall_ids},
-                 ground_has_emitter=True, upper_has_emitter=False,
-                 upper_heating_concept="Natural air circulation from ground hallway FCU through open stairs",
+                 basement_has_emitter=True, ground_has_emitter=False, upper_has_emitter=False,
+                 upper_heating_concept="Natural air circulation from S.05 FCU through open stairs",
                  wc_at20_w=design["rooms"]["1.02"]["total_w"])
     # Preliminary routes are LENGTH ALLOWANCES, not the schematic heating arrows.
     common = pipe_loss(HP_FLOW_L_H, .026, 20)
@@ -437,13 +437,13 @@ def report(r):
     selected=cases[1]
     lines=[
         '# D.1.2.1-VYT-03. Technické ověření vytápění a přípravy TV','',
-        '**RD Lažánky – aktualizace 8. 12. 2026**','',
+        '**RD Lažánky – aktualizace 10. 12. 2026**','',
         '## 1. Zvolená soustava a výsledek','',
         f'LG THERMA V {HP_OUTDOOR} + {HP_INDOOR}, šest paralelních FCU: 4× IVAR.SL DC600 '
-        '(pokoje 0.01–0.03 a chodba 0.04), 1× IVAR.SL DC1000 (obývací pokoj 1.01) '
+        '(pokoje 0.01–0.03 a schodiště S.05), 1× IVAR.SL DC1000 (obývací pokoj 1.01) '
         'a 1× Reverso BT400 (koupelna 0.05). Zásobník TV QUANTUM Q7-400-WWM, 400 l pro čtyři osoby.',
         'Návrh vytápění: +20 °C, koupelna +25 °C, venku −15 °C, voda 40/35 °C. '
-        'Nevytápěný suterén se zkouší při +5 °C a samostatně při 0 a −15 °C. Hodnota +5 °C '
+        'Nevytápěná část S.01–S.04 se zkouší při +5 °C a samostatně při 0 a −15 °C. Hodnota +5 °C '
         'není výsledkem výpočtu teploty suterénu. Nízké otáčky jsou cílem pro pokoje '
         '0.01–0.03; u chodby, koupelny a obývacího pokoje jsou přípustné vyšší '
         'otáčky podle potřebného výkonu. Kamna nejsou započtena jako automatický zdroj.',
@@ -457,12 +457,12 @@ def report(r):
         '+7 %, EPS +3 %, XPS beze změny. Nadále se vynechává kladný odpor zdiva a dalších pevných '
         'vrstev; nezapočítávají se slunce, osoby ani kamna. Větrání 240 m³/h, účinnost 77 %, '
         'dodatečná infiltrace 0,10 h⁻¹ a přirážka tepelných mostů ΔU 0,05 W/(m²·K). '
-        'Vlastní ztráty suterénu se k jeho podlaze nepřičítají podruhé.','',
-        '| Venku / suterén [°C] | 1.NP [kW] | 2.NP [kW] | Celkem [kW] | LG W40 [kW] | Rezerva [kW] |',
-        '|---|---:|---:|---:|---:|---:|']
+        'S.05 je vytápěná; její obvodové stěny, podlaha a oddělení od S.01–S.04 jsou zahrnuty. Podlaha 1.NP nad S.05 není druhým prostupem do studené části.','',
+        '| Venku / studený suterén [°C] | S.05 [kW] | 1.NP [kW] | 2.NP [kW] | Celkem [kW] | LG W40 [kW] | Rezerva [kW] |',
+        '|---|---:|---:|---:|---:|---:|---:|']
     for c in cases:
         loss=c['heat_loss']['total_w']/1000
-        lines.append(f"| {c['outdoor_c']:+g} / {c['basement_c']:+g} | {c['floor_kw']['0.']:.2f} | {c['floor_kw']['1.']:.2f} | {loss:.2f} | {c['capacity_kw']['40']:.2f} | {c['capacity_kw']['40']-loss:.2f} |")
+        lines.append(f"| {c['outdoor_c']:+g} / {c['basement_c']:+g} | {c['floor_kw']['S.']:.2f} | {c['floor_kw']['0.']:.2f} | {c['floor_kw']['1.']:.2f} | {loss:.2f} | {c['capacity_kw']['40']:.2f} | {c['capacity_kw']['40']-loss:.2f} |")
     lines += ['', 'Výkony jsou tabulková maxima LG, nikoli tichý režim. Výrobce zahrnuje '
         'odmrazování do maximální výkonové tabulky; provozní podmínky ovlivňují '
         f"dosažený výkon. Při hypotetickém suterénu −15 °C zbývá asi {cases[0]['capacity_kw']['40']-cases[0]['heat_loss']['total_w']/1000:.2f} kW; "
@@ -508,9 +508,9 @@ def report(r):
         've všech třech pokojích. Referenční nízkorychlostní bod pochází z INNOVA '
         'SL600; shoda skutečné dodávky IVAR a vodních průtoků zůstává přejímací '
         'podmínkou. Letní výkon při nízké rychlosti se posuzuje samostatně ve VYT-04.']
-    lines += ['', 'Chodba 0.04 má vlastní SL600 pod schody. Její FCU podle zvoleného návrhového '
-        'předpokladu vytápí také horní chodbu přirozeným prouděním otevřeným schodištěm; její '
-        'ztráta se proto přičítá přízemní chodbě. Vnitřní WC 1.02 je temperováno z okolních '
+    lines += ['', 'FCU společných prostor je v S.05 pod horním ramenem suterénního schodiště. Těleso podle zvoleného návrhového '
+        'předpokladu vytápí obě chodby přirozeným prouděním otevřeným schodištěm; její '
+        'ztráty se proto přičítají větvi S.05 (hydraulické označení 0.04). Vnitřní WC 1.02 je temperováno z okolních '
         'vytápěných místností a jeho malá ztráta je bilančně připsána obývacímu pokoji. '
         'Nejde o samostatný výpočet přirozeného proudění; jde o přijatou koncepci návrhu.',
         'Reverso BT400 má doloženy výkony po rychlostech a referenční vodní průtoky při '
@@ -600,13 +600,13 @@ def report(r):
         'Volba výkonové třídy zdroje sama neřeší '
         'nabíjecí charakteristiku zásobníku.','',
         '## 7. Koordinace profesí a požadavky na provedení','',
-        '- Horní chodba: přijatý návrhový předpoklad přirozeného proudění od FCU přízemní chodby '
+        '- Horní chodba: přijatý návrhový předpoklad přirozeného proudění od FCU v S.05 '
         'otevřeným schodištěm. Vnitřní WC je temperováno okolními vytápěnými prostory.','',
         '- Reverso BT400: rozměry, IPX4, vodní objem, odpor a výkony po rychlostech jsou doloženy '
         'návodem MIU.REBATH.015.22; model používá skutečný obal včetně držáků ručníků. '
         'IRC + V2AM, místní ruční sezónní volba a reléový požadavek dle VYT-05. '
         'Výkon koupelny při 40/35/25 °C je přepočten z vlastních referenčních dat.',
-        '- Gravitační kondenzát: 0.03 a 0.04 přes nejbližší stěnu do koupelny; 0.01 a 0.02 '
+        '- Gravitační kondenzát: 0.03 přes nejbližší stěnu do koupelny; FCU v S.05 přes stěnu do S.04; 0.01 a 0.02 '
         'stropem do suterénu a suterénem do S.04; 0.05 místně u sprchy; 1.01 stropem do '
         'chodby 0.04 a dále do koupelny. Vanička hydroboxu v chodbě 0.04 se připojí '
         'do kanalizace v koupelně 0.05. Koordinovat '

@@ -89,12 +89,28 @@ class ElectricalEquipmentFeedTests(unittest.TestCase):
         hep = LineString(self.v["bathroom_grounding_layout"]()["hep_route"])
         self.assertLess(light.intersection(hep).length, 1e-8)
 
+    def test_shared_fcu_circuit_reaches_the_basement_unit_through_one_riser(self):
+        v = self.v
+        ground = v["electrical_ground_fan_coil_layout"]()
+        basement = v["electrical_basement_fan_coil_layout"]()
+        self.assertEqual(basement["riser"], ground["basement_riser"])
+        self.assertEqual(basement["route"][0], basement["riser"])
+        self.assertNotIn("0.04", {name for name, points in ground["routes"]})
+        self.assertEqual(next(points[-1] for name, points in ground["routes"]
+                              if name == "S.05 riser"), basement["riser"])
+        x, y = v["sewer_fixture_center"](v["hallway_fan_coil"])
+        np.testing.assert_allclose(basement["route"][-1], (x+v["FAN_COIL_SIZE"][1]/2, y))
+        self.assertEqual(len([c for c in v["electrical_distribution_circuits"]()
+                              if c.key == "fan-coils"]), 1)
+
     def test_heru_socket_is_separate_and_clear_of_casing(self):
         v = self.v
         feed = v["electrical_basement_ventilation_layout"]()
         _, y = v["sewer_fixture_center"](v["basement_recuperation"])
         self.assertEqual(feed["kind"], "socket")
-        self.assertGreater(feed["route"][-1][1], y+v["RECUPERATION_SIZE"][0]/2)
+        self.assertLess(feed["route"][-1][1], y-v["RECUPERATION_SIZE"][0]/2)
+        self.assertEqual(feed["direction"], "right")
+        self.assertTrue(v["basement_finished_room_regions"]["S.05"].covers(Point(feed["route"][-1])))
         circuits = v["electrical_distribution_circuits"]()
         self.assertEqual(len(circuits), 24)
         self.assertEqual(len({c.key for c in circuits}), len(circuits))

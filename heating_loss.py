@@ -153,12 +153,10 @@ def read_geometry(source, ifc, cell_size=.10):
     model = ifcopenshell.open(ifc)
     width, depth = g("HOUSE_WIDTH"), g("HOUSE_DEPTH")
     envelope = box(0, 0, width, depth)
-    rooms, board = {}, None
+    rooms = {}
     for slab in model.by_type("IfcSlab"):
         ps = element.get_pset(slab, "BBIM_FloorLayer") or {}
         room = ps.get("RoomIdentifier", "")
-        if slab.Name == "Timber board over basement stair opening":
-            board = Polygon(json.loads(ps["Outline"]))
         if not room.startswith(("0.", "1.")):
             continue
         if room in rooms:
@@ -173,12 +171,22 @@ def read_geometry(source, ifc, cell_size=.10):
                            clear_floor_area_m2=ps["Area"])
     if set(rooms) != {"0.01", "0.02", "0.03", "0.04", "0.05", "1.01", "1.02", "1.03"}:
         raise ValueError("Room list changed; update emitter and ventilation assignments")
-    if board is None:
-        raise ValueError("Under-stairs floor board not found")
+    # S.05 is now connected to both halls by an open staircase. There is no
+    # SK7 closure. Include the stair void in the hallway's heated zone.
+    s05_slab = next(s for s in model.by_type('IfcSlab')
+                    if (element.get_pset(s, 'BBIM_FloorLayer') or {}).get('RoomIdentifier') == 'S.05')
+    s05_ps = element.get_pset(s05_slab, 'BBIM_FloorLayer')
+    s05_polygon = Polygon(json.loads(s05_ps['Outline']))
+    sx0, sy0, sx1, sy1 = s05_polygon.bounds
+    half_wall = g('BASEMENT_WALL_THICKNESS')/2
+    warm_basement = box(sx0-half_wall, 0, width, sy1+half_wall)
     for prefix in ("0.", "1."):
         footprints = {r: v["footprint"] for r, v in rooms.items() if r.startswith(prefix)}
         if prefix == "0.":
-            footprints["0.04"] = footprints["0.04"].union(board)
+            stairs = box(g('GROUND_STAIR_LEFT_X'), g('FRONT_WALL_THICKNESS'),
+                         g('STAIR_RIGHT_X'), g('STAIR_UPPER_END_Y')+.06)
+            others = unary_union([p for r,p in footprints.items() if r != '0.04'])
+            footprints['0.04'] = footprints['0.04'].union(stairs.difference(others))
         else:
             # Upper floor void: heated staircase, not an outdoor roof opening.
             stairs = box(g("UPPER_STAIRWAY_WALL_X"), g("FRONT_WALL_THICKNESS"),
@@ -210,8 +218,8 @@ def read_geometry(source, ifc, cell_size=.10):
         storey_profile = [(0, upper_floor), (width, upper_floor)] if ground else profile
         data["wall_gross_m2"] = wall_area(zone, width, depth, data["floor_z"], storey_profile)
         data["roof_sloped_m2"], data["roof_flat_m2"] = (0, 0) if ground else roof_areas(zone, profile, depth)
-        data["floor_stair_m2"] = zone.intersection(board).area if ground else 0
-        data["floor_regular_m2"] = zone.area-data["floor_stair_m2"] if ground else 0
+        data["floor_stair_m2"] = 0
+        data["floor_regular_m2"] = zone.difference(warm_basement).area if ground else 0
         data["gross_volume_m3"] = volume_under_ceiling(zone, data["floor_z"], storey_profile)
         data["zone_area_m2"] = zone.area
         for kind in ("window", "door"):
@@ -223,7 +231,7 @@ def read_geometry(source, ifc, cell_size=.10):
     expected_wall = wall_area(envelope, width, depth, ground_floor, profile)
     expected_volume = volume_under_ceiling(envelope, ground_floor, profile)
     for key, expected in (("wall_gross_m2", expected_wall), ("gross_volume_m3", expected_volume),
-                          ("floor_regular_m2", envelope.area-board.area)):
+                          ("floor_regular_m2", envelope.difference(warm_basement).area)):
         if abs(sum(v[key] for v in rooms.values())-expected) > 1e-6:
             raise ValueError(f"Room allocations do not reconcile: {key}")
     # Conservative internal U allowances, rather than undocumented product data:
@@ -237,7 +245,16 @@ def read_geometry(source, ifc, cell_size=.10):
     for room,overlap in upstairs.items():
         if overlap:
             transfers[room]=1.2*overlap
+    s05_floor = float(element.get_container(s05_slab).Elevation)+s05_ps['StartHeight']+s05_ps['Thickness']
+    s05_height = g('BASEMENT_FINISHED_CEILING_Z')-s05_floor
+    s05_wall = (warm_basement.bounds[2]-warm_basement.bounds[0]+warm_basement.bounds[3])*s05_height
+    s05_doors = sum(opening_size(p.FillsVoids[0].RelatingOpeningElement)['area_m2']
+        for p in model.by_type('IfcDoor') if p.Name in ('Basement door S.04 - S.05','Basement door S.02 - S.05'))
+    basement_data = dict(clear_floor_area_m2=s05_polygon.area, gross_area_m2=warm_basement.area,
+        wall_gross_m2=s05_wall, internal_door_m2=s05_doors,
+        gross_volume_m3=warm_basement.area*(ground_floor-s05_floor))
     return dict(inputs=inputs, rooms=rooms, openings=openings, width_m=width, depth_m=depth,
+                warm_basement=basement_data,
                 profile=profile, cell_size_m=cell_size,
                 bathroom_internal_conductances_w_k=transfers,
                 bathroom_internal_u_allowances_w_m2k=dict(aac=1.0,sdk_and_door=2.5,upper_floor=1.2))
@@ -258,7 +275,13 @@ def u_values(inputs, assumptions):
         roof_flat=1/(g("THERMAL_INSULATION_UNDER_RAFTERS")/roof_lambda+.10+.04),
         floor_regular=1/((g("GROUND_FLOOR_INSULATION_THICKNESS")-floor_wool)/conductivities["floor_eps"]
                         +floor_wool/conductivities["floor_wool"]+.17+.17),
-        floor_stair=1/(g("GROUND_STAIR_OPENING_INSULATION_THICKNESS")/conductivities["stair_floor_wool"]+.17+.17),
+        floor_stair=0,  # Reserved output key; SK7 closure has been removed.
+        basement_wall=1/(.13+.30/2.3+g('EXTERIOR_XPS_INSULATION_THICKNESS')/conductivities['perimeter_xps']
+                        +g('FACADE_THICKNESS')/.7+.04),
+        # Ignore the framed 50 mm entirely for the heating capacity screen.
+        # The separate 2D element check evaluates its actual steel bridging.
+        basement_lined_wall=1/(.13+.30/2.3+g('BASEMENT_LINING_CONTINUOUS_WOOL')/conductivities['roof_wool']+.0125/.25+.13),
+        basement_floor=1/(.17+.08/(.023*a.insulation_lambda_factor)+.02/.32+.005/.17+.15/2.3),
         window=a.window_u, door=a.door_u,
     )
 
@@ -299,6 +322,19 @@ def calculate(geometry, assumptions=Assumptions()):
             results['0.05']['components_w']['internal_transfer']+=heat
             results[other]['components_w']['internal_transfer']-=heat
         for row in results.values():row['total_w']=sum(row['components_w'].values())
+    if b := geometry.get('warm_basement'):
+        components = {key:0. for key in next(iter(results.values()))['components_w']}
+        components.update(
+            wall_net=b['wall_gross_m2']*u['basement_wall']*(a.indoor_c-a.outdoor_c),
+            floor_regular=b['gross_area_m2']*u['basement_floor']*(a.indoor_c-0),
+            bridges=(2*b['wall_gross_m2']+b['gross_area_m2'])*a.bridge_delta_u*(a.indoor_c-a.outdoor_c),
+            infiltration=.34*a.infiltration_ach*b['gross_volume_m3']*(a.indoor_c-a.outdoor_c))
+        components['cold_internal_walls']=(b['wall_gross_m2']-b['internal_door_m2'])*u['basement_lined_wall']*(a.indoor_c-a.basement_c)
+        components['cold_internal_doors']=b['internal_door_m2']*a.door_u*(a.indoor_c-a.basement_c)
+        for row in results.values():
+            row['components_w'].update(cold_internal_walls=0.,cold_internal_doors=0.)
+        results['S.05']=dict(name='Schodiště a technické zázemí',components_w=components,
+            total_w=sum(components.values()),supply_m3_h=0,indoor_c=a.indoor_c)
     totals = {key: sum(room["components_w"][key] for room in results.values())
               for key in next(iter(results.values()))["components_w"]}
     return dict(assumptions=asdict(a), u_w_m2k=u, rooms=results, components_w=totals,
@@ -309,10 +345,12 @@ def emitter_budgets(geometry, result):
     """Apportion common-space loss; this does NOT prove heat transfer to it."""
     budgets = {}
     for room, (model, capacity) in FCUS.items():
-        own = result["rooms"][room]["total_w"]
+        basement_emitter = room == '0.04' and 'S.05' in result['rooms']
+        own = result["rooms"]['S.05' if basement_emitter else room]["total_w"]
         if room.startswith("0."):
-            common = result["rooms"]["1.03"]["total_w"] if room == "0.04" else 0
-            # Ground hallway FCU also serves the open upper stair hall by design assumption.
+            common_ids = ('0.04','1.03') if basement_emitter else ('1.03',)
+            common = sum(result['rooms'][r]['total_w'] for r in common_ids) if room == '0.04' else 0
+            # Stable hydraulic key 0.04 now identifies the emitter in S.05.
         else:
             common = result["rooms"]["1.02"]["total_w"]  # Internal WC tempered by neighbouring spaces.
         budgets[room] = dict(model=model, own_w=own, common_w=common,
@@ -338,142 +376,88 @@ def scenarios(geometry):
 
 
 def markdown_report(geometry, base, cases, budgets):
-    g = geometry["inputs"].get
-    rooms = geometry["rooms"]
-    area = lambda key: sum(r[key] for r in rooms.values())
-    lines = [
-        "# D.1.2.1-VYT-02. Zjednodušený výpočet tepelné ztráty",
-        "", "**RD Lažánky – orientační ustálená zimní bilance**", "",
-        f"Výsledná ztráta při 20 °C v místnostech, 25 °C v koupelně, venku a v suterénu −15 °C je **{base['total_w']/1000:.2f} kW**. "
-        "Jde o konzervativní kontrolu velikosti zdroje a otopných těles, nikoli o výpočet podle ČSN EN 12831-1. "
-        "Zvolená míra infiltrace, tepelné mosty, účinnost větrání a U dveří nejsou změřené ani konečně doložené; "
-        "výsledek proto není zaručenou horní mezí skutečné ztráty.",
-        "", "## 1. Hranice a předpoklady", "",
-        f"Obálku tvoří půdorys vnějšího líce zdiva {geometry['width_m']:.2f} × {geometry['depth_m']:.2f} m "
-        f"({geometry['width_m']*geometry['depth_m']:.2f} m²), obvodové stěny a dvě šikmé části podhledu s vodorovným středem. "
-        "Střešní přesahy neleží nad vytápěným prostorem a nezvětšují plochu tepelné obálky. "
-        "Stěna mezi podlažími není venkovní konstrukcí; výška mezistropu je započtena v obvodové stěně 1.NP.",
-        "", "Suterén je pro hlavní kontrolu nahrazen venkovním prostředím −15 °C. Započítává se proto ztráta "
-        "podlahou nad suterénem, nikoli znovu jeho obvodovými stěnami a základovou deskou. "
-        "Pod schody je samostatně zohledněna izolovaná dřevěná podlaha. Vnitřní schodiště mezi vytápěnými "
-        "podlažími není venkovním otvorem. Předpokladem je vzduchové oddělení nevytápěného suterénu; "
-        "netěsný nebo otevřený průchod by vyžadoval další bilanci proudění.",
-        "", "| Parametr | Hodnota |", "|---|---:|",
-        "| Vnitřní / venkovní teplota | +20 °C, koupelna +25 °C / −15 °C |",
-        "| Větrání, normální provoz | 240 m³/h |",
-        "| Zpětné získávání tepla | 77 % – referenční hodnota HERU, předpoklad pro tuto bilanci |",
-        "| Dodatečná provozní infiltrace | 0,10 h⁻¹; nejde o n50 |",
-        f"| Hrubý objem uvnitř obálky pro infiltraci | {area('gross_volume_m3'):.1f} m³ |",
-        "| Přirážka na tepelné mosty | ΔU = 0,05 W/(m²·K) celé hrubé obálky |",
-        f"| Okna / vstupní dveře | Uw = {base['assumptions']['window_u']:.2f} / Ud = {base['assumptions']['door_u']:.2f} W/(m²·K), celé výplně včetně rámu |",
-        "| Podíl dřeva v obou střešních izolačních vrstvách | předpoklad 10 %, λ dřeva 0,18 W/(m·K) |",
-        "", "Objem pro infiltraci je záměrně hrubý, tedy včetně vnitřního zdiva a mezistropu; "
-        "nejde o čistý vzduchový objem používaný při kontrole větrání. "
-        "Nezapočítávají se tepelné zisky od osob, spotřebičů, slunce, zásobníku TV ani kamen. "
-        "Není přidána další paušální výkonová rezerva. Bilance neobsahuje ohřev TV, zátop po útlumu "
-        "ani samostatné ztráty potrubí a VZT vedených suterénem.",
-        "", "## 2. Skladby a zjednodušené U", "",
-        "Pro izolace se přebírají aktuální požadavky modelu. Deklarované λ jsou zde použity jako "
-        "výpočtový předpoklad; konečný návrhový přepočet podle vlhkosti a provedení není proveden. "
-        "Kladný odpor zdiva, potěrů, MIAKO, dřevěných desek, omítek a vzduchových vrstev je vynechán, "
-        "což zvyšuje odhad prostupu tepla. U = 1 / (Rsi + Σ d/λ + Rse). "
-        "U vrstvy s dřevem se používá konzervativní účinná vodivost 0,9λ izolace + 0,1λ dřeva.",
-        "", "| Konstrukce | Započtená izolace | U [W/(m²·K)] |", "|---|---|---:|",
-    ]
-    u = base["u_w_m2k"]
-    lam = g("INSULATION_LAMBDA_D_MAX")
-    definitions = [
-        ("Obvodová stěna", f"{g('FACADE_INSULATION_THICKNESS')*1000:g} mm minerální vaty, λ {lam['facade_wool']:.3f}", "wall"),
-        ("Šikmá střecha", f"{g('RAFTER_HEIGHT')*1000:g} + {g('THERMAL_INSULATION_UNDER_RAFTERS')*1000:g} mm vaty, λ {lam['roof_wool']:.3f}; dřevo 10 %", "roof_sloped"),
-        ("Vodorovný podhled", f"{g('THERMAL_INSULATION_UNDER_RAFTERS')*1000:g} mm vaty, λ {lam['roof_wool']:.3f}; dřevo 10 %", "roof_flat"),
-        ("Podlaha nad suterénem", f"{(g('GROUND_FLOOR_INSULATION_THICKNESS')-.03)*1000:g} mm EPS, λ {lam['floor_eps']:.3f} + 30 mm vaty, λ {lam['floor_wool']:.3f}", "floor_regular"),
-        ("Podlaha pod schody", f"{g('GROUND_STAIR_OPENING_INSULATION_THICKNESS')*1000:g} mm vaty, λ {lam['stair_floor_wool']:.3f}", "floor_stair"),
-    ]
-    lines += [f"| {name} | {insulation} | {u[key]:.3f} |" for name, insulation, key in definitions]
-    lines += [
-        "", "Povrchové odpory: stěny 0,13 + 0,04; střecha 0,10 + 0,04; "
-        "podlaha mezi vytápěným a nevytápěným vzduchem 0,17 + 0,17 m²·K/W. "
-        "Nad vodorovným podhledem se konzervativně předpokládá studená větraná dutina; "
-        "izolace mezi krokvemi nad touto dutinou se proto nepřičítá. "
-        "Tepelná přirážka ΔU se vztahuje na plochu včetně otvorů, nikoli pouze neprůsvitné konstrukce; "
-        "i u podlahy zůstává vztažena k rozdílu místnost–venek "
-        "(35 K, v koupelně 40 K) v citlivostních případech s teplejším suterénem.",
-        "", "## 3. Celková bilance", "",
-        "Prostup Q = A·U·ΔT; větrání Q = 0,34·q·(1−η)·ΔT; infiltrace Q = 0,34·n·V·ΔT. "
-        "Hodnota 0,34 má jednotku Wh/(m³·K). Odvodní průtoky nejsou k přívodním přičteny podruhé. "
-        "Ztráta větráním se přiřazuje přívodním místnostem, odkud přestupuje vzduch do odvodních místností.",
-        "", "| Složka | Plocha [m²] | Ztráta [W] |", "|---|---:|---:|",
-    ]
-    labels = [("wall_net", "Obvodové stěny bez otvorů"), ("window", "Okna"), ("door", "Vstupní dveře"),
-              ("roof_sloped", "Šikmé části střechy"), ("roof_flat", "Vodorovný podhled"),
-              ("floor_regular", "Běžná podlaha nad suterénem"), ("floor_stair", "Podlaha pod schody")]
-    for key, label in labels:
-        lines.append(f"| {label} | {area(key+'_m2'):.2f} | {base['components_w'][key]:.0f} |")
-    for key, label in (("bridges", "Tepelné mosty"), ("infiltration", "Infiltrace"), ("ventilation", "Řízené větrání po rekuperaci"),
-                       ('bathroom_air_reheat','Dohřev přestupního vzduchu v koupelně')):
-        lines.append(f"| {label} | — | {base['components_w'][key]:.0f} |")
+    g=geometry['inputs'].get
+    lines=["# D.1.2.1-VYT-02. Zjednodušený výpočet tepelné ztráty", "",
+        "**RD Lažánky – aktualizace 10. 12. 2026**", "",
+        "## 1. Hranice a metoda", "",
+        "Vytápěnou část tvoří 1.NP, obytné podkroví a S.05. Otevřené schodiště propojuje S.05 "
+        "s chodbami 0.04 a 1.03. Uzavření pod schody skladbou SK7 se neuvažuje. "
+        "S.01–S.04 jsou mimo vytápěnou obálku; oddělení S.05 tvoří dveře, zateplené stěny a podlaha. "
+        "Garáž S.03 je propojena s S.04 volným otvorem.", "",
+        "Jde o ustálenou orientační bilanci pro kontrolu zařízení, nikoli normový výpočet ČSN EN 12831-1 "
+        "ani průkaz PENB. Q = A·U·ΔT; infiltrace Q = 0,34·n·V·ΔT; větrání "
+        "Q = 0,34·q·(1−η)·ΔT. Tepelné zisky se nezapočítávají.", "",
+        "| Předpoklad | Hodnota |", "|---|---|",
+        "| Teplota místností / koupelny 0.05 | 20 / 25 °C |",
+        "| Venkovní teplota / zemina pod S.05 | −15 / 0 °C |",
+        "| Studená část suterénu, hlavní konzervativní případ | −15 °C |",
+        "| Větrání / zpětné získávání tepla | 240 m³/h / 77 % |",
+        "| Infiltrace / přirážka na mosty | 0,10 h⁻¹ / ΔU = 0,05 W/(m²·K) |",
+        "| Okna / dveře v tepelné obálce | Uw / Ud ≤ 1,20 W/(m²·K), včetně rámů |", "",
+        "Suterénní teplota je předpoklad, nikoli výsledek teplotní bilance. Tabulka citlivosti zahrnuje "
+        "+5, 0 a další teploty studené části. Obvodové stěny S.05 jsou konzervativně celé vystaveny "
+        "venkovní teplotě, i jejich zakopané části. U podlahy S.05 se nezapočítává příznivý odpor zeminy. "
+        "Podlahy 1.NP nad S.05 ani schodišťový otvor nejsou druhým prostupem do studeného suterénu.", "",
+        "## 2. Zjednodušené součinitele prostupu", "",
+        "Hodnoty slouží výkonové bilanci. U stěn obytných podlaží se vynechává kladný odpor zdiva; "
+        "u střechy se používá účinná vodivost 0,9λ vaty + 0,1λ dřeva (λ dřeva 0,18). "
+        "Nad vodorovným podhledem se uvažuje studená dutina. V bilanci vnitřních stěn S.05 se "
+        "konzervativně započítává pouze 100 mm souvislé vaty a vynechává 50 mm v ocelovém roštu. "
+        "Posouzení skutečné skladby včetně roštu je samostatnou tepelnětechnickou kontrolou.", "",
+        "| Konstrukce | U [W/(m²·K)] |", "|---|---:|"]
+    for key,label in [('wall','Obvodová stěna obytných podlaží'),('roof_sloped','Šikmá střecha'),
+        ('roof_flat','Vodorovný podhled'),('floor_regular','Podlaha 1.NP nad studeným suterénem'),
+        ('basement_wall','Obvodová stěna S.05, 120 mm XPS'),
+        ('basement_lined_wall','Vnitřní stěna S.05 – konzervativní výkonová bilance'),
+        ('basement_floor','Podlaha S.05, 80 mm PIR + 20 mm suchý podlahový prvek')]:
+        lines.append(f"| {label} | {base['u_w_m2k'][key]:.3f} |")
+    lines += ["", "## 3. Ztráty po místnostech", "",
+        "Plochy obytných podlaží jsou rozděleny podle čistých polygonů místností; zdivo a zbytkové "
+        "pruhy připadnou nejbližší místnosti. Schodišťové otvory patří chodbám. S.05 je vymezena "
+        "středy vnitřních a vnějšími líci obvodových stěn. Hrubý objem pro infiltraci zahrnuje konstrukce. "
+        "Koupelně se přičítá dohřev přestupního vzduchu a přestup do sousedních 20°C místností; "
+        "stejné vnitřní přestupy se sousedům odečtou, takže nezvyšují ztrátu domu dvakrát.", "",
+        "| Místnost | Čistá podlaha [m²] | Ztráta [W] |", "|---|---:|---:|"]
+    for room,row in sorted(base['rooms'].items()):
+        geom=geometry['warm_basement'] if room=='S.05' else geometry['rooms'][room]
+        lines.append(f"| {room} | {geom['clear_floor_area_m2']:.2f} | {row['total_w']:.0f} |")
     lines += [f"| **Celkem** | | **{base['total_w']:.0f}** |", "",
-              "Zaokrouhlené řádky se mohou od celku lišit o jednotky wattů.",
-              "", "## 4. Orientační rozdělení po místnostech", "",
-              "Plochy otvorů jsou převzaty z konstrukčních otvorů, nikoli z rozměru dveřního křídla. "
-              "Obvodové plochy se přiřazují podle polohy místností. Zbývající pruhy pod vnitřním zdivem "
-              "a u vnějších líců se přiřazují nejbližší místnosti na síti nejvýše 100 mm. Schodiště patří chodbám. "
-              "Tím jsou zahrnuty i konstrukce mimo čisté podlahové polygony a součet odpovídá celé obálce. "
-              "Síť ovlivňuje pouze rozdělení mezi místnosti, nikoli celkovou ztrátu. "
-              "Koupelna má 25 °C, ostatní prostory 20 °C. Přestupy do sousedních místností "
-              "se přičtou koupelně a jako stejné zisky odečtou sousedním prostorům; součet domu "
-              "se jimi nezvyšuje. Pro vnitřní konstrukce se konzervativně uvažuje U ≤1,0 "
-              "u 300mm pórobetonu, 2,5 u SDK včetně dveří a 1,2 W/(m²·K) u horního stropu. "
-              "Dohřev 60 m³/h přestupního vzduchu z 20 na 25 °C je 102 W. Dodatečné zpětné "
-              "získání tepla z teplejšího odtahu se ve prospěch bilance nezapočítává.", "",
-              "| Místnost | Čistá podlaha [m²] | Stěna bez otvorů [m²] | Okna [m²] | Ztráta [W] |",
-              "|---|---:|---:|---:|---:|"]
-    for room in sorted(rooms):
-        geom, result = rooms[room], base["rooms"][room]
-        lines.append(f"| {room} {geom['name']} | {geom['clear_floor_area_m2']:.2f} | {geom['wall_net_m2']:.2f} | {geom['window_m2']:.2f} | {result['total_w']:.0f} |")
-    lines += ["", "Čistá plocha chodby 0.04 v tabulce nezahrnuje samostatnou dřevěnou podlahu pod schody; "
-              "její konstrukce je přesto zahrnuta do ztráty této chodby.",
-              "", "## 5. Kontrola zařízení", "",
-              "Každá přízemní místnost včetně chodby 0.04 má vlastní FCU. Horní chodba 1.03 se "
-              "bilančně přičítá přízemní chodbě, odkud se podle návrhové koncepce vytápí přirozeným prouděním "
-              "otevřeným schodištěm. Vnitřní WC 1.02 se temperuje z okolních místností; jeho malá ztráta je připsána obývacímu pokoji. "
-              "Koupelna používá Reverso BT400; přepočet jeho vlastních referenčních dat na 40/35/25 °C je ve VYT-03.", "",
-              "| FCU | Vlastní místnost [W] | Podíl společných prostor [W] | Rozpočtový výkon [W] | Max. katalog 45/40/20 [W] | Voda při ΔT 5 K [l/h] |",
-              "|---|---:|---:|---:|---:|---:|"]
-    for room, b in budgets.items():
-        capacity = "nedoložen" if b["catalogue_max_w"] is None else f"{b['catalogue_max_w']:.0f}"
-        lines.append(f"| {room}, {b['model']} | {b['own_w']:.0f} | {b['common_w']:.0f} | {b['budget_w']:.0f} | {capacity} | {b['water_l_h']:.0f} |")
-    lines += ["", "Uvedené maximální výkony IVAR jsou referenční při 45/40/20 °C; Reverso BT400 se v této tabulce neodhaduje. "
-              "List IVAR však nedokládá tyto výkony při nejnižších otáčkách. "
-              "Nelze je poměrově přepočítat podle průtoku vzduchu ani tím prohlásit splnění hlukového cíle. "
-              "Uvedené průtoky vody jsou orientační potřeby místností při 5 K; obtok musí nadále zajistit "
-              "minimální průtok zdrojem a při chlazení mohou být potřeby jiné.", "",
-              f"LG THERMA V {HP_OUTDOOR} + {HP_INDOOR} má podle výkonové tabulky při A−15/W40 **5,83 kW**. "
-              f"Proti odhadu {base['total_w']/1000:.2f} kW zbývá "
-              f"**{(dict(HP_CAPACITY[40])[-15]*1000-base['total_w'])/1000:.2f} kW**. "
-              "Jde o tabulkový maximální provoz, nikoli doložený tichý režim; skutečné podmínky instalace "
-              "výkon ovlivňují. Jmenovitá výkonová třída je 7 kW při A7/W35. "
-              "Tepelné čerpadlo pro základní zjednodušený případ vychází s rezervou; nezbývá tím automaticky "
-              "rezerva na souběžný ohřev TV. Soustava využívá prioritu TV a vestavěný elektrický dohřev, "
-              "jejich provozní podíl však tato ustálená bilance nestanovuje.",
-              "", "## 6. Citlivost výsledku", "",
-              "Každý řádek mění jen uvedený předpoklad vůči hlavnímu případu; kombinovaný případ mění "
-              "účinnost na 65 %, infiltraci na 0,20 h⁻¹, ΔU na 0,10 a λ izolací zvyšuje o 10 %. "
-              "Nejde o pravděpodobnostní interval ani o vzájemně současně platné výsledky.", "",
-              "| Případ | Ztráta [kW] |", "|---|---:|"]
-    lines += [f"| {case['name']} | {case['total_w']/1000:.2f} |" for case in cases]
-    lines += ["", "## 7. Rozsah použití a podklady", "",
-              "Výpočet poskytuje podklad pro rozhodnutí o vytápění a zpřesnění projektu. "
-              "Nevyčísluje letní chladicí zátěž, roční spotřebu, samostatný bod bivalence ani "
-              "normovou tepelnou ztrátu místností. Pro konečné potvrzení je třeba ověřit zejména "
-              "těsnost stavby, tepelné mosty, provedení a návrhové U skladeb, venkovní dveře, "
-              "zimní čistou účinnost větrání včetně rozvodů v suterénu, výkon FCU při přijatelném hluku "
-              "a dodržení zvolené koncepce přirozeného proudění do horní chodby a temperování vnitřního WC. Změny rozměrů a skladeb vyžadují přepočet.", "",
-              f"- [ASHRAE – princip ustálené zimní bilance a nevytápěné sousední prostory]({METHOD_SOURCE}).",
-              f"- [LG – Engineering Product Data Book 2022, maximální výkony]({HP_SOURCE}).",
-              f"- [IVAR – technický list SL DC, 03/2026]({IVAR_SOURCE}).",
-              "- Stavební část dokumentace: půdorysy, řezy a skladby konstrukcí; část VZT: normální průtok 240 m³/h a referenční účinnost HERU 77 %.", ""]
-    return "\n".join(lines)
+        "Čistá plocha podlahy neobsahuje otvory schodišť; jejich tepelná obálka se však neztrácí z bilance.", "",
+        "| Složka | Ztráta [W] |", "|---|---:|"]
+    labels={'wall_net':'Obvodové stěny','window':'Okna','door':'Vstupní dveře',
+        'roof_sloped':'Šikmá střecha','roof_flat':'Vodorovný podhled',
+        'floor_regular':'Podlahy nad studeným suterénem a podlaha S.05',
+        'bridges':'Tepelné mosty','infiltration':'Infiltrace','ventilation':'Řízené větrání',
+        'bathroom_air_reheat':'Dohřev vzduchu koupelny',
+        'cold_internal_walls':'Stěny S.05 ke studeným místnostem',
+        'cold_internal_doors':'Dveře S.05 ke studeným místnostem'}
+    for key,label in labels.items(): lines.append(f"| {label} | {base['components_w'][key]:.0f} |")
+    lines += ["", "## 4. Přiřazení těles", "",
+        "Čtyři SL600 obsluhují pokoje 0.01–0.03 a schodiště S.05; Reverso BT400 koupelnu "
+        "a SL1000 obývací pokoj. Společná větev označená 0.04 má těleso fyzicky v S.05. "
+        "Zahrnuje S.05 a obě chodby; předání tepla výše je navrženo přirozeným prouděním otevřeným "
+        "schodištěm. Nejde o výpočet proudového pole. WC 1.02 se temperuje ze sousedních místností "
+        "a jeho ztráta se přičítá obývacímu pokoji.", "",
+        "| Větev / FCU | Vlastní prostor [W] | Společné prostory [W] | Potřeba [W] | Voda při 5 K [l/h] |",
+        "|---|---:|---:|---:|---:|"]
+    for room,b in budgets.items():
+        label='S.05 (větev 0.04)' if room=='0.04' else room
+        lines.append(f"| {label}, {b['model']} | {b['own_w']:.0f} | {b['common_w']:.0f} | {b['budget_w']:.0f} | {b['water_l_h']:.0f} |")
+    capacity=dict(HP_CAPACITY[40])[-15]
+    lines += ["", f"LG THERMA V {HP_OUTDOOR} + {HP_INDOOR}: tabulkový maximální výkon "
+        f"při A−15/W40 je **{capacity:.2f} kW**, proti této konzervativní bilanci zbývá "
+        f"**{capacity-base['total_w']/1000:.2f} kW**. Provozní kontrolu s návrhovými λ a "
+        "studenými místnostmi při +5 °C obsahuje VYT-03. Příprava TV má prioritu a její vliv "
+        "na denní bilanci i elektrický dohřev se posuzují tamtéž.", "",
+        "## 5. Citlivost", "", "| Změna proti hlavnímu případu | Ztráta [kW] |", "|---|---:|"]
+    lines += [f"| {c['name']} | {c['total_w']/1000:.2f} |" for c in cases]
+    lines += ["", "Změny teplot suterénu se týkají jen studené části S.01–S.04. S.05 zůstává vytápěná "
+        "a zemina pod její podlahou má ve všech případech 0 °C. Kombinovaná varianta mění rekuperaci "
+        "na 65 %, infiltraci na 0,20 h⁻¹, ΔU na 0,10 a λ izolací o +10 %. Výsledek neprokazuje "
+        "povrchové teploty a vlhkost v detailech, roční energii ani soulad celé budovy s PENB. "
+        "Vnitřní dveře S.05 musejí být těsné, včetně prahu. Tepelné mosty a provedení izolací "
+        "jsou samostatnou stavební kontrolou.", ""]
+    return '\n'.join(lines)
 
 
 def main():
@@ -491,6 +475,7 @@ def main():
                        for room, data in geometry["rooms"].items()}
     hashes = {path.name: hashlib.sha256(path.read_bytes()).hexdigest() for path in (args.source, args.ifc)}
     payload = dict(input_sha256=hashes, geometry=serial_geometry, openings=geometry["openings"],
+                   warm_basement=geometry['warm_basement'],
                    bathroom_internal_conductances_w_k=geometry['bathroom_internal_conductances_w_k'],
                    bathroom_internal_u_allowances_w_m2k=geometry['bathroom_internal_u_allowances_w_m2k'],
                    base=base, scenarios=cases, emitter_budgets=budgets,

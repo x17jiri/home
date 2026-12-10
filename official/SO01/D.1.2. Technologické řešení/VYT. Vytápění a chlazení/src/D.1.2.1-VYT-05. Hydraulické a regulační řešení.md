@@ -1,6 +1,6 @@
 # D.1.2.1-VYT-05. Hydraulické a regulační řešení
 
-**RD Lažánky – 8. 12. 2026**
+**RD Lažánky – 10. 12. 2026**
 
 Tato příloha stanovuje zapojení, výchozí seřízení a přejímací parametry dodávky. Výpočtové předpoklady nepředstavují naměřené parametry zařízení. Zimní a letní bilance vycházejí z VYT-03 a VYT-04.
 
@@ -19,11 +19,13 @@ Projektový průtok zdroje **22.0 l/min**, nastavení čerpadla až 100 %, konze
 | 0.01 | 20 × 2 mm | 155 | 3.06 | 5.67 | 37.4 |
 | 0.02 | 20 × 2 mm | 135 | 3.51 | 5.68 | 35.4 |
 | 0.03 | 20 × 2 mm | 225 | 2.21 | 3.61 | 42.0 |
-| 0.04 | 20 × 2 mm | 135 | 4.43 | 2.89 | 35.4 |
-| 0.05 | 20 × 2 mm | 100 | 3.15 | 2.51 | 53.7 |
+| 0.04 | 20 × 2 mm | 135 | 7.41 | 2.79 | 35.4 |
+| 0.05 | 20 × 2 mm | 100 | 3.14 | 2.51 | 53.7 |
 | 1.01 | 32 × 3 mm | 570 | 2.65 | 4.83 | 50.9 |
 
 Součet otevřených větví **1320 l/h**. Nejvyšší kontrolní cesta **53.7 kPa** je pod 55 kPa. Průtoky jsou výchozí seřízení otevřených ventilů; termostaty řídí odběr podle potřeby. Bilanční zimní průtoky VYT-03 nejsou nastavením regulačních šroubení. Návrhových 40/35 a 7/12 °C je referenční teplotní pár; při menším zatížení může být skutečný spád menší.
+Větev označená 0.04 má jednotku fyzicky v S.05 a obsluhuje také chodby 0.04 a 1.03. Výchozích 135 l/h se zachovává; skutečný zimní spád této větve je uveden v tabulce a nemusí být 5 K. Bilanční požadavek při 5 K ve VYT-03 není novým nastavením průtoku.
+Při 135 l/h, vstupní vodě 40 °C a vzduchu 20 °C dává orientační model konstantního UA pro SL600 přibližně 1.44 kW středně a 1.81 kW na maximum. V chladných dnech jsou pro tuto společnou větev přípustné vyšší otáčky. Výpočet není výrobkovou výkonovou křivkou ani průkazem cirkulace tepla mezi podlažími.
 Větev obývacího pokoje je zesílena na 32 × 3 mm pro letní průtok. Výchozí průtok koupelny 100 l/h zachovává rezervu proti minimálnímu bilančnímu průtoku. Odpor ventilové sady Reverso má přejímací mez 10 kPa při tomto průtoku, odpor výměníku je konzervativně rezervován dalšími 10 kPa. Pro rozdělovač se požaduje měření/vyvážení 1–10 l/min na každé větvi a provedení pro chlazení s parotěsnou izolací.
 Obtok: výchozí otevírací tlak **35 kPa**; seřídit společně s čerpadlem tak, aby zůstaly dosaženy průtoky všech otevřených větví a při všech uzavřených FCU průtok zdroje 15–25 l/min přes 51l buffer. Hodnota na stupnici obtoku není tlak při libovolném průtoku. Při nesplnění se upraví seřízení podle charakteristiky; převzetí vyžaduje změřený provozní bod v obou krajních stavech.
 

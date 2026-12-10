@@ -164,7 +164,7 @@ Instalace se provede podle ČSN 33 2000-7-701 ed. 3 včetně platných změn a o
 
 ### Řízené větrání
 
-Jednotka **HERU 100 T EC-y2** je umístěna v S.04 v nevytápěném suterénu. Samostatný jednofázový okruh je na L1; jednotka se dodanou vidlicí připojí do vyhrazené přístupné zásuvky u skříně jednotky. Tato zásuvka není součástí společného zásuvkového obvodu suterénu. Vestavěný elektrický dohřev 1,2 kW je v regulaci deaktivován; pro provozní bilanci se uvažují ventilátory do 1,6 A. Přívod a jeho ochrany se dimenzují podle katalogového provedení jednotky 1,41 kW / 6,9 A. Základní větrání se při odkládání tepelného zdroje zachovává.
+Jednotka **HERU 100 T EC-y2** je umístěna v temperovaném prostoru S.05 v 1.PP. Samostatný jednofázový okruh je na L2; jednotka se dodanou vidlicí připojí do vyhrazené přístupné zásuvky u skříně jednotky. Tato zásuvka není součástí společného zásuvkového obvodu suterénu. Vestavěný elektrický dohřev 1,2 kW je v regulaci deaktivován; pro provozní bilanci se uvažují ventilátory do 1,6 A. Přívod a jeho ochrany se dimenzují podle katalogového provedení jednotky 1,41 kW / 6,9 A. Základní větrání se při odkládání tepelného zdroje zachovává.
 
 ### Domovní ČOV
 
@@ -177,7 +177,7 @@ Vytápění, chlazení a ohřev TV zajišťuje **LG THERMA V Split HU071MR U44 +
 - Venkovní jednotka: **FA22 / L3**, 230 V, přívod CYKY-J 3×4 mm², venkovní část H07RN-F 3×4 mm²; C20/1P, samostatný chránič FI22 40 A/2P typu B, 30 mA. Nejvýše 15,7 A plus rezerva 0,6 A pro vnitřní elektroniku a čerpadlo. Propojení jednotek je podle LG.
 - Záložní ohřívač HN091MR: **FA07 / L2**, 230 V, CYKY-J 3×4 mm², B16/1P+N, A/30 mA. Instalováno 6 kW, povoleno pouze **3 kW**, SW2 **#6 ON / #7 OFF**. Plný výkon 6 kW není v tomto přívodu dovolen.
 - Dolní patrona QUANTUM: **FA08 / L1**, 230 V, 2,5 kW, CYKY-J 3×2,5 mm², B16/1P+N, A/30 mA; vlastní stykač a bezpečnostní termostat.
-- Šest FCU: společný okruh FA06, B10/1P+N, F/30 mA. Pasivní 51l buffer nemá elektrický přívod.
+- Šest FCU v 1.PP, 1.NP a podkroví: společný okruh FA06, B10/1P+N, F/30 mA. Jednotka společných prostor je v S.05 pod horním suterénním ramenem; přívod pokračuje z přízemí samostatně vyznačeným prostupem. Pasivní 51l buffer nemá elektrický přívod.
 
 Hydrobox, zásobník TV a buffer jsou v chodbě 0.04. Jediná koupelnová dvojzásuvka u umyvadla nenapájí technická zařízení. HERU má samostatný okruh **FA20 / L2**, **C10/1P+N**, F/30 mA; elektrický dohřev je deaktivován.
 

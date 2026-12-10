@@ -96,7 +96,8 @@ HALLWAY_HYDROBOX_WALL_STREET_Y = BATHROOM_PARTITION_Y+DRY_WALL_WIDTH+HALLWAY_DHW
 HALLWAY_HYDROBOX_WALL_LEFT_X = BATHROOM_RIGHT_X-HALLWAY_HYDROBOX_WALL_LENGTH
 RECUPERATION_SIZE = (.796, .492, .759)  # HERU 100 T EC-y2: width, depth, overall height.
 RECUPERATION_WALL_CLEARANCE = .05
-RECUPERATION_OPENING_CLEARANCE = .20
+RECUPERATION_OPENING_CLEARANCE = .15
+RECUPERATION_ROOM_ID = "S.05"
 RECUPERATION_BOTTOM_ABOVE_FLOOR = .80
 RECUPERATION_SERVICE_CLEARANCE = .80
 THIRD_ROOM_OPENING_LENGTH = HALLWAY_OPENING_LENGTH  # Room 3 to hallway; independent of the stairway opening.
@@ -134,8 +135,8 @@ LIVING_ROOM_FAN_COIL_SIZE = (1.535, .129, .579+FAN_COIL_FOOT_HEIGHT)  # Single S
 GARDEN_FAN_COIL_WALL_GAP = .05
 GARDEN_FAN_COIL_GARDEN_WALL_CLEARANCE = .75  # Inside wall face to nearest casing end.
 ROOM3_FAN_COIL_WALL_GAP = .05
-HALLWAY_FAN_COIL_WALL_GAP = .05
-HALLWAY_FAN_COIL_WALL_END_CLEARANCE = 0.0  # Casing end aligned with the hallway opening's wall end.
+BASEMENT_FAN_COIL_WALL_GAP = .05
+BASEMENT_FAN_COIL_GARDEN_END_CLEARANCE = .05  # Keep the unit beneath the basement upper flight.
 HEATING_BUFFER_DIAMETER = .480  # Regulus PS 50 ZC, 51 l, including insulation.
 HEATING_BUFFER_HEIGHT = .579
 HEATING_BUFFER_WALL_GAP = .020  # Mounting allowance; total projection reserved at 500 mm.
@@ -190,9 +191,6 @@ CEILING_THICKNESS = 0.21
 CEILING_PLASTER_THICKNESS = 0.015  # Allowance below the slab for clear-height dimensions.
 BASEMENT_CEILING_PLASTER_ALLOWANCE = 0.015  # Reserved gap; plaster is not modelled.
 BASEMENT_CEILING_FINISH_THICKNESS = BASEMENT_CEILING_PLASTER_ALLOWANCE
-GROUND_STAIR_OPENING_BOARD_THICKNESS = 0.05
-GROUND_STAIR_OPENING_INSULATION_THICKNESS = 0.20  # Drawing-only rockwool in CC.
-GROUND_STAIR_OPENING_PLASTERBOARD_THICKNESS = 0.0125
 # Retain the former bathroom-wall reference for the upper-floor fixtures.
 CEILING_ROOM3_SPLIT_Y = BWT+3.0
 BASEMENT_WALL_HEIGHT = ZAKLADACI_MALTA + 2.35 # 7*25 + 3*20 = 235cm
@@ -205,26 +203,49 @@ FOUNDATION_STREET_STEP_DROP = 0.40
 GROUNDING_LEAD_LENGTH = 1.0  # Length beyond the outside masonry face/corner.
 BASEMENT_WALL_TOP_Z = -CEILING_THICKNESS  # Ground-floor layers start at Z = 0.
 BASEMENT_FINISHED_CEILING_Z = BASEMENT_WALL_TOP_Z-BASEMENT_CEILING_FINISH_THICKNESS
-# Centre the stair-opening wool between the timber floor and plasterboard top.
-GROUND_STAIR_OPENING_AIR_GAP_THICKNESS = (
-    GROUND_FLOOR_THICKNESS-GROUND_STAIR_OPENING_BOARD_THICKNESS
-    -BASEMENT_FINISHED_CEILING_Z
-    -GROUND_STAIR_OPENING_PLASTERBOARD_THICKNESS
-    -GROUND_STAIR_OPENING_INSULATION_THICKNESS
-)/2
-if GROUND_STAIR_OPENING_AIR_GAP_THICKNESS < 0:
-    raise ValueError("Stair-opening insulation does not fit below the timber floor")
 BASEMENT_FLOOR_START = BASEMENT_WALL_TOP_Z-BASEMENT_WALL_HEIGHT
-BASEMENT_FLOOR_THICKNESS = CEMFLOW_AND_FINISH_THICKNESS
+BASEMENT_WATERPROOFING_THICKNESS = .005
+# Layers above the common waterproofing, bottom to top. The dry-floor element
+# is non-load-bearing; the unchanged reinforced-concrete slab carries the floor.
+BASEMENT_ROOM_FLOOR_LAYERS = {
+    "S.01": (("Polystyrene", .020), ("Floor build-up", .060)),
+    "S.02": (("Polystyrene", .020), ("Floor build-up", .060)),
+    "S.03": (("Floor build-up", .070),),
+    "S.04": (("Polystyrene", .020), ("Floor build-up", .060)),
+    "S.05": (("PIR", .080), ("Gypsum fibreboard", .020)),
+}
+BASEMENT_ROOM_FLOOR_THICKNESSES = {
+    room_id: BASEMENT_WATERPROOFING_THICKNESS+sum(thickness for _, thickness in layers)
+    for room_id, layers in BASEMENT_ROOM_FLOOR_LAYERS.items()
+}
+# Default datum for S.04 equipment and external helper scripts. Other rooms
+# must use their own level, especially the garage and the S.05 stair landing.
+BASEMENT_FLOOR_THICKNESS = BASEMENT_ROOM_FLOOR_THICKNESSES["S.04"]
+# Cold-room linings around S.05. The outer 50 mm contains the CW framing;
+# the inner 100 mm is continuous behind it. No cold-side vapour barrier.
+BASEMENT_LINING_CONTINUOUS_WOOL = .100
+BASEMENT_LINING_FRAMED_WOOL = .050
+BASEMENT_LINING_BOARD = .0125
+BASEMENT_LINING_THICKNESS = (
+    BASEMENT_LINING_CONTINUOUS_WOOL+BASEMENT_LINING_FRAMED_WOOL+BASEMENT_LINING_BOARD
+)
+BASEMENT_LINING_CHIMNEY_CLEARANCE = .030
 BASEMENT_FINISHED_FLOOR_HEIGHT = BASEMENT_FLOOR_START+BASEMENT_FLOOR_THICKNESS
+BASEMENT_ROOM_FINISHED_FLOOR_HEIGHTS = {
+    room_id: BASEMENT_FLOOR_START+thickness
+    for room_id, thickness in BASEMENT_ROOM_FLOOR_THICKNESSES.items()
+}
 BASEMENT_TO_GROUND_RISE = GROUND_FLOOR_THICKNESS-BASEMENT_FINISHED_FLOOR_HEIGHT
+BASEMENT_STAIR_RISE = GROUND_FLOOR_THICKNESS-BASEMENT_ROOM_FINISHED_FLOOR_HEIGHTS["S.05"]
+BASEMENT_WATER_METER_SIZE = (.60, .55, .50)
+BASEMENT_WATER_METER_WALL_GAP = .05
+BASEMENT_WATER_METER_DOOR_CLEARANCE = .10
 BASEMENT_OPENING_WIDTH = 1.0
 BASEMENT_FRONT_DOOR_GARAGE_WALL_CLEARANCE = 0.75  # From the S.04 face of the garage divider to the opening.
 BASEMENT_S01_S02_DIVIDER_CLEARANCE = 1.00
 BASEMENT_S02_S05_WEST_CLEARANCE = 0.50
 BASEMENT_S01_S03_MIDDLE_CLEARANCE = 1.00
 BASEMENT_S04_S05_DIVIDER_CLEARANCE = 1.00
-BASEMENT_S03_S04_FRONT_CLEARANCE = 1.00
 BASEMENT_OPENING_TOP_HEIGHT = BASEMENT_WALL_HEIGHT-0.25  # Below the structural ceiling, excluding plaster.
 GARAGE_FRONT_OPENING_SIDE_CLEARANCE = 0.70  # From the inner east wall face.
 GARAGE_FRONT_OPENING_WIDTH = 2.275
@@ -405,8 +426,20 @@ CONSTRUCTION_ASSEMBLIES = {
         f"Stropní konstrukce MIAKO | {CEILING_THICKNESS*1000:g} mm",
         f"Omítka | {BASEMENT_CEILING_PLASTER_ALLOWANCE*1000:g} mm",
     )},
-    4: {"title": "Podlaha suterénu", "layers": (
-        f"Cementový potěr | {(BASEMENT_FLOOR_THICKNESS-.005)*1000:g} mm",
+    4: {"title": "Podlaha suterénu S.01, S.02, S.04", "layers": (
+        "Betonový potěr | 60 mm",
+        "Podlahový polystyren EPS | 20 mm",
+        "Hydroizolace | 5 mm",
+        f"Železobetonová deska | {BASEMENT_SLAB_THICKNESS*1000:g} mm",
+    )},
+    8: {"title": "Podlaha suterénu S.05", "layers": (
+        "Sádrovláknitý podlahový prvek | 20 mm",
+        "Podlahový PIR | 80 mm | λD ≤ 0.023 W/(m·K)",
+        "Hydroizolace | 5 mm",
+        f"Železobetonová deska | {BASEMENT_SLAB_THICKNESS*1000:g} mm",
+    )},
+    9: {"title": "Podlaha garáže S.03", "layers": (
+        "Betonový potěr | 70 mm",
         "Hydroizolace | 5 mm",
         f"Železobetonová deska | {BASEMENT_SLAB_THICKNESS*1000:g} mm",
     )},
@@ -422,14 +455,12 @@ CONSTRUCTION_ASSEMBLIES = {
         f"Ztracené bednění | {BASEMENT_WALL_THICKNESS*1000:g} mm",
         "Bez vnitřní omítky | 0 mm",
     )},
-    7: {"title": "Podlaha pod schody", "layers": (
-        f"Dřevo | {GROUND_STAIR_OPENING_BOARD_THICKNESS*1000:g} mm",
-        f"Minerální vata | {GROUND_STAIR_OPENING_INSULATION_THICKNESS*1000:g} mm | λD ≤ {INSULATION_LAMBDA_D_MAX['stair_floor_wool']:.3f} W/(m·K)",
-        f"Sádrokarton | {GROUND_STAIR_OPENING_PLASTERBOARD_THICKNESS*1000:g} mm",
-    )},
+
 }
 SECTION_CONSTRUCTION_ASSEMBLY_IDS = {
-    "aa": (1, 2, 3, 4, 5, 6), "bb": (1, 2, 3, 4, 5, 6), "cc": (1, 2, 3, 4, 5, 6, 7),
+    "aa": (1, 2, 3, 4, 5, 6, 8, 9),
+    "bb": (1, 2, 3, 4, 5, 6, 9),
+    "cc": (1, 2, 3, 4, 5, 6, 8),
 }
 STAIR_LOWER_FLIGHT_WIDTH = 1.15
 STAIR_UPPER_FLIGHT_WIDTH = 1.0
@@ -442,10 +473,10 @@ STAIR_UPPER_RUN_LENGTH = (STAIR_UPPER_RISERS-1)*STAIR_TREAD_LENGTH
 STAIR_RISER_HEIGHT = (UPPER_FINISHED_FLOOR_HEIGHT-GROUND_FLOOR_THICKNESS)/(STAIR_LOWER_RISERS+STAIR_UPPER_RISERS)
 BASEMENT_STAIR_LOWER_RISERS = 7
 BASEMENT_STAIR_UPPER_RISERS = 8
-BASEMENT_STAIR_FLIGHT_GAP = 0.24  # Reserved future basement layout.
+BASEMENT_STAIR_FLIGHT_GAP = 0.24
 BASEMENT_STAIR_LOWER_RUN_LENGTH = (BASEMENT_STAIR_LOWER_RISERS-1)*STAIR_TREAD_LENGTH
 BASEMENT_STAIR_UPPER_RUN_LENGTH = (BASEMENT_STAIR_UPPER_RISERS-1)*STAIR_TREAD_LENGTH
-BASEMENT_STAIR_RISER_HEIGHT = BASEMENT_TO_GROUND_RISE/(BASEMENT_STAIR_LOWER_RISERS+BASEMENT_STAIR_UPPER_RISERS)
+BASEMENT_STAIR_RISER_HEIGHT = BASEMENT_STAIR_RISE/(BASEMENT_STAIR_LOWER_RISERS+BASEMENT_STAIR_UPPER_RISERS)
 # Keep the bathroom drywall face fixed; centre upper masonry above the ground wall.
 STAIR_LEFT_X = STAIRWAY_WALL_CENTER_X+INNER_BWT/2
 UPPER_STAIRWAY_WALL_X = STAIRWAY_WALL_CENTER_X+UPPER_STAIRWAY_WALL_THICKNESS/2
@@ -477,11 +508,19 @@ for purlin_index, purlin_x in enumerate(PURLIN_X_POSITIONS, 1):
     warning_prefix = "**** WARNING: " if purlin_chimney_clearance < 0.10-1e-9 else ""
     print(f"{warning_prefix}Purlin {purlin_index} to chimney clearance: {purlin_chimney_clearance*1000:.1f} mm")
 STAIR_WAIST_THICKNESS = 0.15
-STAIR_LANDING_POST_SIZE = (0.12, 0.12)
-STAIR_LANDING_POST_GRADE = "C22"
+STAIR_LANDING_HEB = 180
+STAIR_LANDING_HEB_BEARING = .20
+STAIR_LANDING_FIREBOARD_THICKNESS = .015
+STAIR_LANDING_FIREBOARD_MATERIAL = "PROMATECT-200"
+STAIR_LANDING_PADSTONE_LENGTH = .40
+STAIR_LANDING_PADSTONE_HEIGHT = .10
 INTERNAL_STAIR_CONSTRUCTION = "timber"
 INTERNAL_STAIR_MATERIAL = "Wood" if INTERNAL_STAIR_CONSTRUCTION == "timber" else "Concrete"
 INTERNAL_STAIR_COLOR = "#C8B090" if INTERNAL_STAIR_CONSTRUCTION == "timber" else None
+INTERNAL_STAIR_TIMBER_SPEC = dict(
+    tread_thickness=.06, stringer_thickness=.12, stringer_height=.20,
+    stringer_position="under", stringer_inset=.10,
+)
 STAIR_RAILING_HEIGHT = 1.0
 STAIR_RAILING_INSET = 0.03  # Centreline inset onto each flight and the middle landing.
 if STAIR_FLIGHT_GAP < 0:
@@ -582,6 +621,7 @@ PDF_ROZVADEC = document_path("rozvadec", PROJECT_DIR)
 PDF_HROMOSVOD = document_path("hromosvod", PROJECT_DIR)
 PDF_VYTAPENI_GROUND = document_path("vytapeni_ground", PROJECT_DIR)
 PDF_VYTAPENI_UPPER = document_path("vytapeni_upper", PROJECT_DIR)
+PDF_VYTAPENI_BASEMENT = document_path("vytapeni_basement", PROJECT_DIR)
 PDF_VETRANI_GROUND = document_path("vetrani_ground", PROJECT_DIR)
 PDF_VETRANI_UPPER = document_path("vetrani_upper", PROJECT_DIR)
 PDF_VETRANI_BASEMENT = document_path("vetrani_basement", PROJECT_DIR)
@@ -800,14 +840,11 @@ def wall_body_centreline_point(wall):
     return np.asarray(wall.start)+normal*(wall.body_offset+wall.thickness/2)
 
 
-def add_ceiling_heb(storey, name, *, start_x, end_x, axis_y, heb=180):
-    """Create a centred HEB with R30 concrete infill between its flanges."""
+def add_steel_heb(storey, name, *, start_x, end_x, axis_y, axis_z, heb=180):
+    """Create an upright rolled HEB without concrete or fire protection."""
     section = heb_section(heb)
-    axis_z = storey.elevation+CEILING_THICKNESS/2
     beam = storey.beam(
-        name,
-        start=(start_x, axis_y, axis_z),
-        end=(end_x, axis_y, axis_z),
+        name, start=(start_x, axis_y, axis_z), end=(end_x, axis_y, axis_z),
         size=(section.width, section.height), material="Structural steel", color="#666666",
     )
     beam.ObjectType = section.name
@@ -815,8 +852,46 @@ def add_ceiling_heb(storey, name, *, start_x, end_x, axis_y, heb=180):
     old_profile = body.Items[0].SweptArea
     body.Items[0].SweptArea = heb_profile(storey.house.model, section)
     ifcopenshell.util.element.remove_deep2(storey.house.model, old_profile)
-    add_heb_concrete_infill(storey, beam, section)
     return beam
+
+
+def add_ceiling_heb(storey, name, *, start_x, end_x, axis_y, heb=180):
+    """Create a centred HEB with R30 concrete infill between its flanges."""
+    beam = add_steel_heb(
+        storey, name, start_x=start_x, end_x=end_x, axis_y=axis_y,
+        axis_z=storey.elevation+CEILING_THICKNESS/2, heb=heb,
+    )
+    add_heb_concrete_infill(storey, beam, heb_section(heb))
+    return beam
+
+
+def add_landing_support_block(storey, name, bounds, *, material, covering=True):
+    """Rectangular fireboard covering or concrete bearing block in world XYZ."""
+    x0, y0, z0, x1, y1, z1 = bounds
+    model = storey.house.model
+    block = ifcopenshell.api.root.create_entity(
+        model, ifc_class="IfcCovering" if covering else "IfcBuildingElementPart",
+        predefined_type="CLADDING" if covering else "USERDEFINED", name=name,
+    )
+    ifcopenshell.api.spatial.assign_container(model, products=[block], relating_structure=storey.element)
+    placement = np.eye(4)
+    placement[:3, 3] = (x0, y0, z0)
+    ifcopenshell.api.geometry.edit_object_placement(model, product=block, matrix=placement, is_si=True)
+    body = ifcopenshell.api.geometry.add_slab_representation(
+        model, context=storey.house._body_context, depth=z1-z0,
+        polyline=[(0., 0.), (x1-x0, 0.), (x1-x0, y1-y0), (0., y1-y0)],
+    )
+    ifcopenshell.api.geometry.assign_representation(model, product=block, representation=body)
+    ifcopenshell.api.style.assign_representation_styles(
+        model, shape_representation=body,
+        styles=[storey.house._surface_style("slab", color="#eeeeee" if covering else "#b8b8b8", transparency=0)],
+    )
+    if material not in storey.house._materials:
+        storey.house._materials[material] = ifcopenshell.api.material.add_material(model, name=material)
+    ifcopenshell.api.material.assign_material(
+        model, products=[block], type="IfcMaterial", material=storey.house._materials[material],
+    )
+    return block
 
 
 def add_stairway_edge_heb(storey, name, *, left_face, right_face, front_y, bearing, end_bearing=None):
@@ -872,17 +947,13 @@ def add_stairway_edge_heb_plan(drawing, beam, *, front_wall_y, dimension_x):
 
 
 def add_basement_s05_section_spacing(drawing):
-    """Dimension the two independent clearances to the HEB's flange edges."""
+    """Dimension the garden MIAKO clearance from the stair-opening HEB."""
     garden_street_y = min(y for x, y in basement_ceiling_s05.footprint)
-    street_garden_y = max(y for x, y in basement_ceiling_s05_front.footprint)
-    for y0, y1, offset, side in (
-        (BASEMENT_S05_HEB_GARDEN_Y, garden_street_y, -.95, "Garden"),
-        (street_garden_y, basement_s05_heb_front_y, -.55, "Street"),
-    ):
-        drawing.add_dimension(
-            (basement_s05_ceiling_end_x, y0), (basement_s05_ceiling_end_x, y1),
-            offset=offset, center_label=False, name=f"S.05 {side} ceiling to HEB clearance",
-        )
+    drawing.add_dimension(
+        (basement_s05_ceiling_end_x, BASEMENT_S05_HEB_GARDEN_Y),
+        (basement_s05_ceiling_end_x, garden_street_y),
+        offset=-.95, center_label=False, name="S.05 Garden ceiling to HEB clearance",
+    )
 
 
 def add_ground_ceiling_heb_clearances(drawing):
@@ -1266,6 +1337,8 @@ for index, region in enumerate(sorted(
     name = "Skladovací prostor"
     if center.y < GARDEN_ROOMS_WALL_Y and center.x < THIRD_ROOM_WALL_X:
         name = "Garáž"
+    elif index == 5:
+        name = "Schodiště"
     basement_rooms.append(dict(identifier=f"S.{index:02d}", name=name, region=region))
 basement_base_plate = basement.floor_layer(
     "Foundation base plate",
@@ -1279,19 +1352,19 @@ basement_base_plate = basement.floor_layer(
     kind="BASESLAB", load_bearing=True,
     buildup_material="Base plate concrete", color="#b8b8b8",
 )
-basement_room_floors = tuple(
-    basement.floor_layer(
-        room["name"], room_id=room["identifier"],
-        outline=tuple(room["region"].exterior.coords)[:-1],
-        thickness=BASEMENT_FLOOR_THICKNESS,
-        buildup_material=FLOOR_BUILDUP_MATERIAL, color="#b8b8b8",
-    )
-    for room in basement_rooms
-)
 # Resolve each host from its ground-floor source; room extents stay separate
 # from the circulation openings so the five room identifiers remain stable.
 basement_walls_by_source = {wall.source_wall: wall for wall in basement_walls}
 basement_rooms_by_id = {room["identifier"]: room["region"] for room in basement_rooms}
+
+
+def basement_floor_height_at(x, y):
+    """Finished floor at a plan location, keeping the three room levels distinct."""
+    point = Point(x, y)
+    room_id = min(basement_rooms_by_id, key=lambda identifier: basement_rooms_by_id[identifier].distance(point))
+    return BASEMENT_ROOM_FINISHED_FLOOR_HEIGHTS[room_id]
+
+
 wall_basement_s03_s04 = basement_walls_by_source[wall_third_room_g]
 wall_basement_s04_s05 = basement_walls_by_source[wall_stairway_g]
 wall_basement_garden_rooms = basement_walls_by_source[wall_garden_rooms_g]
@@ -1329,13 +1402,16 @@ basement_s05_front_door = wall_basement_front.add_door(
     operation="SINGLE_SWING_RIGHT",
 )
 
-basement_garage_door = wall_basement_s03_s04.add_door(
-    name="Basement door S.03 - S.04",
-    at=basement_rooms_by_id["S.03"].bounds[1]+BASEMENT_S03_S04_FRONT_CLEARANCE-wall_basement_s03_s04.start[1],
-    width=0.9, opening_width=BASEMENT_OPENING_WIDTH,
+# Align the two S.04 side-wall openings at the same Y, measured from the
+# garden divider. S.03–S.04 remains a bare opening; S.04–S.05 has a door.
+basement_s04_side_door_start_y = (
+    basement_garden_wall_inner_y-BASEMENT_S04_S05_DIVIDER_CLEARANCE-BASEMENT_OPENING_WIDTH
+)
+basement_garage_opening = wall_basement_s03_s04.add_opening(
+    name="Basement opening S.03 - S.04",
+    at=basement_s04_side_door_start_y-wall_basement_s03_s04.start[1],
+    width=BASEMENT_OPENING_WIDTH,
     height=BASEMENT_OPENING_TOP_HEIGHT, sill_height=BASEMENT_FLOOR_THICKNESS,
-    operation="SINGLE_SWING_RIGHT",
-	reverse_swing=True
 )
 basement_s01_s03_end_x = min(basement_rooms_by_id["S.01"].bounds[2], basement_rooms_by_id["S.03"].bounds[2])
 basement_s01_s03_door = wall_basement_garden_rooms.add_door(
@@ -1345,19 +1421,25 @@ basement_s01_s03_door = wall_basement_garden_rooms.add_door(
     height=BASEMENT_OPENING_TOP_HEIGHT, sill_height=BASEMENT_FLOOR_THICKNESS,
     operation="SINGLE_SWING_LEFT",
 )
-basement_stairway_opening = wall_basement_s04_s05.add_opening(
-    name="Basement opening S.04 - S.05",
-    at=basement_garden_wall_inner_y-BASEMENT_S04_S05_DIVIDER_CLEARANCE-BASEMENT_OPENING_WIDTH-wall_basement_s04_s05.start[1],
-    width=BASEMENT_OPENING_WIDTH,
-    height=BASEMENT_OPENING_TOP_HEIGHT, sill_height=BASEMENT_FLOOR_THICKNESS,
+basement_stairway_door = wall_basement_s04_s05.add_door(
+    name="Basement door S.04 - S.05",
+    at=basement_s04_side_door_start_y-wall_basement_s04_s05.start[1],
+    width=.9, opening_width=BASEMENT_OPENING_WIDTH,
+    height=BASEMENT_OPENING_TOP_HEIGHT, sill_height=BASEMENT_ROOM_FLOOR_THICKNESSES["S.05"],
+    operation="SINGLE_SWING_RIGHT",
 )
+basement_stairway_opening = basement_stairway_door.FillsVoids[0].RelatingOpeningElement
 basement_stair_room_x0, _, basement_stair_room_x1, _ = basement_rooms_by_id["S.05"].bounds
-basement_garden_opening = wall_basement_garden_rooms.add_opening(
-    name="Basement opening S.02 - S.05",
+basement_garden_door = wall_basement_garden_rooms.add_door(
+    name="Basement door S.02 - S.05",
     at=basement_stair_room_x1-BASEMENT_S02_S05_WEST_CLEARANCE-BASEMENT_OPENING_WIDTH-wall_basement_garden_rooms.start[0],
-    width=BASEMENT_OPENING_WIDTH,
-    height=BASEMENT_OPENING_TOP_HEIGHT, sill_height=BASEMENT_FLOOR_THICKNESS,
+    width=.9, opening_width=BASEMENT_OPENING_WIDTH,
+    height=BASEMENT_OPENING_TOP_HEIGHT, sill_height=BASEMENT_ROOM_FLOOR_THICKNESSES["S.05"],
+    operation="SINGLE_SWING_RIGHT",
 )
+basement_garden_opening = basement_garden_door.FillsVoids[0].RelatingOpeningElement
+for door in (basement_stairway_door, basement_garden_door):
+    door.Description = "Tepelněizolační dveře Ud <= 1,20 W/(m².K) včetně rámu; obvodové a spodní těsnění"
 _, basement_garden_room_y0, _, basement_garden_room_y1 = basement_rooms_by_id["S.01"].bounds
 basement_storage_opening = wall_basement_s01_s02.add_opening(
     name="Basement opening S.01 - S.02",
@@ -1365,12 +1447,103 @@ basement_storage_opening = wall_basement_s01_s02.add_opening(
     width=BASEMENT_OPENING_WIDTH,
     height=BASEMENT_OPENING_TOP_HEIGHT, sill_height=BASEMENT_FLOOR_THICKNESS,
 )
+
+# Keep the masonry room bounds above: ceiling bearings, stairs and footings
+# must not move when a non-load-bearing finish is added to a cold room.
+basement_lining_type = house.wall_type(
+    "Basement lining - 100+50 mm mineral wool and 12.5 mm plasterboard",
+    layers=["axis", ("Basement lining mineral wool", BASEMENT_LINING_CONTINUOUS_WOOL),
+            ("Basement lining mineral wool", BASEMENT_LINING_FRAMED_WOOL),
+            ("SDK", BASEMENT_LINING_BOARD)], color="#ffffff",
+)
+_s04 = basement_rooms_by_id["S.04"].bounds
+_s02 = basement_rooms_by_id["S.02"].bounds
+_chimney_right = CHIMNEY_CENTER[0]+CHIMNEY_SIZE[0]/2+BASEMENT_LINING_CHIMNEY_CLEARANCE
+basement_lining_specs = (
+    ("S.04 right", "S.04", wall_basement_s04_s05,
+     (_s04[2], _s04[3]), (_s04[2], _s04[1])),
+    ("S.04 garden return", "S.04", wall_basement_garden_rooms,
+     (_chimney_right, _s04[3]), (_s04[2]-BASEMENT_LINING_THICKNESS, _s04[3])),
+    ("S.02 street", "S.02", wall_basement_garden_rooms,
+     (_s02[2], _s02[1]), (_s02[0], _s02[1])),
+)
+basement_insulated_linings = []
+basement_lining_footprints = []
+for label, room_id, host, start, end in basement_lining_specs:
+    lining = basement.wall(
+        start, end, wall_type=basement_lining_type,
+        start_height=BASEMENT_WATERPROOFING_THICKNESS,
+        height=BASEMENT_FINISHED_CEILING_Z-(basement.elevation+BASEMENT_WATERPROOFING_THICKNESS),
+    )
+    lining.Name = f"Insulated lining {label}"
+    lining.Description = (
+        "100 mm continuous mineral wool + CW 50 frame filled with 50 mm wool; "
+        "12.5 mm plasterboard; no cold-side vapour barrier. "
+        "Framing is specified, not individually modelled."
+    )
+    common = ifcopenshell.api.pset.add_pset(house.model, product=lining, name="Pset_WallCommon")
+    ifcopenshell.api.pset.edit_pset(house.model, pset=common, properties={"LoadBearing": False})
+    direction = (np.asarray(end)-start)/lining.length
+    right_normal = np.array((direction[1], -direction[0]))
+    footprint = Polygon((start, end,
+                         tuple(np.asarray(end)+right_normal*BASEMENT_LINING_THICKNESS),
+                         tuple(np.asarray(start)+right_normal*BASEMENT_LINING_THICKNESS)))
+    host_direction = (np.asarray(host.end)-host.start)/host.length
+    # Repeat the host's openings through the complete lining, including its head.
+    for first, last, bottom, top in host._openings:
+        distances = sorted(float((np.asarray(host.start)+distance*host_direction-start)@direction)
+                           for distance in (first, last))
+        first, last = max(0., distances[0]), min(lining.length, distances[1])
+        if last-first > 1e-8:
+            lining.add_opening(at=first, width=last-first, sill_height=bottom, height=top,
+                               name=f"{lining.Name} opening")
+    basement_insulated_linings.append(lining)
+    basement_lining_footprints.append((room_id, footprint))
+basement_insulated_linings = tuple(basement_insulated_linings)
+basement_finished_room_regions = {
+    identifier: region.difference(unary_union([
+        footprint for room_id, footprint in basement_lining_footprints if room_id == identifier
+    ]))
+    for identifier, region in basement_rooms_by_id.items()
+}
+for room in basement_rooms:
+    room["region"] = basement_finished_room_regions[room["identifier"]]
+basement_room_floors = tuple(
+    basement.floor_layer(
+        room["name"], room_id=room["identifier"],
+        outline=tuple(room["region"].exterior.coords)[:-1],
+        start_height=BASEMENT_WATERPROOFING_THICKNESS,
+        thickness=sum(thickness for _, thickness in BASEMENT_ROOM_FLOOR_LAYERS[room["identifier"]]),
+        insulation_thickness=(BASEMENT_ROOM_FLOOR_LAYERS[room["identifier"]][0][1]
+                              if room["identifier"] != "S.03" else 0),
+        insulation_material=(BASEMENT_ROOM_FLOOR_LAYERS[room["identifier"]][0][0]
+                             if room["identifier"] != "S.03" else None),
+        buildup_material=BASEMENT_ROOM_FLOOR_LAYERS[room["identifier"]][-1][0], color="#b8b8b8",
+    )
+    for room in basement_rooms
+)
+basement_floor_waterproofing = tuple(
+    basement.floor_layer(
+        f"Floor waterproofing {room['identifier']}",
+        outline=tuple(basement_rooms_by_id[room["identifier"]].exterior.coords)[:-1],
+        thickness=BASEMENT_WATERPROOFING_THICKNESS,
+        buildup_material="Waterproofing", color="#333333",
+    )
+    for room in basement_rooms
+)
+for floor in basement_room_floors:
+    if floor.room_id == "S.05":
+        floor.Description = (
+            "80 mm floor-grade PIR, lambda_D <= 0.023 W/(m K), compression >= 200 kPa; "
+            "20 mm gypsum-fibre dry-floor element, e.g. Rigidur E20; "
+            "non-load-bearing build-up over the concrete foundation slab."
+        )
 basement_garage_x0, _, basement_garage_x1, _ = basement_rooms_by_id["S.03"].bounds
 garage_front_opening = wall_basement_front.add_opening(
     name="Garage front opening",
     at=basement_garage_x0+GARAGE_FRONT_OPENING_SIDE_CLEARANCE-wall_basement_front.start[0],
     width=GARAGE_FRONT_OPENING_WIDTH,
-    height=GARAGE_FRONT_OPENING_TOP_HEIGHT, sill_height=BASEMENT_FLOOR_THICKNESS,
+    height=GARAGE_FRONT_OPENING_TOP_HEIGHT, sill_height=BASEMENT_ROOM_FLOOR_THICKNESSES["S.03"],
 )
 garage_front_door = wall_basement_front.add_garage_door(
     garage_front_opening, name="Garage sectional door", color="#ffffff",
@@ -1747,18 +1920,6 @@ bathroom_fan_coil.Description = (
     "Reverso BT400, IPX4; casing 565 x 1100 x 122 mm, depth with towel rails 156 mm; "
     "MIU.REBATH.015.22; wall-mounted 200 mm above finished floor"
 )
-# Hallway SL600 beneath the high end of the upper flight, facing into the
-# under-stairs space. Width runs along Y; the bathroom/stairway wall is behind.
-hallway_fan_coil_center = (
-    STAIRWAY_WALL_X+HALLWAY_FAN_COIL_WALL_GAP+FAN_COIL_SIZE[1]/2,
-    STAIRWAY_OPENING_FRONT_Y-HALLWAY_FAN_COIL_WALL_END_CLEARANCE-FAN_COIL_SIZE[0]/2,
-)
-hallway_fan_coil = ground.fan_coil(
-    "Fan coil 0.04 console", center=hallway_fan_coil_center, size=FAN_COIL_SIZE,
-    start_height=GROUND_FLOOR_THICKNESS, rotation=90, form="console", label="FCU",
-    console_foot_height=FAN_COIL_FOOT_HEIGHT,
-)
-hallway_fan_coil.Description = "IVAR.SL DC 600, under the upper stair flight"
 # Hang above the TUV on the pocket side of the short support wall, with the
 # left casing edge aligned with the wall end.
 heating_buffer_center = (
@@ -1775,17 +1936,110 @@ heating_buffer = ground.furniture(
 heating_buffer.Description = "Regulus PS 50 ZC, 51 l, Ø480 × 579 mm, wall-hung; serial heating/cooling return buffer"
 basement_water_meter = basement.furniture(
     "Vodo-\nměr", kind="USERDEFINED",
-    size=(0.6, 0.55, 0.5),
-    center=(basement_s04_x1-0.05-0.6/2, BWT+0.7),
+    size=BASEMENT_WATER_METER_SIZE,
+    center=(
+        basement_finished_room_regions["S.04"].bounds[2]-BASEMENT_WATER_METER_WALL_GAP-BASEMENT_WATER_METER_SIZE[0]/2,
+        basement_rooms_by_id["S.04"].bounds[1]+basement_s05_front_door.OverallWidth
+        +BASEMENT_WATER_METER_DOOR_CLEARANCE+BASEMENT_WATER_METER_SIZE[1]/2,
+    ),
     start_height=BASEMENT_FLOOR_THICKNESS + 0.8,
     color="#ffffff",
 )
+
+# Basement stairs follow the S.05 wall faces and its higher finished floor.
+basement_stair_room = basement_rooms_by_id["S.05"]
+basement_stair_left_x, basement_landing_start_y, basement_stair_room_right_x, basement_stair_room_back_y = basement_stair_room.bounds
+basement_stair_right_x = basement_stair_room_right_x
+basement_stair_width = (basement_stair_right_x-basement_stair_left_x-BASEMENT_STAIR_FLIGHT_GAP)/2
+basement_landing_end_y = basement_landing_start_y+STAIR_LANDING_LENGTH
+basement_lower_start_y = basement_landing_end_y+BASEMENT_STAIR_LOWER_RUN_LENGTH
+basement_upper_end_y = basement_landing_end_y+BASEMENT_STAIR_UPPER_RUN_LENGTH
+if (basement_stair_width <= 0
+        or max(basement_lower_start_y, basement_upper_end_y) > basement_stair_room_back_y+1e-9):
+    raise ValueError("basement stairs do not fit inside the clear stairway room")
+basement_upper_center_x = basement_stair_left_x+basement_stair_width/2
+basement_lower_center_x = basement_stair_right_x-basement_stair_width/2
+basement_lower_stairs = basement.stair(
+    (basement_lower_center_x, basement_lower_start_y),
+    (basement_lower_center_x, basement_landing_end_y),
+    name="Basement lower stair flight",
+    **INTERNAL_STAIR_TIMBER_SPEC,
+    construction=INTERNAL_STAIR_CONSTRUCTION, color=INTERNAL_STAIR_COLOR,
+    width=basement_stair_width,
+    start_height=BASEMENT_ROOM_FLOOR_THICKNESSES["S.05"],
+    height=BASEMENT_STAIR_RISER_HEIGHT*BASEMENT_STAIR_LOWER_RISERS,
+    risers=BASEMENT_STAIR_LOWER_RISERS,
+    underside="sloped", waist_thickness=STAIR_WAIST_THICKNESS,
+)
+basement_middle_stair_landing = basement.stair_landing(
+    (basement_stair_left_x, basement_landing_start_y),
+    (basement_stair_right_x, basement_landing_end_y),
+    name="Basement middle stair landing",
+    height=basement_lower_stairs.end_height,
+    thickness=STAIR_WAIST_THICKNESS,
+    material=INTERNAL_STAIR_MATERIAL, color=INTERNAL_STAIR_COLOR,
+)
+basement_upper_stairs = basement.stair(
+    (basement_upper_center_x, basement_landing_end_y),
+    (basement_upper_center_x, basement_upper_end_y),
+    name="Basement upper stair flight",
+    **INTERNAL_STAIR_TIMBER_SPEC,
+    construction=INTERNAL_STAIR_CONSTRUCTION, color=INTERNAL_STAIR_COLOR,
+    width=basement_stair_width,
+    start_height=basement_lower_stairs.end_height,
+    height=BASEMENT_STAIR_RISER_HEIGHT*BASEMENT_STAIR_UPPER_RISERS,
+    risers=BASEMENT_STAIR_UPPER_RISERS,
+    underside="sloped", waist_thickness=STAIR_WAIST_THICKNESS,
+)
+# One SL600 heats S.05 and the open hallways above. Keep the retained name
+# for the common-space branch; its physical storey is now the basement.
+hallway_fan_coil_center = (
+    basement_stair_left_x+BASEMENT_FAN_COIL_WALL_GAP+FAN_COIL_SIZE[1]/2,
+    basement_upper_end_y-BASEMENT_FAN_COIL_GARDEN_END_CLEARANCE-FAN_COIL_SIZE[0]/2,
+)
+hallway_fan_coil = basement.fan_coil(
+    "Fan coil S.05 console", center=hallway_fan_coil_center, size=FAN_COIL_SIZE,
+    start_height=BASEMENT_ROOM_FLOOR_THICKNESSES["S.05"],
+    rotation=90, form="console", label="FCU", label_rotation=0,
+    console_foot_height=FAN_COIL_FOOT_HEIGHT,
+)
+hallway_fan_coil.Description = "IVAR.SL DC 600, below the basement upper flight; serves S.05, 0.04 and 1.03"
+
+basement_stair_railings = tuple(
+    basement.railing(
+        name, path=flight.railing_path("right", inset=STAIR_RAILING_INSET),
+        height=STAIR_RAILING_HEIGHT, color="#C8B090",
+    )
+    for name, flight in (
+        ("Basement lower flight railing", basement_lower_stairs),
+        ("Basement upper flight railing", basement_upper_stairs),
+    )
+)
+basement_stair_landing_gap_railing = basement.railing(
+    "Basement middle landing - flight gap railing",
+    path=tuple(
+        (point[0], basement_landing_end_y-STAIR_RAILING_INSET,
+         basement.elevation+basement_lower_stairs.end_height)
+        for point in (basement_stair_railings[1].path[0], basement_stair_railings[0].path[-1])
+    ),
+    height=STAIR_RAILING_HEIGHT, color="#C8B090",
+)
+basement_stair_walking_route = (
+    basement_lower_stairs.start,
+    (basement_lower_center_x, (basement_landing_start_y+basement_landing_end_y)/2),
+    (basement_upper_center_x, (basement_landing_start_y+basement_landing_end_y)/2),
+    basement_upper_stairs.end,
+)
+print(f"Basement stairs: {BASEMENT_STAIR_LOWER_RISERS}+{BASEMENT_STAIR_UPPER_RISERS} risers "
+      f"x {BASEMENT_STAIR_RISER_HEIGHT*1000:.1f} mm, flights {basement_stair_width*1000:.0f} mm; "
+      "existing MIAKO and HEB retained for coordination")
 
 # Stairs use the ceiling and future upper-floor levels.
 lower_stairs = ground.stair(
     (STAIR_LOWER_CENTER_X, STAIR_LOWER_START_Y),
     (STAIR_LOWER_CENTER_X, STAIR_LANDING_END_Y),
     name="Lower stair flight",
+    **INTERNAL_STAIR_TIMBER_SPEC,
     construction=INTERNAL_STAIR_CONSTRUCTION, color=INTERNAL_STAIR_COLOR,
     width=STAIR_LOWER_FLIGHT_WIDTH,
     start_height=GROUND_FLOOR_THICKNESS,
@@ -1801,48 +2055,89 @@ middle_stair_landing = ground.stair_landing(
     height=lower_stairs.end_height,
     thickness=STAIR_WAIST_THICKNESS,
 )
-# Continuous posts stand on the foundation slab, clear of both the basement
-# and ground walls. Two rows support the landing's corners and X midpoints.
-landing_support_x0 = max(GROUND_STAIR_LEFT_X, basement_rooms_by_id["S.05"].bounds[0])
-landing_support_x1 = min(STAIR_RIGHT_X, basement_rooms_by_id["S.05"].bounds[2])
-landing_support_y0 = max(STAIR_LANDING_START_Y, basement_rooms_by_id["S.05"].bounds[1])
-landing_post_half_x, landing_post_half_y = (size/2 for size in STAIR_LANDING_POST_SIZE)
-landing_post_xs = (
-    landing_support_x0+landing_post_half_x,
-    (landing_support_x0+landing_support_x1)/2,
-    landing_support_x1-landing_post_half_x,
-)
-landing_post_ys = (
-    landing_support_y0+landing_post_half_y,
-    STAIR_LANDING_END_Y-landing_post_half_y,
-)
-landing_post_bottom_z = (
-    basement.elevation+basement_base_plate.start_height+basement_base_plate.thickness
-)
-landing_post_top_z = float(ifcopenshell.util.placement.get_local_placement(
+# Two wall-supported girders replace the six temporary landing posts.
+# Fireboard covers all four faces over the clear span, including the timber side.
+landing_section = heb_section(STAIR_LANDING_HEB)
+landing_board = STAIR_LANDING_FIREBOARD_THICKNESS
+landing_support_x0, landing_support_x1 = GROUND_STAIR_LEFT_X, STAIR_RIGHT_X
+landing_girder_length = landing_support_x1-landing_support_x0+2*STAIR_LANDING_HEB_BEARING
+landing_underside_z = float(ifcopenshell.util.placement.get_local_placement(
     middle_stair_landing.ObjectPlacement,
 )[2, 3])
-stair_landing_posts = tuple(
-    basement.beam(
-        f"Middle stair landing support post {row_index}.{column_index}",
-        start=(x, y, landing_post_bottom_z), end=(x, y, landing_post_top_z),
-        size=STAIR_LANDING_POST_SIZE, material="Wood", kind="USERDEFINED",
-        color=INTERNAL_STAIR_COLOR,
-    )
-    for row_index, y in enumerate(landing_post_ys, 1)
-    for column_index, x in enumerate(landing_post_xs, 1)
+landing_girder_top_z = landing_underside_z-landing_board
+landing_girder_bottom_z = landing_girder_top_z-landing_section.height
+landing_girder_axis_z = (landing_girder_top_z+landing_girder_bottom_z)/2
+landing_girder_ys = (
+    STAIR_LANDING_START_Y+landing_section.width/2+landing_board,
+    STAIR_LANDING_END_Y-landing_section.width/2-landing_board,
 )
-for post in stair_landing_posts:
-    design = ifcopenshell.api.pset.add_pset(house.model, product=post, name="BBIM_TimberDesign")
+stair_landing_girders = []
+stair_landing_fireboards = []
+stair_landing_padstones = []
+for label, axis_y in zip(("Street", "Garden"), landing_girder_ys):
+    beam = add_steel_heb(
+        ground, f"Middle stair landing - {label} HEB{STAIR_LANDING_HEB}",
+        start_x=landing_support_x0-STAIR_LANDING_HEB_BEARING,
+        end_x=landing_support_x1+STAIR_LANDING_HEB_BEARING,
+        axis_y=axis_y, axis_z=landing_girder_axis_z, heb=STAIR_LANDING_HEB,
+    )
+    beam.Description = (
+        "S235; 200 mm end bearings on concrete load-spreading blocks; "
+        "four-sided 15 mm PROMATECT-200 enclosure over the clear span, "
+        "including the top flange below the timber landing."
+    )
+    design = ifcopenshell.api.pset.add_pset(house.model, product=beam, name="BBIM_LandingGirderDesign")
+    steel_area_lower_bound = (2*landing_section.width*landing_section.flange
+                             +(landing_section.height-2*landing_section.flange)*landing_section.web)
     ifcopenshell.api.pset.edit_pset(house.model, pset=design, properties={
-        "MinimumStrengthClass": STAIR_LANDING_POST_GRADE,
-        "RequiredFireRating": "R15",
-        "SupportedStructure": "Stair landing only; not the building floors or walls",
+        "RequiredFireRating": "R15", "ProtectionSystemTarget": "R30",
+        "ProtectionMaterial": STAIR_LANDING_FIREBOARD_MATERIAL,
+        "BoardThickness": landing_board, "ProtectedSides": 4,
+        "BoardTableDesignTemperatureC": 450.,
+        "BoxSectionFactorUpperBound": 2*(landing_section.width+landing_section.height)/steel_area_lower_bound,
+        "EndBearing": STAIR_LANDING_HEB_BEARING,
+        "SupportedStructure": "Upper stair middle landing only",
     })
+    stair_landing_girders.append(beam)
+    front, back = axis_y-landing_section.width/2, axis_y+landing_section.width/2
+    for side, bounds in (
+        ("top", (landing_support_x0, front-landing_board, landing_girder_top_z,
+                 landing_support_x1, back+landing_board, landing_underside_z)),
+        ("bottom", (landing_support_x0, front-landing_board, landing_girder_bottom_z-landing_board,
+                    landing_support_x1, back+landing_board, landing_girder_bottom_z)),
+        ("street", (landing_support_x0, front-landing_board, landing_girder_bottom_z,
+                    landing_support_x1, front, landing_girder_top_z)),
+        ("garden", (landing_support_x0, back, landing_girder_bottom_z,
+                    landing_support_x1, back+landing_board, landing_girder_top_z)),
+    ):
+        stair_landing_fireboards.append(add_landing_support_block(
+            ground, f"{beam.Name} fireboard {side}", bounds, material=STAIR_LANDING_FIREBOARD_MATERIAL,
+        ))
+    pad_y0 = max(STAIR_LANDING_START_Y, axis_y-STAIR_LANDING_PADSTONE_LENGTH/2)
+    for side, first_x, last_x in (
+        ("left", landing_support_x0-STAIR_LANDING_HEB_BEARING, landing_support_x0),
+        ("right", landing_support_x1, landing_support_x1+STAIR_LANDING_HEB_BEARING),
+    ):
+        stair_landing_padstones.append(add_landing_support_block(
+            ground, f"{beam.Name} {side} bearing padstone",
+            (first_x, pad_y0, landing_girder_bottom_z-STAIR_LANDING_PADSTONE_HEIGHT,
+             last_x, pad_y0+STAIR_LANDING_PADSTONE_LENGTH, landing_girder_bottom_z),
+            material="Landing bearing concrete", covering=False,
+        ))
+stair_landing_girders = tuple(stair_landing_girders)
+stair_landing_fireboards = tuple(stair_landing_fireboards)
+stair_landing_padstones = tuple(stair_landing_padstones)
+stair_landing_posts = ()  # Former timber supports removed, including their 3D bodies.
+landing_girder_clearance = (landing_girder_bottom_z-landing_board
+                           -(basement.elevation+basement_lower_stairs.end_height))
+print(f"Landing support: 2x HEB{STAIR_LANDING_HEB}, length {landing_girder_length:.3f} m, "
+      f"bearings {STAIR_LANDING_HEB_BEARING*1000:.0f} mm, "
+      f"clearance over basement landing {landing_girder_clearance:.3f} m")
 upper_stairs = ground.stair(
     (STAIR_UPPER_CENTER_X, STAIR_LANDING_END_Y),
     (STAIR_UPPER_CENTER_X, STAIR_UPPER_END_Y),
     name="Upper stair flight",
+    **INTERNAL_STAIR_TIMBER_SPEC,
     construction=INTERNAL_STAIR_CONSTRUCTION, color=INTERNAL_STAIR_COLOR,
     width=STAIR_UPPER_FLIGHT_WIDTH,
     start_height=lower_stairs.end_height,
@@ -1964,22 +2259,6 @@ print(f"Entrance stairs: {entrance_stairs.risers} risers x {entrance_stairs.rise
       f"tread {entrance_stairs.tread_length*1000:.0f} mm; "
       f"2h+b = {(2*entrance_stairs.riser_height+entrance_stairs.tread_length)*1000:.1f} mm")
 
-# Retain the layout coordinates for future basement stairs and their ground-floor closure.
-basement_stair_room = basement_rooms_by_id["S.05"]
-basement_stair_left_x, basement_landing_start_y, basement_stair_room_right_x, basement_stair_room_back_y = basement_stair_room.bounds
-basement_stair_right_x = basement_stair_room_right_x
-basement_stair_width = (basement_stair_right_x-basement_stair_left_x-BASEMENT_STAIR_FLIGHT_GAP)/2
-basement_landing_end_y = basement_landing_start_y+STAIR_LANDING_LENGTH
-basement_lower_start_y = basement_landing_end_y+BASEMENT_STAIR_LOWER_RUN_LENGTH
-basement_upper_end_y = basement_landing_end_y+BASEMENT_STAIR_UPPER_RUN_LENGTH
-if (basement_stair_width <= 0
-        or max(basement_lower_start_y, basement_upper_end_y) > basement_stair_room_back_y+1e-9):
-    raise ValueError("basement stairs do not fit inside the clear stairway room")
-basement_upper_center_x = basement_stair_left_x+basement_stair_width/2
-basement_lower_center_x = basement_stair_right_x-basement_stair_width/2
-# Keep the reserved basement stair coordinates separate from the existing stairs.
-print(f"Basement to ground finished-floor rise: {BASEMENT_TO_GROUND_RISE:.3f} m; "
-      "basement stairs omitted, ceiling opening retained for future installation")
 
 def design_miako_structure(covered_width):
     """Fit a beam/block alternation, preferring the fewest narrow block rows."""
@@ -2390,17 +2669,16 @@ basement_s05_actual_start_bearing = basement_s05_x0-basement_s05_ceiling_start_x
 if min(basement_s05_actual_start_bearing, basement_s05_ceiling_end_x-basement_s05_x1) <= 0:
     raise ValueError("S.05 ceiling must bear on both supporting walls")
 
-# Position the two stair-edge HEBs independently.
+# Align the stair-opening HEBs in plan, preserving each level's bearings.
 STAIRWAY_HEB_BEARING = 0.10
 STAIRWAY_HEB_FRONT_WALL_DISTANCE = 3.00  # From the original 240 mm wall's inside face.
 BASEMENT_S05_HEB_MIDDLE_BEARING = 0.12
 BASEMENT_S05_HEB_WEST_BEARING = 0.15
 ground_front_wall_inner_y = wall_front_g.start[1]+wall_front_g.body_offset+wall_front_g.thickness
-BASEMENT_S05_HEB_GARDEN_Y = upper_stairs.end[1]
-basement_s05_heb_front_y = BASEMENT_S05_HEB_GARDEN_Y-heb_section(180).width
-BASEMENT_S05_HEB_FRONT_WALL_DISTANCE = basement_s05_heb_front_y-ground_front_wall_inner_y
-# Retain the girder's position and clearance to the existing stair arrival.
 ceiling_stairway_heb_front_y = BWT+STAIRWAY_HEB_FRONT_WALL_DISTANCE
+basement_s05_heb_front_y = ceiling_stairway_heb_front_y
+BASEMENT_S05_HEB_GARDEN_Y = basement_s05_heb_front_y+heb_section(180).width
+BASEMENT_S05_HEB_FRONT_WALL_DISTANCE = basement_s05_heb_front_y-ground_front_wall_inner_y
 basement_s05_edge_heb = add_stairway_edge_heb(
     basement_ceiling_storey,
     "Basement ceiling - S.05 stair-opening HEB180",
@@ -2431,12 +2709,13 @@ ceiling_stairway = ceiling_storey.miako_slab(
     block_height=CEILING_THICKNESS-0.06, topping=0.06, beam_height=0.06,
 )
 
-# Each section anchors to its own HEB face, independently of the other layout.
-basement_s05_garden_structure = [  # Garden to street; extend towards the garden wall.
+# Match the ceiling above; retain a separate editable garden-side specification.
+# The street side is a full opening for the basement stairs.
+basement_s05_garden_structure = [  # Garden to street.
     "beam",
     "space", "wide", "space", "beam",
-    "space", "wide", "space", "beam",
-    "space", "wide", "space", "beam",
+    "space", "narrow", "space", "beam",
+    "space", "narrow", "space", "beam",
 ]
 basement_s05_ceiling_garden_y = (
     BASEMENT_S05_HEB_GARDEN_Y+BASEMENT_S05_HEB_CLEARANCE
@@ -2453,47 +2732,33 @@ basement_ceiling_s05 = basement_ceiling_storey.miako_slab(
     block_end_offset=basement_s05_ceiling_end_x-basement_s05_x1,
     block_height=CEILING_THICKNESS-0.06, topping=0.06, beam_height=0.06,
 )
-basement_s05_front_garden_y = basement_s05_heb_front_y-BASEMENT_S05_HEB_CLEARANCE
-basement_ceiling_s05_front = basement_ceiling_storey.miako_slab(
-    "Basement ceiling - S.05 street part",
-    start=(basement_s05_ceiling_start_x, basement_s05_front_garden_y),
-    end=(basement_s05_ceiling_end_x, basement_s05_front_garden_y),
-    direction=(0, -1), top=CEILING_THICKNESS,
-    structure=[  # Garden to street; keep at least 1.2 m clear at the front wall.
-        "beam", "space", "wide", "space",
-        "beam", "space", "wide", "space",
-		"beam",
-    ],
-    block_length=0.25,
-    block_start_offset=basement_s05_actual_start_bearing,
-    block_end_offset=basement_s05_ceiling_end_x-basement_s05_x1,
-    block_height=CEILING_THICKNESS-0.06, topping=0.06, beam_height=0.06,
-)
-
 basement_stair_opening_end_y = max(
     basement_s05_y0,
     min(
         basement_s05_heb_front_y, min(point[1] for point in basement_ceiling_s05.footprint),
-        min(point[1] for point in basement_ceiling_s05_front.footprint),
     ),
 )
 basement_stair_opening_length = basement_stair_opening_end_y-basement_s05_y0
 if basement_stair_opening_length < BASEMENT_S05_MIN_STAIR_OPENING-1e-9:
-    raise ValueError("S.05 street ceiling must leave at least 1.20 m clear from the front wall")
+    raise ValueError("S.05 ceiling must leave at least 1.20 m clear from the front wall")
 
 basement_ceilings_by_room = {
     "S.01": (basement_ceiling_s01,),
     "S.02": (basement_ceiling_s02,),
     "S.03": (basement_ceiling_s03,),
     "S.04": (basement_ceiling_s04,),
-    "S.05": (basement_ceiling_s05, basement_ceiling_s05_front),
+    "S.05": (basement_ceiling_s05,),
 }
 basement_ceiling_slabs = tuple(slab for slabs in basement_ceilings_by_room.values() for slab in slabs)
-# Both floor materials continue beneath the flights only as far as the
-# supporting basement ceiling, keeping the reserved stair opening uncovered.
-hallway_outline = hallway_outline.union(box(
-    GROUND_STAIR_LEFT_X, basement_stair_opening_end_y, STAIR_RIGHT_X, hallway_front_y,
-))
+# Keep the full stair opening clear through the ground-floor build-up too.
+ground_stair_opening_region = box(
+    GROUND_STAIR_LEFT_X, ground_front_wall_inner_y, STAIR_RIGHT_X, basement_stair_opening_end_y,
+)
+if basement_stair_opening_end_y < hallway_front_y:
+    hallway_outline = hallway_outline.union(box(
+        GROUND_STAIR_LEFT_X, basement_stair_opening_end_y, STAIR_RIGHT_X, hallway_front_y,
+    ))
+hallway_outline = hallway_outline.difference(ground_stair_opening_region)
 chodba = ground.floor_layer(
     "Chodba", room_id="0.04",
     outline=tuple(hallway_outline.exterior.coords)[:-1],
@@ -2507,27 +2772,10 @@ ground_room_windows = {
     chodba.room_id: (),
     koupelna.room_id: (window_koupelna,),
 }
-ground_stair_opening_region = None
+# The former SK7 timber/insulation/plasterboard closure is removed for the
+# basement stairs. The remaining MIAKO and HEB bound the enlarged opening.
 ground_stair_opening_board = None
 basement_stair_opening_plasterboard = None
-if basement_stair_opening_length > 1e-9:
-    ground_stair_opening_region = box(
-        GROUND_STAIR_LEFT_X, ground_front_wall_inner_y, STAIR_RIGHT_X, basement_stair_opening_end_y,
-    )
-    ground_stair_opening_board = ground.floor_layer(
-        "Timber board over basement stair opening",
-        outline=tuple(ground_stair_opening_region.exterior.coords)[:-1],
-        thickness=GROUND_STAIR_OPENING_BOARD_THICKNESS,
-        start_height=GROUND_FLOOR_THICKNESS-GROUND_STAIR_OPENING_BOARD_THICKNESS,
-        buildup_material="Wood", color="#f4d35e", load_bearing=True,
-    )
-    basement_stair_opening_plasterboard = basement_ceiling_storey.floor_layer(
-        "Basement stair opening plasterboard",
-        outline=tuple(ground_stair_opening_region.exterior.coords)[:-1],
-        thickness=GROUND_STAIR_OPENING_PLASTERBOARD_THICKNESS,
-        start_height=BASEMENT_FINISHED_CEILING_Z-basement_ceiling_storey.elevation,
-        buildup_material="Gypsum plasterboard", color="#E8E5DE",
-    )
 # Retain the chimney opening through both materials of the ground-floor build-up.
 for layer in (chodba,):
     add_horizontal_opening(
@@ -2542,8 +2790,7 @@ for layer in (chodba,):
         pset=house.model.by_id(ifcopenshell.util.element.get_pset(layer, "BBIM_FloorLayer")["id"]),
         properties={"Area": net_area},
     )
-basement_ceiling_finishes = (() if basement_stair_opening_plasterboard is None
-                            else (basement_stair_opening_plasterboard,))
+basement_ceiling_finishes = ()
 def miako_schedule_rows_by_length(ceilings_by_room):
     """Combine only rooms supplying the same displayed beam length, in millimetres."""
     groups = {}
@@ -3164,15 +3411,23 @@ upper_hallway_basin = upper.asset(
     start_height=UPPER_FLOOR_THICKNESS+0.85-0.25,
     rotation=-90,  # Front towards -X, facing into the hallway from the west wall.
 )
-# Mount on the S.04 face of the S.04/S.05 wall, streetward of its opening.
-recuperation_wall_face_x = basement_rooms_by_id["S.04"].bounds[2]
+# Top-left corner of warm S.05, on the concrete S.04/S.05 wall.
+# The service face points right into S.05; both corner gaps remain 50 mm.
+recuperation_room = basement_finished_room_regions[RECUPERATION_ROOM_ID]
+recuperation_wall_face_x = recuperation_room.bounds[0]
 recuperation_opening_y = float(ifcopenshell.util.placement.get_local_placement(
     basement_stairway_opening.ObjectPlacement,
 )[1, 3])
 basement_recuperation_center = (
-    recuperation_wall_face_x-RECUPERATION_WALL_CLEARANCE-RECUPERATION_SIZE[1]/2,
-    recuperation_opening_y-RECUPERATION_OPENING_CLEARANCE-RECUPERATION_SIZE[0]/2,
+    recuperation_wall_face_x+RECUPERATION_WALL_CLEARANCE+RECUPERATION_SIZE[1]/2,
+    recuperation_room.bounds[3]-RECUPERATION_WALL_CLEARANCE-RECUPERATION_SIZE[0]/2,
 )
+recuperation_door_clearance = (
+    basement_recuperation_center[1]-RECUPERATION_SIZE[0]/2
+    -recuperation_opening_y-BASEMENT_OPENING_WIDTH
+)
+if recuperation_door_clearance < RECUPERATION_OPENING_CLEARANCE-1e-9:
+    raise ValueError("HERU must clear the S.04/S.05 doorway by at least 150 mm")
 upper_toilet_center = (
     upper_technical_right_x - 0.5,
     UPPER_TECHNICAL_CROSS_Y+PURLIN_SUPPORT_SIZE[1]/2+upper_fixture_wall_gap+0.35,
@@ -3180,15 +3435,17 @@ upper_toilet_center = (
 basement_recuperation = basement.furniture(
     "Rekuperace", kind="USERDEFINED", size=RECUPERATION_SIZE, color="#ffff00",
     center=basement_recuperation_center,
-    rotation=-90,  # Service face towards S.04, away from the supporting wall.
-    start_height=BASEMENT_FLOOR_THICKNESS+RECUPERATION_BOTTOM_ABOVE_FLOOR,
+    rotation=90, label_rotation=0,  # Service face right into S.05.
+    start_height=BASEMENT_ROOM_FLOOR_THICKNESSES[RECUPERATION_ROOM_ID]+RECUPERATION_BOTTOM_ABOVE_FLOOR,
 )
 basement_recuperation_service_region = box(
-    basement_recuperation_center[0]-RECUPERATION_SIZE[1]/2-RECUPERATION_SERVICE_CLEARANCE,
+    basement_recuperation_center[0]+RECUPERATION_SIZE[1]/2,
     basement_recuperation_center[1]-RECUPERATION_SIZE[0]/2,
-    basement_recuperation_center[0]-RECUPERATION_SIZE[1]/2,
+    basement_recuperation_center[0]+RECUPERATION_SIZE[1]/2+RECUPERATION_SERVICE_CLEARANCE,
     basement_recuperation_center[1]+RECUPERATION_SIZE[0]/2,
 )
+if not recuperation_room.covers(basement_recuperation_service_region):
+    raise ValueError("HERU service space must fit inside S.05")
 upper_toilet = upper.asset(
     "Upper bathroom WC", asset="toilet_with_cistern",
     center=upper_toilet_center,
@@ -4027,6 +4284,16 @@ def water_riser_positions():
     return cold, hot
 
 
+def add_basement_stair_plan(drawing):
+    for flight in (basement_lower_stairs, basement_upper_stairs):
+        drawing.add_stair_annotation(flight)
+    drawing.add_stair_landing_annotation(basement_middle_stair_landing)
+    for railing in (*basement_stair_railings, basement_stair_landing_gap_railing):
+        drawing.include_element(railing)
+    drawing.add_poly_line(basement_stair_walking_route, arrow_end=True, circle_start=True,
+                         name=f"{drawing.name} Basement stair walking route")
+
+
 def add_plumbing_plan(name, storey, cut_height, room_floors, *, room_positions=None,
                       include_room_legend=True, include_stairs=True):
     """Bare-wall services plan with rooms, equipment, chimney and stair symbols."""
@@ -4037,9 +4304,8 @@ def add_plumbing_plan(name, storey, cut_height, room_floors, *, room_positions=N
         right_panel_width=60,
         section_outline_width=SECTION_OUTLINE_WIDTH,
     )
-    if storey == ground:
-        for post in stair_landing_posts:
-            drawing.include_element(post)
+    if include_stairs and storey in (basement, ground):
+        add_basement_stair_plan(drawing)
     if include_stairs and storey in (ground, upper):
         if storey == upper:
             for railing in (stair_railing, lower_stair_railing, stair_landing_gap_railing):
@@ -4063,13 +4329,17 @@ def add_plumbing_plan(name, storey, cut_height, room_floors, *, room_positions=N
     if include_room_legend:
         drawing.add_room_legend()
     drawing.add_chimney_annotation(chimney)
+    if storey == basement:
+        add_basement_fan_coil_projection(
+            drawing, color="#ff8000" if name.startswith("vytapeni") else "#6FB9D6",
+        )
     return drawing
 
 
-def add_hallway_fan_coil_projection(drawing, *, color="#6FB9D6"):
+def add_basement_fan_coil_projection(drawing, *, color="#6FB9D6"):
     """Keep the under-stairs FCU visible in plan."""
     for name, (x, y), half_depth, half_width in (
-        ("Hallway FCU", hallway_fan_coil_center, FAN_COIL_SIZE[1]/2, FAN_COIL_SIZE[0]/2),
+        ("S.05 FCU", hallway_fan_coil_center, FAN_COIL_SIZE[1]/2, FAN_COIL_SIZE[0]/2),
     ):
         outline = [
             (x-half_depth, y-half_width), (x+half_depth, y-half_width),
@@ -4165,7 +4435,6 @@ def add_ground_heating_connections(drawing):
         (ground_fan_coils[1], (1.4, 1.5), (1.3, -.6)),
         (ground_fan_coils[2], (-1.3, .35), (.6, .8)),
         (bathroom_fan_coil, (-1.2, 1.1), (0., -.6)),
-        (hallway_fan_coil, (.8, 0.), (.35, .45)),
     ):
         placement = ifcopenshell.util.placement.get_local_placement(unit.ObjectPlacement)
         depth = ifcopenshell.util.element.get_pset(unit, "BBIM_FanCoil", "Depth")
@@ -4275,19 +4544,26 @@ def electrical_ground_fan_coil_layout():
     room3_placement = ifcopenshell.util.placement.get_local_placement(ground_fan_coils[2].ObjectPlacement)
     room3_connection = tuple(room3_placement[:2, 3]-room3_placement[:2, 1]*FAN_COIL_SIZE[1]/2)
     room3_wall_run_x = room3_connection[0]-.10
-    hallway = center(hallway_fan_coil)
-    hallway_connection = (hallway[0]+FAN_COIL_SIZE[1]/2, hallway[1])
-    hallway_run_x = hallway_connection[0]+.10
-    return dict(junction=junction, routes=(
+    basement_riser = (STAIRWAY_WALL_X+.30, junction[1]-.20)
+    return dict(junction=junction, basement_riser=basement_riser, routes=(
         ("feed", (port, junction)),
         ("0.05", (junction, (junction[0], bathroom_connection[1]), bathroom_connection)),
-        ("0.04", (junction, (hallway_run_x, junction[1]),
-                  (hallway_run_x, hallway_connection[1]), hallway_connection)),
+        ("S.05 riser", (junction, (basement_riser[0], junction[1]), basement_riser)),
         ("0.03", (junction, branch, (room3_wall_run_x, junction[1]),
                   (room3_wall_run_x, room3_connection[1]), room3_connection)),
         ("0.01", (branch, (branch[0], room1[1]), room1)),
         ("0.02", (room1, room2)),
     ))
+
+
+def electrical_basement_fan_coil_layout():
+    """Receive the shared FCU circuit and follow the S.05 wall to the unit."""
+    riser = electrical_ground_fan_coil_layout()["basement_riser"]
+    x, y = sewer_fixture_center(hallway_fan_coil)
+    end = (x+FAN_COIL_SIZE[1]/2, y)
+    wall_run_x = end[0]+.10
+    return dict(riser=riser, route=(riser, (wall_run_x, riser[1]),
+                                   (wall_run_x, end[1]), end))
 
 
 def electrical_upper_fan_coil_layout():
@@ -4549,13 +4825,13 @@ def electrical_basement_socket_layout():
 
 
 def electrical_basement_garage_light_layout():
-    """8-o'clock garage feed, switch below the S.04 door, then via the front wall."""
+    """8-o'clock garage feed, switch below the S.04 passage, then via the front wall."""
     _, front_y, divider_x, _ = basement_rooms_by_id["S.03"].bounds
     wall_x = divider_x-ELECTRICAL_SOCKET_WALL_OFFSET
     front_y += ELECTRICAL_SOCKET_WALL_OFFSET
     origin = electrical_trunk_layout()["down"]
     entry = (wall_x, origin[1]-(origin[0]-wall_x)*math.tan(math.radians(30)))
-    opening = basement_garage_door.FillsVoids[0].RelatingOpeningElement
+    opening = basement_garage_opening
     door_bottom = float(ifcopenshell.util.placement.get_local_placement(opening.ObjectPlacement)[1, 3])
     switch = (wall_x, door_bottom-.20)
     garage_floor = next(room for room in basement_room_floors if room.room_id == "S.03")
@@ -4688,17 +4964,18 @@ def electrical_ground_equipment_layouts():
 
 
 def electrical_basement_ventilation_layout():
-    """Dedicated HERU socket beside the casing, outside its service opening."""
+    """Dedicated HERU socket on the S.05 wall, beside the street casing edge."""
     origin = electrical_trunk_layout()["down"]
     _, vy = sewer_fixture_center(basement_recuperation)
-    # The unit is rotated: catalogue width runs along plan Y.
-    wall_x = basement_rooms_by_id["S.04"].bounds[2]-ELECTRICAL_SOCKET_WALL_OFFSET
-    socket = (wall_x, vy+RECUPERATION_SIZE[0]/2+.16)
-    return dict(key="ventilation", kind="socket", color="blue", direction="left",
+    wall_x = recuperation_wall_face_x+ELECTRICAL_SOCKET_WALL_OFFSET
+    casing_street_y = vy-RECUPERATION_SIZE[0]/2
+    door_garden_y = recuperation_opening_y+BASEMENT_OPENING_WIDTH
+    socket = (wall_x, (casing_street_y+door_garden_y)/2)
+    return dict(key="ventilation", kind="socket", color="blue", direction="right",
                 route=(origin, (origin[0]+.12, origin[1]-.12),
                        (wall_x, origin[1]-.12), socket),
-                label="HERU 230 V", label_position=(socket[0]-.12,socket[1]+.17),
-                alignment="right")
+                label="HERU 230 V", label_position=(socket[0]+.12,socket[1]-.17),
+                alignment="left")
 
 
 def electrical_upper_living_light_layout():
@@ -5005,7 +5282,7 @@ def electrical_distribution_circuits():
     ):
         room_socket_circuit("1.NP", room, layout)
     circuits.extend((
-        Circuit("fan-coils", "1.NP", "Společný okruh", "fan_coil", "1.NP + podkroví"),
+        Circuit("fan-coils", "1.NP", "Společný okruh", "fan_coil", "1.PP + 1.NP + podkroví"),
         Circuit("hydrobox-backup", "1.NP", "Hydrobox, dohřev max. 3 kW", "appliance", "0.04"),
         Circuit("dhw-booster", "1.NP", "Patrona TV 2,5 kW", "appliance", "0.04"),
     ))
@@ -5024,7 +5301,7 @@ def electrical_distribution_circuits():
         Circuit("basement-lighting", "Suterén", "Celý suterén", "light", "S.01–S.05"),
         Circuit("basement-sockets", "Suterén", "Celý suterén", "socket", "S.01–S.05"),
         Circuit("garden-socket", "Suterén", "Zahrada", "socket", "venku"),
-        Circuit("ventilation", "Suterén", "HERU 100 T EC-y2", "socket", "S.04"),
+        Circuit("ventilation", "Suterén", "HERU 100 T EC-y2", "socket", RECUPERATION_ROOM_ID),
     ))
     for name, _, _, _ in electrical_basement_three_phase_layout():
         description, room = {"Garage": ("Garáž", "S.03"), "Heat pump": ("Tepelné čerpadlo", "venku")}[name]
@@ -5097,17 +5374,27 @@ if "basement" in sys.argv:
         door_annotations=False, automatic_plan_annotations=True,
         section_outline_width=SECTION_OUTLINE_WIDTH,
     )
+    for door in house.model.by_type("IfcDoor"):
+        if ifcopenshell.util.element.get_container(door) == basement.element:
+            drawing1.add_door_annotation(
+                door,
+            )
+    add_basement_stair_plan(drawing1)
+    add_basement_fan_coil_projection(drawing1)
     drawing1.add_material_legend([
         ("ztracene-bedneni", f"Ztracené bednění {BASEMENT_WALL_THICKNESS*1000:.0f} mm"),
         ("perimeter-polystyrene", f"Perimetrická izolace {EXTERIOR_XPS_INSULATION_THICKNESS*1000:.0f} mm"),
+        ("thermal-impact-insulation", "Předstěna: minerální vata 100 + 50 mm"),
+        ("drywall-diagonal1", "Opláštění předstěny: SDK 12,5 mm"),
     ])
-    drawing1.add_symbol_legend([
-        ("timber_post_section",
-         f"Podpěrný sloupek podesty\n{STAIR_LANDING_POST_SIZE[0]*1000:g} × {STAIR_LANDING_POST_SIZE[1]*1000:g} mm"),
-    ], title="LEGENDA PRVKŮ")
     add_perimeter_insulation(drawing1)
     drawing1.add_notes([
         "Garáž je určená pro vozidlo s délkou do 4.4m",
+        "Předstěny: 100 mm souvislé minerální vaty + rošt CW 50 s 50 mm vaty + SDK 12,5 mm. Bez parozábrany na studeném líci.",
+        "Rekuperace v S.05 kotvena do betonové stěny k S.04; servisní čelo do S.05.",
+        "Podlahy nad hydroizolací 5 mm: S.01/02/04 EPS 20 + beton 60 mm; S.05 PIR 80 + sádrovlákno 20 mm; S.03 beton 70 mm.",
+        "S.05 je o 20 mm výše než S.02/S.04; přechod těsněným prahem.",
+        "Horní mezipodesta: 2× HEB180, uložení 200 mm, čtyřstranný obklad PROMATECT-200 15 mm.",
     ])
     for room in basement_rooms:
         region = room["region"]
@@ -5117,9 +5404,9 @@ if "basement" in sys.argv:
         if abs(position[0]-bb_cut.center[0]) < 0.4:
             position = (min(x1-0.45, position[0]+0.45), position[1])
         if room["identifier"] == "S.04":
-            position = (position[0], position[1]-0.6)
+            position = (position[0]-.30, position[1]-.90)
         elif room["identifier"] == "S.05":
-            position = (position[0]+0.45, position[1]-1.0)
+            position = (position[0]+0.45, (basement_upper_end_y+y1)/2-.2)
         drawing1.add_room_annotation(
             position, identifier=room["identifier"], description=room["name"], area=region.area,
         )
@@ -5128,9 +5415,11 @@ if "basement" in sys.argv:
             width_inset = 1.15 if room["identifier"] == "S.01" else 1.0
             width_y = y1-min(width_inset, (y1-y0)/3)
         elif room["identifier"] == "S.05":
-            width_y = y0+inset
+            width_y = recuperation_opening_y+BASEMENT_OPENING_WIDTH+recuperation_door_clearance/2
         elif room["identifier"] == "S.03":
             width_y = y0+min(0.9, (y1-y0)/3)
+        elif room["identifier"] == "S.04":
+            width_y = y0+min(2.0, (y1-y0)/2)
         else:
             width_y = y0+min(1.2, (y1-y0)/3)
         depth_x = x1+0.45 if room["identifier"] == "S.05" else x0+inset
@@ -5149,7 +5438,7 @@ if "basement" in sys.argv:
     drawing1.add_room_legend()
     basement_opening_widths = {}
     for opening, offset in (
-        (basement_garage_door, 1.15),
+        (basement_garage_opening, 1.15),
         (basement_s01_s03_door, 1.0),
         (basement_stairway_opening, -1.0),
         (basement_garden_opening, 1.0),
@@ -5157,8 +5446,12 @@ if "basement" in sys.argv:
         (garage_front_opening, +0.40),
         (basement_s05_front_door, -0.7),
     ):
+        opening_floor_room = ("S.03" if opening == garage_front_opening else
+                              "S.05" if opening in (basement_stairway_opening, basement_garden_opening)
+                              else "S.04")
         dimension = drawing1.add_opening_dimension(
-            opening, offset=offset, finished_floor_height=BASEMENT_FLOOR_THICKNESS,
+            opening, offset=offset,
+            finished_floor_height=BASEMENT_ROOM_FLOOR_THICKNESSES[opening_floor_room],
         )
         basement_opening_widths[opening] = ifcopenshell.util.element.get_pset(
             dimension, "BBIM_OpeningDimension", "Width",
@@ -5168,8 +5461,8 @@ if "basement" in sys.argv:
         (garage_front_opening, "S.03", "street", 0.4),
         (basement_s05_front_door, "S.04", "street", 0.4),
         (basement_s01_s03_door, "S.03", "garden", -0.4),
-        (basement_garden_opening, "S.05", "garden", -0.4),
-        (basement_garage_door, "S.03", "west", 1.0),
+        (basement_garden_opening, "S.05", "garden", 0.6),
+        (basement_garage_opening, "S.03", "west", 1.0),
         (basement_stairway_opening, "S.05", "east", -0.85),
         (basement_storage_opening, "S.02", "east", -0.4),
     ):
@@ -5188,12 +5481,14 @@ if "basement" in sys.argv:
             (jamb1, bounds[axis+2], labels[1]),
         ):
             start, end = ((first, face), (last, face)) if axis == 0 else ((face, first), (face, last))
+            dimension_offset = (-1.25 if opening == basement_stairway_opening and label == "garden"
+                                else offset)
             drawing1.add_dimension(
-                start, end, offset=offset,
+                start, end, offset=dimension_offset,
                 name=f"{identifier} {opening.Name} clearance to {label} wall",
                 highlight=True,
             )
-    drawing1.add_lintel(basement_garage_door, 1, position="after", direction="in")
+    drawing1.add_lintel(basement_garage_opening, 1, position="after", direction="in")
     drawing1.add_lintel(basement_s01_s03_door, 1, direction="in")
     drawing1.add_lintel(basement_stairway_opening, 1, direction="in")
     drawing1.add_lintel(basement_garden_opening, 1, direction="in")
@@ -5491,8 +5786,6 @@ if "ground" in sys.argv:
         right_panel_width=60,
         section_outline_width=SECTION_OUTLINE_WIDTH,
     )
-    for post in stair_landing_posts:
-        drawing1.include_element(post)
     drawing1.add_material_legend([
         ("solid-white", f"Nosná zeď - VPC Cihla {BACK_WALL_THICKNESS*1000:g} mm (10-2,0)"),
         ("ytong-klasik", f"Nosná zeď - {GARDEN_ROOMS_WALL_MATERIAL}"),
@@ -5518,7 +5811,7 @@ if "ground" in sys.argv:
     drawing1.add_stair_annotation(lower_stairs)
     drawing1.add_stair_annotation(upper_stairs)
     drawing1.add_stair_landing_annotation(middle_stair_landing)
-    add_hallway_fan_coil_projection(drawing1)
+    add_basement_stair_plan(drawing1)
     add_stairway_plan_dimensions(drawing1)
     drawing1.add_poly_line(
         stair_walking_route,
@@ -5992,9 +6285,6 @@ if "basement_ceiling" in sys.argv:
             dimension_offset = 0.0
             if slab == basement_ceiling_s05:
                 dimension_offset = 0.2
-            if slab == basement_ceiling_s05_front:
-                # Its garden-side reference is the HEB, rather than the room wall.
-                wall_bounds[3] = basement_s05_heb_front_y
             axis = add_ceiling_beam_plan(
                 drawing1, slab, wall_bounds=wall_bounds,
                 bearing_offset=(0.3 if identifier == "S.02" else
@@ -6046,7 +6336,6 @@ if "basement_ceiling2" in sys.argv:
     drawing1.add_miako_beam_dimensions(basement_ceiling_s03, side="start", offset=0.7)
     drawing1.add_miako_beam_dimensions(basement_ceiling_s04, side="end", offset=0.45)
     drawing1.add_miako_beam_dimensions(basement_ceiling_s05, side="end", offset=0.65)
-    drawing1.add_miako_beam_dimensions(basement_ceiling_s05_front, side="end", offset=0.65)
     add_stairway_edge_heb_plan(
         drawing1, basement_s05_edge_heb, front_wall_y=basement_s05_y0, dimension_x=basement_s05_x0+.25,
     )
@@ -6099,12 +6388,12 @@ if "basement_ceiling2" in sys.argv:
          f"{basement_ceiling_s01.structure.count('wide')} široké a {basement_ceiling_s01.structure.count('narrow')} úzké řady, "
          "mezery 5 mm, vystředěno nad místnostmi."),
         f"S.03: samostatná vystředěná skladba; uložení {BASEMENT_S03_BEARING*1000:g} mm na obou stranách. Úzké řady za krajními širokými řadami.",
-        (f"S.05: dvě samostatné skladby, odstup od HEB {BASEMENT_S05_HEB_CLEARANCE*1000:g} mm na obou stranách. "
-         f"U uliční stěny ponechat otvor min. {BASEMENT_S05_MIN_STAIR_OPENING*1000:g} mm."),
+        (f"S.05: zahradní skladba jako nad schodištěm 1.NP, odstup od HEB {BASEMENT_S05_HEB_CLEARANCE*1000:g} mm. "
+         "Uliční strana zůstává otvorem schodiště."),
         (f"Otvor nad S.05: {basement_stair_opening_length*1000:.0f} mm od vnitřního líce uliční stěny."
          if basement_stair_opening_length > 1e-9
          else "S.05: uliční část dosahuje k čelní stěně; u stěny není volný otvor."),
-        f"S.05 uliční část: počet nosníků {len(basement_ceiling_s05_front.beams)}, širokých řad {basement_ceiling_s05_front.structure.count('wide')}; samostatně upravitelná skladba.",
+        f"S.05: {len(basement_ceiling_s05.beams)} nosníky, {basement_ceiling_s05.structure.count('wide')} široká a {basement_ceiling_s05.structure.count('narrow')} úzké řady.",
         f"S.05 HEB180: přední hrana {BASEMENT_S05_HEB_FRONT_WALL_DISTANCE*1000:.0f} mm od líce uliční stěny 1.NP, {(basement_s05_heb_front_y-basement_s05_y0)*1000:.0f} mm v suterénu; uložení {(basement_s05_x0-basement_s05_edge_heb.start[0])*1000:.0f}/{(basement_s05_edge_heb.end[0]-basement_s05_x1)*1000:.0f} mm.",
         "Styk protilehlých nosníků na společných stěnách zatím není řešen.",
         (f"S.04: první nosník na zahradní straně komínu, odstup {CHIMNEY_CEILING_INFILL_CLEARANCE*1000:g} mm; "
@@ -6711,7 +7000,7 @@ def add_aa_elevation_marks(drawing):
         (roof_tiles_lowest_z, False, "Lowest roof tile level"),
         (roof_tiles_top_z, False, "Roof ridge level"),
         (BASEMENT_FINISHED_CEILING_Z, True, "Basement finished ceiling level"),
-        (BASEMENT_FINISHED_FLOOR_HEIGHT, False, "Basement finished floor level"),
+        (BASEMENT_ROOM_FINISHED_FLOOR_HEIGHTS["S.03"], False, "Basement garage finished floor level"),
         (BASEMENT_SLAB_BOTTOM_Z, True, "Foundation slab bottom level"),
         (foundation_normal_footing_bottom_z, False, "Foundation footing bottom level"),
         (foundation_lowest_footing_bottom_z, False, "Lowered foundation footing bottom level"),
@@ -6795,7 +7084,10 @@ def add_house_section(cut, name, pdf):
             float(wall_body_centreline_point(wall_basement_back)[1])-wall_basement_back.thickness/2-0.5
         )
     drawing.add_dimension(
-        start=(basement_height_dimension_x, BASEMENT_FINISHED_FLOOR_HEIGHT),
+        start=(basement_height_dimension_x, basement_floor_height_at(
+            basement_height_dimension_x if name == "aa" else drawing.x,
+            drawing.y if name == "aa" else basement_height_dimension_x,
+        )),
         end=(basement_height_dimension_x, BASEMENT_FINISHED_CEILING_Z),
         name="Basement finished floor to plastered ceiling",
     )
@@ -6810,18 +7102,27 @@ def add_house_section(cut, name, pdf):
             name="Ground finished floor to plastered ceiling",
         )
     if name == "cc":
-        if ground_stair_opening_board is not None:
-            _, front_y, _, back_y = ground_stair_opening_region.bounds
-            upper_board_bottom_z = ground_stair_opening_board.storey.elevation+ground_stair_opening_board.start_height
-            plasterboard_top_z = BASEMENT_FINISHED_CEILING_Z+GROUND_STAIR_OPENING_PLASTERBOARD_THICKNESS
-            insulation_center_z = (upper_board_bottom_z+plasterboard_top_z)/2
-            drawing.add_batting(
-                (drawing.x, front_y, insulation_center_z),
-                (drawing.x, back_y, insulation_center_z),
-                thickness=GROUND_STAIR_OPENING_INSULATION_THICKNESS,
-                name="CC rockwool below stair-opening timber board",
-                classes="roof-batting roof-batting-overlay",
-            )
+        # Project the ceiling HEB's street-side bottom corner onto the
+        # basement flight's nosing line. Keep this tied to live geometry.
+        flight = basement_lower_stairs
+        pitch = math.atan(flight.riser_height/flight.tread_length)
+        tangent = np.array(((flight.end[1]-flight.start[1])/flight.length*math.cos(pitch),
+                            math.sin(pitch)))
+        normal = np.array((tangent[1], -tangent[0]))
+        first_nosing = np.array((flight.start[1],
+            flight.storey.elevation+flight.start_height+flight.riser_height))
+        heb_corner = np.array((basement_s05_edge_heb.start[1]-basement_s05_edge_heb.width/2,
+                               basement_s05_edge_heb.start[2]-basement_s05_edge_heb.height/2))
+        clearance = float((heb_corner-first_nosing)@normal)
+        foot = heb_corner-clearance*normal
+        drawing.add_poly_line(
+            (tuple(first_nosing), (flight.end[1], flight.storey.elevation+flight.end_height)),
+            style="dashed", line_width=.10, name="CC basement lower flight nosing line",
+        )
+        drawing.add_dimension(
+            start=tuple(foot), end=tuple(heb_corner), highlight=True,
+            name="CC perpendicular basement stair clearance below ceiling HEB",
+        )
     if name == "aa":
         add_aa_roof_batting(drawing)
         add_aa_elevation_marks(drawing)
@@ -6866,6 +7167,7 @@ def add_house_section(cut, name, pdf):
         ("wood-solid", "Dřevo"),
         ("vapour-barrier-solid", "Parobrzda INTELLO"),
         ("solid-white", "Sádrovláknitý podhled Fermacell"),
+        ("solid-white", "Protipožární obklad PROMATECT-200 15 mm"),
         ("solid-white", "Nosná zeď - VPC Cihla 240 mm"),
         ("ytong-klasik", f"Nosná zeď - {GARDEN_ROOMS_WALL_MATERIAL}"),
         ("vpc-240-10-18-solid", f"Nosná zeď - {UPPER_EXTERIOR_WALL_MATERIAL}"),
@@ -6891,17 +7193,6 @@ def add_house_section(cut, name, pdf):
         ("ring_beam", "Železobetonový věnec"),
     ], line_width=0.10)
     for identifier in SECTION_CONSTRUCTION_ASSEMBLY_IDS[name]:
-        if identifier == 7:
-            if name != "cc" or ground_stair_opening_board is None:
-                raise ValueError("SK7 requires CC's under-stairs floor detail")
-            _, front_y, _, back_y = ground_stair_opening_region.bounds
-            marker_z = ground.elevation+GROUND_FLOOR_THICKNESS+.5
-            drawing.add_hexagon_marker(
-                (drawing.x, (front_y+back_y)/2, marker_z), f"SK{identifier}",
-                line_length=marker_z-BASEMENT_FINISHED_CEILING_Z+.1,
-                name=f"{name} Skladba {identifier} marker",
-            )
-            continue
         if identifier in (5, 6):
             basement_wall = identifier == 6
             axis = 0 if name == "aa" else 1
@@ -6938,10 +7229,16 @@ def add_house_section(cut, name, pdf):
                     name=f"{name} Skladba {identifier} {wall.Name} marker",
                 )
             continue
-        if identifier == 4:
-            marker_z = BASEMENT_FINISHED_FLOOR_HEIGHT+.6
-            center = ((2.0, drawing.y, marker_z) if name == "aa"
-                      else (drawing.x, HOUSE_DEPTH-1.8, marker_z))
+        if identifier in (4, 8, 9):
+            if name == "aa":
+                room_id = {4: "S.04", 8: "S.05", 9: "S.03"}[identifier]
+                marker_coordinate = basement_rooms_by_id[room_id].centroid.x
+            else:
+                marker_coordinate = HOUSE_DEPTH-1.8 if identifier == 4 else 2.0
+                room_id = "S.05" if identifier == 8 else "S.03" if identifier == 9 else "S.01"
+            marker_z = BASEMENT_ROOM_FINISHED_FLOOR_HEIGHTS[room_id]+.6
+            center = ((marker_coordinate, drawing.y, marker_z) if name == "aa"
+                      else (drawing.x, marker_coordinate, marker_z))
             drawing.add_hexagon_marker(
                 center, f"SK{identifier}",
                 line_length=marker_z-BASEMENT_SLAB_BOTTOM_Z+.1,
@@ -7006,7 +7303,7 @@ def add_house_section(cut, name, pdf):
         )
     section_sheet = DrawingSheet(paper="A3", orientation="portrait")
     section_sheet.add(drawing, x=.5, y=.25, title=pdf.stem, crop=False)
-    section_sheet.add_construction_assemblies(CONSTRUCTION_ASSEMBLIES, columns=7)
+    section_sheet.add_construction_assemblies(dict(sorted(CONSTRUCTION_ASSEMBLIES.items())), columns=7)
     section_sheet.render(WORK_DIR / f"{name}.svg", pdf=pdf)
     return drawing
 
@@ -7247,7 +7544,6 @@ def add_exterior_view(name, camera, direction, *, drawing_name=None,
             ends = sorted(float((matrix @ np.array((x, 0, 0, 1)))[0]) for x in (0, width))
             street_access_ranges.append((label, *ends))
         street_access_ranges.sort(key=lambda item: item[1])
-        basement_floor_elevation = GROUND_FINISHED_FLOOR_ELEVATION-BASEMENT_TO_GROUND_RISE
 
         def street_earth_at(x):
             return TERRAIN_STREET_EAST_ELEVATION+(x/HOUSE_WIDTH)*(
@@ -7260,11 +7556,14 @@ def add_exterior_view(name, camera, direction, *, drawing_name=None,
             (street_wall_x0, TERRAIN_STREET_EAST_ELEVATION),
             (0.0, TERRAIN_STREET_EAST_ELEVATION),
         ]
-        for _, x0, x1 in street_access_ranges:
+        for access_label, x0, x1 in street_access_ranges:
+            access_room = "S.03" if access_label == "Garage" else "S.04"
+            access_floor_elevation = (GROUND_FINISHED_FLOOR_ELEVATION-GROUND_FLOOR_THICKNESS
+                                      +BASEMENT_ROOM_FINISHED_FLOOR_HEIGHTS[access_room])
             terrain_profile.extend((
                 (x0, street_earth_at(x0)),
-                (x0, basement_floor_elevation),
-                (x1, basement_floor_elevation),
+                (x0, access_floor_elevation),
+                (x1, access_floor_elevation),
                 (x1, street_earth_at(x1)),
             ))
         terrain_profile.extend((
@@ -7356,12 +7655,15 @@ def add_exterior_view(name, camera, direction, *, drawing_name=None,
             pattern="stone-wall", name="Street east stone wall",
         )
         for label, opening_x0, opening_x1 in street_access_ranges:
+            access_room = "S.03" if label == "Garage" else "S.04"
+            access_floor_elevation = (GROUND_FINISHED_FLOOR_ELEVATION-GROUND_FLOOR_THICKNESS
+                                      +BASEMENT_ROOM_FINISHED_FLOOR_HEIGHTS[access_room])
             for side, x0, x1 in (
                 ("east", opening_x0-GARAGE_RETAINING_WALL_WIDTH, opening_x0),
                 ("west", opening_x1, opening_x1+GARAGE_RETAINING_WALL_WIDTH),
             ):
                 drawing.add_rectangle(
-                    (x0, earth_to_z(basement_floor_elevation)),
+                    (x0, earth_to_z(access_floor_elevation)),
                     (x1, earth_to_z(GARAGE_RETAINING_WALL_TOP_ELEVATION)),
                     pattern="stone-wall", name=f"{label} retaining wall {side}",
                 )
@@ -7730,7 +8032,7 @@ if "vetrani" in sys.argv or "vetrani_basement" in sys.argv:
         foreground=True, name="Basement recuperation service space",
     )
     vetrani_basement.add_notes([
-        "Rekuperace HERU 100 T EC-y2 v místnosti S.04, na stěně k S.05.",
+        "Rekuperace HERU 100 T EC-y2 v horním levém rohu S.05, na stěně k S.04.",
         "Servisní prostor před čelem jednotky: 800 mm.",
         "Spodní hrana jednotky: 800 mm nad hotovou podlahou.",
         "Normální provoz 240/240 m³/h; ruční boost 300/300 m³/h.",
@@ -7777,7 +8079,7 @@ if "vetrani" in sys.argv or "vetrani_ground" in sys.argv:
         ("ventilation_supply", "Přívod vzduchu"),
     ], line_width=.20)
     vetrani_ground.add_notes([
-        "Rekuperační jednotka je v 1.PP, místnost S.04; viz D.1.2.2-VZT-03.",
+        "Rekuperační jednotka je v 1.PP, místnost S.05; viz D.1.2.2-VZT-03.",
     ])
     vetrani_ground.render(WORK_DIR / "vetrani_ground.svg", pdf=PDF_VETRANI_GROUND)
 
@@ -7793,7 +8095,7 @@ if "vetrani" in sys.argv or "vetrani_upper" in sys.argv:
         },
     )
     vetrani_upper.add_notes([
-        "Rekuperační jednotka je v 1.PP, místnost S.04; viz D.1.2.2-VZT-03.",
+        "Rekuperační jednotka je v 1.PP, místnost S.05; viz D.1.2.2-VZT-03.",
     ])
     upper_ventilation_terminals = []
     # Two extractions over the kitchen/front-wall area.
@@ -7835,6 +8137,38 @@ if "vetrani" in sys.argv or "vetrani_upper" in sys.argv:
     vetrani_upper.render(WORK_DIR / "vetrani_upper.svg", pdf=PDF_VETRANI_UPPER)
 
 
+if "vytapeni" in sys.argv or "vytapeni_basement" in sys.argv:
+    vytapeni_basement = add_plumbing_plan(
+        "vytapeni_basement", basement, BASEMENT_FLOOR_THICKNESS+1.01, basement_room_floors,
+    )
+    # The source is upstairs: show a projected outline and schematic connection.
+    start = np.array(hydrobox_plan_point(-HYDROBOX_SIZE[0]/2-.05, 0.))
+    vytapeni_basement.add_poly_line(
+        hydrobox_plan_outline(), style="dashed", color="#ff8000", line_width=.25,
+        foreground=True, name="Ground hydrobox projected on basement heating plan",
+    )
+    vytapeni_basement.add_text(
+        tuple(start+(-.8, .25)), "Hydrobox (1.NP)", color="#ff8000", font_size=1.7,
+        name="Ground hydrobox label on basement heating plan",
+    )
+    end = np.array(hallway_fan_coil_center)+(FAN_COIL_SIZE[1]/2, 0.)
+    add_heating_connection_arrow(
+        vytapeni_basement, start, start+(1.0, -.2), end+(.8, .3), end,
+        name="Ground hydrobox connection to S.05 FCU",
+    )
+    vytapeni_basement.add_notes([
+        "IVAR.SL DC600 pod horním ramenem suterénního schodiště.",
+        "Jednotka vytápí S.05 a otevřené chodby 0.04 a 1.03.",
+        "Návrhový průtok větve přibližně 215 l/h při spádu vody 5 K.",
+        "Výpočtová potřeba otevřeného prostoru přibližně 1,25 kW při venkovní teplotě -15 °C.",
+        "Kondenzát gravitačně přes stěnu do S.04 ke kanalizaci.",
+    ])
+    vytapeni_basement.render(
+        WORK_DIR / "vytapeni_basement.svg", pdf=PDF_VYTAPENI_BASEMENT,
+        stylesheet=equipment_plan_stylesheet(vytapeni_basement, (hallway_fan_coil,)),
+    )
+
+
 if "vytapeni" in sys.argv or "vytapeni_ground" in sys.argv:
     vytapeni_ground = add_plumbing_plan(
         "vytapeni_ground", ground, 2.0, ground_room_floors,
@@ -7847,9 +8181,8 @@ if "vytapeni" in sys.argv or "vytapeni_ground" in sys.argv:
     )
     vytapeni_ground.include_element(heat_pump)
     add_ground_heating_connections(vytapeni_ground)
-    add_hallway_fan_coil_projection(vytapeni_ground, color="#ff8000")
     add_heating_buffer_projection(vytapeni_ground, color="#ff8000")
-    heating_equipment = (*ground_fan_coils, bathroom_fan_coil, hallway_fan_coil, heat_pump,
+    heating_equipment = (*ground_fan_coils, bathroom_fan_coil, heat_pump,
                          bathroom_hydrobox, bathroom_water_heater, heating_buffer)
     vytapeni_ground.render(
         WORK_DIR / "vytapeni_ground.svg", pdf=PDF_VYTAPENI_GROUND,
@@ -7924,7 +8257,6 @@ if "kanal" in sys.argv or "kanal_ground" in sys.argv:
                               BATHROOM_PARTITION_Y-BATHROOM_TOILET_SIDE_CLEARANCE-.55/2),
         },
     )
-    add_hallway_fan_coil_projection(kanal_ground)
     add_sewer_routes(kanal_ground, sewer_layout["ground_routes"])
     add_sewer_pipe_labels(kanal_ground, sewer_layout["ground_routes"], sewer_layout["ground_pipe_labels"], at_start=True)
     # Riser arrows show continuation away from the circle, not water flow.
@@ -7991,7 +8323,6 @@ if "voda" in sys.argv or "voda_ground" in sys.argv:
                               BATHROOM_PARTITION_Y-BATHROOM_TOILET_SIDE_CLEARANCE-.55/2),
         },
     )
-    add_hallway_fan_coil_projection(voda_ground)
     voda_ground.add_line_legend([
         {"style": "solid", "color": "red", "line_width": WATER_LINE_WIDTH,
          "description": "teplá"},
@@ -8175,6 +8506,8 @@ if "elektro" in sys.argv or "elektro_basement" in sys.argv:
     add_electrical_trunk_legend(elektro_basement, extra_lines=(
         {"color": "blue", "line_width": ELECTRICAL_LINE_WIDTH, "description": "Zásuvkový okruh"},
         {"color": "red", "line_width": ELECTRICAL_LINE_WIDTH, "description": "3-fázový okruh"},
+        {"color": ELECTRICAL_FAN_COIL_CIRCUIT_COLOR, "line_width": ELECTRICAL_LINE_WIDTH,
+         "description": "Okruh Fancoily"},
         {"color": ELECTRICAL_LIGHT_CIRCUIT_COLOR, "line_width": ELECTRICAL_LINE_WIDTH,
          "description": "Světelný okruh"},
     ))
@@ -8216,6 +8549,17 @@ if "elektro" in sys.argv or "elektro_basement" in sys.argv:
             name=f"elektro_basement {name} 380V socket",
         )
     add_electrical_equipment_feed(elektro_basement, electrical_basement_ventilation_layout())
+    fcu_layout = electrical_basement_fan_coil_layout()
+    elektro_basement.add_poly_line(
+        fcu_layout["route"], color=ELECTRICAL_FAN_COIL_CIRCUIT_COLOR,
+        line_width=ELECTRICAL_LINE_WIDTH, foreground=True,
+        name="elektro_basement Shared FCU circuit to S.05",
+    )
+    elektro_basement.add_change_floor_symbol(
+        *fcu_layout["riser"], "from up", color="black",
+        line_width=ELECTRICAL_FLOOR_CHANGE_LINE_WIDTH,
+        name="elektro_basement FCU circuit from ground floor",
+    )
     equipment_circuits = electrical_circuit_ids()
     elektro_basement.add_notes([
         f"{equipment_circuits['basement-lighting']}: společný světelný obvod celého 1.PP, L3, B10, A/30 mA. Růžové trasy jsou větve tohoto obvodu.",
@@ -8229,7 +8573,6 @@ if "elektro" in sys.argv or "elektro_ground" in sys.argv:
         "elektro_ground", ground, 2.25, ground_room_floors,
         extra_symbols=(("d_socket", "Dvojitá zásuvka"), ("switch", "Vypínač")),
     )
-    add_hallway_fan_coil_projection(elektro_ground)
     add_electrical_trunk_legend(elektro_ground, extra_lines=(
         {"color": ELECTRICAL_LIGHT_CIRCUIT_COLOR, "line_width": ELECTRICAL_LINE_WIDTH,
          "description": "Světelný okruh"},
@@ -8279,6 +8622,11 @@ if "elektro" in sys.argv or "elektro_ground" in sys.argv:
         *electrical_ground_fan_coil_layout()["junction"], "to up",
         color="black", line_width=ELECTRICAL_FLOOR_CHANGE_LINE_WIDTH,
         name="elektro_ground Fan coil circuit to upper floor",
+    )
+    elektro_ground.add_change_floor_symbol(
+        *electrical_ground_fan_coil_layout()["basement_riser"], "to down",
+        color="black", line_width=ELECTRICAL_FLOOR_CHANGE_LINE_WIDTH,
+        name="elektro_ground Fan coil circuit to basement",
     )
     electrical_trunks = electrical_trunk_layout()
     for direction, points in electrical_trunks["routes"]:

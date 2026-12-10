@@ -1,6 +1,16 @@
 # Plánované změny domu
 
-Interní seznam změn pro příští revizi projektu RD Lažánky. Podklady již byly předány zpracovatelům PENB a PBŘ. Střecha byla na pokyn stavebníka aktualizována 9. 12. 2026; možné propojení suterénu zůstává odložené a nerozhodnuté. Tento soubor nepatří do vydávané dokumentace v `official`.
+Interní seznam změn pro příští revizi projektu RD Lažánky. Podklady již byly předány zpracovatelům PENB a PBŘ. Střecha byla na pokyn stavebníka aktualizována 9. 12. 2026; propojení suterénu přes S.05 bylo zapracováno 10. 12. 2026. Tento soubor nepatří do vydávané dokumentace v `official`.
+
+## Aktuální přijatý stav suterénu – 10. 12. 2026
+
+Tento oddíl nahrazuje starší návrhy propojení suterénu níže; jejich hodnoty nejsou současným zadáním.
+
+- Vytápěná S.05, studené S.01–S.04. S.05 oddělují dvě těsné dveře Ud ≤1,20 včetně rámů a prahů. S.03–S.04 zůstává volný otvor.
+- Na studené straně S.05: 100 mm souvislé vaty +50 mm v CW roštu +12,5 mm SDK, bez studené parozábrany; návrat v S.04 po zahradní stěně až k mezeře u komína. Podlaha S.05: PIR80 +suchý prvek20 +hydro5 na společné desce.
+- Nové suterénní schody 7 +8 výšek, ramena980, mezera240, podesta2200×1050. SK7 a šest dřevěných podpěr odstraněny; horní podesta má dva HEB180 s obkladem PROMATECT20015. Suterénní strop S.05 bez uličního dílu, HEB přední hrana y3,24.
+- HERU v levém zahradním rohu S.05; společný SL600 pod horním ramenem S.05. Hydrobox, TV400l a buffer51l zůstávají v chodbě 0.04. Vodoměr v S.04 posunut zahradním směrem mimo dveře a předstěnu.
+- Tepelná obálka S.05 není celkově uzavřený průkaz: viz [kontrola a plán B](s05_tepelna_obalka.md). Multipor60 ani silnější vnější XPS zatím nejsou zapracovány do geometrie. Nezaměnit plán B za vydané skladby.
 
 ## Změna střechy
 
@@ -185,12 +195,95 @@ Orientační výpočet pouze vrstev podlahy, **bez odporu zeminy**: Rsi 0,17; po
 
 Čistě rovinně tedy přibližně 80 mm pro 0,45, pro striktní 0,30 nejméně 122 mm → obvykle 130 mm s těmito předpoklady. Jiný konkrétní EPS může mít jinou potřebnou tloušťku. Přidání EPS není vyřešeno stavebně: vyžaduje místo ve skladbě, kontrolu světlé výšky, dveří a schodů. Pokud budou pouze S.04/S.05 součástí podmíněné tepelné obálky, jejich podlahy na zemině se tím automaticky z posouzení nevyjímají; dřívější otevřená otázka zařazení přirozeně temperovaného prostoru trvá.
 
+### Varianta pouze S.05, izolace na straně S.05 – 10. 12. 2026
+
+Nově zvažovaná varianta stavebníka: do propojeného prostoru přízemí zahrnout pouze S.05, ostatní suterén ponechat oddělený a nevytápěný. Na stěny S.02–S.05 a S.04–S.05 celoplošně lepit 160 mm Multipor **ze strany S.05**, s difúzně otevřeným minerálním povrchem. Komín zůstává v S.04 mimo tento prostor. Vnější XPS obvodových stěn zůstává samostatnou vrstvou. Nejde o změnu modelu, oficiálních výkresů ani potvrzení normového teplotního zařazení S.05.
+
+Při stejných konzervativních předpokladech jako dříve vychází rovinné U přibližně 0,264 W/(m²·K). Čistá plocha dvou stěn po odečtu obou otvorů 1,00 × 2,05 m činí **12,345 m²**; rozpočtová objednací plocha přibližně **15–16 m²** po rezervě na prořezy a tenčí desky ostění (bez detailního řešení spojů). Nynější čistá šířka S.05 2,20 m se zmenší na **2,04 m**, hloubka 4,95 m na **4,79 m**, bez povrchových vrstev.
+
+Důležitý skutečný střet: dva dřevěné sloupky podesty `1.1` a `2.1` mají x = 6,27–6,39 m a leží v plánovaném pásu izolace x = 6,27–6,43 m. Nesmí se automaticky předpokládat provedení celoplošně lepeného systému přes dřevo; navrhnout návaznost nebo změnu polohy/konstrukčního řešení sloupků. Pro případné nové suterénní schody neposkytuje šířka 2,04 m prostor na dvě ramena šířek 1,15 + 1,00 m vedle sebe; jejich geometrie dosud není navržena. Nelze zatím prohlásit, že zbývá pouze tepelný most podlahy: řešit také napojení na strop a stávající vnější izolaci, otvory, sokl a prostupy podpor. Podlaha na zemině i vlhkost rozhraní Multipor–beton zůstávají předmětem návrhu. Výpočet plochy: `build/house2/basement_s05_lining.json`.
+
+### S.04 + S.05 při 15 °C, studené místnosti 5 °C – 10. 12. 2026
+
+Na žádost stavebníka znovu posouzena původní varianta s **160mm Multiporem na studených lících**: zahradní stěna ze S.01/S.02 a stěna S.03–S.04 ze strany garáže. S.04/S.05 uvažovány při 15 °C; S.01/S.02/garáž při 5 °C. Žádné teplostranné obložení ani komínový box; mezery u komína zůstávají volné. Bez změny modelu a oficiálních dokumentů.
+
+Výsledky jsou přesným teplotním přepočtem stejného ověřeného **lineárního** stacionárního 2D modelu: T = 5 + 10·f, zatímco dříve T = 5 + 15·f; měrné toky jsou úměrné rozdílu teplot. Není zapotřebí znovu generovat IFC nebo řešit celý soubor sítí. Příkaz `.venv-pdf/bin/python basement_chimney_bridge.py --warm 15 --cold 5`, výstup `build/house2/basement_chimney_bridge_15_5.json`. Původní výsledky 20/5 zachovány. Kontrola rekonstrukce původních teplot provedena.
+
+| Varianta | Minimum za komínem | Minimum teplých povrchů u obou napojení | Povrchová RH v nejchladnějším místě při prostorové RH 60 % |
+|---|---:|---:|---:|
+| Bez návratů | 11,38 °C | 11,14 °C | 77,2 % |
+| Návraty 50 mm × 0,6 m pouze na oba líce stěny S.01–S.02 | 11,74 °C | 11,40 °C | 75,9 % |
+| Návraty 50 mm × 0,6 m u obou napojení | 12,21 °C | 12,02 °C | 72,9 % |
+| Návraty 100 mm × 1,0 m u obou napojení | 12,63 °C | 12,45 °C | 70,8 % |
+
+U rovinné souvisle zateplené stěny vychází teplý povrch přibližně 14,36 °C. Přídavný tok způsobený samotným průnikem stěny S.01–S.02 bez návratů se sníží z 26,8 na **17,9 W** přes výšku 2,30 m. Při zhoršeném přestupu za komínem Rsi = 0,50 klesá povrch na **10,77 °C**, při RH 60 % zde vychází povrchová RH **79,1 %**; rezerva je malá. V běžném povrchovém modelu zůstává Rsi = 0,25 na teplých a 0,13 na studených lících.
+
+Pro vzduch 15 °C je prostý kritický povrch pro 80% povrchovou RH **7,90 °C při prostorové RH 50 %**, **10,60 °C při 60 %**, **12,94 °C při 70 %**. Bez návratů tedy při zadaných 15/5 °C a RH 60 % výsledek nepřekračuje tento zjednodušený práh, avšak při RH 70 % již ano. Nejde o konečný normový průkaz s bezpečnostními přirážkami, posouzení všech podlahových/stropních vazeb ani vlhkosti uvnitř skladby.
+
+**Teplota a vlhkost nejsou nezávislé při přenosu vzduchu z přízemí.** Pokud se vzduch z 20 °C / RH 40 % pouze ochladí na 15 °C, má RH 54,8 % a na nejchladnějším povrchu bez návratů přibližně 70,6 %. Pro původních 20 °C / RH 50 % vychází při 15 °C RH **68,6 %** a povrchová RH **88,2 %** (za komínem 86,8 %, při horším přestupu 90,4 %). Pro 20 °C / RH 60 % se při 15 °C dosáhne RH 82,3 % a na nejchladnějších místech by výpočet překročil nasycení. Tyto případy nejsou předpovědí skutečné infiltrace, větrání nebo vlhkosti domu. Samotné snížení teploty S.04/S.05 proto není zárukou zlepšení: příznivý výsledek 15/5 vyžaduje odpovídající skutečný obsah vodní páry, orientačně RH kolem 55–60 % při 15 °C pro použitý povrchový screening.
+
+### Zvolená předstěna kolem S.05 – 10. 12. 2026
+
+Stavebník zvolil levnější rozebíratelnou minerální předstěnu místo lepeného Multiporu. **Zapracováno do modelu a půdorysu suterénu:**
+
+- v S.04 celý pravý líc stěny S.04–S.05;
+- v S.04 zahradní stěna od pravého kouta po komín, s ukončením **30 mm od jeho pravého líce**;
+- v S.02 celý uliční líc stěny k S.05.
+
+Skladba od betonu do studené místnosti: **100 mm souvislé minerální vaty + rošt CW 50 vyplněný 50 mm minerální vaty + SDK 12,5 mm**, celkem **162,5 mm**. Bez parozábrany na studeném líci; spáry a prostupy původní betonové stěny vzduchotěsné, izolace bez dutin a bez propojené vzduchové mezery za ní, s podporou proti sesunutí. Použít výplňovou minerální izolaci určenou do svislých předstěn, například Knauf AKUSTIK BOARD nebo odpovídající levnější výrobek. Opláštění zvolit podle skutečné vlhkosti sklepních místností. Rošt je ve vrstvě popsán, jednotlivé profily se v IFC nekreslí. Výběr izolace je podložen [určením AKUSTIK BOARD do předstěn](https://knauf.com/cs-CZ/p/vyrobek/akustik-board-23825_4216); montáž izolace bez mezer a zajištění proti sesunutí popisuje [Rigips](https://api.profikalkulator.rigips.cz/f/1f/21/1f21d830591a17b90056a0gdd6901bd5-7627.pdf?1729684083=).
+
+Nové předstěny jsou nenosné. Původní polohy nosných zdí, základy a uložení MIAKO zůstávají stejné. Světlé rozměry S.05 zůstávají **2,20 × 4,95 m**. Hlavní světlá šířka S.04 se zmenšuje na **1,7875 m**, hloubka S.02 na **3,0375 m**; půdorysné plochy bez předstěn jsou S.04 **8,660 m²**, S.02 **11,998 m²**, S.05 **10,890 m²**. Veškeré stávající otvory pokračují i skrz předstěnu; jejich šířky se nemění. Rekuperace se posunula o **162,5 mm do S.04**, zachovává 50 mm od hotového líce i 800 mm před čelem. Závěs přenést distančními prvky do betonu, nezatěžovat samotný SDK. Aktualizován navazující bod elektrického připojení.
+
+**Podlahy i suterénní schodiště byly následně vloženy; aktuální stav schodiště shrnuje oddíl níže.** Zatím proto nejde o uzavřenou ověřenou tepelnou obálku S.05. Do obou stávajících průchodů S.04–S.05 a S.02–S.05 byly doplněny dveře jmenovité šířky 900 mm, ve stávajících stavebních otvorech 1000 × 2015 mm při nové podlaze S.05. Jsou navrženy jako tepelněizolační s obvodovým a spodním těsněním, otevírané do studených místností mimo S.05. O případném ponechávání otevřených dveří se rozhodne později; dveře mezi garáží a S.04 zůstávají zatím zachovány. Vnější stěny se 120mm XPS při konzervativní λ = 0,040 vycházejí rovinně přibližně U = 0,303 W/(m²·K), tedy nelze nyní tvrdit U < 0,30 u všech konstrukcí. U předstěny ověřit i kovový rošt a návaznosti; starší 2D výpočty Multiporu neplatí jako ověření této nové geometrie. Také letní vlhkost vyžaduje samostatné posouzení.
+
+**Zvolená podlaha – zapracováno 10. 12. 2026:** společná původní 150mm železobetonová deska i její výška se zachovávají. Nad ní zůstává hydroizolace 5 mm. S.01/S.02/S.04: EPS 20 mm + betonový potěr 60 mm (celkem nad deskou 85 mm). S.03: betonový potěr 70 mm (celkem 75 mm). S.05: PIR 80 mm + sádrovláknitý podlahový prvek 20 mm (celkem 105 mm). S.05 je tedy o **20 mm** výše než S.02/S.04; rozdíl je v prahu dveří. Výšky podlah: 415,355 / 415,345 / 415,375 m Bpv v uvedených skupinách. Nové dvě dveře S.05 zachovávají horní hranu otvoru, jejich stavební světlá výška je nyní 2015 mm. Dřívější úvaha o 130 mm EPS nebyla přijata.
+
+Pro suchou podlahu je zvolen **Rigidur E20 nebo rovnocenný 20mm systém**, ne automaticky Fermacell 2E11: tabulka Fermacell pro přídavné izolace neuvádí 2E11 na PIR jako povolenou kombinaci. [Tabulky Rigidur, str. 14–15](https://www.rigips.de/media/23921/download?attachment=) připouštějí EE20 na EPS/XPS/PUR s pevností ≥ 200 kPa a tloušťkou do 100 mm i pro užitné zatížení 3 kN/m² a bodové 3 kN. Proto požadujeme PIR **CS(10) ≥ 200 kPa**, λD ≤ 0,023 W/(m·K), celoplošnou podporu na rovném podkladu a systémové spojení polodrážek. CS(10) není dovolené dlouhodobé napětí. [Rigidur E20 v české nabídce DEK](https://www.dek.cz/produkty/detail/3630050460-rigidur-podlaha-e20-2x10mm-500-1500mm/2767) uvádí reakci desek na oheň A2-s1,d0; tato třída se nepřisuzuje celé skladbě s PIR ani nedokládá R/EI stropu. Jde o podlahu na terénu na betonové desce, nikoli náhradu vyvýšené SK7. PIR musí být zakrytý i u hran a prostupů. Nosné prvky nových schodů vyžadují vlastní uložení do nosné konstrukce.
+
+Orientační rovinné U samotných vrstev SK8 je **0,270 W/(m²·K)** při Rsi = 0,17; sádrovlákno 20 mm / λ = 0,32; PIR 80 mm / návrhové λ = 1,03 × 0,023; hydroizolace 5 mm / λ = 0,17; beton 150 mm / λ = 2,3; bez odporu zeminy a Rse. Nejde o výpočet podlahy podle ČSN EN ISO 13370 ani o průkaz všech hran a mostů. Stěny se 120mm XPS a návaznosti nadále potřebují zkoordinovat; nelze z výsledku podlahy prohlásit celou obálku S.05 za ověřenou.
+
+
+**Podpory horní mezipodesty:** šest původních sloupků zatím zůstává, dokud nebude navržené náhradní uložení. Koncepčně prověřit dva příčné nosníky pod uliční a zahradní hranou stávající mezipodesty, rozpětí přibližně **2,23 m mezi přízemními bočními zdmi**. V obou místech je levá přízemní nosná stěna plná; průchod v ní začíná až v y = 3,545 m, zatímco podesta končí v y = 1,29 m. Nosníky tedy mohou přenést zatížení do bočních zdí místo sloupků procházejících spodní podestou. Zdivo v této výšce je přízemní Porfix a VPC, nikoli níže končící beton suterénu. Ověřit únosnost uložení, roznášecí prvky, boční zajištění, spoje obou ramen a požární odolnost; nevymýšlet přímé kotvení velkých sil do pórobetonu bez návrhu.
+
+Rezervovaná geometrie budoucích suterénních schodů má mezipodestu přibližně v z = −1,2173 m, spodní líc horní podesty je v z = +1,5375 m. Rozdíl **2,7548 m** dovoluje předběžně uvažovat i 200mm nosník pod horní podestou, pak by nad dolní podestou zůstalo asi **2,5548 m**. Jde o geometrickou rezervu, nikoli statické dimenzování nosníku ani průkaz podchodné výšky všech stupňů. Polohy a výšky nových schodů se mohou změnit podle návrhu podlahy. V rámci tohoto kroku se sloupky neodstraňují a nosníky se nevkládají do modelu.
+
 ### Co prověřit před rozhodnutím
 
 - [ ] Určit rozsah propojení a teplotní režim suterénu: celý suterén, nebo jen schodiště a přilehlé prostory; vymezit návaznost na garáž.
 - [ ] Se zpracovatelem PENB porovnat současný oddělený nevytápěný suterén s navrhovaným propojením a určit výslednou tepelnou obálku i požadavky na strop mezi podlažími.
 - [ ] Spočítat stěny s 120 mm konkrétní perimetrické izolace, tepelné mosty a návaznost izolace u soklu, základů a otvorů. Podle výsledku upravit tloušťku nebo parametry izolace.
-- [ ] Posoudit také **podlahu suterénu na terénu, která nyní nemá tepelnou izolaci**, venkovní dveře, garážová vrata a okna. Samotné zlepšení stěn nenahrazuje posouzení těchto konstrukcí.
+- [ ] Posoudit také **podlahy suterénu na terénu včetně nově izolované S.05**, venkovní dveře, garážová vrata a okna. Samotné zlepšení stěn nenahrazuje posouzení těchto konstrukcí.
 - [ ] Přepočítat tepelné ztráty, potřebné vytápění a případné dopady propojení na letní vlhkost a kondenzaci v suterénu.
 - [ ] S PBŘ a návrhem větrání zkoordinovat schodiště, požární oddělení garáže a přenos vzduchu mezi garáží, suterénem a obytnou částí.
 - [ ] Teprve podle výsledku rozhodnout o rozsahu izolace stropu a aktualizovat model, skladby, výkresy a zprávy v další společné revizi. Kročejovou izolaci a ostatní funkční vrstvy podlah neposuzovat jako automaticky zrušené spolu s tepelným oddělením.
+
+
+### Vložení suterénního schodiště – 10. 12. 2026
+
+Do S.05 byla vložena dřevěná dvouramenná schodišťová sestava: obě ramena 980 mm, mezera 240 mm, 7 + 8 výšek po 179,67 mm, nášlap 270 mm. Celkový rozdíl hotových podlah S.05–1.NP je 2695 mm. Mezipodesta má půdorys 2200 × 1050 mm a horní líc v z = −1,2173 m; pod ní je modelována stejná 150mm tloušťka jako u dosavadní podesty. Stávající šestice sloupků 120 × 120 mm zachovává polohy X/Y, spodní konce jsou zkráceny k hornímu líci nové suterénní podesty. Horní konce zůstávají pod podestou mezi 1.NP a podkrovím, délka nyní přibližně 2755 mm. Jde o výslovně dočasné geometrické uspořádání; únosnost nové spodní podesty, její uložení a spoje se tímto krokem neprokazují.
+
+Původní uzavření otvoru SK7 (dřevo 50 mm, vata 200 mm, SDK 12,5 mm) bylo z modelu odstraněno, stejně jako značka SK7 v řezu a položka v tabulce skladeb. Ostatní identifikátory skladeb se nepřečíslovávají.
+
+**Výslovné rozhodnutí stavebníka:** stávající oba díly stropu MIAKO nad S.05 a HEB180 zůstávají na svých místech; střety se schodištěm mají zůstat viditelné pro další krok. Uliční díl MIAKO má y = 1,54–2,95 m; HEB je v y = 3,00–3,18 m, horní rameno schodů končí v y = 3,21 m. Nejde tedy zatím o dokončený průchozí a staticky koordinovaný otvor. Polohy nosníků ani jejich výkaz se při vložení schodů nemění. Zatím se také nezvyšují dveřní otvory S.05.
+
+Zdrojově doplněny schody do příslušných půdorysů (včetně profesních při příštím generování); pro kontrolu se generují pouze půdorysy suterénu/přízemí a řezy AA/BB/CC. Po ustálení otvoru a podpor aktualizovat navazující zprávy B/PBŘ a energetické vymezení S.05; dřívější popis uzavřené SK7 a sloupků až k základové desce již nevystihuje tuto pracovní variantu.
+
+
+### Náhrada podpěr horní podesty nosníky – 10. 12. 2026
+
+Na pokyn stavebníka byly vloženy **dva HEB180 S235** napříč podestou mezi 1.NP a podkrovím, při její uliční a zahradní hraně. Světlé rozpětí 2,230 m, délka 2,630 m, uložení na každé straně 200 mm do přízemních bočních zdí (Porfix a VPC). Model obsahuje čtyři betonové roznášecí bloky 200 × 400 × 100 mm; nejde o přenos soustředěného zatížení přímo do neupravené tvárnice. Původních šest dočasně zkrácených dřevěných sloupků bylo z IFC odstraněno, nová spodní podesta tedy již není zatěžována těmito sloupky. Vlastní podporu spodní podesty a nosné spoje schodišť je nadále nutné uzavřít staticky.
+
+Oba nové HEB jsou ve světlém rozpětí uzavřeny **čtyřmi deskami PROMATECT-200 15 mm**: nahoře, dole a po obou bocích. Příruby jsou chráněny i vůči dřevěné podestě; konce jsou uloženy do zdiva. Nominalní obal má průřez 210 × 210 mm, horní deska přiléhá k podestě. Spodní líc obkladu je v z = 1,3275 m, horní líc suterénní podesty v z = −1,2173 m; zbývá **2,5448 m**. Konkrétní tolerance, přířezy, styky a upevnění patří k montážnímu detailu systému, nejsou jednotlivě modelovány. Délka oceli se zapuštěnými uloženími se nemění s délkou obkladu (2,230 m mezi líci zdí).
+
+Podklad: [Promat, ochrana ocelových nosných konstrukcí, konstrukce 245 a tabulka PROMATECT-200](https://www.promatpraha.cz/wp-content/uploads/dokumenty/Ocelove_nosne_konstrukce_Promat.pdf), strany katalogu 110–111 (PDF strany 5–6). Pro R30 a 450 °C uvádí 15 mm až do Ap/V = 378,4 m⁻¹. Pro HEB180 vychází konzervativně Ap/V ≤ 113,8 m⁻¹ při zanedbání příznivého příspěvku kořenových rádiusů k ploše oceli. Jde o výběr tepelné ochrany podle systémové tabulky; konečné dimenzování nosníků, betonových roznášecích bloků, kotev a dřevěných spojů je součástí statického řešení. V PBŘ je u podpěr schodiště požadavek R15 a ochrana nových ocelových nosníků je specifikována s rezervou pro R30.
+
+Stávající MIAKO a HEB v úrovni stropu nad S.05 zůstávají výslovně nezměněny; jejich střety s novými schody jsou stále ponechány viditelné pro další krok. Aktualizovány popisy schodiště v B a návrhu PBŘ; konstrukční kontrola K2 zůstává otevřena pro podesty, spoje a otvor. Nové nosníky pod podestou nemají betonovou výplň mezi pásnicemi; čtyři dosavadní stropní HEB ji zachovávají.
+
+
+### Přesun rekuperace do teplé S.05 – 10. 12. 2026
+
+HERU 100 T EC-y2 je přesunuta ze studené S.04 do horního levého (zahradního) rohu S.05, na betonovou stěnu k S.04. Skříň je otočena o 180° oproti původnímu osazení, servisní čelo směřuje doprava do S.05. Od levé stěny i zahradní stěny je 50 mm. Půdorysný obrys je x = 6,320–6,812 m, y = 4,374–5,170 m. Dveřní otvor S.04–S.05 končí v y = 4,220 m, zbývá tedy 154 mm. Předepsaný minimální boční odstup od tohoto otvoru byl upraven z původních 200 na 150 mm; nejde o servisní vzdálenost výrobce. Zadní 50mm odsazení je projektová rezerva pro uchycení.
+
+Spodní hrana je 800 mm nad podlahou S.05 (nikoli S.04), z = −1,675 m, horní hrana z = −0,916 m. Ke spodnímu líci dokončeného stropu zbývá 691 mm. Servisní obdélník 800 × 796 mm je celý v S.05, vpravo od čela, bez průniku do půdorysu schodišťových ramen nebo mezipodesty. Dveře na zahradní stěně se otevírají do S.02; nový přístroj jejich otvor nezakrývá. Uchycení je přímo do betonové stěny z teplé strany; minerální předstěna zůstává na studeném líci v S.04. Prostupy zachovat vzduchotěsné, odhlučnění a horní napojení dopracovat podle VZT.
+
+Samostatný elektrický okruh HERU a jeho identifikátor se nemění. Zásuvka a trasa jsou posunuty na líc v S.05, do mezery mezi skříní a zahradním ostěním dveří; popis místnosti v rozvaděči je nyní S.05. Sjednocena také stará věta ELE reportu z L1 na skutečnou L2, kterou už používají bilanční tabulka, FA20 i schéma; zapojení fází se tímto přesunem nemění. Aktualizovány polohové odkazy v A/B, VZT, VYT, ZTI, ELE a návrhu PBŘ.

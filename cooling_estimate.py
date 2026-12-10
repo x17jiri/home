@@ -210,7 +210,11 @@ def run():
 def report(r):
     un, sh = (r['scenarios'][n] for n in ('unshaded',r['selected_scenario']))
     lines = ['# D.1.2.1-VYT-04. Orientační odhad letní chladicí zátěže','',
-        '**RD Lažánky – 7. 12. 2026**','',
+        '**RD Lažánky – 10. 12. 2026**','',
+        'FCU společných prostor je nyní v S.05. Tato bilance hodnotí obytná podlaží; '
+        'S.05 se aktivně nechladí a pro chodby 0.04/1.03 se neslibuje dosažení 25 °C '
+        'prouděním chladu od suterénní jednotky. Jejich orientační zisky zůstávají '
+        'v celkové rezervě zdroje, předání chladu do chodeb je pasivní ze sousedních místností.','',
         'Jde o transparentní předběžný odhad z aktuální obálky domu, nikoli dynamický výpočet nebo '
         'potvrzení dosažení 25 °C. Hodnotí se současná zátěž zdroje a samostatná maxima místností. '
         'VYT-01 a VYT-05 předepisují venkovní stínění všech oken, nikoli číselný '

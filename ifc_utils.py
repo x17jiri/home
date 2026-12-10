@@ -17402,6 +17402,8 @@ class Stair(ifcopenshell.entity_instance):
         tread_thickness: float | None,
         stringer_thickness: float | None,
         stringer_height: float | None,
+        stringer_position: str,
+        stringer_inset: float,
         placement: np.ndarray,
     ) -> None:
         super().__init__(element.wrapped_data, element.file)
@@ -17425,6 +17427,8 @@ class Stair(ifcopenshell.entity_instance):
         object.__setattr__(self, "tread_thickness", tread_thickness)
         object.__setattr__(self, "stringer_thickness", stringer_thickness)
         object.__setattr__(self, "stringer_height", stringer_height)
+        object.__setattr__(self, "stringer_position", stringer_position)
+        object.__setattr__(self, "stringer_inset", stringer_inset)
         object.__setattr__(self, "placement", placement)
 
     @property
@@ -22674,6 +22678,8 @@ class Storey:
         tread_thickness: Number = 0.04,
         stringer_thickness: Number = 0.05,
         stringer_height: Number = 0.30,
+        stringer_position: Literal["side", "under"] = "side",
+        stringer_inset: Number = 0.10,
         name: str | None = None,
         color: str | None = None,
         transparency: Number = 0,
@@ -22700,6 +22706,14 @@ class Storey:
         to leave the space beneath the flight open; ``waist_thickness`` is the
         perpendicular structural thickness between the stair pitch line and
         its planar underside.
+
+        ``stringer_position="under"`` instead creates full-width treads over
+        two beams and triangular timber seats. ``stringer_inset`` is measured
+        from each tread end to the beam centreline; ``stringer_height`` is then
+        the beam depth perpendicular to its slope. The beam tops pass through
+        the treads' underside back corners. Beam heels/seats are clipped at
+        ``slab_height``; their final bearing/connection detail is not designed
+        by this geometric representation.
         """
         start_x, start_y = _point(start, "start")
         end_x, end_y = _point(end, "end")
@@ -22725,6 +22739,9 @@ class Storey:
         tread_thickness = _number(tread_thickness, "tread_thickness")
         stringer_thickness = _number(stringer_thickness, "stringer_thickness")
         stringer_height = _number(stringer_height, "stringer_height")
+        stringer_inset = _number(stringer_inset, "stringer_inset")
+        if stringer_position not in {"side", "under"}:
+            raise ValueError("stringer_position must be 'side' or 'under'")
         if width <= 0:
             raise ValueError("width must be greater than zero")
         if height <= 0:
@@ -22766,6 +22783,10 @@ class Storey:
                 )
             if stringer_height <= 0:
                 raise ValueError("stringer_height must be greater than zero")
+            if stringer_position == "under" and not (
+                stringer_thickness / 2 <= stringer_inset < (width-stringer_thickness)/2
+            ):
+                raise ValueError("stringer_inset must keep both under-beams inside the tread and separate")
         surface_style = self.house._surface_style(
             "stair",
             color=color,
@@ -22840,6 +22861,8 @@ class Storey:
             stringer_height=(
                 stringer_height if construction == "timber" else None
             ),
+            stringer_position=stringer_position,
+            stringer_inset=stringer_inset,
             placement=placement,
         )
         ifcopenshell.api.spatial.assign_container(
@@ -22977,8 +23000,8 @@ class Storey:
                         )
                     )
 
-            tread_y_min = -half_width + stringer_thickness
-            tread_y_max = half_width - stringer_thickness
+            tread_y_min = -half_width + (stringer_thickness if stringer_position == "side" else 0)
+            tread_y_max = half_width - (stringer_thickness if stringer_position == "side" else 0)
             for tread in range(treads):
                 tread_x_min = tread * tread_length
                 tread_x_max = (tread + 1) * tread_length
@@ -22993,6 +23016,40 @@ class Storey:
                     tread_y_min,
                     tread_y_max,
                 )
+
+            if stringer_position == "under":
+                slab_cut_z = slab_height - start_height
+                slope = riser_height / tread_length
+                vertical_depth = stringer_height / pitch_cosine
+
+                def clip_at_floor(profile):
+                    clipped = []
+                    for first, last in zip(profile, profile[1:] + profile[:1]):
+                        if first[1] >= slab_cut_z:
+                            clipped.append(first)
+                        if (first[1] < slab_cut_z) != (last[1] < slab_cut_z):
+                            fraction = (slab_cut_z-first[1])/(last[1]-first[1])
+                            clipped.append((first[0]+fraction*(last[0]-first[0]), slab_cut_z))
+                    return clipped
+
+                profile = clip_at_floor([
+                    (0., -tread_thickness-vertical_depth),
+                    (length, stepped_rise-tread_thickness-vertical_depth),
+                    (length, stepped_rise-tread_thickness),
+                    (0., -tread_thickness),
+                ])
+                for centre in (-half_width+stringer_inset, half_width-stringer_inset):
+                    y0, y1 = centre-stringer_thickness/2, centre+stringer_thickness/2
+                    append_extruded_profile(profile, y0, y1)
+                    for tread in range(treads):
+                        x0, x1 = tread*tread_length, (tread+1)*tread_length
+                        z_top = (tread+1)*riser_height-tread_thickness
+                        seat = clip_at_floor([
+                            (x0, slope*x0-tread_thickness),
+                            (x1, z_top), (x0, z_top),
+                        ])
+                        if len(seat) >= 3:
+                            append_extruded_profile(seat, y0, y1)
 
             # The straight top edge passes through every tread's inner back
             # corner and reaches the upper landing.  The nominal lower edge
@@ -23040,16 +23097,17 @@ class Storey:
                     (length, stringer_top_end),
                     (0.0, stringer_top_start),
                 ]
-            append_extruded_profile(
-                stringer_profile,
-                -half_width,
-                -half_width + stringer_thickness,
-            )
-            append_extruded_profile(
-                stringer_profile,
-                half_width - stringer_thickness,
-                half_width,
-            )
+            if stringer_position == "side":
+                append_extruded_profile(
+                    stringer_profile,
+                    -half_width,
+                    -half_width + stringer_thickness,
+                )
+                append_extruded_profile(
+                    stringer_profile,
+                    half_width - stringer_thickness,
+                    half_width,
+                )
         body = ifcopenshell.api.geometry.add_mesh_representation(
             model,
             context=self.house._body_context,
@@ -23096,6 +23154,10 @@ class Storey:
         }
         if construction == "monolithic" and underside == "sloped":
             pset_properties["WaistThickness"] = waist_thickness
+        if construction == "timber":
+            pset_properties.update(TreadThickness=tread_thickness,
+                StringerThickness=stringer_thickness, StringerHeight=stringer_height,
+                StringerPosition=stringer_position, StringerInset=stringer_inset)
         ifcopenshell.api.pset.edit_pset(
             model,
             pset=pset,

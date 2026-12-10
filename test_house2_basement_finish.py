@@ -51,46 +51,22 @@ class BasementCeilingFinishTests(unittest.TestCase):
         v = self.v
         self.assertAlmostEqual(v["BASEMENT_CEILING_PLASTER_ALLOWANCE"], .015)
         self.assertAlmostEqual(v["BASEMENT_FINISHED_CEILING_Z"], v["BASEMENT_WALL_TOP_Z"]-.015)
-        self.assertEqual(v["basement_ceiling_finishes"], (v["basement_stair_opening_plasterboard"],))
+        self.assertEqual(v["basement_ceiling_finishes"], ())
         self.assertFalse(any((obj.Name or "").startswith("Basement ceiling insulation")
                              for obj in v["house"].model.by_type("IfcElement")))
 
-    def test_stair_opening_has_50mm_floor_wool_and_a_level_plasterboard_ceiling(self):
+    def test_basement_stair_opening_has_no_former_sk7_closure(self):
         v = self.v
-        upper = v["ground_stair_opening_board"]
-        upper_lo, upper_hi = self.bounds(upper)
-        self.assertEqual(element.get_material(upper).Name, "Wood")
-        self.assertAlmostEqual(upper_hi[2]-upper_lo[2], .05)
-        self.assertAlmostEqual(upper_hi[2], v["ground"].elevation+v["GROUND_FLOOR_THICKNESS"])
-        panel = v["basement_stair_opening_plasterboard"]
-        lower_lo, lower_hi = self.bounds(panel)
-        self.assertEqual(element.get_material(panel).Name, "Gypsum plasterboard")
-        self.assertAlmostEqual(lower_hi[2]-lower_lo[2], .0125)
-        self.assertAlmostEqual(lower_lo[2], v["BASEMENT_FINISHED_CEILING_Z"])
-        self.assertLess(self.footprint(panel).symmetric_difference(v["ground_stair_opening_region"]).area, 1e-9)
-        self.assertEqual(element.get_container(panel), v["basement_ceiling_storey"].element)
-        self.assertFalse(element.get_pset(panel, "Pset_SlabCommon", "LoadBearing"))
-        gap = (upper_lo[2]-lower_hi[2]-v["GROUND_STAIR_OPENING_INSULATION_THICKNESS"])/2
-        self.assertAlmostEqual(gap, v["GROUND_STAIR_OPENING_AIR_GAP_THICKNESS"])
-        batting = next(e for e in v["house"].model.by_type("IfcAnnotation")
-                       if e.Name == "CC rockwool below stair-opening timber board")
-        placement = ifcopenshell.util.placement.get_local_placement(batting.ObjectPlacement)
-        self.assertAlmostEqual(placement[2, 3], (upper_lo[2]+lower_hi[2])/2)
-        self.assertAlmostEqual(element.get_pset(batting, "BBIM_Batting", "Thickness"), .20)
+        self.assertIsNone(v["ground_stair_opening_board"])
+        self.assertIsNone(v["basement_stair_opening_plasterboard"])
+        self.assertFalse(any(e.Name == "CC rockwool below stair-opening timber board"
+                             for e in v["house"].model.by_type("IfcAnnotation")))
 
-    def test_sk7_is_shared_in_the_list_and_marked_only_on_cc(self):
+    def test_former_sk7_is_absent_from_assembly_grid_and_section_markers(self):
         v = self.v
-        self.assertEqual(v["CONSTRUCTION_ASSEMBLIES"][7]["layers"], (
-            "Dřevo | 50 mm", "Minerální vata | 200 mm | λD ≤ 0.038 W/(m·K)", "Sádrokarton | 12.5 mm",
-        ))
-        markers = [e for e in v["house"].model.by_type("IfcAnnotation")
-                   if element.get_pset(e, "BBIM_HexagonMarker", "Identifier") == "SK7"]
-        self.assertEqual(len(markers), 1)
-        marker, = markers
-        self.assertEqual(marker.Name, "cc Skladba 7 marker")
-        placement = ifcopenshell.util.placement.get_local_placement(marker.ObjectPlacement)
-        self.assertAlmostEqual(placement[2, 3]-element.get_pset(marker, "BBIM_HexagonMarker", "LineLength"),
-                               v["BASEMENT_FINISHED_CEILING_Z"]-.1)
+        self.assertNotIn(7, v["CONSTRUCTION_ASSEMBLIES"])
+        self.assertFalse(any(element.get_pset(e, "BBIM_HexagonMarker", "Identifier") == "SK7"
+                             for e in v["house"].model.by_type("IfcAnnotation")))
 
     def test_sk3_ends_with_plaster_and_has_no_basement_ceiling_insulation(self):
         v = self.v
@@ -137,7 +113,10 @@ class BasementCeilingFinishTests(unittest.TestCase):
             self.assertEqual(len(dimensions), 1)
             props = element.get_pset(dimensions[0], "BBIM_DimensionSource")
             self.assertAlmostEqual(json.loads(props["End"])[1], v["basement_ceiling_storey"].elevation-v["BASEMENT_CEILING_FINISH_THICKNESS"])
-            self.assertAlmostEqual(props["Length"], v["BASEMENT_WALL_HEIGHT"]-v["BASEMENT_FLOOR_THICKNESS"]-v["BASEMENT_CEILING_FINISH_THICKNESS"])
+            room_id = {"aa": "S.03", "bb": "S.01", "cc": "S.02"}[name]
+            floor_z = v["BASEMENT_ROOM_FINISHED_FLOOR_HEIGHTS"][room_id]
+            self.assertAlmostEqual(json.loads(props["Start"])[1], floor_z)
+            self.assertAlmostEqual(props["Length"], v["BASEMENT_FINISHED_CEILING_Z"]-floor_z)
             self.assertFalse(any(obj.Name == "Basement finished floor to insulation underside" for obj in annotations))
         ground = next(obj for obj in v["house"].model.by_type("IfcAnnotation")
                       if obj.Name == "Ground finished floor to plastered ceiling")
@@ -150,6 +129,26 @@ class BasementCeilingFinishTests(unittest.TestCase):
         excluded = ifcopenshell.util.selector.filter_elements(v["house"].model,
             element.get_pset(drawing.element, "EPset_Drawing", "Exclude"))
         self.assertTrue(set(v["basement_ceiling_finishes"]).issubset(excluded))
+
+    def test_cc_measures_perpendicular_to_basement_nosings_at_ceiling_heb(self):
+        v = self.v
+        name = "CC perpendicular basement stair clearance below ceiling HEB"
+        for drawing in (d for d in v["house"]._drawings if d.name in {"aa", "bb", "cc"}):
+            matches = [obj for rel in drawing.group.IsGroupedBy for obj in rel.RelatedObjects
+                       if obj.Name == name]
+            self.assertEqual(len(matches), 1 if drawing.name == "cc" else 0)
+            if not matches:
+                continue
+            properties = element.get_pset(matches[0], "BBIM_DimensionSource")
+            start, end = (np.array(json.loads(properties[key])) for key in ("Start", "End"))
+            stair, beam = v["basement_lower_stairs"], v["basement_s05_edge_heb"]
+            pitch_direction = np.array((-stair.tread_length, stair.riser_height))
+            self.assertAlmostEqual(float((end-start)@pitch_direction), 0)
+            origin = np.array((stair.start[1], stair.storey.elevation+stair.start_height+stair.riser_height))
+            self.assertAlmostEqual(float(np.linalg.det(np.stack((start-origin, pitch_direction)))), 0)
+            np.testing.assert_allclose(end, (beam.start[1]-beam.width/2, beam.start[2]-beam.height/2))
+            self.assertAlmostEqual(properties["Length"], 1.9147752005165423)
+            self.assertIn("fill-bg", element.get_pset(matches[0], "EPset_Annotation", "Classes"))
 
     def test_ceiling_layout_bounds_follow_physical_wall_centres(self):
         v = self.v
@@ -296,7 +295,7 @@ class BasementCeilingFinishTests(unittest.TestCase):
         np.testing.assert_allclose(Polygon(changed.footprint).centroid.coords,
                                    Polygon(original.footprint).centroid.coords)
         for key in ("ceiling_room3", "ceiling_bathroom", "basement_ceiling_s01", "basement_ceiling_s02",
-                    "basement_ceiling_s04", "basement_ceiling_s05", "basement_ceiling_s05_front"):
+                    "basement_ceiling_s04", "basement_ceiling_s05"):
             self.assertEqual(modified[key].structure, self.v[key].structure)
             np.testing.assert_allclose(modified[key].beam_centerlines, self.v[key].beam_centerlines)
 
@@ -307,7 +306,7 @@ class BasementCeilingFinishTests(unittest.TestCase):
         self.assertAlmostEqual(slab.length, 2.5)
         self.assertAlmostEqual(v["basement_s05_x0"]-slab.start[0], .125)
         self.assertAlmostEqual(slab.end[0]-v["basement_s05_x1"], .175)
-        self.assertAlmostEqual(slab.start[1]-v["basement_s05_y1"], .015)
+        self.assertAlmostEqual(slab.start[1]-v["basement_s05_y1"], .035)
 
         source = Path(__file__).with_name("house2.py")
         tree = ast.parse(source.read_text())
@@ -324,62 +323,34 @@ class BasementCeilingFinishTests(unittest.TestCase):
         changed = modified["basement_ceiling_s05"]
         self.assertEqual(len(changed.beams), len(slab.beams)+1)
         self.assertAlmostEqual(changed.width-slab.width, .625)
-        np.testing.assert_allclose(changed.beam_centerlines[1:], slab.beam_centerlines)
-        for key in ("ceiling_stairway", "basement_ceiling_s03", "basement_ceiling_s04", "basement_ceiling_s05_front"):
+        # The HEB-side edge stays fixed; mixed-width bays need not preserve
+        # every intervening beam when a bay is appended on that side.
+        np.testing.assert_allclose(changed.beam_centerlines[-1], slab.beam_centerlines[-1])
+        np.testing.assert_allclose(np.array(changed.beam_centerlines[0])-slab.beam_centerlines[0],
+                                   ((0, .625), (0, .625)))
+        for key in ("ceiling_stairway", "basement_ceiling_s03", "basement_ceiling_s04"):
             self.assertEqual(modified[key].structure, v[key].structure)
             np.testing.assert_allclose(modified[key].beam_centerlines, v[key].beam_centerlines)
 
-    def test_s05_sections_clear_heb_and_leave_1200mm_stair_opening(self):
+    def test_s05_garden_section_clears_heb_and_street_side_is_open(self):
         v = self.v
-        garden, street = v["basement_ceilings_by_room"]["S.05"]
+        garden, = v["basement_ceilings_by_room"]["S.05"]
         heb_lo, heb_hi = self.bounds(v["basement_s05_edge_heb"])
-        self.assertEqual((len(garden.beams), len(street.beams)), (4, 3))
-        self.assertEqual(garden.structure.count("wide"), 3)
-        self.assertEqual(street.structure.count("wide"), 2)
+        self.assertEqual(len(garden.beams), 4)
+        self.assertEqual(garden.structure, v["ceiling_stairway"].structure)
         self.assertAlmostEqual(min(y for x, y in garden.footprint)-heb_hi[1], .05)
-        self.assertAlmostEqual(heb_lo[1]-max(y for x, y in street.footprint), .05)
-        self.assertAlmostEqual(max(y for x, y in garden.footprint)-v["basement_s05_y1"], .015)
-        self.assertAlmostEqual(v["basement_stair_opening_length"], 1.27)
+        self.assertAlmostEqual(v["basement_stair_opening_length"], 2.97)
+        self.assertAlmostEqual(v["basement_stair_opening_end_y"], heb_lo[1])
         self.assertGreaterEqual(v["basement_stair_opening_length"], v["BASEMENT_S05_MIN_STAIR_OPENING"])
-        for slab, is_garden in ((garden, True), (street, False)):
-            for part in slab.components:
-                lo, hi = self.bounds(part)
-                gap = lo[1]-heb_hi[1] if is_garden else heb_lo[1]-hi[1]
-                self.assertGreaterEqual(gap, .05-1e-8)
+        for part in garden.components:
+            lo, hi = self.bounds(part)
+            self.assertGreaterEqual(lo[1]-heb_hi[1], .05-1e-8)
         for name in ("basement_ceiling", "basement_ceiling2"):
             drawing = next(d for d in v["house"]._drawings if d.name == name)
             annotations = [obj for rel in drawing.group.IsGroupedBy for obj in rel.RelatedObjects]
-            for side in ("Garden", "Street"):
-                dimension = next(obj for obj in annotations if obj.Name == f"S.05 {side} ceiling to HEB clearance")
-                self.assertAlmostEqual(element.get_pset(dimension, "BBIM_DimensionSource", "Length"), .05)
-
-    def test_s05_street_section_rejects_insufficient_stair_opening(self):
-        source = Path(__file__).with_name("house2.py")
-        tree = ast.parse(source.read_text())
-        assignment = next(node for node in tree.body if isinstance(node, ast.Assign)
-                          and any(isinstance(target, ast.Name) and target.id == "basement_ceiling_s05_front"
-                                  for target in node.targets))
-        structure = next(keyword for keyword in assignment.value.keywords if keyword.arg == "structure")
-
-        def build(rows):
-            structure.value = ast.List(elts=[ast.Constant(value=item) for item in rows], ctx=ast.Load())
-            ast.fix_missing_locations(tree)
-            result = {"__file__": str(source)}
-            with patch.object(sys, "argv", [str(source), "basement_ceiling2"]), patch.object(House, "write"), \
-                 patch.object(Drawing, "render"), redirect_stdout(StringIO()):
-                exec(compile(tree, str(source), "exec"), result)
-            return result
-
-        with self.assertRaisesRegex(ValueError, "at least 1.20 m"):
-            build(["beam"]+["space", "wide", "space", "beam"]*3)
-
-        # Shortening only the editable section must restore the opening and dimension.
-        modified = build(["beam", "space", "wide", "space", "beam"])
-        edge = min(y for x, y in modified["basement_ceiling_s05_front"].footprint)
-        self.assertGreaterEqual(modified["basement_stair_opening_length"], 1.2)
-        self.assertAlmostEqual(modified["basement_stair_opening_length"], edge-modified["basement_s05_y0"])
-        self.assertTrue(any(a.Name == "S.05 clear ceiling opening from inside street wall"
-                            for a in modified["house"].model.by_type("IfcAnnotation")))
+            dimension = next(obj for obj in annotations if obj.Name == "S.05 Garden ceiling to HEB clearance")
+            self.assertAlmostEqual(element.get_pset(dimension, "BBIM_DimensionSource", "Length"), .05)
+            self.assertFalse(any(obj.Name == "S.05 Street ceiling to HEB clearance" for obj in annotations))
 
     def test_basement_beam_shells_do_not_overlap_each_other(self):
         shells = [self.bounds(shell) for slab in self.v["basement_ceiling_slabs"] for shell in slab.beam_shells]

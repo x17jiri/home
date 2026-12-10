@@ -24,7 +24,7 @@ Datum: 30. 11. 2026
 | Předmět a doba trvání | Nová stavba, trvalá |
 | Účel užívání | Rodinný dům pro bydlení, s jednou bytovou jednotkou |
 
-Novostavba nahradí stávající rodinný dům určený k odstranění. Dům je podsklepený, s přízemím a obytným podkrovím. V suterénu jsou skladovací prostory, technické zařízení a garáž; suterén se nevytápí. Obytné místnosti jsou v 1.NP a 2.NP. Návrhová obsazenost je čtyři osoby.
+Novostavba nahradí stávající rodinný dům určený k odstranění. Dům je podsklepený, s přízemím a obytným podkrovím. V suterénu jsou skladovací prostory, technické zařízení a garáž; S.05 je vytápěná a propojená s přízemím otevřeným schodištěm; ostatní suterénní místnosti jsou nevytápěné. Obytné místnosti jsou v 1.NP a 2.NP. Návrhová obsazenost je čtyři osoby.
 
 Rozsah stavby, hranice řešeného území, dopravní přístupy a napojení na technickou infrastrukturu určují situační výkresy C.1–C.4 a souhrnná technická zpráva B. Majetkoprávní vztahy a případné zákonné služebnosti se dokládají v dokladové části.
 
@@ -53,7 +53,7 @@ Rozsah stavby, hranice řešeného území, dopravní přístupy a napojení na 
 
 ## A.2 Seznam vstupních podkladů
 
-- Zadání investora: rodinný dům pro čtyři osoby, s nevytápěným suterénem, přízemím a obytným podkrovím.
+- Zadání investora: rodinný dům pro čtyři osoby, s částečně vytápěným suterénem (S.05), přízemím a obytným podkrovím.
 - Polohopisné a výškopisné zaměření pozemku a okolní zástavby.
 - Katastrální mapa a údaje o parcelách řešeného území v katastrálním území Lažánky u Blanska.
 - Podklady územního plánu města Blansko pro řešenou lokalitu.
@@ -66,16 +66,16 @@ Rozsah stavby, hranice řešeného území, dopravní přístupy a napojení na 
 
 | Atribut | Hodnota |
 |---|---|
-| Obestavěný prostor | **813,3 m³**, základní obestavěný prostor hlavního objemu podle ČSN 73 4055, včetně základových konstrukcí a celého suterénu |
+| Obestavěný prostor | **816,1 m³**, základní obestavěný prostor hlavního objemu podle ČSN 73 4055, včetně základových konstrukcí a celého suterénu |
 | Zastavěná plocha | **86,20 m²**, návrhový obrys hlavního objemu 9,16 × 9,41 m včetně zateplení a fasádního souvrství |
-| Podlahová plocha | **184,65 m²**, součet čistých půdorysných ploch místností podle B.1 bodu 10 |
+| Podlahová plocha | **179,13 m²**, součet čistých půdorysných ploch místností podle B.1 bodu 10 |
 | Počet podzemních podlaží | **1** |
 | Počet nadzemních podlaží | **2**, přízemí a obytné podkroví |
 | Počet bytových jednotek | **1** |
 | Způsob využití | Rodinný dům |
 | Druh konstrukce | Zděná stavba s keramobetonovými stropy a dřevěným krovem |
 
-Obestavěný prostor tvoří základové konstrukce 39,6 m³, suterén 215,7 m³ a vrchní stavba včetně zastřešení 558,0 m³. Uvedená podlahová plocha zahrnuje také nevytápěný suterén; není celkovou energeticky vztažnou plochou pro PENB. Vymezení ploch a objemu je shodné s kapitolou B.1 bodem 10.
+Obestavěný prostor tvoří základové konstrukce 39,6 m³, suterén 217,6 m³ a vrchní stavba včetně zastřešení 558,9 m³. Uvedená podlahová plocha zahrnuje také studené místnosti suterénu; není celkovou energeticky vztažnou plochou pro PENB. Vymezení ploch a objemu je shodné s kapitolou B.1 bodem 10.
 
 ### Způsob vytápění a přípravy teplé vody
 
@@ -83,7 +83,7 @@ Hlavním zdrojem vytápění a chlazení je splitové tepelné čerpadlo vzduch/
 
 Přípravu teplé vody pro čtyři osoby zajišťuje zásobník **QUANTUM Q7-400-WWM, 400 l**, ohřívaný tepelným čerpadlem, bez cirkulace teplé vody. Doplňkovým zdrojem jsou kamna **HAAS+SOHN PISA RLU na kusové dřevo**, bez teplovodního výměníku, v podkroví, s komínem Schiedel ABSOLUT.
 
-Obytná podlaží mají centrální rovnotlaké větrání se zpětným získáváním tepla, jednotkou **Östberg HERU 100 T EC-y2** v S.04. Normální průtok je 240 m³/h na přívodu i odvodu, ruční zvýšený režim 300/300 m³/h na 20 minut. Suterén a garáž nejsou napojeny na přívodní ani odvodní vyústky této soustavy.
+Obytná podlaží mají centrální rovnotlaké větrání se zpětným získáváním tepla, jednotkou **Östberg HERU 100 T EC-y2** v S.05. Normální průtok je 240 m³/h na přívodu i odvodu, ruční zvýšený režim 300/300 m³/h na 20 minut. Suterén a garáž nejsou napojeny na přívodní ani odvodní vyústky této soustavy.
 
 ### Napojení na technickou infrastrukturu
 

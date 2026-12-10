@@ -12,11 +12,11 @@ Aktuálně se navrhuje vytápění a chlazení vodními fan-coily napojenými na
 
 ## Tepelne cerpadlo:
 
-Aktivní zadání k 8. 12. 2026; podrobnosti a odkazy obsahují aktuální zdroje VYT v `official/SO01` a pracovní `topeni_zdroje.md`.
+Aktivní zadání k 10. 12. 2026; podrobnosti a odkazy obsahují aktuální zdroje VYT v `official/SO01` a pracovní `topeni_zdroje.md`.
 
 - **LG THERMA V Split HU071MR U44 + HN091MR NK5**, R32, jednofázové 230 V. Jmenovitě7 kW A7/W35; maximum při−15/W40 **5,83 kW**, COP2,06. Dřívější Mitsubishi řešilo vysoký odběr na jedné fázi při3×25 A; nynější návrat k LG je cenové rozhodnutí s přijatým hlavním jističem **3×32 A** a proudovými prioritami.
 - Venkovní jednotka950×834×330 mm, hydrobox490×850×315 mm (šířka×výška×hloubka). Venkovní odstup od fasády300 mm, od garážového otvoru300 mm. Hydrobox v chodbě0.04, spodní/horní hrana1360/2210 mm nad hotovou podlahou, ke stropu415 mm, čelem k zahradě na900mm zesílené podpůrné stěně.
-- Vytápění **40/35 °C**, místnosti20 °C, koupelna25 °C, venku−15 °C. Suterén nevytápěný; referenčně+5 °C, citlivost0 a−15 °C. Korigovaná ztráta domu **4,50 /4,60 /4,89 kW**, nikoli normový výpočet. Kamna PISA RLU jen doplňková; model a přívod spalovacího vzduchu koordinovat s PBŘ.
+- Vytápění **40/35 °C**, místnosti20 °C, koupelna25 °C, venku−15 °C. S.05 vytápěná a otevřená do obytných chodeb; S.01–S.04 nevytápěné, referenčně+5 °C, citlivost0 a−15 °C. Korigovaná ztráta domu **4,96 /5,09 /5,49 kW**, nikoli normový výpočet. Kamna PISA RLU jen doplňková; model a přívod spalovacího vzduchu koordinovat s PBŘ.
 - **4× IVAR.SL DC600** (0.01–0.03 a chodba0.04), **1× SL1000** na uliční straně střední stěny v1.01, **1× Reverso BT400** v koupelně. Pokoje0.01–0.03 cílově nízké otáčky, ostatní smějí vyšší. IVAR skříně1135/1535×579×129 mm +80mm nohy. Reverso565×1100×122 mm, s držáky156 mm, IPX4; spodní hrana200 mm, boky80 mm, nahoře200 mm. Reverso IRC+V2AM a vodní sonda WATER, IVAR ECA644II+V20139.
 - Místní ruční nastavení a automatické udržování; sezóna shodně ručně na LG a FCU. Topná křivka40 °C při−15 /36 °C při+15 zachová práh ventilátoru Reverso nad35 °C. Chodba0.04 vytápí i1.03 prouděním otevřeným schodištěm; WC1.02 temperují okolní místnosti.
 - Oběh22 l/min, projektový prostorový rozsah15–25 l/min; čerpadlo LG až100 %, externí rezerva55 kPa. Kontrolní cesta otevřených větví asi53,7 kPa. Rozvody společné a SL1000 32×3 mm, ostatní20×2 mm. Výchozí otevřené průtoky155/135/225/135/100/570 l/h. Bez druhého čerpadla a hydraulického oddělovače.
@@ -25,7 +25,7 @@ Aktivní zadání k 8. 12. 2026; podrobnosti a odkazy obsahují aktuální zdroj
 - LG pro TV: **PHLTA +PHRSTA0**, ventil **ESBE VZD162/43080400**, G1 Kvs6,230 V SPST přes relé. Pouze jedna dolní patrona **TJ6/4,2,5 kW**, v přírubě M320 mm s výrobcem určeným závitovým adaptérem a těsněním, délka405±10 mm; horní N895 mm zaslepit. Vlastní stykač a bezpečnostní termostat. Pitná expanze **Refix DD25**, výchozí redukce3 bar a pojistný ventil6 bar, směšování proti opaření45 °C.
 - TV55 °C, pokles5 K; hygiena65 °C jednou za7 dní,30 min výdrž, max5 h, start01:00, kontrola dokončení. Nabíjení kompresorem nejvýše60 min, pak30 min obnova prostorů. Bez cirkulace. Vyšší kontrolní spotřeba300 l/den smíchané40 °C, studená10 °C: celkem12,05 kWh/den včetně zásobníku, bez rozvodů. Primární větev: odpor spirály≤20 kPa při1320 l/h, objem≤30 l, UA≥0,5 kW/K jako návrhové zadání dodávky.
 - Chlazení7/12 °C, všechny okenní otvory venkovně stíněny, bez předepsaného g skla. Odhad při+32 °C venku a25 °C uvnitř/RH50 % **6,02 kW**, LG reference7,00 kW, interpolované A32/W7 **7,14 kW**. Parotěsná izolace rozvodů, gravitační kondenzát všech6 FCU. Hydrobox s vaničkou **LG PHDPC**, odvod do koupelny; venkovní odmrazovací voda samostatně.
-- Kondenzát0.01/0.02 přes strop do suterénu aS.04;0.03/0.04 přes nejbližší stěnu do koupelny,0.05 místně u sprchy;1.01 přes strop do chodby a koupelny. Vyústění čistitelné, ochrana proti zápachu a přetečení.
+- Kondenzát0.01/0.02 přes strop do suterénu aS.04;0.03 přes nejbližší stěnu do koupelny; FCU v S.05 přes stěnu do S.04,0.05 místně u sprchy;1.01 přes strop do chodby a koupelny. Vyústění čistitelné, ochrana proti zápachu a přetečení.
 - Elektro: **3×32 A**. HU071MR a pomocná elektronika L3,15,7+0,6 A,C20,3×4 mm². Dohřev HN091MR L2,3 kW ze6 kW, **SW2 #6 ON /#7 OFF**, B16,3×4 mm². Patrona TV L1,2,5 kW. HERU L2,C10,bez dohřevu. Nad30 A odložit TV; nad31 A přes **CN_EXT Simple operation** celý zdroj; návrat min10 min+120 s rezervy do28 A. Síť zdroje se nevypíná.
 - Akustika LG: katalog60/tichý58 dB(A), nikoli maxima všech provozních bodů. Návrhová obálka63 ve dne /61 v noci zahrnuje3dB nejistotu; **22–06 tichý režim**. Šíření navíc zahrnuje3 dB pro odrazy, bez zápočtu stínění a převýšení. Uliční okna Rw+Ctr≥40 za celé okno, Uw≤1,2; vchodové dveře Ud≤1,2. Vyhodnocení a podmínky VYT-01/05.
 
@@ -36,7 +36,7 @@ Aktivní zadání k 8. 12. 2026; podrobnosti a odkazy obsahují aktuální zdroj
 - Příslušenství Pressure Control IQC; normální režim 240/240 m³/h, ruční boost 300/300 m³/h na 20 minut.
 - Hliníkový rotační výměník a pozinkované vnitřní panely. Polymerní části zahrnují oběžná kola PA66-GF25, těsnění EPDM, PP kartáčové těsnění a pásky s PVC/PE.
 - Vestavěný dohřev 1,2 kW, celkový katalogový příkon 1,41 kW; horní hrdla Ø 125 mm s přechody na hlavní DN 200.
-- Umístění: nevytápěný suterén, S.04 na stěně k S.05; spodní hrana 800 mm nad podlahou, servisní prostor 800 mm.
+- Umístění: temperovaný schodišťový prostor S.05 v 1.PP, zahradní levý roh na stěně k S.04, čelo doprava. Od obou stěn 50 mm, od průchodu S.04–S.05 154 mm; spodní hrana 800 mm nad podlahou S.05, servisní prostor 800 mm.
 - Ověřit přenos hluku ze suterénu a tlumení pro cíl nejvýše 25 dB(A) v pokojích 0.01–0.03; rozměry jednotky 796 × 492 × 759 mm, hmotnost 66 kg.
 - Standardní odvod kondenzátu se u rotační HERU nenavrhuje; chladné potrubí se parotěsně izoluje. Samostatný odvod potřebuje všech šest chladicích FCU a odvod z vaničky LG PHDPC pod hydroboxem; venkovní TČ má navíc vodu z odmrazování.
 
@@ -66,7 +66,6 @@ Aktivní zadání k 8. 12. 2026; podrobnosti a odkazy obsahují aktuální zdroj
 | Kročejová minerální vata | 30 mm, SK2 a SK3 | 0,040 |
 | Podlahový polystyren EPS | 120 mm, SK3 | 0,040 |
 | Perimetrický polystyren XPS | 100 mm, SK6 | 0,040 |
-| Minerální vata pod schody | 200 mm, SK7 | 0,040 |
 
 Hodnoty jsou sjednoceny s aktuálními požadavky ve skladbách modelu. Zjednodušená zimní bilance D.1.2.1-VYT-02 používá tato konzervativnější λ, nikoli dřívější hodnoty 0,035–0,038; skutečné výrobky mohou mít nižší vodivost.
 
@@ -82,9 +81,17 @@ Finální povrch 10 mm; cementový potěr 60 mm; kročejová minerální vata 30
 
 Finální povrch 10 mm; cementový potěr 60 mm; kročejová minerální vata 30 mm; podlahový EPS 120 mm; MIAKO 210 mm; omítka 15 mm. Na spodní straně MIAKO není další izolace.
 
-## SK4 – podlaha nevytápěného suterénu
+## SK4 – podlaha suterénu S.01, S.02 a S.04
 
-Cementový potěr 65 mm; hydroizolace 5 mm; železobetonová deska 150 mm. Bez tepelné izolace.
+Betonový potěr 60 mm; podlahový EPS 20 mm; hydroizolace 5 mm; železobetonová deska 150 mm. Nad horním lícem desky celkem 85 mm, hotová podlaha 415,355 m Bpv.
+
+## SK8 – podlaha suterénu S.05
+
+Sádrovláknitý podlahový prvek 20 mm, Rigidur E20 nebo rovnocenný; podlahový PIR 80 mm, λD ≤ 0,023 W/(m·K), CS(10) ≥ 200 kPa; hydroizolace 5 mm; železobetonová deska 150 mm. Prvek je z výroby spojený ze dvou desek 10 mm, s lepenými a mechanicky zajištěnými polodrážkami, celoplošně podepřený izolací na rovném podkladu. Nad horním lícem desky celkem 105 mm, hotová podlaha 415,375 m Bpv; oproti S.02 a S.04 výše o 20 mm, přechod v prahu dveří. Jde o nenosnou podlahovou skladbu na desce na terénu, nikoli nosnou konstrukci podesty. Nosné prvky schodiště se neopírají pouze o suchou podlahu a izolaci.
+
+## SK9 – podlaha garáže S.03
+
+Betonový potěr 70 mm; hydroizolace 5 mm; železobetonová deska 150 mm. Nad horním lícem desky celkem 75 mm, hotová podlaha 415,345 m Bpv.
 
 ## SK5 – obvodové zdi obytných podlaží
 
@@ -92,11 +99,11 @@ Finální fasádní vrstva 5 mm; fasádní minerální vata 200 mm; VPC 240 mm (
 
 ## SK6 – obvodové zdi suterénu
 
-Finální fasádní vrstva 5 mm v nadzemní části; XPS 100 mm; ztracené bednění s betonovou výplní 300 mm; bez vnitřní omítky.
+Finální fasádní vrstva 5 mm v nadzemní části; XPS 120 mm; ztracené bednění s betonovou výplní 300 mm; bez vnitřní omítky.
 
-## SK7 – podlaha pod schody
+## SK7 – zrušená skladba
 
-Dřevo 50 mm; minerální vata 200 mm; SDK 12,5 mm. Výškové uspořádání obsahuje vzduchové mezery podle řezu C–C. Spodní podhled je ve stejné výšce jako zbytek dokončeného stropu suterénu.
+Původní uzavření nad budoucími suterénními schody bylo odstraněno při vložení schodiště 10. 12. 2026. Identifikátor zůstává neobsazený; SK8 a SK9 se nepřečíslovávají.
 
 ## Podklady pro vodivosti izolací
 

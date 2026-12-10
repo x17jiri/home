@@ -30,7 +30,7 @@ Zdrojem vody pro objekt je přípojka vody 32 mm.
 
 Vnitřní vodovod je navržen podle ČSN EN 806-1, ČSN EN 806-2, ČSN EN 806-3, ČSN EN 806-4, souvisejících norem a předpisů.
 
-Zásobování využije stávající připojení na veřejný vodovod; navazující vedení z PE100 RC d32×3,0 mm bude upraveno pro novostavbu a přivedeno do místnosti S.04 v 1.PP. Vnitřní rozvod začíná napojením na přístupnou vodoměrnou sestavu u vstupních dveří. Potrubí a vodoměrná sestava budou chráněny proti zamrznutí. Pitná voda bude přivedena do koupelny a rozdělena do rozvodu studené vody a na přívod pro zásobník teplé vody.
+Zásobování využije stávající připojení na veřejný vodovod; navazující vedení z PE100 RC d32×3,0 mm bude upraveno pro novostavbu a přivedeno do místnosti S.04 v 1.PP. Vnitřní rozvod začíná napojením na přístupnou vodoměrnou sestavu v S.04 zahradním směrem od vstupních dveří, mimo jejich otevírání a u dokončeného líce izolační předstěny. Potrubí a vodoměrná sestava budou chráněny proti zamrznutí. Pitná voda bude přivedena do koupelny a rozdělena do rozvodu studené vody a na přívod pro zásobník teplé vody.
 
 Rozvody jsou navrženy v systému flexibilního rozvodu z pětivrstvých PE-X trubek s hliníkovou vrstvou.
 
@@ -73,7 +73,7 @@ Kanalizace je navržená z plastů. Svody pod podlahou v rostlém terénu budou
 
 Při letním chlazení se odvede kondenzát **od všech šesti fan-coilů (pět IVAR a jeden Reverso BT400)** a z doplňkové vaničky **LG PHDPC** pod hydroboxem HN091MR. Preferuje se gravitační vedení se souvislým spádem podle montážního návodu; skutečné výšky odtoků a napojení se dopracují do výkresů. Kde gravitační odvod není možný, doplní se přístupné čerpadlo s poruchovým blokováním chlazení příslušné jednotky. Napojení bude chráněno proti zápachu i při dlouhodobém vyschnutí a přístupné pro čištění. Tyto odtoky nelze nahradit jediným napojením v místě větrací jednotky. Voda z odmrazování venkovního TČ se řeší samostatně s ochranou proti zamrzání a namrzání přístupových ploch.
 
-Větrací jednotka **HERU 100 T EC-y2 v S.04** má rotační výměník bez standardně předepsaného kondenzátního připojení. Potrubí se opatří parotěsnou izolací podle části VZT; případné potřebné odvodnění potrubních tras se určí podle jejich konečného provedení.
+Větrací jednotka **HERU 100 T EC-y2 v S.05** má rotační výměník bez standardně předepsaného kondenzátního připojení. Potrubí se opatří parotěsnou izolací podle části VZT; případné potřebné odvodnění potrubních tras se určí podle jejich konečného provedení.
 
 #### 4.2.2 Dešťová kanalizace
 
@@ -128,3 +128,8 @@ V celém objektu jsou uvažovány zařizovací předměty běžného standardu. 
 | počet |  | 2 | 1 |  | 1 | 1 | 2 |  |
 |  | 0 | 0.08 | 0.04 | 0 | 0.09 | 0.04 | 0.02 | 0 |
 | Qᵈ | ![](<assets/zti-report/media/image2.svg>); l/s |  |  |  | 0.52 |  |  |  |
+
+
+### Koordinace suterénu – 10. 12. 2026
+
+S.05 je vytápěná a oddělená těsnými dveřmi od S.02 a S.04; garáž je s S.04 propojena volným otvorem. Vodoměr a rozvody v S.04 jsou proto nadále v nevytápěné části a vyžadují ochranu před zamrznutím. Kondenzát FCU v S.05 se vede přes nejbližší stěnu do kanalizace v S.04, se spádem, čistitelným napojením a ochranou proti zápachu. Prostupy zachovají souvislost izolace a vzduchotěsnost oddělení S.05.

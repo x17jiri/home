@@ -273,45 +273,79 @@ clear to the S.05 beam ends. S.04's MIAKO concrete
 cover follows the beam/block footprint; the floor and ceiling finish layers
 retain their separate 30 mm chimney opening.
 
-S.05 has two independent `basement_ceiling_storey.miako_slab()` specifications,
-one on each side of the HEB. Both run along X, with rows ordered garden to street.
+S.05 has one editable `basement_ceiling_storey.miako_slab()` specification,
+`basement_ceiling_s05`, on the garden side of the HEB. Its layout matches
+`ceiling_stairway` one floor higher: four beams, one wide bay and two narrow
+bays, 1785 mm wide. The separate `basement_s05_garden_structure` list remains
+editable independently. Its footprint runs from Y = 3.470 to 5.255 m.
 `BASEMENT_S05_BEAM_LENGTH = 2.50 m` and
-`BASEMENT_S05_STAIRWAY_BEARING = 0.125 m` set the span and bearing from the
-actual internal wall face. The opposite west-wall bearing is 175 mm.
-`BASEMENT_S05_HEB_CLEARANCE = 0.05 m` anchors each section to its own HEB face,
-so neither section overlaps the steel. There are no blocks between sections.
-The garden section, `basement_ceiling_s05`, uses
-`basement_s05_garden_structure`: four beams and three wide bays, 2035 mm wide.
-Its street edge stays 50 mm beyond the HEB's garden face; its garden edge
-extends 15 mm onto the garden-room wall. Editing its rows grows the layout
-towards the garden without moving the street section or upstairs ceiling.
-The street section, `basement_ceiling_s05_front`, has a literal `structure`
-list with three beams and two wide bays, 1410 mm wide. Its garden edge sits
-50 mm beyond the HEB's street face. It leaves a 1270 mm clear opening from
-the inside front-wall face. `BASEMENT_S05_MIN_STAIR_OPENING = 1.20 m` enforces
-the minimum opening when editing this section.
-`basement_stair_opening_length` follows the actual nearest ceiling edge.
-The under-stairs floor, timber board and plasterboard coverage follow
-this updated opening automatically. Both sections contribute to the S.05
-beam schedule; both drawings dimension the separate 50 mm HEB clearances.
-All five basement ceilings have explicit editable structure lists.
+`BASEMENT_S05_STAIRWAY_BEARING = 0.125 m` retain the actual 125/175 mm
+internal/west wall bearings. The garden MIAKO starts 50 mm beyond the HEB.
+There is no street-side MIAKO section; the beam schedule counts only the
+four remaining S.05 beams.
 
-S.05 also has a separate native I-section `basement_s05_edge_heb` (HEB180)
-at its street edge. `BASEMENT_S05_HEB_MIDDLE_BEARING = 0.12 m` and
-`BASEMENT_S05_HEB_WEST_BEARING = 0.15 m` derive its endpoints from the actual
-wall faces, giving a current 2470 mm length. Its garden
-flange edge follows the actual upper stair flight's arrival through
-`BASEMENT_S05_HEB_GARDEN_Y = upper_stairs.end[1]`. The front edge is one HEB
-flange width (180 mm) towards the street: currently 2760 mm from the
-ground-floor wall's inside face and 2730 mm from the basement wall's.
-The two S.05 sections follow their respective HEB faces with 50 mm clearance.
-Its steel is centred vertically in the structural ceiling, leaving 15 mm
-above and below the profile. Both ceiling plans label the HEB and dimension that front edge.
-The HEB is separate from the MIAKO beam counts.
+The native I-section `basement_s05_edge_heb` (HEB180) now aligns in plan with
+`ceiling_stairway_edge_heb`: its street flange edge is Y = 3.240 m, its garden
+edge Y = 3.420 m. This is 3000 mm from the ground-floor front wall's inside
+face, or 2970 mm from the basement wall's. The basement HEB retains its
+120 mm middle-wall and 150 mm west-wall bearings, 2470 mm total length, and
+is vertically centred in the 210 mm ceiling. Both basement ceiling drawings
+show the HEB position and the single 50 mm garden-side clearance.
 
-There are six basement slab assemblies, grouped into five room schedules;
-beam counts follow their editable structures. Finish coverage uses the
-basement floor polygons independently of these assemblies.
+`basement_stair_opening_length` follows the HEB's street edge. The ground
+hallway floor build-up is explicitly cut back to this opening, including
+when its edge extends gardenward beyond the bathroom partition. The former
+SK7 closure remains removed. The basement stairs retain seven lower and
+eight upper risers; their upper arrival is 30 mm before the HEB. Coordination
+of the HEB bearing above the S.04–S.05 door lintel, the stair end connections,
+are tracked in TODO.md. The former hallway FCU has moved below the basement upper flight.
+
+There are five basement slab assemblies, grouped by room; all have explicit
+editable structures. Finish coverage uses the basement floor polygons
+independently of these assemblies.
+
+The S.03–S.04 passage and S.04–S.05 door opening share
+`basement_s04_side_door_start_y`, measured from the garden divider using
+`BASEMENT_S04_S05_DIVIDER_CLEARANCE`. Their rough Y interval is
+3.220–4.220 m, centres Y = 3.720 m. S.03–S.04 is now the unfilled
+`basement_garage_opening`: the 1000 mm aperture and lintel remain, with no
+IfcDoor, frame, swing symbol or door-size annotation. S.04–S.05 retains its
+insulated door. The garage switch and proposed fire-escape route follow
+the passage. Previous casing/swing clearance figures in pbr_zdroje.md are
+historical; chimney cleaning access remains a design requirement.
+
+The S.04 water-meter placeholder is 600 x 550 x 500 mm, centred at
+(5.4575, 1.545) m, approximately 605 mm gardenward of its previous position.
+Its rear is 50 mm from the finished lining; its street edge clears the
+front-door plan swing by 150 mm. Its 800 mm mounting height is unchanged.
+The S.04 width dimension is moved gardenward to keep the symbol readable.
+
+A heating screen for moving the hallway SL600 to S.05 is reproducible with
+`.venv-pdf/bin/python heating_stairwell_check.py`; results are in
+`build/house2/stairwell_heating_check.json`. On 10 December 2026 the current
+IFC gave 545 W for S.05, 431 W for 0.04 and 276 W for 1.03, 1251 W total,
+at indoor 20 C / outdoor -15 C / unheated basement 5 C / ground 0 C.
+The screen treats all buried exterior wall area as exposed to outdoor air,
+counts only the continuous 100 mm wool rather than the additional framed
+50 mm, assumes sealed internal doors U=1.2, and ignores equipment/bathroom
+heat gains. Cold-floor loss above warm S.05 is excluded to avoid double
+counting. Delta-U=0.05 and operational infiltration 0.10 ACH are allowances,
+not measured thermal bridges or leakage. The result is a steady-state
+screen, not EN 12831, ISO 13370 or a proof of natural air circulation.
+
+At water 40/35 C and room 20 C the existing SL600 reference gives estimated
+low/medium/maximum output 0.93/1.68/2.34 kW. Medium remains at 1.42 kW with
+the existing additional 15% derating. An adverse case with doubled bridge
+and infiltration allowances plus U=2.0 internal doors reaches 1.67 kW,
+requiring higher speed if the 15% output allowance is retained. The normal
+1251 W load requires about 215 l/h at 5 K water difference, versus the old
+hallway branch setting of 135 l/h. The emitter now sits under the basement upper flight in S.05, 50 mm from
+the S.04 wall and 50 mm streetward of the flight garden end. Its circuit
+remains shared with the other FCUs, with a matching basement riser; the
+condensate route goes through the wall into S.04. A new `vytapeni_basement`
+plan is D.1.2.2-VYT-03. The 215 l/h figure applies to a 5 K water drop;
+hydraulic balancing is separate from this steady-state heat-loss check. Fan-speed references remain estimates derived from
+INNOVA data and LMTD scaling, not newly certified IVAR 40/35 performance.
 The basement ceiling bottom is Z = −0.210 m and its top is Z = 0.
 With the current settings:
 
@@ -445,32 +479,22 @@ In the street view, both the garage and S.05 entrance have separate terrain
 pockets lowered to the basement finished floor, following their construction
 openings. Both use the same 300 mm stone side walls up to elevation 416.0 m,
 controlled by `GARAGE_RETAINING_WALL_WIDTH` and `GARAGE_RETAINING_WALL_TOP_ELEVATION`.
-The basement stairs, landing, railings and stair annotations are omitted.
-Their layout coordinates and the existing ceiling opening remain reserved for
-future installation. The floor below the existing stairs closes the former
-descending entrance, so there is no full-height wooden guard wall across it.
-The hallway floor continues beneath the retained ground-to-upper stairs to
-the street edge of the ceiling above S.05 (`basement_stair_opening_end_y`).
-Both insulation and floor build-up follow that edge. The remaining opening
-towards the front wall is closed by `ground_stair_opening_board`, a 50 mm
-timber board with its top flush with the finished ground floor. CC centres
-200 mm of drawing-only rockwool batting between that board's underside and
-the top of `basement_stair_opening_plasterboard`. This 12.5 mm panel's bottom
-aligns with the regular plastered basement ceiling.
-`GROUND_STAIR_OPENING_AIR_GAP_THICKNESS` calculates the surrounding air space.
-Skladba 7 lists the timber, mineral wool and plasterboard for this
-detail on all section sheets; its SK7 marker appears only in CC.
+The basement stairs are installed: seven lower and eight upper risers, with
+980 mm flights and a 240 mm centre gap. S.05 is part of the warm enclosure.
+The ground hallway floor stops at the actual stair opening. The former SK7
+board, wool and plasterboard closure has been removed; SK7 stays reserved.
+S.05 has a PIR80 + dry-floor20 build-up above the common waterproofing.
+The cold rooms have EPS20 + screed60, and the garage concrete70.
+See `s05_tepelna_obalka.md` for the thermal screen and unimplemented fallbacks.
 `INSULATION_LAMBDA_D_MAX` defines the maximum declared conductivities in
 W/(m K) printed with the insulation layers in the shared SK1–SK7 list:
-roof and under-stairs wool 0.038, facade wool 0.036, floor wool and EPS 0.037,
-and perimeter XPS 0.035. These are product requirements; PENB calculations
+roof, facade and floor wool / EPS / perimeter XPS currently 0.040.
+The separate S.05 floor uses PIR with declared conductivity at most 0.023. These are product requirements; PENB calculations
 must use the appropriate design values and account for timber and other
 thermal bridges. Current specifications and manufacturer references are in
 `vrstvy.md`; its former PIR and 350 mm roof notes have been superseded.
-`GROUND_STAIR_OPENING_BOARD_THICKNESS` and
-`GROUND_STAIR_OPENING_INSULATION_THICKNESS`, together with
-`GROUND_STAIR_OPENING_PLASTERBOARD_THICKNESS`, control this detail. CC also labels
-the washing machine and ground-floor recuperation unit.
+The former under-stairs closure parameters no longer exist. CC labels the
+washing machine; the ventilation unit is now in S.05.
 The bathroom SDK's hallway face aligns
 with the front edge of the opening in the 300 mm Ytong stairway wall; the concrete
 ceiling grid stays fixed independently of this partition movement.
@@ -1028,17 +1052,10 @@ shows both flights, one continuous ascent arrow, and a stair configuration note.
 and side stringers for the ground-to-upper stairway, with a wooden middle landing.
 Set it to `"monolithic"` to restore the sloped concrete flights and landings.
 
-Six continuous timber posts (`stair_landing_posts`) support the middle landing
-from the top of the basement foundation slab to the landing underside.
-`STAIR_LANDING_POST_SIZE = (0.12, 0.12)` sets their section. Two rows of three
-place four posts at the inset corners and two halfway across X. Their outer
-faces follow the actual basement S.05 wall faces: five posts touch a basement
-wall, leaving 5 mm clearance to the ground-floor front and stairway walls and
-30 mm to the west wall. The posts belong to the basement and are also included
-in ground-floor plans.
-The basement's `LEGENDA PRVKŮ` identifies them as "Podpěrný sloupek podesty"
-with their 120 × 120 mm section and the yellow `timber_post_section` sample,
-matching the purlin-post entry in `upper`.
+The former six timber landing posts are removed. Two transverse HEB180
+support the ground-to-upper middle landing, with 200 mm end bearings and
+four-sided 15 mm PROMATECT-200 protection. The basement middle landing
+and stair connections still require the structural detailing recorded in TODO.
 
 Wooden banisters run along the inner edges of both retained flights.
 Each `railing_path("right", inset=STAIR_RAILING_INSET)`
@@ -1673,14 +1690,16 @@ the hallway's second half, with a 50 mm gap before the nearby VPC segment.
 It faces into the hallway (-X, `rotation=-90`).
 `UPPER_BASIN_SIZE` controls its plan size;
 its top remains 850 mm above the finished floor. The
-HERU 100 T EC-y2 recuperation unit is mounted in basement S.04 on the
-wall shared with S.05, streetward of the opening. `RECUPERATION_SIZE` is
-796 × 492 × 759 mm (width, depth, overall height). Its width runs along Y;
-`basement_recuperation_center` follows the S.04 wall face and opening position.
-`RECUPERATION_WALL_CLEARANCE` is 50 mm and
-`RECUPERATION_OPENING_CLEARANCE` is 200 mm. The unit starts 800 mm above the
-finished basement floor (`RECUPERATION_BOTTOM_ABOVE_FLOOR`); an 800 mm service
-zone faces into S.04 (`RECUPERATION_SERVICE_CLEARANCE`).
+HERU 100 T EC-y2 recuperation unit is mounted in the garden/left corner of
+S.05, on the S.04 dividing wall, facing right into S.05 (`rotation=90`).
+`RECUPERATION_ROOM_ID` selects its room and finished-floor datum.
+`RECUPERATION_SIZE` is 796 × 492 × 759 mm (width, depth, overall height).
+Its width runs along Y; `basement_recuperation_center` follows the room's
+left and garden wall faces with 50 mm corner gaps. The casing clears the
+S.04–S.05 doorway by 154 mm (`RECUPERATION_OPENING_CLEARANCE` requires 150 mm).
+Its bottom is 800 mm above the S.05 finished floor, with 691 mm above the
+casing and an 800 mm service zone facing right. Its dedicated socket sits
+between the casing's street edge and the door jamb, on the S.05 wall face.
 Run `python house2.py vetrani_basement` for the new D.1.2.2-VZT-03 equipment
 plan, or `vetrani` for all three ventilation plans. Ground and upper plans
 refer to the basement drawing without projecting another unit. Basement and

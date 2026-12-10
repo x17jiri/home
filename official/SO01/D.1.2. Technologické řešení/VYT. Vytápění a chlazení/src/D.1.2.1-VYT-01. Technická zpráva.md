@@ -26,9 +26,9 @@ Suterén nebude vytápěn. V obytných podlažích budou jedinými koncovými za
 
 ### 2.1. Popis objektu
 
-Rodinný dům má suterén, přízemí a obytné podkroví. V přízemí jsou tři pokoje, koupelna a chodba se schodištěm. V podkroví se nachází obývací pokoj s kuchyňským koutem, chodba s umyvadlem a pračkou a samostatné WC. Suterén obsahuje skladovací a garážové prostory.
+Rodinný dům má suterén, přízemí a obytné podkroví. V přízemí jsou tři pokoje, koupelna a chodba se schodištěm. V podkroví se nachází obývací pokoj s kuchyňským koutem, chodba s umyvadlem a pračkou a samostatné WC. Suterén obsahuje skladovací a garážové prostory; S.05 je vytápěná a propojená s chodbami obytných podlaží otevřeným schodištěm.
 
-Pro tepelnětechnický výpočet se použijí aktuální skladby konstrukcí, rozměry, výplně otvorů a vazby k nevytápěnému suterénu ze stavební části. Větrání s rekuperací tepla řeší samostatná část D.1.2 VZT; její návrhové průtoky a účinnost se zohlední při výpočtu tepelných ztrát. Fan-coily zajišťují úpravu teploty vnitřního vzduchu, přívod čerstvého vzduchu zajišťuje větrací soustava.
+Pro tepelnětechnický výpočet se použijí aktuální skladby konstrukcí, rozměry, výplně otvorů a vazby k nevytápěným místnostem S.01–S.04; S.05 je součástí vytápěného schodiště ze stavební části. Větrání s rekuperací tepla řeší samostatná část D.1.2 VZT; její návrhové průtoky a účinnost se zohlední při výpočtu tepelných ztrát. Fan-coily zajišťují úpravu teploty vnitřního vzduchu, přívod čerstvého vzduchu zajišťuje větrací soustava.
 
 ### 2.2. Návrhové podmínky
 
@@ -46,7 +46,7 @@ Pro tepelnětechnický výpočet se použijí aktuální skladby konstrukcí, ro
 
 - Aktuální stavební půdorysy, řezy a skladby konstrukcí části D.1.1 a konstrukční podklady části D.2.
 - Koordinační podklady částí D.1.2 ELE – elektroinstalace, D.1.2 ZTI – zdravotně technické instalace a D.1.2 VZT – řízené větrání.
-- Zadání investora: sestava LG THERMA V, pět fan-coilů IVAR a jeden Reverso BT400, vytápění i chlazení, zásobník TV 400 l, nevytápěný suterén a doplňková kamna.
+- Zadání investora: sestava LG THERMA V, pět fan-coilů IVAR a jeden Reverso BT400, vytápění i chlazení, zásobník TV 400 l, vytápěná S.05 se schodištěm, studené místnosti S.01–S.04 a doplňková kamna.
 - Výrobní podklady uvedené u příslušných zařízení níže.
 
 Výstupy této profesní části tvoří tato technická zpráva a související výkresy:
@@ -73,7 +73,7 @@ Konkrétní výrobce oken ani stínicích boxů se nepředepisuje. Zachovávají
 
 **Solární faktor zasklení g ani kombinace skla a stínění gtot nemají stanovenou číselnou přejímací mez.** Pro orientační chladicí výpočet se používá g =0,60, podíl skla 75 % otvoru a činitel spuštěného venkovního stínění 0,35. Jde o výpočtové předpoklady, nikoli závazek při objednávce oken. VYT-04 obsahuje citlivosti pro g 0,50–0,65 a účinnost stínění vyjádřenou činitelem 0,25–0,50. Tepelný parametr Uw ani akustický parametr Rw +Ctr nejsou solárním faktorem.
 
-Venkovní stínění se navrhuje na všech oknech domu. Chladicí bilance zahrnuje obytná podlaží; suterén se aktivně nechladí. Značka, typ boxu a pohonu zůstávají volitelné. Montáž zachová souvislou tepelnou izolaci, vzduchotěsnost a akustickou ochranu a nezasáhne nosný překlad ani věnec. Výpočet bez číselných přejímacích mezí neposkytuje neomezenou záruku 25 °C pro libovolné sklo či polohu lamel.
+Venkovní stínění se navrhuje na všech oknech domu. Chladicí bilance zahrnuje obytná podlaží; S.05 ani ostatní suterén se aktivně nechladí. Chodby 0.04 a 1.03 nemají po přesunu FCU vlastní těleso; pasivní předávání chladu ze sousedních místností není zárukou dosažení 25 °C v chodbách. Značka, typ boxu a pohonu zůstávají volitelné. Montáž zachová souvislou tepelnou izolaci, vzduchotěsnost a akustickou ochranu a nezasáhne nosný překlad ani věnec. Výpočet bez číselných přejímacích mezí neposkytuje neomezenou záruku 25 °C pro libovolné sklo či polohu lamel.
 
 ## 3. Základní koncepční řešení
 
@@ -83,7 +83,7 @@ Za hydraulickým modulem bude uzavřená dvoutrubková soustava s nuceným oběh
 
 Soustava bude mít společný režim vytápění nebo chlazení. Jednotlivé místnosti budou regulovány samostatně, avšak dvoutrubkové zapojení neumožní současné vytápění jedné místnosti a chlazení jiné. Při požadavku na ohřev TV bude tepelné čerpadlo přepnuto do režimu nabíjení zásobníku; nastavení 55 °C, nabíjecí blok nejvýše 60 minut a následný prostorový interval nejméně 30 minut stanovuje VYT-05.
 
-Chodba 0.04 má vlastní **IVAR.SL DC600 pod horním ramenem schodiště**. Tato jednotka podle přijaté koncepce vytápí také chodbu 1.03 přirozeným stoupáním a cirkulací teplého vzduchu v otevřeném schodišti. Její výkonový rozpočet zahrnuje obě chodby, při suterénu +5 °C asi **644 W**. Vnitřní WC 1.02 je obklopeno vytápěnými místnostmi a temperováno přestupem tepla z těchto prostorů; samostatné těleso se zde nenavrhuje. Jeho malá ztráta se bilančně přidává k obývacímu pokoji. Jde o zvolené návrhové předpoklady.
+Společné prostory vytápí **IVAR.SL DC600 v S.05 pod horním ramenem suterénního schodiště**. Jednotka podle přijaté koncepce vytápí S.05 a chodby 0.04 a 1.03 přirozeným stoupáním a cirkulací teplého vzduchu v otevřeném schodišti. Místní bilanční kontrola při +20 °C uvnitř, −15 °C venku, +5 °C v nevytápěných suterénních místnostech a 0 °C v podloží vychází přibližně **1,16 kW** (se započtením vnitřního přestupu z teplejší koupelny; kontrola bez tohoto zisku asi 1,25 kW). Při vodě 40/35 °C má jednotka odhadovaný výkon 1,68 kW na střední rychlost; po dodatečné 15% výkonové srážce 1,42 kW. Zvolené seřízení a řízení zachová cirkulaci mezi podlažími; bilanční kontrola sama neurčuje rozložení teplot. Vnitřní WC 1.02 je obklopeno vytápěnými místnostmi a temperováno přestupem tepla z těchto prostorů; samostatné těleso se zde nenavrhuje. Jeho malá ztráta se bilančně přidává k obývacímu pokoji. Jde o zvolené návrhové předpoklady.
 
 ## 4. Zdroj tepla a chladu
 
@@ -202,7 +202,7 @@ Budou použity svisle osazené ventilokonvektory **IVAR.SL DC** s regulovatelný
 | FCU-03 | 0.03 Pokoj 3 | IVAR.SL DC600 | Pod uličním oknem |
 | FCU-04 | 0.05 Koupelna | Reverso BT400 | U stěny k pokoji 3, 80 mm od příčky s dveřmi |
 | FCU-05 | 1.01 Obývací pokoj + KK | IVAR.SL DC1000 | Uliční strana střední stěny, východně od velkého otvoru |
-| FCU-06 | 0.04 Chodba | IVAR.SL DC600 | U schodišťové stěny pod horním ramenem schodiště |
+| FCU-06 | S.05 Schodiště | IVAR.SL DC600 | U stěny k S.04 pod horním ramenem suterénního schodiště; slouží také chodbám 0.04 a 1.03 |
 
 Celkem **4× SL600, 1× SL1000, 1× Reverso BT400**. Koupelnová jednotka je zvolena v provedení dle návodu **MIU.REBATH.015.22**: skříň **565 × 1100 × 122 mm** (šířka × výška × hloubka), celková hloubka s držáky ručníků **156 mm**, krytí **IPX4 pro koupelnové použití**. Model zahrnuje celý tento obal. Jednotka visí u stěny k pokoji 3, spodní hrana je **200 mm nad hotovou podlahou**; boční prostor je nejméně 80 mm a odstup nad jednotkou nejméně 200 mm. Jednotka je u dveřní příčky s odstupem 80 mm; dveře koupelny se otevírají ven do chodby. Pravostranné hydraulické přípojky jsou G 3/4, odvod kondenzátu 16 mm. Montážní přístupy k filtrům, armaturám a kondenzátu zůstanou volné.
 
@@ -230,7 +230,7 @@ V obývacím pokoji je navržena jediná jednotka SL 1000 na uliční straně st
 
 Pro nejchladnější dny investor připouští provoz obývacího pokoje s vyššími a hlučnějšími otáčkami ventilátoru nebo doplňkové vytápění kamny na kusové dřevo. Závazným zimním zadáním je +20 °C, v koupelně +25 °C. Dřívější porovnání +25 °C ve všech místnostech není návrhovým stavem. Kamna zůstávají ručně obsluhovaným doplňkovým zdrojem; toto provozní rozhodnutí nenahrazuje automatické řízení elektrického dohřevu tepelného čerpadla.
 
-Hydrobox je na zahradní straně krátké zesílené SDK stěny délky **900 mm v chodbě 0.04**, čelem k zahradě. Spodní / horní hrana je **1360 /2210 mm nad hotovou podlahou**; ke spodku nosného stropu zbývá **415 mm**; nad jednotkou se zachová nejméně 300 mm. Před jednotkou se vyhradí servisní prostor alespoň 600 mm a přístup ke spodním přípojkám. Kruhový zásobník TV Ø710 mm je na opačné straně této stěny, v **1000mm nice** u schodišťové stěny; umyvadlo je v koupelně, mimo půdorys hydroboxu. Buffer je nad zásobníkem podle kapitoly 4.2. Zásobník používá spodní anodu v revizní přírubě; horní druhá anoda je podle návodu volitelná a neosazuje se. Přístup ke spodní přírubě se zachová i při osazení dolní topné patrony. Chodbový FCU zůstává pod horním ramenem schodiště.
+Hydrobox je na zahradní straně krátké zesílené SDK stěny délky **900 mm v chodbě 0.04**, čelem k zahradě. Spodní / horní hrana je **1360 /2210 mm nad hotovou podlahou**; ke spodku nosného stropu zbývá **415 mm**; nad jednotkou se zachová nejméně 300 mm. Před jednotkou se vyhradí servisní prostor alespoň 600 mm a přístup ke spodním přípojkám. Kruhový zásobník TV Ø710 mm je na opačné straně této stěny, v **1000mm nice** u schodišťové stěny; umyvadlo je v koupelně, mimo půdorys hydroboxu. Buffer je nad zásobníkem podle kapitoly 4.2. Zásobník používá spodní anodu v revizní přírubě; horní druhá anoda je podle návodu volitelná a neosazuje se. Přístup ke spodní přírubě se zachová i při osazení dolní topné patrony. FCU společných prostor je pod horním ramenem suterénního schodiště v S.05.
 
 ### 5.3. Návrhové teploty vody
 
@@ -266,7 +266,7 @@ Odvod kondenzátu je koncepčně navržen **gravitačně** od všech šesti jedn
 | FCU-03 / 0.03 Pokoj 3 | Přes nejbližší stěnu do koupelny 0.05 a zde napojení na kanalizaci |
 | FCU-04 / 0.05 Koupelna | Místní napojení na kanalizaci v blízkosti odvodu sprchy |
 | FCU-05 / 1.01 Obývací pokoj + KK | Prostup stropem mezi obytnými podlažími do chodby 0.04; dále chodbou do koupelny 0.05 k napojení na kanalizaci |
-| FCU-06 / 0.04 Chodba | Přes nejbližší stěnu do koupelny 0.05 a zde napojení na kanalizaci |
+| FCU-06 / S.05 Schodiště | Prostup stěnou do S.04 a gravitačně ke kanalizaci; napojení s ochranou proti zápachu |
 
 Jde o určení tras a míst napojení pro koordinaci profesí, nikoli zaměření každého kolena nebo potvrzení provedených prostupů. Čerpadla kondenzátu se v této koncepci nepředepisují. Vodorovné úseky se provedou se souvislým spádem; pro IVAR nejméně **3 %**, pro Reverso BT400 podle jeho montážních pokynů. Při dopracování se ověří výšky odtokových hrdel a přípojek, potřebný spád, dimenze a možnost čištění. Prostupy stropy se koordinují s nosnými prvky.
 
@@ -274,7 +274,7 @@ Napojení v koupelně a v S.04 bude chráněno proti pronikání zápachu z kana
 
 Odvod kondenzátu z doplňkové vaničky **LG PHDPC**, povede od hydroboxu v chodbě 0.04 k napojení na kanalizaci v koupelně 0.05, s odpovídající ochranou proti zápachu. Trasa zachová gravitační spád a přístup pro čištění. Trasy a návaznosti se převezmou do kanalizační části; detailní instalační rozměry se stanoví při dopracování. Voda z odmrazování venkovní jednotky bude řešena samostatně s ochranou před zamrzáním a bez namrzání přístupových ploch.
 
-Větrací jednotka **HERU 100 T EC-y2 v S.04** má rotační výměník a standardní odvod kondenzátu se u ní nenavrhuje. Chladné venkovní potrubí a další větve vedené v odlišných teplotních podmínkách vyžadují parotěsnou izolaci, aby se na nich voda nesrážela. Blízkost kanalizace v S.04 je výhodná pro případný potřebný odvod, ale nenahrazuje šest odvodů od chladicích jednotek v obytných místnostech. VZT nemá samostatný vodní chladič vytvářející další kondenzát.
+Větrací jednotka **HERU 100 T EC-y2 v S.05** má rotační výměník a standardní odvod kondenzátu se u ní nenavrhuje. Chladné venkovní potrubí a další větve vedené v odlišných teplotních podmínkách vyžadují parotěsnou izolaci, aby se na nich voda nesrážela. Kanalizace v sousední S.04 je využitelná pro případný potřebný odvod, ale nenahrazuje šest odvodů od chladicích jednotek v obytných místnostech. VZT nemá samostatný vodní chladič vytvářející další kondenzát.
 
 ## 7. Příprava teplé vody
 
@@ -373,12 +373,12 @@ Pro zásobník TV se použije **LG PHLTA s čidlem PHRSTA0** v dolní jímce H v
 | Vnitřní teploty | V zimě 20 °C, koupelna 25 °C; v létě 25 °C |
 | Voda prostorového okruhu | **40/35 °C topení; 7/12 °C chlazení** |
 | Zásobník TV / uživatelé | QUANTUM Q7-400-WWM, 400 l / 4 osoby |
-| Suterén | Nevytápěný; hlavní kontrola +5 °C, citlivost 0 a −15 °C |
+| Suterén | S.05 vytápěná, ostatní místnosti nevytápěné; referenčně +5 °C, citlivost 0 a −15 °C |
 | Zimní venkovní teplota | −15 °C |
-| Návrhově korigovaná ztráta | **4,50 kW** při suterénu +5 °C; 4,60 kW při 0 °C; 4,89 kW při −15 °C |
-| Výkon TČ A−15/W40 | **5,83 kW tabulkové maximum**; rezerva **1.33 kW** při suterénu +5 °C |
-| Letní odhad +32 °C / RH 50 % | Stínění všech oken, nezávazný předpoklad g 0,60 /činitel 0,35: **4,30 +1,72 =6,02 kW** |
-| Chladicí výkon TČ | Reference A35/W7 **7,00 kW**; proti odhadu 6,02 kW rezerva 0,98 kW. Interpolované maximum A32/W7 **7,14 kW**, podmíněno pracovním bodem |
+| Návrhově korigovaná ztráta | **4,96 kW** při studeném suterénu +5 °C; 5,09 kW při 0 °C; 5,49 kW při −15 °C |
+| Výkon TČ A−15/W40 | **5,83 kW tabulkové maximum**; rezerva **0,87 kW** při suterénu +5 °C |
+| Letní odhad +32 °C / RH 50 % | Stínění všech oken, nezávazný předpoklad g 0,60 /činitel 0,35: **4,28 +1,72 =6,00 kW** |
+| Chladicí výkon TČ | Reference A35/W7 **7,00 kW**; proti odhadu 6,00 kW rezerva 1,00 kW. Interpolované maximum A32/W7 **7,14 kW**, podmíněno pracovním bodem |
 | Průtoky / tlaková cesta | Zdroj 1320 l/h; šest otevřených větví 1320 l/h; kontrolní cesta 53,7 kPa proti dostupným 55 kPa, VYT-05 |
 | Vodní objem | FCU 6,84 l (IVAR 6,32 + Reverso 0,52); Regulus PS50ZC 51 l; horní kontrolní objem uzavřené soustavy 154,5 l; při nabíjení TV aktivní objem nejméně 34 l |
 | TV | 55 °C, odběr 300 l/den při 40 °C, asi 12,05 kWh/den včetně štítkové ztráty; jediná dolní 2,5kW patrona jako pomoc při souběhu vytápění |
@@ -386,15 +386,15 @@ Pro zásobník TV se použije **LG PHLTA s čidlem PHRSTA0** v dolní jímce H v
 
 ### 12.1. Zimní ověření
 
-VYT-02 používá deklarované λ a teploty 20 °C, v koupelně 25 °C: asi **4,78 kW** při suterénu −15 °C a **4,40 kW** při +5 °C. VYT-03 používá návrhové korekce λ: **4,89 /4,50 kW** pro stejné suterény. Při suterénu +5 °C připadá na přízemí asi **2,47 kW** a podkroví **2,03 kW**. Vnitřní přestupy tepla z koupelny se mezi místnostmi bilančně vyrovnají. Prostorové vytápění zvolený zdroj pokrývá s rezervou; hodnoty nejsou garancí při jiné infiltraci, účinnosti větrání či tepelných mostech.
+VYT-02 používá deklarované λ a teploty 20 °C, v koupelně 25 °C: asi **5,37 kW** při studeném suterénu −15 °C a **4,86 kW** při +5 °C. VYT-03 s návrhovými korekcemi λ dává **5,49 /4,96 kW** pro stejné teploty studené části. S.05 je v obou případech vytápěná na 20 °C. Při studené části +5 °C připadá na S.05 **0,54 kW**, přízemí **2,39 kW** a podkroví **2,03 kW**. Vnitřní přestupy z koupelny se v součtu vyrovnají. Výsledky nejsou garancí při jiné infiltraci, účinnosti větrání či tepelných mostech.
 
-Každá přízemní místnost včetně chodby má vlastní FCU. Horní chodbu vytápí FCU přízemní chodby přirozeným prouděním otevřeným schodištěm; WC je temperováno okolními místnostmi. Denní ohřev TV spotřebuje ideálně asi 2,11 h při A−15/W55, avšak skutečný přenos spirálou a dokončení na 55 °C závisí na dodávce. Automatická pomoc zůstává dostupná pro souběhy; samotná vyhovující ustálená bilance nezaručuje celodenní chod bez dohřevu.
+Pokoje a koupelna mají vlastní FCU. Společný SL600 v S.05 vytápí S.05 a obě chodby přirozeným prouděním otevřeným schodištěm; WC je temperováno okolními místnostmi. Denní ohřev TV spotřebuje ideálně asi 2,11 h při A−15/W55, avšak skutečný přenos spirálou a dokončení na 55 °C závisí na dodávce. Automatická pomoc zůstává dostupná pro souběhy; samotná vyhovující ustálená bilance nezaručuje celodenní chod bez dohřevu.
 
 ### 12.2. Letní odhad
 
 VYT-04 vychází z aktuálních ploch a orientace, čtyř uživatelů, +32 °C venku a 25 °C uvnitř. Venkovní stínění je navrženo na všech oknech. **Solární vlastnosti skla nejsou předepsány**; pro hlavní orientační odhad se používá g =0,60 a činitel spuštěného stínění 0,35, podíl skla 75 %. Zahradní průčelí má azimut asi 147° a uliční asi 327°. Nezapočítává se stínění okolím, přesahy ani časový posun akumulace.
 
-**Hlavní odhad při venkovní RH 50 % je 6,02 kW**, z toho přibližně 4,30 kW citelně a 1,72 kW latentně. Proti referenčním 7,00 kW LG zbývá asi **0,98 kW**. Při venkovní RH 40–60 % vychází přibližně **5,30–6,75 kW**. Vlhkostní citlivost není normovým klimatickým intervalem. Při stejném účinnějším stínění 0,25 mění zvýšení g z 0,50 na 0,60 odhad pouze z 5,56 na 5,70 kW. Slabší stínění 0,50 s g =0,65 dává při RH 50 % asi 6,64 kW. Výsledky jsou citlivostmi, nikoli přejímacími mezemi výrobků nebo neomezenou zárukou vnitřní teploty.
+**Hlavní odhad při venkovní RH 50 % je 6,00 kW**, z toho přibližně 4,28 kW citelně a 1,72 kW latentně. Proti referenčním 7,00 kW LG zbývá asi **1,00 kW**. Při venkovní RH 40–60 % vychází přibližně **5,28–6,73 kW**. Vlhkostní citlivost není normovým klimatickým intervalem. Při stejném účinnějším stínění 0,25 mění zvýšení g z 0,50 na 0,60 odhad pouze z 5,55 na 5,68 kW. Slabší stínění 0,50 s g =0,65 dává při RH 50 % asi 6,62 kW. Výsledky jsou citlivostmi, nikoli přejímacími mezemi výrobků nebo neomezenou zárukou vnitřní teploty.
 
 **Nízká rychlost při chlazení pokojů 0.01–0.03:** referenční INNOVA SL600 uvádí citelně 830 W při 7/12 °C a vzduchu 27 °C; orientační přepočet LMTD na 25 °C dává asi **734 W**. Hlavní místní citelné špičky jsou přibližně **722 /647 /696 W**. Bez výkonové srážky je odhad těsně pokrývá, ale 15% srážka by dala jen 624 W. Trvale nejnižší rychlost při letních špičkách proto není prokázána; potřeba vyšších otáček závisí na skutečném skle, stínění, průtoku a provozních ziscích. Zimní rezerva sama letní nízkorychlostní provoz nepotvrzuje.
 
@@ -402,7 +402,7 @@ Místní citelná zátěž obývacího pokoje je v hlavním odhadu asi **2,23 kW
 
 ## 13. Závěr a podmínky realizace
 
-Zvolená soustava obsahuje šest FCU, jednofázový split LG HU071MR U44 + HN091MR NK5, 51l sériový buffer a samostatný 400l zásobník TV. Prostorové vytápění při referenční vodě 40/35 °C a požadavku 20 °C, v koupelně 25 °C, vychází v uvedené zimní bilanci. Letní odhad se stíněním všech oken podle funkčního zadání a výpočtových předpokladů v kapitole 2.4 při zkušební venkovní RH 50 % vychází pod referenčním výkonem zdroje. Místní výkony FCU při odlišných zkušebních podmínkách jsou výpočtovým odhadem, nikoli výrobní certifikací. Horní chodba je podle přijaté koncepce vytápěna prouděním ze spodní chodby; WC přestupem z okolních místností.
+Zvolená soustava obsahuje šest FCU, jednofázový split LG HU071MR U44 + HN091MR NK5, 51l sériový buffer a samostatný 400l zásobník TV. Prostorové vytápění při referenční vodě 40/35 °C a požadavku 20 °C, v koupelně 25 °C, vychází v uvedené zimní bilanci. Letní odhad se stíněním všech oken podle funkčního zadání a výpočtových předpokladů v kapitole 2.4 při zkušební venkovní RH 50 % vychází pod referenčním výkonem zdroje. Místní výkony FCU při odlišných zkušebních podmínkách jsou výpočtovým odhadem, nikoli výrobní certifikací. Obě chodby jsou podle přijaté koncepce vytápěny prouděním od FCU v S.05; WC přestupem z okolních místností.
 
 **VYT-05 uzavírá návrhovou koncepci hydrauliky, regulačního propojení, TV, proudových priorit a výplní otvorů.** Definuje otevřené průtoky, dimenze, přepínací ventil, Reverso IRC/V2AM, rozhraní LG, 55 °C běžný ohřev a týdenní hygienický režim. Nevyžaduje výběr značky oken ani typu stínicího boxu, při zachování tepelnětechnických a akustických požadavků a venkovního stínění všech oken; solární faktor zasklení se nepředepisuje.
 
@@ -413,3 +413,8 @@ Přívody, ochrany a koncepci rozvaděče stanoví část ELE podle definované 
 Při zprovoznění se změří průtoky ve všech krajních stavech a režimu TV, vyváží šest větví, odzkouší kondenzát, proudové priority a opětovné povolení bez opakovaného spínání, nastavení čidel a prohřátí zásobníku při hygienickém cyklu. Budoucí zkoušky nejsou vydávány za již provedené.
 
 Roční energie vytápění, chlazení a TV včetně elektrického dokončení a hygienických cyklů bude koordinována se samostatným PENB. PENB se nezaměňuje s podrobným výpočtem návrhové ztráty každé místnosti.
+
+
+### Koordinace tepelné obálky – 10. 12. 2026
+
+VYT-02 a VYT-03 zahrnují vytápěnou S.05 a odečítají podlahu nad ní z prostupu do studeného suterénu. Při −15 °C venku a +5 °C v S.01–S.04 vychází návrhová zjednodušená ztráta **4,96 kW**, proti tabulkovému výkonu LG A−15/W40 5,83 kW. Nejde o výsledek PENB. Větev S.05 má zachované výchozí seřízení 135 l/h; spád a dostupný výkon při skutečném průtoku řeší VYT-05. Stavební tepelnětechnická kontrola paty stěn je oddělena od výkonové rezervy zdroje.

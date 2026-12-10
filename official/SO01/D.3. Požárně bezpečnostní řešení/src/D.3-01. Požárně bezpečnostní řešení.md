@@ -47,22 +47,22 @@ Požární výška objektu podle čl.5.2.5 ČSN 73 0802 (od podlahy 1.NP k podla
 
 Pro kategorizaci podle vyhlášky č. 460/2021 Sb. se používá její vymezení podzemního podlaží: podlaha níže než 0,80 m pod nejvyšším přilehlým upraveným terénem v pásmu 5 m. Podlaha suterénu je již proti úrovni 416,80 m snížena o **1,46 m**. Stavba má jednu bytovou jednotku, zastavěnou plochu pod 200 m², nejvýše jedno podzemní podlaží a výšku pod 9 m. Návrhově se zařazuje do **kategorie I, III. třídy využití**; jde o bydlení se spánkem osob schopných samostatného úniku, bez veřejného provozu a péče o nesoběstačné osoby.
 
-Pro požární podlažnost podle ČSN 73 0802 se hodnotí hranice **1,50 m** a nejvyšší přilehlý upravený terén do **3 m** od objektu. Pro podlahu suterénu 415,340 m Bpv je rozhodující překročení úrovně **416,840 m Bpv**. Zahrada za stávající kamennou opěrnou stěnou leží v tomto pásmu; terén dosahuje horní hrany stěny, přibližně **418,3 m Bpv**, a dále stoupá. Podlaha suterénu je vůči tomuto terénu snížena přibližně o **3,0 m**, tedy více než o 1,50 m. **Suterén se proto pro požární podlažnost započítává jako 1.PP.** Odkrytá uliční fasáda a vstupy do suterénu toto terénní vyhodnocení samy o sobě nemění.
+Pro požární podlažnost podle ČSN 73 0802 se hodnotí hranice **1,50 m** a nejvyšší přilehlý upravený terén do **3 m** od objektu. Pro podlahu suterénu 415,345 m Bpv (nejnižší podlaha v garáži) je rozhodující překročení úrovně **416,845 m Bpv**. Zahrada za stávající kamennou opěrnou stěnou leží v tomto pásmu; terén dosahuje horní hrany stěny, přibližně **418,3 m Bpv**, a dále stoupá. Podlaha suterénu je vůči tomuto terénu snížena přibližně o **3,0 m**, tedy více než o 1,50 m. **Suterén se proto pro požární podlažnost započítává jako 1.PP.** Odkrytá uliční fasáda a vstupy do suterénu toto terénní vyhodnocení samy o sobě nemění.
 
 ### 3.1 Suterén
 
-Suterén je nevytápěný a přístupný z uliční strany. Jednotlivá garáž S.03 má jedno stání; sklady nejsou určeny pro podnikatelské skladování, hromadění paliv ani pro pobyt osob. V S.04 je větrací jednotka a vodoměrná sestava. Suterén není v nynějším návrhu propojen schodištěm s obytnou částí.
+Suterén je přístupný z uliční strany. S.05 je vytápěné a propojené s přízemím; garáž a sklady nemají vlastní otopná tělesa. Jednotlivá garáž S.03 má jedno stání; sklady nejsou určeny pro podnikatelské skladování, hromadění paliv ani pro pobyt osob. V S.04 je vodoměrná sestava; větrací jednotka je v zahradním levém rohu S.05, mimo schodišťová ramena a dveřní průchody. S.05 je propojeno s 1.NP vnitřním dřevěným dvouramenným schodištěm; celý dům včetně garáže se posuzuje ve společném PÚ RD.
 
 V garáži lze ukládat nejvýše 40 l pohonných hmot v nerozbitných přenosných obalech a 20 l olejů na jedno stání podle § 44 odst. 5 vyhlášky č. 246/2001 Sb.
 
 | Místnost | Účel | Čistá půdorysná plocha |
 |---|---|---:|
 | S.01 | Skladovací prostor | 12,64 m² |
-| S.02 | Skladovací prostor | 12,64 m² |
+| S.02 | Skladovací prostor | 12,00 m² |
 | S.03 | Garáž pro jeden osobní automobil | 17,08 m² |
-| S.04 | Skladovací prostor s technickým zařízením | 9,65 m² |
-| S.05 | Skladovací prostor pod schodištěm | 10,89 m² |
-| Celkem 1.PP | | **62,90 m²** |
+| S.04 | Skladovací prostor s technickým zařízením | 8,66 m² |
+| S.05 | Schodiště a skladovací prostor | 10,89 m² |
+| Celkem 1.PP | | **61,27 m²** |
 
 ### 3.2 Obytná podlaží
 
@@ -73,9 +73,9 @@ V přízemí jsou tři pokoje, koupelna a chodba se schodištěm do podkroví. C
 | 0.01 | Pokoj 1 | 12,86 m² |
 | 0.02 | Pokoj 2 | 12,86 m² |
 | 0.03 | Pokoj 3 | 15,78 m² |
-| 0.04 | Chodba, schodiště a technické zařízení | 16,27 m² |
+| 0.04 | Chodba, schodiště a technické zařízení | 12,47 m² |
 | 0.05 | Koupelna | 3,41 m² |
-| Celkem 1.NP | | **61,17 m²** |
+| Celkem 1.NP | | **57,38 m²** |
 | 1.01 | Obývací pokoj s kuchyňským koutem | 52,82 m² |
 | 1.02 | WC | 1,20 m² |
 | 1.03 | Chodba s pračkou | 6,47 m² |
@@ -131,15 +131,17 @@ Zdivo, betonová výplň a spáry budou provedeny podle systémových předpisů
 
 Beton vyplní oba prostory mezi pásnicemi po celé chráněné délce nosníku a bude zajištěn proti uvolnění. Geometrie HEB ani spodní líc stropu se nemění. Spřažené zvýšení únosnosti se nezapočítává.
 
-### 5.4 Schodiště, podpory a podlaha pod schodištěm
+Podlahy na základové desce jsou nenosné nášlapné skladby na železobetonové desce tl. 150 mm. V S.01, S.02 a S.04 je EPS 20 mm překrytý betonovým potěrem 60 mm, v garáži betonový potěr 70 mm. V S.05 je podlahový PIR 80 mm souvisle překrytý sádrovláknitým podlahovým prvkem 20 mm, Rigidur E20 nebo rovnocenným, s reakcí na oheň A2-s1,d0. Desky mají spojené polodrážky, izolace nezůstává odkrytá ani na okrajích a u prostupů. Hydroizolace pod skladbami má tloušťku 5 mm. Třída reakce na oheň desek není klasifikací požární odolnosti celé podlahy; nosnou funkci zajišťuje základová deska. Podpory schodiště jsou založeny na nosné konstrukci, nikoli na PIR a suché podlaze.
 
-Vnitřní schodiště a mezipodesta jsou dřevěné, podepřené šesti sloupky **120 × 120 mm z dřeva nejméně C22**. Jde o konstrukci schodiště uvnitř společného PÚ RD, mimo chráněnou únikovou cestu; sloupky nepodpírají stropy MIAKO, podlahu SK7, stěny ani krov. Pro schodiště a podpory se stanovuje **R 15 DP3**.
+### 5.4 Schodiště a podpory podesty
 
-Při čtyřstranném požárním namáhání a vzpěrné délce 4,12 m vychází účinný průřez sloupku po 15 minutách přibližně **85,5 × 85,5 mm** a osová únosnost se započtením vzpěru **20,3 kN**. Konzervativní kontrola přisuzuje celé svislé požární zatížení obou ramen a podesty jedinému sloupku, celkem **12,1 kN**. **Průřez sloupku na osové zatížení při R 15 vyhovuje.** Patní a hlavové spoje budou provedeny na R 15 se zajištěním polohy sloupků; prosté přisazení ke zdi se nepovažuje za zavětrování.
+Vnitřní schodiště jsou dřevěná, dvouramenná, uvnitř společného PÚ RD a mimo chráněnou únikovou cestu. Pro schodiště, podesty a jejich podpory se stanovuje **R 15**. Nové schodiště S.05 mezi 1.PP a 1.NP má obě ramena šířky 980 mm, 7 + 8 výšek po 179,67 mm, nášlap 270 mm a mezipodestu 2200 × 1050 mm. Původní podlahová uzávěra SK7 nad tímto prostorem je zrušena.
 
-Podlaha **SK7** nad suterénem pod schodištěm má plochu **2,899 m²**: dřevo 50 mm, minerální vata 200 mm, vzduchové mezery a SDK podhled 12,5 mm. Otvor do suterénu není navržen. Pro nosnou funkci této podlahy se požaduje **R 30**.
+Horní mezipodesta mezi 1.NP a podkrovím je podporována **dvěma příčnými nosníky HEB180 z oceli S235**, délky **2630 mm**, světlého rozpětí **2230 mm** a uložení **200 mm na každém konci** přes betonové roznášecí bloky 200 × 400 × 100 mm. Nosníky podpírají pouze schodišťovou podestu; nepodpírají stropy MIAKO, stěny ani krov. Původní dřevěné sloupky 120 × 120 mm jsou odstraněny.
 
-Podpory se posuzují jako součást schodiště; nevztahuje se na ně požadavek DP1 určený pro nosné prvky zajišťující stabilitu budovy v podzemním podlaží. Celkové provedení schodiště a spojů, boční zajištění podpor a skladba SK7 jsou součástí kontroly **K2** v kapitole 11.
+Ocelové nosníky jsou ve světlém rozpětí čtyřstranně uzavřeny obkladem **PROMATECT-200 tl. 15 mm**, systém ochrany ocelových nosníků **245**, navrženým pro **R 30** při návrhové teplotě oceli 450 °C. Konzervativní poměr Ap/V je nejvýše **114 m⁻¹**; tloušťka 15 mm je v rozsahu tabulky systému pro R 30. Horní deska chrání přírubu i pod dřevěnou podestou; samotné dřevo nenahrazuje masivní nehořlavé zakrytí. Styky, podkladní přířezy, upevnění, prostupy spojů a napojení na zdivo se provedou podle montážního detailu systému. Požadavek na nosníky a jejich nosné spoje je nejméně R 15; obklad nenahrazuje kontrolu únosnosti a uložení.
+
+Únosnost obou podest, schodišťových ramen, jejich spojů a konečné uspořádání otvoru v MIAKO se uzavírají v rámci **K2** v kapitole 11. Nejde o nosné prvky zajišťující stabilitu celé budovy v podzemním podlaží.
 
 ### 5.5 Krov a střešní plášť
 
@@ -161,7 +163,7 @@ Běžná okna, vstupní dveře a garážová vrata se ve výpočtu odstupů uva�
 
 Únik z pokojů 1.NP vede do chodby 0.04, vstupními dveřmi na venkovní podestu a po venkovním schodišti na volné prostranství. Z podkroví vede únik přes chodbu 1.03 a vnitřní dvouramenné schodiště do stejné chodby a východu. Uvažuje se nechráněná úniková cesta. Okna nejsou započítána jako náhrada navrženého východu.
 
-Ze suterénních prostorů vede únik vnitřními průchody k běžným dveřím v uliční stěně. Trasa z garáže se posoudí také přes dveře do S.04. Na elektricky ovládaná sekční vrata se nespoléhá jako na jediný pěší únikový východ.
+Ze suterénních prostorů vede únik vnitřními průchody k běžným dveřím v uliční stěně. Pěší trasa z garáže vede neuzavíratelným průchodem do S.04. Na elektricky ovládaná sekční vrata se nespoléhá jako na jediný pěší únikový východ.
 
 | Prvek | Rozměr nebo návrhové uspořádání |
 |---|---|
@@ -207,9 +209,9 @@ Pro zakreslenou podmíněnou obálku vycházejí maximální dosahy od fasády *
 
 ### 8.1 Vytápění, chlazení a teplá voda
 
-Hlavním zdrojem je splitové tepelné čerpadlo **LG THERMA V HU071MR U44 + HN091MR NK5**, výkonové třídy 7 kW. Venkovní jednotka stojí samostatně před uličním východním rohem; vnitřní modul je v chodbě 0.04 na krátké SDK stěně, čelem k zahradě. Ve stejné chodbě je zásobník QUANTUM Q7-400-WWM 400 l a buffer 51 l. Šest vodních fan-coilů obsluhuje obytná podlaží. Suterén se nevytápí. Nejde o plynovou kotelnu a nenavrhuje se přípojka plynu.
+Hlavním zdrojem je splitové tepelné čerpadlo **LG THERMA V HU071MR U44 + HN091MR NK5**, výkonové třídy 7 kW. Venkovní jednotka stojí samostatně před uličním východním rohem; vnitřní modul je v chodbě 0.04 na krátké SDK stěně, čelem k zahradě. Ve stejné chodbě je zásobník QUANTUM Q7-400-WWM 400 l a buffer 51 l. Šest vodních fan-coilů obsluhuje obytné místnosti a S.05. Těleso SL600 v S.05 pod horním ramenem suterénního schodiště slouží též chodbám 0.04 a 1.03 přirozeným prouděním. S.01–S.04 jsou nevytápěné. Nejde o plynovou kotelnu a nenavrhuje se přípojka plynu.
 
-Split používá chladivo **R32, skupiny A2L**. Návrh VYT omezuje chladivové potrubí na **nejvýše 10 m**, takže se použije tovární náplň **1,5 kg bez doplňování**. Montážní pokyny pro HN091MR NK5 stanovují zvláštní podmínky minimální podlahové plochy při celkové náplni od přibližně **1,842 kg**. Při zde navržených 1,5 kg se toto dodatečné plošné kritérium neuplatní; chodba 0.04 má navíc 16,27 m². Delší trasa s doplňováním chladiva by byla změnou tohoto vstupu a vyžadovala nové posouzení. Rozvody a spoje budou provedeny podle montážního návodu, chráněny před mechanickým poškozením a při uvedení do provozu zkoušeny na těsnost.
+Split používá chladivo **R32, skupiny A2L**. Návrh VYT omezuje chladivové potrubí na **nejvýše 10 m**, takže se použije tovární náplň **1,5 kg bez doplňování**. Montážní pokyny pro HN091MR NK5 stanovují zvláštní podmínky minimální podlahové plochy při celkové náplni od přibližně **1,842 kg**. Při zde navržených 1,5 kg se toto dodatečné plošné kritérium neuplatní; chodba 0.04 má čistou podlahovou plochu 12,47 m² a navazuje na otevřené schodiště. Delší trasa s doplňováním chladiva by byla změnou tohoto vstupu a vyžadovala nové posouzení. Rozvody a spoje budou provedeny podle montážního návodu, chráněny před mechanickým poškozením a při uvedení do provozu zkoušeny na těsnost.
 
 ### 8.2 Kamna, kouřovod a komín
 
@@ -223,7 +225,7 @@ Před kamny a kolem přikládacího otvoru bude nehořlavá ochrana podlahy. Roz
 
 ### 8.3 Větrání
 
-Rovnotlaké větrání obytných podlaží zajišťuje **Östberg HERU 100 T EC-y2** v S.04. Normální průtok je 240/240 m³/h, ruční zvýšený režim 300/300 m³/h. Elektrický dohřev jednotky se nepoužívá. Sání i výfuk jsou na zahradní straně; trasy procházejí suterénem. Suterén a garáž nemají vyústky této soustavy. Kuchyňská digestoř je recirkulační.
+Rovnotlaké větrání obytných podlaží zajišťuje **Östberg HERU 100 T EC-y2** v S.05. Normální průtok je 240/240 m³/h, ruční zvýšený režim 300/300 m³/h. Elektrický dohřev jednotky se nepoužívá. Sání i výfuk jsou na zahradní straně; trasy procházejí suterénem. Suterén a garáž nemají vyústky této soustavy. Kuchyňská digestoř je recirkulační.
 
 **Garáž bude větrána samostatným odtahem přímo ven**, bez recirkulace a bez propojení s HERU. Vzhledem k částečnému zapuštění a jediné volné uliční fasádě se nyní nespoléhá na příčné přirozené větrání dvěma protilehlými stěnami. Návrhově se stanoví přívod venkovního vzduchu nízko v uliční stěně/vratech a samostatný nucený odtah pod stropem u zadní části garáže, vyvedený ven. Výkon se dimenzuje podle ČSN 73 6058; provoz bude spínán při užití garáže s doběhem. Nejde o nové vyústky do obytné rekuperace. Toto je **doplněné návrhové opatření**, které se promítne do VZT; motor vozidla nebude v uzavřené garáži ponecháván v chodu mimo vjezd/výjezd. Sklady budou větrány samostatně podle vlhkostního režimu a ochrany vodovodu před mrazem. Provoz kamen se zkoordinuje s tlakovými poměry soustavy. Při navrženém jediném úseku se na vnitřních rozvodech HERU mezi jeho podlažími nepředepisují požární klapky pouze z titulu průchodu stropem. Rozvody nesmějí oslabit požadovanou nosnou funkci konstrukcí a jejich uložení; případné požární hranice, vnější vyústění a šíření do okolí se řeší podle ČSN 73 0872. Změna členění úseků vyžaduje přehodnocení prostupů a případné doplnění klapek.
 
@@ -264,7 +266,7 @@ Navrhuje se následující výbava, která vychází z požadavků přílohy č.
 | Označení | Umístění | Navržená výbava |
 |---|---|---|
 | PHP-1 | Chodba 0.04 u východu, bez zúžení průchodu | Jeden přenosný práškový ABC, nejméně 34A; vhodné provedení 6 kg s klasifikací 34A/183B |
-| PHP-2 | Garáž S.03 v dosahu dveří do S.04 | Jeden přenosný práškový ABC, nejméně 183B; vhodné provedení 6 kg s klasifikací 34A/183B |
+| PHP-2 | Garáž S.03 v dosahu průchodu do S.04 | Jeden přenosný práškový ABC, nejméně 183B; vhodné provedení 6 kg s klasifikací 34A/183B |
 
 Rozhodující je hasicí schopnost na štítku, nikoli pouze hmotnost náplně. Přístroje budou snadno přístupné, zajištěné proti pádu a udržované podle provozních předpisů. Navržené polohy jsou zakresleny v D.3-04; přesné kotvení se umístí mimo dveřní křídla a požadovaný volný průchod.
 
@@ -304,7 +306,7 @@ Pro převzetí a vydání autorizovaného PBŘ zůstávají čtyři cílené okr
 | Kontrolní okruh | Konkrétní uzavření |
 |---|---|
 | K1 – Konstrukční systém a místní sklady | Ověřit zařazení konstrukčního systému a místních skladů pro převzetí návrhového II. SPB. Požární podlažnost je 1.PP + 2 NP, doložená terénním vyhodnocením v kapitole 2. |
-| K2 – Doložení nosné cesty a střechy | Uzavřít provedení schodiště a jeho spojů, boční zajištění podpor a únosnost SK7. Převzít detail betonové výplně HEB pro R 30 a jejího zajištění. Doložit požární odolnost skutečného podhledu/střechy výpočtem, klasifikací nebo jejich kombinací; zahrnout rošt 40 × 60 mm, kotvení tří vrstev, připojení přes podkrokevní izolaci a detail komínových prostupů. |
+| K2 – Doložení nosné cesty a střechy | Uzavřít provedení obou schodišť, únosnost a uložení podest, roznášecí bloky, spoje nových HEB180 a koordinaci otvoru v MIAKO. Pro nosníky pod podestou použít systémový čtyřstranný obklad PROMATECT-200 15 mm; pro čtyři stropní HEB převzít detail betonové výplně pro R 30 a jejího zajištění. Doložit požární odolnost skutečného podhledu/střechy výpočtem, klasifikací nebo jejich kombinací; zahrnout rošt 40 × 60 mm, kotvení tří vrstev, připojení přes podkrokevní izolaci a detail komínových prostupů. |
 | K3 – Konečný PNP a sousedé | Potvrdit zatížení a uzavřenost ploch použité v D.3-02/03; vyhodnotit opačný směr požáru včetně skutečných sousedních otvorů a přesahů střech. Katastrální obrys a fotografie nejsou náhradou těchto vstupů. |
 | K4 – Vnější požární voda | Potvrdit údaje odběrního místa přibližně 360 m, průtok 6 l/s, síť/tlak a použití jako výtokového stojanu; zakreslit jeho potvrzenou polohu. |
 
