@@ -18,7 +18,7 @@ Zpráva stanovuje koncepci centrálního řízeného větrání rodinného domu 
 
 ## 1. Předmět a podklady
 
-Předmětem řešení je nucené rovnotlaké větrání obytných podlaží se zpětným získáváním tepla. Systém zajistí přívod venkovního vzduchu do obytných místností a odvod vzduchu z koupelny, WC, chodby a kuchyňské části.
+Předmětem řešení je nucené rovnotlaké větrání obytných podlaží se zpětným získáváním tepla. Systém zajistí přívod venkovního vzduchu do obytných místností a odvod vzduchu z koupelny, WC, chodby a kuchyňské části. Součástí této části je také samostatné podtlakové větrání garáže S.03 přímo do exteriéru.
 
 Podkladem jsou stavební půdorysy, řezy a skladby konstrukcí, souhrnná technická zpráva a zadání investora. Z nich vycházejí objemy a funkce místností, poloha jednotky a provozní požadavky na větrání.
 
@@ -26,11 +26,11 @@ Podkladem jsou stavební půdorysy, řezy a skladby konstrukcí, souhrnná techn
 
 - **D.1.2.2-VZT-01 – Řízené větrání, půdorys 1.NP.**
 - **D.1.2.2-VZT-02 – Řízené větrání, půdorys 2.NP.**
-- **D.1.2.2-VZT-03 – Řízené větrání, půdorys 1.PP – umístění jednotky.**
+- **D.1.2.2-VZT-03 – Řízené větrání, půdorys 1.PP – umístění jednotky a větrání garáže.**
 
 Koncepce počítá se čtyřmi obyvateli. Tepelné čerpadlo a šest vodních fan-coilů zajišťují vytápění a chlazení v samostatné profesní části. Fan-coily cirkulují vzduch v místnostech; venkovní vzduch přivádí větrací soustava. Doplňková kamna v podkroví mají samostatný přívod spalovacího vzduchu.
 
-V suterénu ani v garáži nebude použito rekuperační větrání. Tyto prostory nejsou připojeny na bytový přívod ani odvod a jejich větrání není předmětem této části. V suterénu je umístěna centrální jednotka a navazující potrubí; suterénní místnosti ani garáž nemají přívodní ani odvodní vyústky.
+Suterénní místnosti ani garáž nejsou připojeny na bytový přívod ani odvod rekuperace. V suterénu je umístěna centrální jednotka a navazující potrubí. Samostatné větrání garáže je popsáno v kapitole 3.6. Ve výkresu 1.PP jsou rovněž označeny stavební prostupy **V2 v S.01 a V3 v S.02**, pro přípravu samostatného větrání skladů. Každý má Ø125 mm, horní hranu 250 mm pod dokončeným stropem a osu přibližně 1 958 mm nad hotovou podlahou příslušné místnosti. Osy jsou 500 mm od vnitřních líců společné stěny S.01–S.02. Prostupy budou tepelně izolované, s těsným izolovaným uzávěrem, akustickou vložkou, venkovním krytem a spádem ven. Mezi S.02 a S.04 jsou navrženy dva propojovací otvory Ø125 mm: horní V4 s malým cirkulačním ventilátorem směrem do S.04 a spodní V5 s vratnou mřížkou do S.02. Propojení umožní společné odvlhčování těchto skladů. Nejde o vyústky bytové rekuperace.
 
 ## 2. Návrhové podmínky a rozsah ověření
 
@@ -124,6 +124,16 @@ Pro ruční boost se předběžně volí zvýšení všech větví na 125 % norm
 
 Při boostu je součet přívodu i odvodu **300 m³/h**. Bilanční přestup z přízemí do podkroví se zvýší na **75 m³/h**; tato hodnota se zohlední při podrobném návrhu přestupních cest.
 
+### 3.6. Samostatné větrání garáže S.03
+
+Garáž pro jedno vozidlo má plochu **17,08 m²**, světlou výšku **2,28 m** a objem **38,94 m³**. Pro intenzitu výměny 1,0 h⁻¹ podle ČSN 73 6058 vychází průtok 38,94 m³/h. Navrhuje se nástěnný odtahový ventilátor **V1 s průtokem nejméně 60 m³/h po osazení**, tedy přibližně **1,54 h⁻¹**. Výkon musí být dosažen včetně odporu průchodu stěnou, venkovní mřížky a zpětné klapky.
+
+Ventilátor bude pod stropem v zadní části východní obvodové stěny, s přímým výfukem Ø125 mm ven. Horní hrana prostupu je 250 mm pod dokončeným stropem, osa přibližně 1 968 mm nad hotovou podlahou garáže. Při 60 m³/h je rychlost v potrubí Ø125 mm přibližně 1,36 m/s. Venkovní vzduch přivádí neuzavíratelná mřížka ve spodní části garážových vrat. Její **čistá volná plocha bude nejméně 250 cm²**, po odečtení lamel a ochranné síťky; při 60 m³/h je rychlost 0,67 m/s. Umístění zajistí provětrání garáže od nízkého přívodu vpředu k vysokému odvodu vzadu. Zařízení není propojeno s bytovou rekuperací a jeho průtok se do bilance 240/240 m³/h nezapočítává. Dveře z garáže do S.01 a S.04 budou vybaveny samozavíračem, obvodovým a spodním těsněním, bez větrací mřížky. Přívod vzduchu do garáže bude přímo z exteriéru.
+
+V1 se spouští současně se světlem garáže a má **doběh 10 minut**. Při užívání garáže bude světlo s ventilátorem zapnuté po celou dobu pobytu, i za denního světla. Motor vozidla nebude ponecháván v chodu mimo vjezd a výjezd.
+
+Napájení je 230 V z obvodu **FA17 / L3**, s bilanční rezervou **20 VA**. Provedení bude vhodné do nevytápěné garáže, nejméně IP44. Vedení **CYKY-J 5×1,5 mm²** přivede trvalou fázi L, spínanou fázi Ls, N a PE; jeden vodič je rezervní. Obě fáze jsou ze stejného obvodu. Přístupný místní servisní odpojovač odpojí všechny pracovní vodiče včetně trvalého napájení; PE zůstane nepřerušený. Při uvedení do provozu se ověří průtok a funkce doběhu.
+
 ## 4. Rekuperační jednotka
 
 Navrhuje se jedna centrální přívodní a odvodní jednotka se zpětným získáváním tepla, filtrací a regulací. Bude umístěna v temperovaném schodišťovém prostoru **S.05 v 1.PP**, propojeném s obytnou částí domu. Jednotka je v zahradním levém rohu, na stěně společné s S.04, čelem doprava do S.05. Spodní hrana je 800 mm nad hotovou podlahou S.05, skříň má odstup 50 mm od podpěrné betonové stěny a 50 mm od zahradní stěny. Od zahradní hrany průchodu S.04–S.05 zbývá 154 mm. Závěs jednotky bude kotven do betonové nosné stěny; izolační předstěna zůstává na opačné straně v S.04. Umístění a servisní prostor jsou zachyceny ve výkresu D.1.2.2-VZT-03. Jednotka HERU T je podle instalačního návodu výrobce vhodná pro teplé i chladné vnitřní prostory.
@@ -205,7 +215,7 @@ Navržena jsou kamna **HAAS+SOHN PISA RLU na kusové dřevo** v poloze podle pů
 | Profese | Návaznost |
 |---|---|
 | Stavební a konstrukční část | Prostor a únosné uchycení jednotky, akustické oddělení, servisní přístup, rozvody, prostupy, přestupní otvory a vzduchotěsnost |
-| Elektro | Přívod 230 V na L2, elektrický dohřev deaktivován, jištění C10 A podle katalogového provedení, servisní odpojování, bezpotenciálové tlačítko boostu, Pressure Control IQC a uzavírací klapky |
+| Elektro | Samostatný ventilátor V1 z FA17 / L3 s trvalou a spínanou fází; pro HERU přívod 230 V na L2, elektrický dohřev deaktivován, jištění C10 A podle katalogového provedení, servisní odpojování, bezpotenciálové tlačítko boostu, Pressure Control IQC a uzavírací klapky |
 | ZTI | Jednotka bez standardního kondenzátního připojení; případné odvodnění potrubních tras podle jejich konečného řešení |
 | Vytápění a chlazení | Návrhové průtoky, teploty a skutečné zpětné získávání tepla pro výpočty zátěží |
 | PENB | Shodné vstupní průtoky a režimy, účinnost rekuperace, příkony ventilátorů a případné elektrické ohřívače |

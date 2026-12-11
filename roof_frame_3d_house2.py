@@ -48,7 +48,7 @@ class Settings:
     saddles: bool = True
     wall_bearings: bool = True
     saddle_contact_points: int = 5  # Odd grid along each sedlo; centre has the existing ideal pin.
-    continuous_purlins: bool = False
+    continuous_purlins: bool = True  # One-piece purlins agreed for the roof and post-loss assessment.
     rafter_connectors: bool = True  # Simulator experiment: connector at each rafter pair instead of the sparse IFC rows.
     brace_action: str = "compression"
     horizontal_stiffness_kn_mm: float | None = None  # X: 0 free; None rigid; positive spring stiffness. Y fixed.

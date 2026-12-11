@@ -1,16 +1,54 @@
 """Independent numerical checks of the preliminary radiation calculation."""
 
 import math
+from pathlib import Path
+from tempfile import TemporaryDirectory
 import unittest
+from unittest.mock import patch
 
 import numpy as np
 from scipy.integrate import dblquad
 
 from pbr_distances import (Opening, centred_distance, emitted_flux, projected_field,
-                           rectangle_factors, rectangle_vertical_bound)
+                           rectangle_factors, rectangle_vertical_bound, facade_summary,
+                           update_main_report)
 
 
 class RadiationTests(unittest.TestCase):
+    def test_summary_keeps_wall_gaps_and_simultaneous_distance(self):
+        openings = [Opening('left', 'garden', 0, 1, 0, 1, 10),
+                    Opening('right', 'garden', 3, 4, 0, 1, 10)]
+        rows = facade_summary({'facade_distances_m': {'garden': 2.101}}, openings)
+        self.assertEqual(len(rows), 1)
+        row = rows[0]
+        self.assertEqual(row['ids'], ['O1', 'O2'])
+        self.assertEqual(row['area'], 4)
+        self.assertEqual(row['open_area'], 2)
+        self.assertEqual(row['percentage'], 50)
+        self.assertEqual(row['distance'], 2.15)
+
+    def test_main_report_refresh_preserves_prose_and_is_repeatable(self):
+        openings = [Opening('example', 'garden', 0, 1, 0, 1, 10)]
+        result = dict(facade_distances_m={'garden': 2.1}, selected_fire_load_kg_m2=55,
+                      critical_flux_kw_m2=18.5, outward_numerical_allowance_m=.1)
+        with TemporaryDirectory() as directory:
+            folder = Path(directory)
+            source = folder/'src'/'D.3-01. Požárně bezpečnostní řešení.md'
+            source.parent.mkdir()
+            before = '# User-edited report\n\n## 7. Odstupové vzdálenosti\n\n'
+            after = 'Při sklonu střechy user-edited roof paragraph.\n\n## 8. Other edits\n'
+            source.write_text(before+'Následující přehled poskytuje rozměry stavebních '
+                              'otvorů pro výpočet.\n\nOld table\n\n'+after)
+            with patch('pbr_distances.FOLDER', folder), patch('pbr_distances.markdown_to_pdf'):
+                update_main_report(result, openings)
+                first = source.read_text()
+                update_main_report(result, openings)
+            self.assertEqual(source.read_text(), first)
+            self.assertTrue(first.startswith(before))
+            self.assertTrue(first.endswith(after))
+            self.assertNotIn('Old table', first)
+            self.assertEqual(first.count('[pbr-opening-tables-start]'), 1)
+
     def test_components_match_independent_area_integration(self):
         # Asymmetric receiver, neither horizontally nor vertically centred.
         x0,x1,z0,z1,d = -.7,1.8,-1.3,.5,2.1

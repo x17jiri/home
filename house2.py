@@ -30,6 +30,10 @@ from pdf_utils import PDFFolder
 from steel_profiles import add_heb_concrete_infill, heb_profile, heb_section
 from cov_design import PIPE_CLEARANCE_BELOW_FOOTING, PIPE_OUTSIDE_DIAMETER
 from electrical_schematic import Circuit, add_distribution_board, specify_circuits
+from garage_ventilation import (
+    GARAGE_EXTRACT_FLOW_M3H, GARAGE_EXTRACT_DIAMETER_M, GARAGE_INLET_FREE_AREA_M2,
+    GARAGE_FAN_ALLOWANCE_VA, GARAGE_FAN_OVERRUN_MINUTES, garage_ventilation_check,
+)
 from lightning_protection import roof_layout, add_roof_plan, add_chimney_detail
 
 
@@ -192,6 +196,11 @@ CEILING_THICKNESS = 0.21
 CEILING_PLASTER_THICKNESS = 0.015  # Allowance below the slab for clear-height dimensions.
 BASEMENT_CEILING_PLASTER_ALLOWANCE = 0.015  # Reserved gap; plaster is not modelled.
 BASEMENT_CEILING_FINISH_THICKNESS = BASEMENT_CEILING_PLASTER_ALLOWANCE
+BASEMENT_STORAGE_VENT_DIAMETER = .125
+BASEMENT_STORAGE_VENT_MID_WALL_DISTANCE = .500  # Centre from the room-side face of the shared wall.
+BASEMENT_STORAGE_VENT_TOP_CLEARANCE = .250  # Below the finished ceiling, leaving the lintel zone.
+BASEMENT_TRANSFER_VENT_DIAMETER = .125
+BASEMENT_TRANSFER_RETURN_HEIGHT = .300  # Centre above finished floor.
 # Retain the former bathroom-wall reference for the upper-floor fixtures.
 CEILING_ROOM3_SPLIT_Y = BWT+3.0
 BASEMENT_WALL_HEIGHT = ZAKLADACI_MALTA + 2.35 # 7*25 + 3*20 = 235cm
@@ -1405,16 +1414,18 @@ basement_s05_front_door = wall_basement_front.add_door(
 )
 
 # Align the two S.04 side-wall openings at the same Y, measured from the
-# garden divider. S.03–S.04 remains a bare opening; S.04–S.05 has a door.
+# garden divider. Keep the existing S.03–S.04 opening when adding its door.
 basement_s04_side_door_start_y = (
     basement_garden_wall_inner_y-BASEMENT_S04_S05_DIVIDER_CLEARANCE-BASEMENT_OPENING_WIDTH
 )
-basement_garage_opening = wall_basement_s03_s04.add_opening(
-    name="Basement opening S.03 - S.04",
+basement_s03_s04_door = wall_basement_s03_s04.add_door(
+    name="Basement door S.03 - S.04",
     at=basement_s04_side_door_start_y-wall_basement_s03_s04.start[1],
-    width=BASEMENT_OPENING_WIDTH,
+    width=.9, opening_width=BASEMENT_OPENING_WIDTH,
     height=BASEMENT_OPENING_TOP_HEIGHT, sill_height=BASEMENT_FLOOR_THICKNESS,
+    operation="SINGLE_SWING_RIGHT",
 )
+basement_garage_opening = basement_s03_s04_door.FillsVoids[0].RelatingOpeningElement
 basement_s01_s03_end_x = min(basement_rooms_by_id["S.01"].bounds[2], basement_rooms_by_id["S.03"].bounds[2])
 basement_s01_s03_door = wall_basement_garden_rooms.add_door(
     name="Basement door S.01 - S.03",
@@ -1423,12 +1434,21 @@ basement_s01_s03_door = wall_basement_garden_rooms.add_door(
     height=BASEMENT_OPENING_TOP_HEIGHT, sill_height=BASEMENT_FLOOR_THICKNESS,
     operation="SINGLE_SWING_LEFT",
 )
+for door in (basement_s01_s03_door, basement_s03_s04_door):
+    door.Description = "Dveřní samozavírač; obvodové a spodní těsnění; bez větrací mřížky"
+    common = ifcopenshell.api.pset.add_pset(house.model, product=door, name="Pset_DoorCommon")
+    ifcopenshell.api.pset.edit_pset(house.model, pset=common, properties={"SelfClosing": True})
+    sealing = ifcopenshell.api.pset.add_pset(house.model, product=door, name="BasementDoorSealing")
+    ifcopenshell.api.pset.edit_pset(house.model, pset=sealing, properties={
+        "PerimeterSeals": True, "BottomSeal": True, "VentilationGrille": False,
+    })
 basement_stairway_door = wall_basement_s04_s05.add_door(
     name="Basement door S.04 - S.05",
     at=basement_s04_side_door_start_y-wall_basement_s04_s05.start[1],
     width=.9, opening_width=BASEMENT_OPENING_WIDTH,
     height=BASEMENT_OPENING_TOP_HEIGHT, sill_height=BASEMENT_ROOM_FLOOR_THICKNESSES["S.05"],
     operation="SINGLE_SWING_RIGHT",
+	reverse_swing=True,
 )
 basement_stairway_opening = basement_stairway_door.FillsVoids[0].RelatingOpeningElement
 basement_stair_room_x0, _, basement_stair_room_x1, _ = basement_rooms_by_id["S.05"].bounds
@@ -3070,14 +3090,49 @@ roof_west = roof.plane(
 # Match the visible plasterboard faces at the inner edge of the east purlin.
 # Layer offsets are perpendicular to the slope, so the purlin bottom alone
 # does not give the height of this junction. The west junction is symmetric.
-FLAT_GYPSUM_PLASTERBOARD_BOTTOM_Z = plane_height_at(
+ROOF_REFERENCE_FLAT_LINING_BOTTOM_Z = plane_height_at(
     *offset_plane(*roof_east.points, offset=GYPSUM_PLASTERBOARD_BOTTOM),
     x=PURLIN_X_POSITIONS[0]+PURLIN_SIZE[0]/2, y=0,
 )
 FLAT_VAPOUR_BARRIER_TOP_Z = (
-    FLAT_GYPSUM_PLASTERBOARD_BOTTOM_Z+GYPSUM_PLASTERBOARD_THICKNESS
+    ROOF_REFERENCE_FLAT_LINING_BOTTOM_Z+GYPSUM_PLASTERBOARD_THICKNESS
     +INSTALLATION_SPACE_THICKNESS+VAPOUR_BARRIER_THICKNESS
 )
+# Only the lining is lowered: retain the existing insulation/INTELLO profile.
+# Reserve the 40 mm timber batten above all three boards below the timber.
+FLAT_GYPSUM_PLASTERBOARD_BOTTOM_Z = min(
+    ROOF_REFERENCE_FLAT_LINING_BOTTOM_Z,
+    purlin_bottom_z-ROOF_LINING_BATTEN_SIZE[1]-GYPSUM_PLASTERBOARD_THICKNESS,
+)
+KITCHEN_GYPSUM_PLASTERBOARD_BOTTOM_Z = (
+    purlin_support_top_z-ROOF_LINING_BATTEN_SIZE[1]-GYPSUM_PLASTERBOARD_THICKNESS
+)
+ROOF_LINING_STEP_Y = GARDEN_ROOMS_WALL_CENTER_Y
+ROOF_LINING_ZONES = (
+    ("Kitchen", UPPER_FRONT_WALL_THICKNESS, ROOF_LINING_STEP_Y,
+     KITCHEN_GYPSUM_PLASTERBOARD_BOTTOM_Z),
+    ("Garden", ROOF_LINING_STEP_Y, HOUSE_DEPTH-UPPER_BACK_WALL_THICKNESS,
+     FLAT_GYPSUM_PLASTERBOARD_BOTTOM_Z),
+)
+if KITCHEN_GYPSUM_PLASTERBOARD_BOTTOM_Z-UPPER_FINISHED_FLOOR_HEIGHT < 2.60:
+    raise ValueError("Kitchen ceiling below the saddles must retain 2600 mm clear height")
+
+
+def roof_lining_bottom_at(x, y):
+    """Finished lining profile, including the lower street-side ceiling."""
+    flat = (KITCHEN_GYPSUM_PLASTERBOARD_BOTTOM_Z if y < ROOF_LINING_STEP_Y
+            else FLAT_GYPSUM_PLASTERBOARD_BOTTOM_Z)
+    return min(flat, *(plane_height_at(
+        *offset_plane(*plane.points, offset=GYPSUM_PLASTERBOARD_BOTTOM), x=x, y=y,
+    ) for plane in (roof_east, roof_west)))
+
+
+def roof_lining_junction_x(plane, bottom_z):
+    """Meet a horizontal lining with the unchanged sloped visible face."""
+    points = offset_plane(*plane.points, offset=GYPSUM_PLASTERBOARD_BOTTOM)
+    z0 = plane_height_at(*points, x=0, y=0)
+    dz_dx = plane_height_at(*points, x=1, y=0)-z0
+    return (bottom_z-z0)/dz_dx
 roof_angle_degrees = math.degrees(math.atan2(
     math.hypot(roof_east.z_axis[0], roof_east.z_axis[1]), roof_east.z_axis[2],
 ))
@@ -3749,9 +3804,6 @@ def add_roof_build_up(plane, side, purlin_index, eave_x, inner_wall_x):
         ("Thermal insulation under rafters", THERMAL_INSULATION_UNDER_RAFTERS_BOTTOM,
          THERMAL_INSULATION_UNDER_RAFTERS, "Thermal insulation", "#E8D36D", 0),
         ("Vapour barrier", VAPOUR_BARRIER_BOTTOM, VAPOUR_BARRIER_THICKNESS, "Vapour barrier", "#4A90E2", 0.35),
-        *(("Gypsum fibreboard", GYPSUM_PLASTERBOARD_BOTTOM+index*ROOF_FERMACELL_LAYER_THICKNESS,
-           ROOF_FERMACELL_LAYER_THICKNESS, "Gypsum fibreboard", "#E8E5DE", 0)
-          for index in range(ROOF_FERMACELL_LAYER_COUNT)),
         ("Timber boarding", ROOF_BOARDING_BOTTOM, ROOF_BOARDING_THICKNESS, "Wood", "#f4d35e", 0),
         ("Roofing underlay", UNDERLAY_BOTTOM, UNDERLAY_THICKNESS, "Roofing underlay", "#3B4148", 0),
         ("Roof tiles", ROOF_TILE_BOTTOM, ROOF_TILE_THICKNESS, "Roof tiles", ROOF_TILE_COLOR, 0),
@@ -3783,6 +3835,23 @@ def add_roof_build_up(plane, side, purlin_index, eave_x, inner_wall_x):
             layer.set_tile_pattern(width=ROOF_TILE_PATTERN_WIDTH, course_length=TILE_BATTEN_SPACING)
         roof_layer_storeys[key].add(layer)
         layers.append(layer)
+
+    # The lower kitchen ceiling meets the slopes outside the saddles.  Keep
+    # all three boards below the timber instead of cutting pockets into them.
+    for zone, y0, y1, bottom_z in ROOF_LINING_ZONES:
+        junction_x = roof_lining_junction_x(plane, bottom_z)
+        for index in range(ROOF_FERMACELL_LAYER_COUNT):
+            offset = GYPSUM_PLASTERBOARD_BOTTOM+index*ROOF_FERMACELL_LAYER_THICKNESS
+            layer = plane.layer(
+                f"{side} {zone} Fermacell {index+1}/{ROOF_FERMACELL_LAYER_COUNT}",
+                outline=roof_layer_outline(plane, (inner_wall_x, junction_x), (y0, y1),
+                                           offset, ROOF_FERMACELL_LAYER_THICKNESS),
+                z_offset=offset, thickness=ROOF_FERMACELL_LAYER_THICKNESS,
+                material="Gypsum fibreboard", color="#E8E5DE",
+                extra_cuts=(roof_vertical_cut(inner_wall_x), roof_vertical_cut(junction_x)),
+            )
+            roof_layer_storeys["Gypsum fibreboard"].add(layer)
+            layers.append(layer)
 
     # Counter-battens follow the actual, nonuniformly spaced rafter stations.
     lo, hi = roof_slope_limits(
@@ -3822,34 +3891,34 @@ flat_ceiling_plane = roof.plane(
 
 
 def add_horizontal_roof_layers():
-    """Join the sloped linings with INTELLO, an empty cavity and 3x10mm Fermacell."""
+    """Retain INTELLO and form separate kitchen/garden Fermacell ceilings."""
     left = PURLIN_X_POSITIONS[0]+PURLIN_SIZE[0]/2
     right = PURLIN_X_POSITIONS[1]-PURLIN_SIZE[0]/2
     if left >= right:
         raise ValueError("purlins leave no space for the horizontal ceiling")
     outline = ((left, UPPER_FRONT_WALL_THICKNESS), (right, UPPER_FRONT_WALL_THICKNESS),
                (right, HOUSE_DEPTH-UPPER_BACK_WALL_THICKNESS), (left, HOUSE_DEPTH-UPPER_BACK_WALL_THICKNESS))
-    layers = []
-    for key, offset, thickness, material, color, transparency in (
-        ("Vapour barrier", -VAPOUR_BARRIER_THICKNESS, VAPOUR_BARRIER_THICKNESS,
-         "Vapour barrier", "#4A90E2", 0.35),
-        *(("Gypsum fibreboard", FLAT_GYPSUM_PLASTERBOARD_BOTTOM_Z-FLAT_VAPOUR_BARRIER_TOP_Z
-           +index*ROOF_FERMACELL_LAYER_THICKNESS, ROOF_FERMACELL_LAYER_THICKNESS,
-           "Gypsum fibreboard", "#E8E5DE", 0)
-          for index in range(ROOF_FERMACELL_LAYER_COUNT)),
-    ):
-        if key == "Gypsum fibreboard":
-            index = round((offset-FLAT_GYPSUM_PLASTERBOARD_BOTTOM_Z+FLAT_VAPOUR_BARRIER_TOP_Z)
-                          /ROOF_FERMACELL_LAYER_THICKNESS)+1
-            name = f"Horizontal Fermacell {index}/{ROOF_FERMACELL_LAYER_COUNT}"
-        else:
-            name = "Horizontal INTELLO vapour control membrane"
-        layer = flat_ceiling_plane.layer(
-            name, outline=outline, z_offset=offset, thickness=thickness,
-            material=material, color=color, transparency=transparency,
-        )
-        roof_layer_storeys[key].add(layer)
-        layers.append(layer)
+    membrane = flat_ceiling_plane.layer(
+        "Horizontal INTELLO vapour control membrane", outline=outline,
+        z_offset=-VAPOUR_BARRIER_THICKNESS, thickness=VAPOUR_BARRIER_THICKNESS,
+        material="Vapour barrier", color="#4A90E2", transparency=.35,
+    )
+    roof_layer_storeys["Vapour barrier"].add(membrane)
+    layers = [membrane]
+    for zone, y0, y1, bottom_z in ROOF_LINING_ZONES:
+        left = roof_lining_junction_x(roof_east, bottom_z)
+        right = roof_lining_junction_x(roof_west, bottom_z)
+        outline = ((left, y0), (right, y0), (right, y1), (left, y1))
+        for index in range(ROOF_FERMACELL_LAYER_COUNT):
+            layer = flat_ceiling_plane.layer(
+                f"Horizontal {zone} Fermacell {index+1}/{ROOF_FERMACELL_LAYER_COUNT}",
+                outline=outline,
+                z_offset=bottom_z-FLAT_VAPOUR_BARRIER_TOP_Z+index*ROOF_FERMACELL_LAYER_THICKNESS,
+                thickness=ROOF_FERMACELL_LAYER_THICKNESS,
+                material="Gypsum fibreboard", color="#E8E5DE",
+            )
+            roof_layer_storeys["Gypsum fibreboard"].add(layer)
+            layers.append(layer)
     return tuple(layers)
 
 
@@ -3859,6 +3928,25 @@ roof_layers = (
     *add_roof_build_up(roof_west, "West", 1, west_eave_x, HOUSE_WIDTH-BWT),
     *horizontal_roof_layers,
 )
+# Close the ceiling step with the same three 10 mm boards, trimmed to the
+# sloped lining.  The riser lies on the garden side of the dividing wall axis.
+roof_lining_step_type = house.wall_type(
+    "Fermacell ceiling step - 3x10 mm",
+    layers=[("Gypsum fibreboard", ROOF_FERMACELL_LAYER_THICKNESS)]*ROOF_FERMACELL_LAYER_COUNT,
+    color="#E8E5DE",
+)
+roof_lining_step = roof_layer_storeys["Gypsum fibreboard"].wall(
+    (roof_lining_junction_x(roof_east, KITCHEN_GYPSUM_PLASTERBOARD_BOTTOM_Z),
+     ROOF_LINING_STEP_Y+GYPSUM_PLASTERBOARD_THICKNESS/2),
+    (roof_lining_junction_x(roof_west, KITCHEN_GYPSUM_PLASTERBOARD_BOTTOM_Z),
+     ROOF_LINING_STEP_Y+GYPSUM_PLASTERBOARD_THICKNESS/2),
+    wall_type=roof_lining_step_type,
+    start_height=KITCHEN_GYPSUM_PLASTERBOARD_BOTTOM_Z-UPPER_FLOOR_START,
+    height=FLAT_GYPSUM_PLASTERBOARD_BOTTOM_Z-KITCHEN_GYPSUM_PLASTERBOARD_BOTTOM_Z,
+    cuts=tuple(offset_plane(*plane.points, offset=GYPSUM_PLASTERBOARD_BOTTOM)
+               for plane in (roof_east, roof_west)),
+)
+roof_lining_step.Name = "Kitchen/garden Fermacell ceiling step"
 # The masonry wall already ends below the purlins; the lining needs a timber pocket.
 cut_roof_layer_at_purlin(wall_technical_cross_u, 1)
 add_timber_clearances((wall_living_room_back_u, wall_kitchen_stairway_u, wall_technical_stairway_u,
@@ -3870,6 +3958,12 @@ add_timber_clearances(
      *(layer for layer in roof_layers if layer.material_name in
        {"Thermal insulation", "Vapour barrier", "Gypsum fibreboard"})),
     (*purlin_connection_beams, *purlin_saddles, *collar_ties),
+)
+# Posts still pass through the lining; their tight penetration joints need
+# the lining system's fire detail.  Do not remove any saddle-shaped pockets.
+add_timber_clearances(
+    tuple(layer for layer in roof_layers if layer.material_name == "Gypsum fibreboard"),
+    purlin_supports,
 )
 roof_tiles_top_z = max(
     plane_height_at(
@@ -3918,15 +4012,13 @@ plasterboard_height_at_wall = plane_height_at(
         x=BWT, y=HOUSE_DEPTH/2,
     )-UPPER_FINISHED_FLOOR_HEIGHT
 print(f"Plasterboard inner-face height at wall, above finished upper floor: {plasterboard_height_at_wall:.3f} m")
-print(
-    "Horizontal plasterboard inner-face height above finished upper floor: "
-    f"{FLAT_GYPSUM_PLASTERBOARD_BOTTOM_Z-UPPER_FINISHED_FLOOR_HEIGHT:.3f} m"
-)
+for zone, _, _, bottom_z in ROOF_LINING_ZONES:
+    print(f"{zone} horizontal Fermacell height above finished upper floor: "
+          f"{bottom_z-UPPER_FINISHED_FLOOR_HEIGHT:.3f} m")
 stair_arrival_west_corner = (upper_stairs.end[0]+STAIR_UPPER_FLIGHT_WIDTH/2, upper_stairs.end[1])
 stair_arrival_roof_plane = roof_east if stair_arrival_west_corner[0] <= roof_ridge_x else roof_west
-plasterboard_height_at_stairs = plane_height_at(
-    *offset_plane(*stair_arrival_roof_plane.points, offset=GYPSUM_PLASTERBOARD_BOTTOM),
-    x=stair_arrival_west_corner[0], y=stair_arrival_west_corner[1],
+plasterboard_height_at_stairs = roof_lining_bottom_at(
+    *stair_arrival_west_corner,
 )-UPPER_FINISHED_FLOOR_HEIGHT
 print(
     "Plasterboard inner-face height at upper stair arrival, west corner "
@@ -4882,6 +4974,185 @@ def electrical_basement_socket_layout():
     )
 
 
+def garage_ventilation_layout():
+    """High east-wall extract at the back; low makeup grille in the garage door."""
+    east_x, front_y, _, garden_y = basement_rooms_by_id["S.03"].bounds
+    opening = ifcopenshell.util.placement.get_local_placement(garage_front_opening.ObjectPlacement)
+    garage = basement_rooms_by_id["S.03"]
+    sizing = garage_ventilation_check(
+        garage.area,
+        BASEMENT_FINISHED_CEILING_Z-BASEMENT_ROOM_FINISHED_FLOOR_HEIGHTS["S.03"],
+    )
+    if not sizing["passes"]:
+        raise ValueError("Garage extract or inlet grille is too small")
+    center_z = (BASEMENT_FINISHED_CEILING_Z-BASEMENT_STORAGE_VENT_TOP_CLEARANCE
+                -GARAGE_EXTRACT_DIAMETER_M/2)
+    return dict(fan=(east_x+.18, garden_y-.35),
+                wall_center=(float(wall_body_centreline_point(wall_basement_east)[0]), garden_y-.35),
+                diameter=GARAGE_EXTRACT_DIAMETER_M,
+                center_z=center_z,
+                height_above_floor=center_z-BASEMENT_ROOM_FINISHED_FLOOR_HEIGHTS["S.03"],
+                inlet=(float(opening[0, 3])+GARAGE_FRONT_OPENING_WIDTH/2, front_y),
+                sizing=sizing)
+
+
+def add_circulation_fan_symbol(drawing, center, *, radius=.14, name="Fan"):
+    """Three-blade plan symbol, independent of supply/extract airflow colours."""
+    x, y = center
+    drawing.add_poly_line(
+        tuple((x+radius*math.cos(t), y+radius*math.sin(t))
+              for t in np.linspace(0, 2*math.pi, 33)),
+        line_width=.20, foreground=True, name=f"{drawing.name} {name} rim",
+    )
+    for i in range(3):
+        angle = 2*math.pi*i/3
+        points = tuple((x+r*math.cos(angle+a), y+r*math.sin(angle+a))
+                       for r, a in ((0., 0.), (radius*.79, .25), (radius*.57, .85), (0., 0.)))
+        drawing.add_poly_line(points, line_width=.18, foreground=True,
+                              name=f"{drawing.name} {name} blade {i}")
+
+
+def add_garage_fan_symbol(drawing):
+    """Plan symbol for the overhead fan, shared by VZT and ELE."""
+    x, y = garage_ventilation_layout()["fan"]
+    add_circulation_fan_symbol(drawing, (x, y), name="Garage V1 fan")
+    drawing.add_text((x+.35, y+.17), "V1", font_size=2.5, alignment="left",
+                     name=f"{drawing.name} Garage V1 label")
+
+
+def basement_storage_vent_layouts():
+    """Rear-wall penetration annotations, above the plan cut; no fan selection."""
+    wall_y = float(wall_body_centreline_point(wall_basement_back)[1])
+    top_z = BASEMENT_FINISHED_CEILING_Z-BASEMENT_STORAGE_VENT_TOP_CLEARANCE
+    center_z = top_z-BASEMENT_STORAGE_VENT_DIAMETER/2
+    return tuple(dict(
+        identifier=identifier, room=room,
+        center=(bounds[2]-BASEMENT_STORAGE_VENT_MID_WALL_DISTANCE if room == "S.01"
+                else bounds[0]+BASEMENT_STORAGE_VENT_MID_WALL_DISTANCE, wall_y),
+        inner_face_y=bounds[3],
+        diameter=BASEMENT_STORAGE_VENT_DIAMETER,
+        top_z=top_z, center_z=center_z,
+        height_above_floor=center_z-BASEMENT_ROOM_FINISHED_FLOOR_HEIGHTS[room],
+    ) for identifier, room in (("V2", "S.01"), ("V3", "S.02"))
+      for bounds in (basement_rooms_by_id[room].bounds,))
+
+
+def add_basement_storage_vent_annotations(drawing):
+    """Dashed sleeve edges and a leader to each high-level ventilation opening."""
+    for vent in basement_storage_vent_layouts():
+        x, y = vent["center"]
+        half = vent["diameter"]/2
+        inner_y = vent["inner_face_y"]
+        outer_y = y+wall_basement_back.thickness/2+EXTERIOR_XPS_INSULATION_THICKNESS+FACADE_THICKNESS
+        prefix = f"{drawing.name} {vent['identifier']} storage vent"
+        for side in (-1, 1):
+            drawing.add_poly_line(
+                ((x+side*half, inner_y-.08), (x+side*half, outer_y+.08)),
+                style="dashed", line_width=.18, foreground=True,
+                name=f"{prefix} projected sleeve {side}",
+            )
+        drawing.add_poly_line(
+            ((x+.45, outer_y+.35), (x, outer_y+.15), (x, y)),
+            line_width=.15, arrow_end=True, foreground=True, name=f"{prefix} leader",
+        )
+        drawing.add_text(
+            (x+.45, outer_y+.72), f"{vent['identifier']}  Ø{vent['diameter']*1000:g}",
+            font_size=2.5, name=f"{prefix} callout",
+        )
+        drawing.add_text(
+            (x+.45, outer_y+.51), f"osa +{vent['height_above_floor']*1000:.0f}",
+            font_size=2.0, name=f"{prefix} center height",
+        )
+
+
+def add_basement_garage_vent_annotation(drawing, *, callout=True):
+    """Project the high east-wall exhaust, independently of the fan schematic."""
+    vent = garage_ventilation_layout()
+    x, y = vent["wall_center"]
+    inner_x = basement_rooms_by_id["S.03"].bounds[0]
+    outer_x = x-wall_basement_east.thickness/2-EXTERIOR_XPS_INSULATION_THICKNESS-FACADE_THICKNESS
+    prefix = f"{drawing.name} Garage V1 penetration"
+    for side in (-1, 1):
+        drawing.add_poly_line(
+            ((inner_x+.08, y+side*vent["diameter"]/2),
+             (outer_x-.08, y+side*vent["diameter"]/2)),
+            style="dashed", line_width=.18, foreground=True,
+            name=f"{prefix} projected sleeve {side}",
+        )
+    if callout:
+        drawing.add_poly_line(
+            ((inner_x+1.95, y-1.30), (inner_x+.45, y-1.30), (x, y)),
+            line_width=.15, arrow_end=True, foreground=True, name=f"{prefix} leader",
+        )
+        drawing.add_text(
+            (inner_x+1.95, y-.90), f"V1  Ø{vent['diameter']*1000:g}", font_size=2.5,
+            name=f"{prefix} diameter",
+        )
+        drawing.add_text(
+            (inner_x+1.95, y-1.11), f"osa +{round(vent['height_above_floor']*1000, 3):.0f}", font_size=2.0,
+            name=f"{prefix} center height",
+        )
+
+
+def basement_transfer_vent_layouts():
+    """Internal drying-air loop; both penetrations stay in the shared cold-room wall."""
+    s02 = basement_rooms_by_id["S.02"].bounds
+    s04 = basement_rooms_by_id["S.04"].bounds
+    left, right = max(s02[0], s04[0]), min(s02[2], s04[2])
+    wall_y = float(wall_body_centreline_point(wall_basement_garden_rooms)[1])
+    diameter = BASEMENT_TRANSFER_VENT_DIAMETER
+    if right-left < .70+diameter:
+        raise ValueError("Shared S.02/S.04 wall is too short for the transfer grilles")
+    layouts = []
+    for identifier, x, height, fan, label_x in (
+        ("V4", left+.35,
+         BASEMENT_FINISHED_CEILING_Z-BASEMENT_STORAGE_VENT_TOP_CLEARANCE-diameter/2,
+         True, left+.53),
+        ("V5", right-.35,
+         BASEMENT_ROOM_FINISHED_FLOOR_HEIGHTS["S.04"]+BASEMENT_TRANSFER_RETURN_HEIGHT,
+         False, right+.33),
+    ):
+        # Find the actual finished faces, including the linings on both sides.
+        section = LineString(((x, s04[1]), (x, s02[3])))
+        face04 = basement_finished_room_regions["S.04"].intersection(section).bounds[3]
+        face02 = basement_finished_room_regions["S.02"].intersection(section).bounds[1]
+        layouts.append(dict(identifier=identifier, center=(x, wall_y), diameter=diameter,
+                            center_z=height, height_above_floor=height-BASEMENT_ROOM_FINISHED_FLOOR_HEIGHTS["S.04"],
+                            face04=face04, face02=face02, fan=fan,
+                            fan_center=(x, face04-.20), label=(label_x, face02+.62)))
+    return tuple(layouts)
+
+
+def add_basement_transfer_vent_annotations(drawing, *, labels=True, compact=False):
+    """Projected wall sleeves, circulation arrows and one small fan."""
+    for vent in basement_transfer_vent_layouts():
+        x, y = vent["center"]
+        prefix = f"{drawing.name} {vent['identifier']} internal circulation"
+        for side in (-1, 1):
+            drawing.add_poly_line(
+                ((x+side*vent["diameter"]/2, vent["face04"]-.05),
+                 (x+side*vent["diameter"]/2, vent["face02"]+.05)),
+                style="dashed", line_width=.18, foreground=True, name=f"{prefix} sleeve {side}",
+            )
+        route = ((x, vent["face02"]+.15), (x, vent["face04"]-.45))
+        drawing.add_poly_line(route if vent["fan"] else route[::-1],
+                              arrow_end=True, line_width=.18, foreground=True, name=f"{prefix} airflow")
+        if vent["fan"]:
+            add_circulation_fan_symbol(drawing, vent["fan_center"], radius=.10, name="V4 circulation fan")
+        if labels:
+            lx, ly = vent["label"]
+            if compact and vent["fan"]:
+                lx += .10  # Clear the architectural opening's vertical dimension.
+            drawing.add_poly_line(((lx, ly-.30), (x, vent["face02"]+.20), (x, y)),
+                                  arrow_end=True, line_width=.15, foreground=True, name=f"{prefix} leader")
+            text = vent["identifier"] if compact else f"{vent['identifier']}  Ø{vent['diameter']*1000:g}"
+            drawing.add_text((lx, ly+.12), text,
+                             font_size=2.5, name=f"{prefix} label")
+            if not compact:
+                drawing.add_text((lx, ly-.09), f"osa +{round(vent['height_above_floor']*1000, 3):.0f}",
+                                 font_size=2.0, name=f"{prefix} height")
+
+
 def electrical_basement_garage_light_layout():
     """8-o'clock garage feed, switch below the S.04 passage, then via the front wall."""
     _, front_y, divider_x, _ = basement_rooms_by_id["S.03"].bounds
@@ -4897,6 +5168,9 @@ def electrical_basement_garage_light_layout():
     return dict(
         lighting=(origin, entry, switch, (wall_x, front_y), (light[0], front_y), light),
         switch=switch, switch_direction="left",
+        # L and switched Ls from the same FA17 circuit, with N and PE.
+        lighting_branches=(("V1 fan", (switch, (wall_x, garage_ventilation_layout()["fan"][1]),
+                                      garage_ventilation_layout()["fan"])),),
     )
 
 
@@ -5356,7 +5630,7 @@ def electrical_distribution_circuits():
                                 "socket", appliance["room"]))
 
     circuits.extend((
-        Circuit("basement-lighting", "Suterén", "Celý suterén", "light", "S.01–S.05"),
+        Circuit("basement-lighting", "Suterén", "Suterén + V1", "light", "S.01–S.05"),
         Circuit("basement-sockets", "Suterén", "Celý suterén", "socket", "S.01–S.05"),
         Circuit("garden-socket", "Suterén", "Zahrada", "socket", "venku"),
         Circuit("ventilation", "Suterén", "HERU 100 T EC-y2", "socket", RECUPERATION_ROOM_ID),
@@ -5446,6 +5720,26 @@ if "basement" in sys.argv:
         ("drywall-diagonal1", "Opláštění předstěny: SDK 12,5 mm"),
     ])
     add_perimeter_insulation(drawing1)
+    add_basement_storage_vent_annotations(drawing1)
+    add_basement_garage_vent_annotation(drawing1)
+    add_basement_transfer_vent_annotations(drawing1, compact=True)
+    # Keep the already full A4 legend column unchanged; explain the high-level
+    # projections in the free space below the plan instead.
+    for index, text in enumerate((
+        "V1 / V2 / V3: VĚTRACÍ PROSTUPY Ø125 mm",
+        "Horní hrana 250 mm pod podhledem; osa od hotové podlahy.",
+        "V2 / V3: izolovaný prostup a uzávěr, akustická vložka.",
+        "Venkovní kryt a spád ven. Čárkovaně: nad rovinou řezu.",
+        "V1: odtah garáže 60 m³/h; přívod mřížkou ve vratech min. 250 cm².",
+        "Dveře S.03–S.01 a S.03–S.04: samozavírač a obvodové i spodní těsnění.",
+        "V4 / V5: propojení S.02–S.04 Ø125 mm; V4 cirkulační ventilátor, V5 vratná mřížka.",
+        "V4: osa +1958 mm; V5: osa +300 mm nad hotovou podlahou.",
+    )):
+        drawing1.add_text(
+            (float(basement_plan_min[0]), float(basement_plan_min[1])-2.1-index*.30),
+            text, alignment="left", font_size=2.2,
+            name=f"basement Storage vent explanatory note {index+1}",
+        )
     drawing1.add_notes([
         "Garáž je určená pro vozidlo s délkou do 4.4m",
         "Předstěny: vata 100 + 50 mm v CW50, SDK 12,5 mm; na studeném líci bez parozábrany.",
@@ -7207,18 +7501,14 @@ def add_house_section(cut, name, pdf):
         )
         drawing.add_dimension(
             start=(roof_ridge_x-0.5, UPPER_FINISHED_FLOOR_HEIGHT),
-            end=(roof_ridge_x-0.5, FLAT_GYPSUM_PLASTERBOARD_BOTTOM_Z),
+            end=(roof_ridge_x-0.5, roof_lining_bottom_at(roof_ridge_x-0.5, drawing.y)),
             name="Upper finished floor to horizontal plasterboard underside",
         )
         for x, y, offset, label in (
             (*stair_arrival_west_corner, 0.0, "Lowest ceiling clearance at west edge of upper stair exit"),
             (BWT, HOUSE_DEPTH/2, -.4, "Lowest ceiling clearance at east wall"),
         ):
-            ceiling_z = min(
-                FLAT_GYPSUM_PLASTERBOARD_BOTTOM_Z,
-                *(plane_height_at(*offset_plane(*plane.points, offset=GYPSUM_PLASTERBOARD_BOTTOM), x=x, y=y)
-                  for plane in (roof_east, roof_west)),
-            )
+            ceiling_z = roof_lining_bottom_at(x, y)
             drawing.add_dimension(
                 start=(x, UPPER_FINISHED_FLOOR_HEIGHT), end=(x, ceiling_z),
                 offset=offset, name=label,
@@ -8088,10 +8378,40 @@ if "vetrani" in sys.argv or "vetrani_basement" in sys.argv:
     vetrani_basement = add_plumbing_plan(
         "vetrani_basement", basement, BASEMENT_FLOOR_THICKNESS+1.01, basement_room_floors,
     )
+    add_basement_storage_vent_annotations(vetrani_basement)
+    add_basement_garage_vent_annotation(vetrani_basement, callout=False)
+    add_basement_transfer_vent_annotations(vetrani_basement)
     vetrani_basement.add_poly_line(
         tuple(basement_recuperation_service_region.exterior.coords),
         style="dashed", color="#ff8000", line_width=.20,
         foreground=True, name="Basement recuperation service space",
+    )
+    garage_vent = garage_ventilation_layout()
+    fan_x, fan_y = garage_vent["fan"]
+    inlet_x, inlet_y = garage_vent["inlet"]
+    vetrani_basement.add_poly_line(
+        ((fan_x+.30, fan_y), (fan_x-.85, fan_y)),
+        color="red", line_width=.25, arrow_end=True, foreground=True,
+        name="Garage V1 extract through east wall",
+    )
+    add_garage_fan_symbol(vetrani_basement)
+    vetrani_basement.add_text((fan_x+.35, fan_y-.23),
+                              f"{GARAGE_EXTRACT_FLOW_M3H:g} m³/h · Ø{GARAGE_EXTRACT_DIAMETER_M*1000:g}", font_size=2.5,
+                              alignment="left", color="red", name="Garage extract flow")
+    vetrani_basement.add_text(
+        (fan_x+.35, fan_y-.44), f"osa +{round(garage_vent['height_above_floor']*1000, 3):.0f}",
+        font_size=2.0, alignment="left", name="Garage extract center height",
+    )
+    vetrani_basement.add_poly_line(
+        ((inlet_x-.25, inlet_y-.10), (inlet_x+.25, inlet_y-.10),
+         (inlet_x+.25, inlet_y+.06), (inlet_x-.25, inlet_y+.06),
+         (inlet_x-.25, inlet_y-.10)),
+        color="blue", line_width=.20, foreground=True, name="Garage door inlet grille",
+    )
+    vetrani_basement.add_poly_line(
+        ((inlet_x, inlet_y-.65), (inlet_x, inlet_y+.45)),
+        color="blue", line_width=.25, arrow_end=True, foreground=True,
+        name="Garage makeup air through door grille",
     )
     vetrani_basement.add_notes([
         "Rekuperace HERU 100 T EC-y2 v horním levém rohu S.05, na stěně k S.04.",
@@ -8099,7 +8419,15 @@ if "vetrani" in sys.argv or "vetrani_basement" in sys.argv:
         "Spodní hrana jednotky: 800 mm nad hotovou podlahou.",
         "Normální provoz 240/240 m³/h; ruční boost 300/300 m³/h.",
         "Sání i výfuk na zahradní straně; rozvody v suterénu tepelně izolovat.",
-        "Suterén a garáž bez přívodních a odvodních vyústek.",
+        "Suterén a garáž bez vyústek rekuperace; garáž má samostatné větrání.",
+        f"V1: odtah garáže min. {GARAGE_EXTRACT_FLOW_M3H:g} m³/h, pod stropem zadní části východní stěny.",
+        f"Trvalý přívod mřížkou dole ve vratech, volná plocha min. {GARAGE_INLET_FREE_AREA_M2*10000:g} cm².",
+        f"V1 spínán světlem garáže; doběh {GARAGE_FAN_OVERRUN_MINUTES} min. Napájení FA17, 230 V.",
+        "Dveře garáže do S.01 a S.04: samozavírač, obvodové i spodní těsnění, bez větrací mřížky.",
+        "V1 / V2 / V3: Ø125 mm, horní hrana 250 mm pod podhledem; osa od hotové podlahy místnosti.",
+        "V2 / V3: osa 500 mm od vnitřního líce společné stěny S.01–S.02.",
+        "V2 / V3: izolovaný prostup, těsný izolovaný uzávěr, akustická vložka, venkovní kryt a spád ven. Čárkovaně nad rovinou řezu.",
+        "V4 / V5: propojení S.02–S.04 Ø125 mm; V4 cirkulační ventilátor do S.04, V5 vratná mřížka. Bez napojení na rekuperaci.",
     ])
     vetrani_basement.render(
         WORK_DIR / "vetrani_basement.svg", pdf=PDF_VETRANI_BASEMENT,
@@ -8578,7 +8906,22 @@ if "elektro" in sys.argv or "elektro_basement" in sys.argv:
         line_width=ELECTRICAL_FLOOR_CHANGE_LINE_WIDTH, name="elektro_basement Cables from ground floor",
     )
     add_room_socket_routes(elektro_basement, "S.01-S.05", electrical_basement_socket_layout())
+    transfer_fan = next(vent for vent in basement_transfer_vent_layouts() if vent["fan"])
+    fan_x, fan_y = transfer_fan["fan_center"]
+    fan_source = next(point for name, point, *_ in electrical_basement_socket_layout()["sockets"]
+                      if name == "S.04 divider garden")
+    fan_feed_y = min(fan_y, CHIMNEY_CENTER[1]-CHIMNEY_SIZE[1]/2-.15)
+    elektro_basement.add_poly_line(
+        (fan_source, (fan_source[0], fan_feed_y), (fan_x, fan_feed_y), (fan_x, fan_y)),
+        color="blue", line_width=ELECTRICAL_LINE_WIDTH, foreground=True,
+        name="elektro_basement V4 circulation fan from basement socket circuit",
+    )
+    add_circulation_fan_symbol(elektro_basement, (fan_x, fan_y), radius=.10, name="V4 circulation fan")
+    elektro_basement.add_text((fan_x+.35, fan_y-.46),
+                              f"V4 / {electrical_circuit_ids()['basement-sockets']}",
+                              font_size=2.0, name="elektro_basement V4 circuit label")
     add_room_electrical_routes(elektro_basement, "S.03", electrical_basement_garage_light_layout())
+    add_garage_fan_symbol(elektro_basement)
     add_room_electrical_routes(elektro_basement, "S.01", electrical_basement_s01_light_layout())
     add_room_electrical_routes(elektro_basement, "S.02", electrical_basement_s02_light_layout())
     add_room_electrical_routes(elektro_basement, "S.04", electrical_basement_s04_light_layout())
@@ -8625,6 +8968,8 @@ if "elektro" in sys.argv or "elektro_basement" in sys.argv:
     equipment_circuits = electrical_circuit_ids()
     elektro_basement.add_notes([
         f"{equipment_circuits['basement-lighting']}: společný světelný obvod celého 1.PP, L3, B10, A/30 mA. Růžové trasy jsou větve tohoto obvodu.",
+        f"V1: ventilátor garáže, rezerva {GARAGE_FAN_ALLOWANCE_VA:g} VA; z FA17, CYKY-J 5×1,5 (L, Ls, N, PE + rezerva), místní odpojení.",
+        f"V1 ovládán světlem S.03, doběh {GARAGE_FAN_OVERRUN_MINUTES} min; trvalá fáze pro doběh ze stejného obvodu.",
         f"{equipment_circuits['ventilation']}: samostatná zásuvka 230 V pro HERU; elektrický dohřev jednotky deaktivován.",
         f"{equipment_circuits['basement-Heat pump']}: samostatný pevný přívod 230 V / L3 k venkovní jednotce TČ. Čtvereček označuje pevné připojení.",
     ])

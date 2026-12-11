@@ -56,10 +56,11 @@ Hlavní jistič je navržen **3×32 A**, přibližně **22,17 kVA** při rovnom�
 | Lednice | 0.30 kVA | L3: 1.3 A |
 | Dmychadlo ČOV | 0.10 kVA | L2: 0.4 A |
 | Osvětlení | 0.30 kVA | L1: 0.4 A, L2: 0.4 A, L3: 0.4 A |
+| Ventilátor garáže V1 | 0.02 kVA | L3: 0.09 A |
 | Kuchyňské zásuvky | 2.30 kVA | L3: 10.0 A |
 | Ostatní zásuvky a příslušenství | 1.70 kVA | L1: 2.5 A, L2: 2.5 A, L3: 2.5 A |
 
-Součet připojených návrhových rezerv je **29.72 kVA**; není to současný provozní příkon. U nevybraných spotřebičů se zachovávají rezervy 3,5 kW pro troubu a 2,3 kW pro myčku, pračku a kuchyňské zásuvky. Pro TČ se počítá nejvýše 15,7 A a navíc 0,6 A pro elektroniku/čerpadlo. Dohřev je jednofázový 3 kW na L2 a samostatná patrona TV 2,5 kW na L1. HERU pracuje bez elektrického dohřevu; příkon ventilátorů má rezervu 1,6 A na L2.
+Součet připojených návrhových rezerv je **29.74 kVA**; není to současný provozní příkon. U nevybraných spotřebičů se zachovávají rezervy 3,5 kW pro troubu a 2,3 kW pro myčku, pračku a kuchyňské zásuvky. Pro TČ se počítá nejvýše 15,7 A a navíc 0,6 A pro elektroniku/čerpadlo. Dohřev je jednofázový 3 kW na L2 a samostatná patrona TV 2,5 kW na L1. HERU pracuje bez elektrického dohřevu; příkon ventilátorů má rezervu 1,6 A na L2.
 
 ### 2.2. Rozdělení zatížení a řízení priorit
 
@@ -128,7 +129,7 @@ Osvětlení je rozděleno do tří společných světelných obvodů podle podla
 |---|---|---|
 | FA01 | 1.NP včetně vstupní podesty, schodiště a schodišťové mezipodesty | L1 |
 | FA09 | Místnosti 2.NP; schodišťová mezipodesta náleží FA01 | L2 |
-| FA17 | Celý 1.PP, místnosti S.01–S.05 | L3 |
+| FA17 | Celý 1.PP, místnosti S.01–S.05 a ventilátor garáže V1 | L3 |
 
 Samostatná ochrana podlaží omezuje rozsah výpadku osvětlení při vybavení podlažního jističochrániče. Ovládání jednotlivých svítidel zůstává samostatné podle půdorysů. Ve společných krabicích u schodiště se nespojují pracovní nulové vodiče různých obvodů. Při výběru LED svítidel a spínacích prvků se zohlední příkon a zapínací proudy jejich předřadníků. Rezerva 100 VA na obvod je bilanční hodnota, nikoli stanovený příkon jednotlivého svítidla.
 
@@ -165,6 +166,14 @@ Instalace se provede podle ČSN 33 2000-7-701 ed. 3 včetně platných změn a o
 ### Řízené větrání
 
 Jednotka **HERU 100 T EC-y2** je umístěna v temperovaném prostoru S.05 v 1.PP. Samostatný jednofázový okruh je na L2; jednotka se dodanou vidlicí připojí do vyhrazené přístupné zásuvky u skříně jednotky. Tato zásuvka není součástí společného zásuvkového obvodu suterénu. Vestavěný elektrický dohřev 1,2 kW je v regulaci deaktivován; pro provozní bilanci se uvažují ventilátory do 1,6 A. Přívod a jeho ochrany se dimenzují podle katalogového provedení jednotky 1,41 kW / 6,9 A. Základní větrání se při odkládání tepelného zdroje zachovává.
+
+### Ventilátory v suterénu
+
+Samostatný odtahový ventilátor **V1** v S.03 (230 V, bilanční rezerva **20 VA**, nejméně IP44) se napojí na světelný obvod **FA17 / L3**, jištěný jističochráničem **B10/1P+N, typ A, 30 mA**. Spíná se světlem garáže, po vypnutí světla běží ještě **10 minut**. Při pobytu v garáži zůstane světlo s ventilátorem zapnuté.
+
+Odbočka **CYKY-J 5×1,5 mm²** přivede trvalou fázi L, spínanou fázi Ls ze stejného obvodu, N a PE; jeden vodič zůstane rezervní. Přístupný místní servisní odpojovač odpojí všechny pracovní vodiče včetně trvalé fáze a ovládacího vstupu; PE zůstane nepřerušený. Pro V1 se nepřidává nový vývod rozváděče a jeho napájení nepodléhá řízení priorit vytápění. Ventilátor není součástí rekuperace HERU.
+
+Malý cirkulační ventilátor **V4** mezi S.02 a S.04 bude napájen ze stávajícího zásuvkového obvodu suterénu **FA18**, s místním ovládáním. Je zahrnut v rezervě pro příslušenství; samostatný vývod rozváděče se nenavrhuje.
 
 ### Domovní ČOV
 

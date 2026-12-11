@@ -91,3 +91,30 @@ Zaškrtnutí znamená dokončený uvedený rozsah návrhu nebo opravy, nikoli m�
 
 - **Střecha aktualizována 9. 12. 2026 na pokyn stavebníka:** SOLITEX MENTO 3000, dřevěný záklop 24 mm, vata 200 +200 mm, INTELLO, prázdný rošt 40×60 mm (mezera 40 mm) a 3×10 mm Fermacell. Zachován vnější profil střechy a podlahy; nejnižší podhled přibližně 1222 mm. Převzaté vlhkostní testy jsou jiných skladeb; aktuální skladba vyžaduje vlastní navazující posouzení. Nové podklady předat novým zpracovatelům PENB/PBŘ. **Propojení přes vytápěnou S.05 je zapracováno; SK7 a dřevěné sloupky odstraněny, horní podesta má dva chráněné HEB180.** Podrobnosti a historie jsou v [planovane_zmeny.md](planovane_zmeny.md).
 - [ ] **Testy suterénních stropů.** Ověřit a aktualizovat stará očekávání v `test_house2_basement_finish`: druhá úzká vložka S.01/S.02, délka S.03 3,50 vs. 3,75 m, aktuální zahradní odstup S.05 35 mm ; SK7 již není aktivní skladba. Neohýbat model podle starých testů bez ověření aktuálního záměru. Jde o údržbu reprodukovatelnosti, nikoli chybějící dokument pro povolení.
+
+
+# PBR TODO:
+
+I found **three substantive gaps and several inconsistencies**. I haven’t changed the files.
+
+1. **The roof’s “Vyhovuje” conclusion isn’t supported yet.** [§5.4](</home/spock/prog/home/official/SO01/D.3. Požárně bezpečnostní řešení/src/D.3-01. Požárně bezpečnostní řešení.md:139>) derives compliance from Fermacell K₂30. That establishes lining protection under specified conditions; it doesn’t establish R15 for our complete roof, its suspension or exposed posts. Our [supporting calculation](/home/spock/prog/home/pbr_roof_lining_check.md:59) explicitly leaves those matters unresolved. This needs an applicable assembly classification or completed calculation.
+
+   **Agreed 11. 12. 2026:** purlins will be one-piece and continuous over the supports; the roof simulator now uses continuity by default. The separate post-loss fire-capacity calculation is still open.
+
+2. **The chimney designation contradicts its clearance.** [§5.7](</home/spock/prog/home/official/SO01/D.3. Požárně bezpečnostní řešení/src/D.3-01. Požárně bezpečnostní řešení.md:169>) specifies **G100**, then declares **50 mm** sufficient. G100 means a 100 mm clearance. Schiedel lists ABSOLUT variants with **T400 … G50**, so we should use the actual selected system’s designation consistently. [Schiedel technical information](https://www.schiedel.com/cz/produkty/kominy/keramicke-kominy/absolut)
+
+3. **The separation conclusion is stronger than its calculation.** [§7](</home/spock/prog/home/official/SO01/D.3. Požárně bezpečnostní řešení/src/D.3-01. Požárně bezpečnostní řešení.md:239>) declares the PNP clear of neighbouring objects. D.3-02 establishes this for the **calculated radiation envelope**, conditional on the remaining walls and roof being fire closed. Chapter 11 still leaves roof closure and the neighbours’ fire exposure unresolved. Those qualifications need to agree across the documents.
+
+4. **Fire-water storage is both 14 and 22 m³.** [§9.2](</home/spock/prog/home/official/SO01/D.3. Požárně bezpečnostní řešení/src/D.3-01. Požárně bezpečnostní řešení.md:289>) mixes two table rows. The published small-RD row corresponding to the cited DN80/4 l/s values gives **14 m³**. The report should use one consistent set of requirements. The hydrant confirmation is already clearly identified as outstanding. [Published table](https://www.uur.cz/media/akob04ns/4-zdrave-zivotni-podminky-20250101.pdf#page=68)
+
+5. **The stair exemption needs its occupancy calculation recorded.** [§5.6](</home/spock/prog/home/official/SO01/D.3. Požárně bezpečnostní řešení/src/D.3-01. Požárně bezpečnostní řešení.md:162>) states the fewer-than-ten-person exception without documenting the calculated occupancy. A short calculation and reference would close that explanation.
+
+6. **Escape widths should describe clear passage.** [§6](</home/spock/prog/home/official/SO01/D.3. Požárně bezpečnostní řešení/src/D.3-01. Požárně bezpečnostní řešení.md:194>) gives the stair width as 1,000 mm, but the basement’s straight flight is **980 mm**, and the winding flight’s checked clear width is approximately **916 mm**. These exceed the stated 900 mm requirement, but the text should use the actual minimum. Door-leaf width should likewise be distinguished from clear passage.
+
+7. **The alarm description and drawing differ.** §9.4 describes at least two detectors; chapter 11 and D.3-04 specify **three interconnected detectors**. Also, the rule requiring the highest point of a *shared* corridor should not replace the detector near this apartment’s exit. Specify AD-1, AD-2 and AD-3 consistently. [§15(5)](https://www.zakonyprolidi.cz/cs/2008-23#p15-5)
+
+8. **D.3-04 needs updating.** It still says **“Schodiště R15”**, and its embedded basement and ground-floor sources differ from the current architectural drawings.
+
+9. **DONE — Garage fan coordinated in VZT/ELE (11. 12. 2026).** V1: independent extract ≥60 m³/h at the rear east wall; permanent low inlet grille ≥250 cm² in the garage door. Controlled by the garage light with 10-minute overrun; FA17 / L3, B10, type A / 30 mA. Plans, board schedule, electrical load allowance and VZT/ELE/PBŘ reports updated; no extra breaker.
+
+Smaller corrections: update the revision date, change the terrain cross-reference from chapter 2 to **chapter 3**, fix “horní chodny”, and reconcile chapter 11’s older claims about R32 and energy isolation with the shortened body text. The PDF also predates the latest Markdown edits.

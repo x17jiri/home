@@ -19,8 +19,9 @@ loads, timber grades, density, gravity, supports, braces, purlin continuity,
 connection stiffness and output options. `Settings` is the single source for
 simulation defaults; the command-line run uses those exact values. Optional
 CLI flags override only the settings explicitly supplied for that run.
-For example, set `continuous_purlins = True` there to enable continuity by
-default; `--no-continuous-purlins` switches it off for a comparison.
+Purlins are continuous by default (`continuous_purlins = True`), following the
+agreed one-piece construction. `--no-continuous-purlins` selects the previous
+hinged-piece comparison.
 `house2.py` supplies geometry only. No load inputs are read from `rafter_load.py`.
 
 ## Geometry and load path
@@ -53,13 +54,14 @@ The model follows the current dimensions and positions when rerun:
   generator changes are made.
   Configure one or more
   posts per purlin using `PURLIN_SUPPORT_Y_POSITIONS`; each purlin has its own
-  tuple and the Y positions need not match. By default each purlin is split
-  at every internal support: the current post plus Ytong wall give three
-  members (`P1.1`–`P1.3`) per purlin. Without a wall bearing, one post gives two. Both bending moments are released at each splice, with
-  common axial/shear translations and retained torsional roll compatibility.
-  No extra ground restraint is added. `--continuous-purlins` restores the
-  continuous members (`Settings(continuous_purlins=True)` in
-  Python). Only the simulator is split; the IFC geometry is unchanged.
+  tuple and the Y positions need not match. Each purlin is now one continuous
+  member over the posts and interior masonry bearing. This represents the
+  one-piece purlins agreed on 11 December 2026; no bending splice is assumed
+  above a post. `--no-continuous-purlins` retains the earlier comparison with
+  hinges at internal supports and common axial/shear translations. Ordinary
+  service calculations still include the posts. Continuity alone does not
+  establish R15 after loss of those posts; that needs a separate fire case.
+  The IFC geometry is unchanged.
 - Each rafter pair at every `RAFTER_Y_POSITIONS` station. Roof slopes pass
   through the outer top corners of the wall plates and purlins; rafter axes
   use `RAFTER_Z_OFFSET + RAFTER_HEIGHT/2` normal to those planes.

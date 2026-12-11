@@ -7,6 +7,10 @@ import sys
 import unittest
 from unittest.mock import patch
 
+import ifcopenshell.geom
+import ifcopenshell.util.element
+import numpy as np
+
 from ifc_utils import House
 from roof_frame_3d import HouseInputs
 
@@ -22,10 +26,11 @@ class RoofAssemblyTests(unittest.TestCase):
         v = self.v
         layers = v["roof_layers"]
         for side in ("East", "West", "Horizontal"):
-            lining = [layer for layer in layers if layer.Name.startswith(side+" Fermacell ")]
-            self.assertEqual(len(lining), 3)
-            self.assertTrue(all(layer.material_name == "Gypsum fibreboard" for layer in lining))
-            self.assertTrue(all(abs(layer.thickness-.010) < 1e-9 for layer in lining))
+            for zone in ("Kitchen", "Garden"):
+                lining = [layer for layer in layers if layer.Name.startswith(f"{side} {zone} Fermacell ")]
+                self.assertEqual(len(lining), 3)
+                self.assertTrue(all(layer.material_name == "Gypsum fibreboard" for layer in lining))
+                self.assertTrue(all(abs(layer.thickness-.010) < 1e-9 for layer in lining))
             membrane = [layer for layer in layers if layer.Name.startswith(side+" INTELLO")]
             self.assertEqual(len(membrane), 1)
             self.assertAlmostEqual(membrane[0].thickness, .00025)
@@ -37,17 +42,63 @@ class RoofAssemblyTests(unittest.TestCase):
         self.assertEqual(len(underlays), 2)
         self.assertTrue(all(abs(layer.thickness-.00045)<1e-9 for layer in underlays))
 
-    def test_installation_cavity_is_forty_mm_and_unfilled(self):
+    def test_sloped_installation_cavity_and_unchanged_thermal_envelope(self):
         v = self.v
-        for side in ("East", "West", "Horizontal"):
+        for side in ("East", "West"):
             membrane = next(layer for layer in v["roof_layers"] if layer.Name.startswith(side+" INTELLO"))
-            lining = [layer for layer in v["roof_layers"] if layer.Name.startswith(side+" Fermacell ")]
+            lining = [layer for layer in v["roof_layers"]
+                      if layer.Name.startswith(side+" ") and layer.material_name == "Gypsum fibreboard"]
             top = max(layer.z_offset+layer.thickness for layer in lining)
             self.assertAlmostEqual(membrane.z_offset-top, .040)
             self.assertFalse(any(layer.material_name == "Thermal insulation"
                 and layer.plane is membrane.plane and layer.z_offset < membrane.z_offset
                 for layer in v["roof_layers"]))
+        self.assertAlmostEqual(v["FLAT_VAPOUR_BARRIER_TOP_Z"],
+                               v["ROOF_REFERENCE_FLAT_LINING_BOTTOM_Z"]+.07025)
         self.assertAlmostEqual(v["RAFTER_HEIGHT"]+v["THERMAL_INSULATION_UNDER_RAFTERS"], .400)
+
+    @staticmethod
+    def bounds(element):
+        settings = ifcopenshell.geom.settings()
+        settings.set(settings.USE_WORLD_COORDS, True)
+        shape = ifcopenshell.geom.create_shape(settings, element)
+        vertices = np.asarray(shape.geometry.verts).reshape(-1, 3)
+        return vertices.min(axis=0), vertices.max(axis=0)
+
+    def test_kitchen_covers_saddles_and_rear_retains_more_height(self):
+        v = self.v
+        self.assertAlmostEqual(v["KITCHEN_GYPSUM_PLASTERBOARD_BOTTOM_Z"]-v["UPPER_FINISHED_FLOOR_HEIGHT"],
+                               3.0495599584046)
+        self.assertAlmostEqual(v["FLAT_GYPSUM_PLASTERBOARD_BOTTOM_Z"]-v["UPPER_FINISHED_FLOOR_HEIGHT"],
+                               3.3095599584046)
+        for zone, y0, y1, bottom_z in v["ROOF_LINING_ZONES"]:
+            self.assertAlmostEqual(v["roof_lining_bottom_at"](v["HOUSE_WIDTH"]/2, (y0+y1)/2), bottom_z)
+            for plane in (v["roof_east"], v["roof_west"]):
+                x = v["roof_lining_junction_x"](plane, bottom_z)
+                sloped_z = v["plane_height_at"](*v["offset_plane"](
+                    *plane.points, offset=v["GYPSUM_PLASTERBOARD_BOTTOM"]), x=x, y=y0)
+                self.assertAlmostEqual(sloped_z, bottom_z)
+        for saddle in v["purlin_saddles"]:
+            lo, hi = self.bounds(saddle)
+            self.assertLess(hi[1], v["ROOF_LINING_STEP_Y"])
+            stack = [self.bounds(layer) for layer in v["roof_layers"]
+                     if layer.Name.startswith("Horizontal Kitchen Fermacell ")]
+            for low, high in stack:
+                self.assertLessEqual(low[0], lo[0])
+                self.assertGreaterEqual(high[0], hi[0])
+                self.assertLessEqual(low[1], lo[1])
+                self.assertGreaterEqual(high[1], hi[1])
+            self.assertAlmostEqual(lo[2]-max(high[2] for low, high in stack), .040)
+        for layer in v["roof_layers"]:
+            if layer.material_name == "Gypsum fibreboard":
+                openings = [rel.RelatedOpeningElement.Name for rel in layer.HasOpenings]
+                self.assertFalse(any("Sedlo" in name for name in openings))
+        step = v["roof_lining_step"]
+        lo, hi = self.bounds(step)
+        self.assertAlmostEqual(lo[2], v["KITCHEN_GYPSUM_PLASTERBOARD_BOTTOM_Z"])
+        self.assertAlmostEqual(hi[2], v["FLAT_GYPSUM_PLASTERBOARD_BOTTOM_Z"])
+        material = ifcopenshell.util.element.get_material(step, should_skip_usage=True)
+        self.assertEqual([layer.LayerThickness for layer in material.MaterialLayers], [.010]*3)
 
     def test_ridge_eaves_and_floor_levels_are_preserved(self):
         v = self.v

@@ -11,6 +11,8 @@ from dataclasses import dataclass
 import json
 from math import sqrt
 
+from garage_ventilation import GARAGE_FAN_ALLOWANCE_VA
+
 
 # Shared with the distribution-board drawing. Preserve the agreed appliance
 # assignments and distribute the remaining room circuits across all three phases.
@@ -70,10 +72,12 @@ def design_loads():
                      "Dedicated unshed supply; 0.10 kVA design allowance, reference blower 40 W"),
         Load("lighting", "Lighting: one circuit per floor", .3, (.1*1000/230,)*3,
              "100 VA allowance per floor; ground/entrance/stairs L1, upper L2, basement L3"),
+        single_phase("garage-fan", "Garage extract fan V1", GARAGE_FAN_ALLOWANCE_VA/1000, 3,
+                     "Design allowance; branch of basement lighting FA17, permanent and switched live"),
         single_phase("kitchen-sockets", "General kitchen sockets", 2.3, 3,
                      "Agreed 10 A allowance, taken out of the former 4 kVA general reserve"),
         Load("other", "Other sockets, shutters and ventilation accessories", 1.7, (1700/3/230,)*3,
-             "Remaining household/garden/garage reserve, excluding kitchen and separately listed appliances; no fixed large workshop load"),
+             "Remaining household/garden/garage reserve including storage circulation fan V4; excluding kitchen, V1 and separately listed appliances; no fixed large workshop load"),
     )
 
 
@@ -88,7 +92,8 @@ def phase_currents(factors):
 
 def report():
     base = dict(lighting=1, other=.6/1.7,
-                **{"fan-coils": 1, "fridge": 1, "ventilation": 1, "cov-blower": 1})
+                **{"fan-coils": 1, "fridge": 1, "ventilation": 1, "cov-blower": 1,
+                   "garage-fan": 1})
     scenarios = {
         "all_connected_maxima": {load.key: 1 for load in design_loads()},
         "winter_source_and_backup_no_dhw_or_cooking": {**base, "heat-pump": 1, "backup": 1},

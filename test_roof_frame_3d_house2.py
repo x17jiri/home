@@ -252,6 +252,7 @@ class InputTests(unittest.TestCase):
         with patch("roof_frame_3d_house2.House2Inputs", side_effect=AssertionError("no file reads")):
             _, settings = parse_arguments([])
         self.assertEqual(settings, Settings())
+        self.assertTrue(settings.continuous_purlins)
 
     def test_outside_roof_mass_factor_validation_and_cli(self):
         for factor in (-1, float("nan"), float("inf")):
@@ -353,10 +354,10 @@ class SolverTests(unittest.TestCase):
 
     def test_single_posts_solve_with_hinges_continuity_and_optional_braces(self):
         for positions, settings in (
-            (((4.5,), (4.5,)), Settings()),
-            (((3.04,), (4.5,)), Settings()),
+            (((4.5,), (4.5,)), Settings(continuous_purlins=False)),
+            (((3.04,), (4.5,)), Settings(continuous_purlins=False)),
             (((3.04,), (4.5,)), Settings(continuous_purlins=True)),
-            (((3.04,), (4.5,)), Settings(braces=True)),
+            (((3.04,), (4.5,)), Settings(braces=True, continuous_purlins=False)),
         ):
             with self.subTest(positions=positions, settings=settings):
                 roof = build_roof_model(layout_with_supports(positions), settings)
@@ -387,32 +388,35 @@ class SolverTests(unittest.TestCase):
         self.assertEqual(len(self.roof.nodal_loads), 2*len(self.roof.collar_springs))
 
     def test_purlins_have_three_pieces_with_bending_releases_at_both_posts(self):
-        self.assertFalse(Settings().continuous_purlins)
+        roof = build_roof_model(self.layout, Settings(continuous_purlins=False))
+        self.assertLess(max(solve_roof_model(roof).values()), 1e-6)
         original = [b for b in self.layout.beams if b.category == "purlin"]
-        pieces = [b for b in self.roof.layout.beams if b.category == "purlin"]
+        pieces = [b for b in roof.layout.beams if b.category == "purlin"]
         self.assertEqual(len(original), 2)
         self.assertEqual(len(pieces), 6)
         self.assertAlmostEqual(sum(b.length for b in pieces), sum(b.length for b in original))
-        self.assertEqual(len(self.roof.layout.purlin_joints), 4)
-        for left, right, point in self.roof.layout.purlin_joints:
-            first, second = self.roof.model.members[left], self.roof.model.members[right]
+        self.assertEqual(len(roof.layout.purlin_joints), 4)
+        for left, right, point in roof.layout.purlin_joints:
+            first, second = roof.model.members[left], roof.model.members[right]
             self.assertEqual(first.j_node.name, second.i_node.name)
             np.testing.assert_allclose((first.j_node.X, first.j_node.Y, first.j_node.Z), point)
             self.assertTrue(any(math.isclose(point[0], p[0]) and math.isclose(point[1], p[1])
                                 for _, p in self.layout.bases))
-            for combo in self.roof.model.load_combos:
+            for combo in roof.model.load_combos:
                 for direction in ("My", "Mz"):
                     self.assertLess(abs(first.moment(direction, first.L(), combo)), 1e-4)
 
     def test_continuous_purlin_option_restores_bending_continuity_without_changing_weight(self):
+        self.assertTrue(Settings().continuous_purlins)
         roof = build_roof_model(self.layout, Settings(continuous_purlins=True))
+        split_roof = build_roof_model(self.layout, Settings(continuous_purlins=False))
         self.assertLess(max(solve_roof_model(roof).values()), 1e-6)
         self.assertEqual(sum(b.category == "purlin" for b in roof.layout.beams), 2)
         self.assertFalse(roof.layout.purlin_joints)
         def weight(model):
             return -sum(q*(b-a) for _, case, q, a, b in model.loads if case == "G") \
                    -sum(force[2] for _, case, force in model.nodal_loads if case == "G")
-        self.assertAlmostEqual(weight(roof), weight(self.roof), places=6)
+        self.assertAlmostEqual(weight(roof), weight(split_roof), places=6)
         moments = []
         for beam in (b for b in self.layout.beams if b.category == "purlin"):
             member = roof.model.members[beam.name]
@@ -660,7 +664,7 @@ class SedloAndWallTests(unittest.TestCase):
             self.assertLess(row['Fz_kN'], -1)
             self.assertEqual(row['Dz_mm'], 0)
         self.assertLess(max(self.residuals.values()), 1e-6)
-        self.assertEqual(len(self.roof.layout.purlin_joints), 4)  # Posts and internal wall.
+        self.assertEqual(len(self.roof.layout.purlin_joints), 0)  # One-piece purlins over posts and wall.
         self.assertFalse(any(b.category=='brace' for b in self.roof.layout.beams))
 
     def test_sedla_add_only_their_actual_self_weight_and_no_extra_roof_load(self):

@@ -8,10 +8,12 @@ conditional radiation study, not a complete normative PNP assessment.
 from __future__ import annotations
 
 from dataclasses import asdict, dataclass
+from datetime import date
 from html import escape
 import json
 from math import ceil, log10, pi
 from pathlib import Path
+import re
 import shutil
 import subprocess
 from tempfile import TemporaryDirectory
@@ -33,7 +35,8 @@ CALC_TITLE = 'D.3-02. Odstupové vzdálenosti – předběžný výpočet'
 DRAWING_TITLE = 'D.3-03. Odstupové vzdálenosti – situace'
 CRITICAL_FLUX = 18.5  # kW/m², radiation to building materials, not escape routes.
 BASE_FIRE_LOAD = 40.
-DESIGN_FIRE_LOAD = 55.  # Sensitivity: base 40 + 15; not a declared structural class.
+SEPARATION_FIRE_LOAD_INCREMENT = 15.  # Combustible structural system including DP3.
+DESIGN_FIRE_LOAD = BASE_FIRE_LOAD+SEPARATION_FIRE_LOAD_INCREMENT
 STEFAN_BOLTZMANN = 5.67e-11  # kW/(m² K⁴); matches historical reference rounding.
 LABELS = {'street': 'Uliční fasáda', 'garden': 'Zahradní fasáda', 'entry': 'Boční vstupní fasáda'}
 OPENING_LABELS = {
@@ -281,9 +284,107 @@ def transformed_geometry(geometry, placed):
     return transform(mapping, geometry)
 
 
+def facade_summary(result, openings):
+    """Report bounding geometry without replacing the positional radiation sum."""
+    rows = []
+    for face, label in LABELS.items():
+        members = [(i, o) for i, o in enumerate(openings, 1) if o.facade == face]
+        if not members:
+            continue
+        length = max(o.u1 for _, o in members)-min(o.u0 for _, o in members)
+        height = max(o.z1 for _, o in members)-min(o.z0 for _, o in members)
+        area = length*height
+        open_area = sum(o.width*o.height for _, o in members)
+        rows.append(dict(facade=face, label=label, ids=[f'O{i}' for i, _ in members],
+                         length=length, height=height, area=area, open_area=open_area,
+                         percentage=100*open_area/area,
+                         distance=rounded_up(result['facade_distances_m'][face])))
+    return rows
+
+
+def facade_summary_markdown(result, openings):
+    lines = [
+        'Otvory jsou pro přehled seskupeny podle fasád. Každá skupina zahrnuje '
+        'všechny uvedené otvory dané fasády včetně různých podlaží. '
+        'Označení O1–O10 odpovídá výpočtu D.3-02 a situaci D.3-03.', '',
+        f'Základní výpočtové požární zatížení rodinného domu je '
+        f'**pᵥ = {fmt(BASE_FIRE_LOAD, 0)} kg/m²**. Pro výpočet odstupových '
+        f'vzdáleností je hodnota pᵥ zvýšena o **{fmt(SEPARATION_FIRE_LOAD_INCREMENT, 0)} kg/m²** '
+        'pro hořlavý konstrukční systém zahrnující konstrukce DP3 podle '
+        f'čl. 10.4.4 ČSN 73 0802. Použije se tedy **pᵥ = '
+        f'{fmt(BASE_FIRE_LOAD, 0)} + {fmt(SEPARATION_FIRE_LOAD_INCREMENT, 0)} = '
+        f'{fmt(result["selected_fire_load_kg_m2"], 0)} kg/m²**, '
+        f'emitovaný tepelný tok **I₀ = '
+        f'{fmt(emitted_flux(result["selected_fire_load_kg_m2"]))} kW/m²** '
+        f'a mezní přijímaný tok **{fmt(result["critical_flux_kw_m2"], 1)} kW/m²**.', '',
+        '| Fasáda / skupina | l [m] | hᵤ [m] | Sₚ [m²] | Sₚₒ [m²] | pₒ [%] | d [m] |',
+        '|---|---:|---:|---:|---:|---:|---:|',
+    ]
+    for row in facade_summary(result, openings):
+        ids = ', '.join(row['ids'])
+        lines.append(f'| {row["label"]} ({ids}) | {fmt(row["length"], 3)} | '
+                     f'{fmt(row["height"], 3)} | {fmt(row["area"], 3)} | '
+                     f'{fmt(row["open_area"], 3)} | {fmt(row["percentage"], 1)} | '
+                     f'**{fmt(row["distance"])}** |')
+    lines += [
+        '', '**Význam veličin:** l a hᵤ jsou šířka a výška nejmenšího obdélníku '
+        'obsahujícího otvory skupiny; Sₚ = l × hᵤ; Sₚₒ je součet ploch stavebních '
+        'otvorů; pₒ = 100 × Sₚₒ / Sₚ. Všechny uvedené otvory se uvažují jako '
+        'zcela požárně otevřené.', '',
+        '**Vzdálenost d** je největší kolmý dosah společné obálky sálání od '
+        'vnějšího líce příslušné fasády, včetně numerického přídavku '
+        f'{fmt(result["outward_numerical_allowance_m"])} m, zaokrouhlený nahoru '
+        'na 0,05 m. Zahrnuje současné sálání všech otvorů domu; nejde o odstup '
+        'samostatného okna. Obdélníky a procenta v tabulce slouží k přehledu '
+        'geometrie, nikoli k rovnoměrnému rozdělení sálání po celé fasádě. '
+        'Skutečné polohy otvorů a jejich vzájemné působení zůstávají ve výpočtu '
+        'zachovány i tam, kde pₒ nedosahuje 40 %. Podmínky platnosti obálky '
+        'jsou uvedeny v navazujícím textu a ve výpočtu D.3-02.', '',
+    ]
+    return '\n'.join(lines)
+
+
+def main_report_tables(result, openings):
+    lines = [facade_summary_markdown(result, openings),
+             '**Rozpis otvorů zahrnutých do jednotlivých skupin:**', '',
+             '| Č. | Fasáda | Otvor | Šířka × výška [m] | Plocha [m²] |',
+             '|---|---|---|---|---:|']
+    short_labels = {'street': 'Uliční', 'garden': 'Zahradní', 'entry': 'Vstupní'}
+    for i, o in enumerate(openings, 1):
+        lines.append(f'| O{i} | {short_labels[o.facade]} | {o.name} | '
+                     f'{fmt(o.width, 3)} × {fmt(o.height, 3)} | '
+                     f'{fmt(o.width*o.height, 3)} |')
+    return '\n'.join(lines)+'\n'
+
+
+def update_main_report(result, openings):
+    """Refresh only the generated tables, preserving hand-edited PBŘ prose."""
+    source = FOLDER/'src'/'D.3-01. Požárně bezpečnostní řešení.md'
+    document = source.read_text(encoding='utf-8')
+    start = '[pbr-opening-tables-start]: #'
+    end = '[pbr-opening-tables-end]: #'
+    block = start+'\n\n'+main_report_tables(result, openings)+'\n'+end
+    if start in document:
+        if document.count(start) != 1 or document.count(end) != 1:
+            raise ValueError('Expected exactly one generated PBŘ opening table block')
+        document = re.sub(re.escape(start)+r'.*?'+re.escape(end),
+                          lambda _: block, document, count=1, flags=re.S)
+    else:
+        old = r'Následující přehled poskytuje rozměry stavebních otvorů.*?(?=Při sklonu střechy)'
+        document, count = re.subn(old, lambda _: block+'\n\n', document, count=1, flags=re.S)
+        if count != 1:
+            raise ValueError('Cannot locate the existing PBŘ opening inventory')
+    document = document.replace(
+        'Odstupové vzdálenosti jsou stanoveny podle přílohy F ČSN 73 0802.',
+        'Odstupové vzdálenosti od požárně otevřených ploch jsou posouzeny '
+        'výpočtem sálání v návaznosti na ČSN 73 0802 a ČSN 73 0833.')
+    source.write_text(document, encoding='utf-8')
+    markdown_to_pdf(source, FOLDER/'D.3-01. Požárně bezpečnostní řešení.pdf')
+
+
 def write_report(result, openings):
     lines = [f'# {CALC_TITLE}', '', '**SO 01 – RD Lažánky; pracovní podklad pro zpracovatele PBŘ**',
-             '', 'Datum: 9. 12. 2026', '',
+             '', f'Datum: {date.today().day}. {date.today().month}. {date.today().year}', '',
              '## 1. Rozsah a návrhové předpoklady', '',
              'Výpočet určuje předběžnou půdorysnou obálku tepelného sálání z aktuálních oken, '
              'dveří a garážových vrat. Navazuje na kapitolu 7 zprávy D.3-01 a výkres D.3-03. '
@@ -291,9 +392,10 @@ def write_report(result, openings):
              'se uvažují současně, i v různých podlažích. Vnější terén, opěrné stěny, '
              'výškový rozdíl sousedů ani jiné překážky nesnižují vypočtený dosah.', '',
              '| Vstup | Pracovní hodnota |', '|---|---|',
-             '| Základní požární zatížení OB1 | 40 kg/m²; předpoklad k potvrzení v konečném PBŘ |',
-             '| Porovnání zvýšení podle konstrukčního systému | 40 / 45 / 55 kg/m² |',
-             '| Varianta pro zakreslení | **55 kg/m²**, tj. základ 40 + rezerva 15; nejde o konečné zatřídění konstrukčního systému |',
+             f'| Základní výpočtové požární zatížení OB1 | {fmt(BASE_FIRE_LOAD, 0)} kg/m² |',
+             '| Konstrukční systém | Hořlavý, zahrnující konstrukce DP3 |',
+             f'| Zvýšení pro odstupové vzdálenosti podle čl. 10.4.4 ČSN 73 0802 | +{fmt(SEPARATION_FIRE_LOAD_INCREMENT, 0)} kg/m² |',
+             f'| Výpočtová hodnota pro všechny odstupy a zákres | **{fmt(BASE_FIRE_LOAD, 0)} + {fmt(SEPARATION_FIRE_LOAD_INCREMENT, 0)} = {fmt(DESIGN_FIRE_LOAD, 0)} kg/m²** |',
              '| Emisivita | 1,0 |',
              '| Kritický tepelný tok | 18,5 kW/m² pro přenos mezi stavbami |',
              '| Požární otevřenost výplní | 100 % každého stavebního otvoru |',
@@ -306,13 +408,13 @@ def write_report(result, openings):
              'Hodnota 18,5 kW/m² není kritériem bezpečného průchodu osob. Zobrazená oblast '
              'je obálkou uvedeného výpočtu sálání, **není konečnou hranicí PNP**.', '',
              '## 2. Výpočtový postup', '',
-             'Z pracovní hodnoty požárního zatížení p se určí teplota podle normové teplotní '
+             'Ze zvýšené hodnoty požárního zatížení p pro odstupy se určí teplota podle normové teplotní '
              'křivky a emitovaný tepelný tok. Jde o výpočetní náhradu pro odstupy, nikoli '
              'předpověď skutečné doby požáru:', '',
              '```text\nT = 20 + 345 × log10(8 × p + 1)                 [°C]\n'
              'I₀ = ε × 5,67 × 10⁻¹¹ × (T + 273)⁴           [kW/m²]\n```', '',
-             'Pro 40 / 45 / 55 kg/m² vychází I₀ = '+
-             ' / '.join(fmt(emitted_flux(p), 2) for p in (40, 45, 55))+' kW/m².', '',
+             f'Pro {fmt(DESIGN_FIRE_LOAD, 0)} kg/m² vychází I₀ = '
+             f'{fmt(emitted_flux(DESIGN_FIRE_LOAD))} kW/m².', '',
              'Polohové faktory obdélníkových otvorů jsou integrovány analyticky. '
              'Pro otvor s relativními souřadnicemi u, v a kolmým odstupem d je integrand '
              'rovnoběžné přijímací plochy d²/(πr⁴), kde r² = u² + v² + d². '
@@ -330,32 +432,28 @@ def write_report(result, openings):
              'Krok vodorovné a výškové sítě je 0,05 m, doplněny jsou středy otvorů. '
              f'Změna obálky proti síti 0,10 m činí nejvýše {fmt(result["mesh_change_m"], 3)} m '
              '(Hausdorffova vzdálenost). Přídavek 0,10 m je numerická rezerva; '
-             'nekryje nejistotu požárního zatížení ani chybějící zdroje sálání.', '',
-             'Kontrola na původním výpočtu pro jiný dům: otvor 1,2 × 0,9 m, '
-             'p = 45 kg/m², plná otevřenost, přijímač proti středu. '
-             f'Analyticky vychází {fmt(centred_distance(1.2, .9, 45), 3)} m '
-             '(ve vzoru 1,28 m). Tato shoda ověřuje dílčí výpočet; nepřenáší závěry '
-             'původního PBŘ na nynější stavbu.', '',
+             'nekryje chybějící zdroje sálání.', '',
              '## 3. Jednotlivé otvory – kontrolní odstupy', '',
-             'Hodnoty d45 a d55 jsou odstupy proti středu samostatného otvoru na rovnoběžnou '
+             f'Hodnoty d pro {fmt(DESIGN_FIRE_LOAD, 0)} kg/m² jsou odstupy proti středu samostatného otvoru na rovnoběžnou '
              'příjmovou plochu, bez příspěvku ostatních otvorů a bez přídavku 0,10 m. '
              'Jsou kontrolními výsledky, **nikoli hodnotami pro zakreslení společné obálky**. '
              'Rozměry jsou stavební otvory, nikoli jmenovité šířky dveřních křídel.', '',
-             '| Otvor | Umístění | Šířka × výška [m] | d45 [m] | d55 [m] |',
-             '|---|---|---|---:|---:|']
+             '| Otvor | Umístění | Šířka × výška [m] | d [m] |',
+             '|---|---|---|---:|']
     for i, o in enumerate(openings, 1):
         lines.append(f'| O{i} | {o.name} | {fmt(o.width,3)} × {fmt(o.height,3)} | '
-                     f'{fmt(centred_distance(o.width,o.height,45))} | {fmt(centred_distance(o.width,o.height,55))} |')
+                     f'{fmt(centred_distance(o.width,o.height,DESIGN_FIRE_LOAD))} |')
     lines += ['', '## 4. Společná obálka – rozhodující vzdálenosti', '',
+              facade_summary_markdown(result, openings), '',
               'Následující hodnoty udávají největší kolmý dosah společné obálky od vnějšího '
               'líce dané fasády. Suterénní uliční otvory jsou konzervativně vysunuty do '
               'roviny uliční fasády obytných podlaží. Půdorysný tvar není tvořen rovnoměrným '
               'odsazením celého domu; je vypočten podle poloh otvorů.', '',
-              '| Fasáda | 40 kg/m² | 45 kg/m² | 55 kg/m² | Zakresleno s přídavkem 0,10 m |',
-              '|---|---:|---:|---:|---:|']
+              '| Fasáda | Dosah bez numerického přídavku [m] | Zakresleno s přídavkem 0,10 m [m] |',
+              '|---|---:|---:|']
     for face, label in LABELS.items():
-        values = [fmt(result['sensitivity_distances_m'][pv][face]) for pv in (40.,45.,55.)]
-        lines.append(f'| {label} | '+ ' | '.join(values)+
+        distance = result['sensitivity_distances_m'][DESIGN_FIRE_LOAD][face]
+        lines.append(f'| {label} | {fmt(distance)}'+
                      f' | **{fmt(rounded_up(result["facade_distances_m"][face]))} m** |')
     lines += ['', 'Poslední sloupec se zaokrouhluje nahoru na 0,05 m. Na boční fasádě bez '
               'otvorů není samostatný sálavý zdroj; případný dosah kolem nároží vychází '
@@ -381,8 +479,9 @@ def write_report(result, openings):
               '## 6. Návaznost na konečné PBŘ', '',
               'Výkres D.3-03 ukazuje navrhovaný dům, otvory, vypočtenou obálku, '
               'hranice pozemků a půdorysné odstupy sousedních budov. Je podkladem pro '
-              'dokončení okruhu K3 zprávy D.3-01. Konečný zpracovatel ověří vstupní '
-              'požární riziko a klasifikaci systému, uzavřenost fasád/střechy, případné '
+              'dokončení okruhu K3 zprávy D.3-01. Pro odstupy je použita hodnota '
+              f'pᵥ = {fmt(DESIGN_FIRE_LOAD, 0)} kg/m². Konečný zpracovatel ověří '
+              'uzavřenost fasád/střechy, případné '
               'další zdroje a dopad hořících částí, přípustnost přesahů a působení '
               'sousedních staveb směrem k domu. Poté stanoví konečný PNP a výkres autorizuje.', '',
               'Metodické podklady: ČSN EN 1991-1-2, příloha G (polohové faktory), '
@@ -541,7 +640,9 @@ def render_drawing(result, site, house, envelope, openings):
         text(410,y,fmt(rounded_up(result['facade_distances_m'][face]))+' m',2.6,bold=True,anchor='end')
     if result['outside_site_area_m2'] < .005:
         text(310,119,'Zakreslená obálka je ve vlastních pozemcích.',2.2,bold=True)
-    y=wrapped(310,128,'p = 55 kg/m²; ε = 1,0; Icrit = 18,5 kW/m². Vzdálenosti zahrnují numerický přídavek 0,10 m.',width=49)
+    y=wrapped(310,128,f'p = {fmt(BASE_FIRE_LOAD, 0)} + {fmt(SEPARATION_FIRE_LOAD_INCREMENT, 0)} = {fmt(DESIGN_FIRE_LOAD, 0)} kg/m² '
+              '(zvýšení pro hořlavý systém s DP3). ε = 1,0; Icrit = 18,5 kW/m². '
+              'Vzdálenosti zahrnují numerický přídavek 0,10 m.',width=49)
     y=wrapped(310,y+4,'Sčítáno sálání všech otvorů včetně různých podlaží. Maximální příjem přes výšku a horní odhad přes natočení svislé plochy.',width=49)
     y=wrapped(310,y+4,'Podmínka: ostatní plochy fasád a střechy jsou požárně uzavřené. Doložení střechy a opačný směr požáru: kontroly K2/K3 v D.3-01.',width=49)
     wrapped(310,y+4,'Viz výpočet D.3-02. Odborné dokončení a autorizace: zpracovatel PBŘ.',width=49)
@@ -595,6 +696,9 @@ def main():
                                intersects_radiation=local_envelope.intersects(building),
                                endpoints=[list(a.coords[0]), list(b.coords[0])]))
     result = dict(status='preliminary radiation only, conditional inputs',
+                  base_fire_load_kg_m2=BASE_FIRE_LOAD,
+                  separation_fire_load_increment_kg_m2=SEPARATION_FIRE_LOAD_INCREMENT,
+                  structural_system='combustible including DP3',
                   fire_loads_kg_m2=[40, 45, 55], selected_fire_load_kg_m2=DESIGN_FIRE_LOAD,
                   critical_flux_kw_m2=CRITICAL_FLUX, emissivity=1,
                   emitted_flux_kw_m2={pv: emitted_flux(pv) for pv in (40., 45., 55.)},
@@ -610,6 +714,7 @@ def main():
     work.mkdir(parents=True, exist_ok=True)
     (work/'pbr_odstupy.json').write_text(json.dumps(result, ensure_ascii=False, indent=2)+'\n')
     write_report(result, openings)
+    update_main_report(result, openings)
     render_drawing(result, site, local_house, local_envelope, openings)
     for face, distance in result['facade_distances_m'].items():
         print(LABELS[face]+': '+fmt(rounded_up(distance))+' m (including 0.10 m allowance)')

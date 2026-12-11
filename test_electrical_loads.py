@@ -50,6 +50,14 @@ class ElectricalLoadChecks(unittest.TestCase):
             with self.assertRaises(ValueError):
                 phase_currents(factors)
 
+    def test_garage_fan_stays_on_l3_when_heating_loads_are_shed(self):
+        fan = next(load for load in design_loads() if load.key == "garage-fan")
+        self.assertAlmostEqual(fan.kva, .020)
+        self.assertEqual(fan.phase_a[:2], (0., 0.))
+        self.assertAlmostEqual(fan.phase_a[2], 20/230)
+        cooking = report()["scenarios"]["hob_and_oven_source_and_dhw_shed"]["phase_a"]
+        self.assertAlmostEqual(cooking[2], (100+200+300+20)/230)
+
 
 if __name__ == "__main__":
     unittest.main()

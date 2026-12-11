@@ -23,6 +23,30 @@ class ElectricalEquipmentFeedTests(unittest.TestCase):
              patch.object(House, "write"), redirect_stdout(StringIO()):
             cls.v = runpy.run_path(str(source))
 
+    def test_garage_fan_has_makeup_air_and_shares_basement_lighting(self):
+        v = self.v
+        layout = v["garage_ventilation_layout"]()
+        sizing = layout["sizing"]
+        self.assertTrue(sizing["passes"])
+        self.assertGreaterEqual(sizing["air_changes_per_hour"], 1.)
+        self.assertLessEqual(sizing["inlet_velocity_ms"], .7)
+        east, front, west, garden = v["basement_rooms_by_id"]["S.03"].bounds
+        self.assertLess(layout["fan"][0], east+.3)
+        self.assertGreater(layout["fan"][1], garden-.5)
+        self.assertAlmostEqual(layout["inlet"][1], front)
+        lighting = v["electrical_basement_garage_light_layout"]()
+        branch = dict(lighting["lighting_branches"])["V1 fan"]
+        self.assertEqual(branch[0], lighting["switch"])
+        self.assertEqual(branch[-1], layout["fan"])
+        self.assertEqual(v["electrical_circuit_ids"]()["basement-lighting"], "FA17")
+        circuit = next(c for c in v["electrical_distribution_circuits"]()
+                       if c.key == "basement-lighting")
+        self.assertIn("V1", circuit.description)
+        self.assertEqual((circuit.protection, circuit.phase), ("B10", "L3"))
+        drawing = MagicMock(name="garage-fan-plan")
+        v["add_garage_fan_symbol"](drawing)
+        self.assertEqual(drawing.add_poly_line.call_count, 4)
+
     def test_heat_pump_feed_follows_unit_when_it_moves(self):
         v = self.v
         def endpoint():

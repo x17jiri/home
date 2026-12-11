@@ -292,3 +292,34 @@ Při zachování R15 lze postupovat výpočtem únosnosti zbytkových průřezů
 ### Výsledek kontroly ramen R15 – 10. 12. 2026
 
 Na pokyn stavebníka prověřena nejprve skutečná geometrie bez využití možné úlevy pro počet osob. Zvoleno smrk/jiné jehličnaté dřevo; pro kladný průřezový výsledek předpoklad min.C22. Shrnutí a zdroje: [pbr_stair_flights_check.md](pbr_stair_flights_check.md).40mm otevřené stupnice nevyhovují konzervativnímu požáru ze všech přístupných stran. Schodnice50×300 podmíněně vyhovují ohybu/smyku, nikoli neprokázanému bočnímu zajištění. Model ani oficiální výkresy se nemění.
+
+
+### Tabulkový přehled odstupů v hlavní zprávě – 11. 12. 2026
+
+Do kapitoly 7 D.3-01 a výpočtu D.3-02 doplněny společné tabulky po fasádách. Každý řádek výslovně vyjmenovává otvory O1–O10 shodné se situací D.3-03. Rozměry l/hᵤ a Sₚ jsou nejmenší obdélníkovou obálkou všech otvorů dané fasády; Sₚₒ je součet skutečných ploch otvorů. Toto je přehled geometrie, nikoli nová homogenizovaná náhrada výpočtu. Sloupec d přebírá maximum původního součtu sálání všech otvorů, pᵥ=55 kg/m², s přídavkem 0,10 m a zaokrouhlením nahoru na 0,05 m. Koeficienty k₂/k₃ ze vzoru se nepřebírají: jsou uvažovány plně otevřené stavební otvory a ostatní plochy jsou podmíněně uzavřené.
+
+ČKAIT [TP 1.7, kapitola 13](https://profesis.ckait.cz/dokumenty-ckait/tp-1-7/) a [TP 1.6](https://profesis.ckait.cz/dokumenty-ckait/tp-1-6/) rozlišují celou stěnu od jednotlivých otvorů / skupin a připouštějí přesnější výpočet sálání. Z přehledového pₒ pod 40 % se proto neodvozuje odstup rovnoměrně otevřené stěny. Nejde o nové normové potvrzení celého PNP; podmínky stávající studie zůstávají uvedeny v navazujícím textu.
+
+Obálka přepočtena z aktuálního IFC: garážová vrata mají stavební výšku 2,045 m a běžný suterénní vstup 2,035 m. Zaokrouhlené společné dosahy se nezměnily: uliční 3,60 m, zahradní 3,25 m, vstupní 2,15 m. Generátor obnovuje pouze vyznačený blok tabulek v hlavní zprávě; ruční úpravy ostatního textu zachovává.
+
+
+### Jednotné požární zatížení pro odstupy – 11. 12. 2026
+
+Na základě volby konstrukčního systému s odkrytými dřevěnými podporami krovu se pro návrh používá hořlavý systém zahrnující DP3. Základní hodnota pro RD zůstává pᵥ=40 kg/m²; **pouze pro odstupové vzdálenosti** se podle čl.10.4.4 ČSN730802 zvyšuje o15kg/m² na55kg/m². Tento přídavek se již neoznačuje jako neurčená rezerva. V hlavní zprávě odstraněno rozporné označení „konstrukce smíšené“.
+
+Podklad: [ČKAIT TP1.7, kapitola9 – základní40 a kapitola13 – přídavky5/10/15](https://profesis.ckait.cz/dokumenty-ckait/tp-1-7/). Článek7.2.8 uvedený ve starém vzoru odkazuje na klasifikaci systému; jeho pododstavec b) pro smíšené konstrukce se pro naši zvolenou větev nekopíruje. Pro oficiální výpočet D.3-02 a zákres D.3-03 platí55; historická numerická kontrola na45 a porovnání40/45 zůstávají jen v interních podkladech/testech. Výpočtová obálka se nemění, protože již byla stanovena na55. Základní40 se nenahrazuje globálně55 při jiných požárních výpočtech.
+
+
+### Větrání garáže – vývod ve východní stěně – 11. 12. 2026
+
+V kapitole8.4 nahrazen nesprávný předpoklad jediné odkryté uliční fasády. Zachován přívod mřížkou ve spodní části vrat; odvod umístěn pod strop ve východní stěně u zadní/zahradní části garáže. Podle aktuálních hodnot modelu je hotový strop417,625mBpv a terén ve vzdálenosti y=5m od ulice416,356mBpv, takže u horního vývodu je přibližně1,27m výškový prostor nad terénem.
+
+Otvory jsou v sousedních stěnách. Jednoduchá preskriptivní varianta přirozeného větrání z ČSN736058:2011 přílohaA.1.1 požaduje protilehlé stěny; nelze ji na tuto dispozici automaticky převzít. Proto zůstává dříve navržený odtahový ventilátor, nově v popsaném východním vývodu. Změna se týká textu PBŘ, nikoli nových modelovaných prostupů nebo výkresu VZT.
+
+Podklad: [ČSN736058:2011, přílohaA, veřejná projektová příloha](https://zakazky.krajbezkorupce.cz/document_185561/01f921d4e65ecb88fa79ce16aa3eaaf9-csn-73-6058_2011-pdf); [odborný článek VVI2014/3 o větrání garáží](https://www.stpcr.cz/?download=articles%2Fvvi-2014-03_s132.pdf).
+
+### Koordinace ventilátoru garáže do VZT/ELE – 11. 12. 2026
+
+V1 zakreslen do půdorysů VZT a ELE v 1.PP; rozvaděč jej uvádí u stávajícího FA17. Geometrie S.03: 17,0775 m² × 2,28 m = 38,9367 m³. Zvolený skutečný průtok nejméně 60 m³/h dává 1,541 h⁻¹; čistá vstupní plocha 0,025 m² znamená 0,667 m/s. Průtok musí být dosažen včetně odporů zakončení. Podklad pro objemové kritérium a rychlost: [ČSN 73 6058:2011, příloha A.2](https://zakazky.krajbezkorupce.cz/document_185561/01f921d4e65ecb88fa79ce16aa3eaaf9-csn-73-6058_2011-pdf#page=32). V dispozici s přívodem vpředu a odvodem u zadního konce sousední východní stěny se zajišťuje nucené provětrání celé délky; nejde o převzetí přirozené varianty s protilehlými otvory z A.1.
+
+Napájení 230 V z FA17/L3, B10, A/30 mA, bilanční rezerva 20 VA nad rámec 100 VA na osvětlení podlaží. Trvalé L a ovládací Ls ze stejného obvodu, N a PE; běžný CYKY-J 5×1,5 poskytuje modrý N, zelenožlutý PE a rezervní žílu. V1 běží se světlem po celou dobu pobytu, doběh 10 minut. Místní odpojení zahrnuje i trvalé a ovládací napájení; PE se nepřerušuje. Rekuperace HERU a její bilance se nemění. V1 je výkresový návrh vysokého vývodu; skutečný otvor v nosném zdivu se zatím do 3D modelu neodečítá.

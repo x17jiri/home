@@ -17,7 +17,7 @@
 | Datum podkladu | 9. 12. 2026 |
 | Zpracovatel PBŘ | Dosud neurčen |
 
-**Stav dokumentace:** návrh požární koncepce s konkrétními požadavky na konstrukce, únik, technologie a vybavení. Součástí jsou výpočet odstupů D.3-02, situace D.3-03 a požární půdorysy D.3-04. Před vydáním autorizovaného PBŘ se uzavřou čtyři vymezené okruhy v kapitole 11. Tímto návrhem se neprohlašují nedoložené konstrukční klasifikace za prokázané.
+**Stav dokumentace:** návrh požární koncepce s konkrétními požadavky na konstrukce, únik, technologie a vybavení. Součástí jsou výpočet odstupů D.3-02, situace D.3-03 a požární půdorysy D.3-04. Před vydáním autorizovaného PBŘ se uzavřou čtyři vymezené okruhy v kapitole 11.
 
 ## 1. Úvod a podklady
 
@@ -33,15 +33,14 @@ Podklady představují:
 - Aktuální prostorový návrh a skladby konstrukcí po změně střechy dne 9. 12. 2026.
 - Výrobkové podklady navržených kamen, komína, tepelného čerpadla a materiálů střešního pláště.
 - D.3-02 – výpočet odstupových vzdáleností ze sálání, D.3-03 – situační zakreslení a D.3-04 – požární dispozice všech podlaží.
-- Starší PBŘ pro jiný rodinný dům ve stejné lokalitě, září 2021, použité pro orientaci v místních podmínkách a členění zprávy.
 
 ## 2. Situování
 
-Navrhovaný rodinný dům o rozměrech 9.16 x 9.41 m je samostatně stojící ve vzdálenosti 7.33 m od místní komunikace, která má šířku 7.6 m. Šířka komunikace a její vzdálenost od posuzovaného objektu je v souladu s čl.12.2. 2. 12.2.3 a 12.3 ČSN 73 0802 a čl. 4.4.1 ČSN 73 0833, tj. zpevněná komunikace šířky minimálně 3,0 m do vzdálenosti 50 m od objektu. Komunikace je průjezdná, nástupní plochy nejsou navrhovány.
+Navrhovaný rodinný dům o rozměrech 9.16 x 9.41 m je samostatně stojící ve vzdálenosti 7.33 m od místní komunikace, která má šířku 7.6 m. Šířka komunikace a její vzdálenost od posuzovaného objektu je v souladu s čl.12.2. 2. 12.2.3 a 12.3 ČSN 73 0802 a čl. 4.4.1 ČSN 73 0833, tj. zpevněná komunikace šířky minimálně 3.0 m do vzdálenosti 50 m od objektu.
 
 ## 3. Dispoziční řešení
 
-Dům má 1 podzemní podlaží, 2 nadzemní podlaží a sedlovou střechou, ve které je provedena půdní vestavba 2. podlaží. Konstrukce objektu tvoří zděné stěny, strop keramobetonoý MIAKO a dřevěný trámový krov se sádrovláknitým podhledem - **konstrukce smíšené**.
+Dům má 1 podzemní podlaží, 2 nadzemní podlaží a sedlovou střechu s obytným podkrovím ve 2. nadzemním podlaží. Konstrukce objektu tvoří zděné stěny, keramobetonové stropy MIAKO a dřevěný krov se sádrovláknitým podhledem. Pro požární posouzení se uvažuje **hořlavý konstrukční systém zahrnující konstrukce DP3**, zejména odkryté dřevěné podpory krovu.
 
 Požární výška objektu podle čl.5.2.5 ČSN 73 0802 (od podlahy 1.NP k podlaze posledního užitného podlaží) činí **h = 2,935 m**.
 
@@ -51,7 +50,7 @@ Pro požární podlažnost podle ČSN 73 0802 se hodnotí hranice **1,50 m** a n
 
 ### 3.1 Suterén
 
-Suterén je přístupný z uliční strany. S.05 je vytápěné a propojené s přízemím; garáž a sklady nemají vlastní otopná tělesa. Jednotlivá garáž S.03 má jedno stání; sklady nejsou určeny pro podnikatelské skladování, hromadění paliv ani pro pobyt osob. V S.04 je vodoměrná sestava; větrací jednotka je v zahradním levém rohu S.05, mimo schodišťová ramena a dveřní průchody. S.05 je propojeno s 1.NP vnitřním dvouramenným schodištěm s dřevěnými stupnicemi a chráněnými podporami; celý dům včetně garáže se posuzuje ve společném PÚ RD.
+Suterén je přístupný z uliční strany. S.05 je vytápěné a propojené s přízemím; garáž a sklady nemají vlastní otopná tělesa. Jednotlivá garáž S.03 má jedno stání; sklady nejsou určeny pro podnikatelské skladování, hromadění paliv ani pro pobyt osob. V S.04 je vodoměrná sestava; větrací jednotka je v S.05. S.05 je propojeno s 1.NP vnitřním dvouramenným schodištěm s dřevěnými stupnicemi a chráněnými podporami; celý dům včetně garáže se posuzuje ve společném požárním úseku.
 
 V garáži lze ukládat nejvýše 40 l pohonných hmot v nerozbitných přenosných obalech a 20 l olejů na jedno stání podle § 44 odst. 5 vyhlášky č. 246/2001 Sb.
 
@@ -66,7 +65,7 @@ V garáži lze ukládat nejvýše 40 l pohonných hmot v nerozbitných přenosn�
 
 ### 3.2 Obytná podlaží
 
-V přízemí jsou tři pokoje, koupelna a chodba se schodištěm do podkroví. Chodba obsahuje vnitřní modul tepelného čerpadla, zásobník teplé vody 400 l, buffer 51 l a domovní rozvaděč. V podkroví je obývací pokoj s kuchyňským koutem, WC a chodba s pračkou. Doplňková kamna na dřevo jsou v obývacím pokoji.
+V přízemí jsou tři pokoje, koupelna a chodba se schodištěm do podkroví. V podkroví je obývací pokoj s kuchyňským koutem, WC a chodba s pračkou. Doplňková kamna na dřevo jsou v obývacím pokoji.
 
 | Místnost | Účel | Čistá půdorysná plocha |
 |---|---|---:|
@@ -93,173 +92,217 @@ Podle § 15 odst. 2 vyhlášky č. 23/2008 Sb. je jednotlivá garáž součást�
 |---|---|
 | Požární úsek | PÚ RD – všechna tři podlaží, včetně jedné garáže |
 | Skupina budovy | OB1, jedna obytná buňka |
-| Konstrukční systém pro konzervativní návrh | Hořlavý; bez započtení úlev pro případný smíšený/nehořlavý systém |
+| Konstrukční systém | Hořlavý, zahrnující konstrukce DP3 |
 | Požární podlažnost | **1.PP + 2 NP**, podle terénního vyhodnocení v kapitole 2 |
 | Návrhový stupeň požární bezpečnosti | **II. SPB**, taxativně pro OB1 se dvěma NP i při hořlavém systému |
-| Výpočtové zatížení pro zakreslenou obálku sálání | **55 kg/m²**; základní obytná hodnota 40 kg/m² a konzervativní přídavek 15 kg/m² |
+| Základní výpočtové požární zatížení rodinného domu | **40 kg/m²** |
+| Výpočtové zatížení pro odstupové vzdálenosti | **40 + 15 = 55 kg/m²**; zvýšení o 15 kg/m² pro hořlavý konstrukční systém zahrnující DP3 podle čl. 10.4.4 ČSN 73 0802 |
 
 Dřevěné části schodiště, podpory a část podlahy se nezamlčují při klasifikaci systému. Podpory střechy a jejich přenos do HEB se hodnotí jako souvislá nosná cesta. Požadavky na konstrukce pro II. SPB uvádí kapitola 5.
 
-Uvnitř společného PÚ RD se **nenavrhují požární dveře mezi pokoji, chodbami, sklady a garáží**. Stropy mezi jeho podlažími mají požadavek na nosnou funkci; nejsou značeny jako hranice požárních úseků.
+Uvnitř společného požárního úseku se **nenavrhují požární dveře mezi pokoji, chodbami, sklady a garáží**. Stropy mezi jeho podlažími mají požadavek na nosnou funkci; nejsou značeny jako hranice požárních úseků.
 
-## 5. Popis a posouzení konstrukcí
+## 5. Posouzení stavebních konstrukcí
 
-### 5.1 Požadavky
+### 5.1. Požární stěny a stropy
 
-Pro II. stupeň požární bezpečnosti se požaduje:
+Požadavek:
+- podzemní podlaží: REI 30 DP1
+- nadzemní podlaží: REI 30 DP1
+- poslední nadzemní podlaží: REI 15 DP1
+- mezi budovami: REI 45 DP1
 
-- **Nosné konstrukce:** R 30 v běžných podlažích, R 15 v posledním nadzemním podlaží; v podzemním podlaží R 30 DP1.
-- **Nosné obvodové stěny mimo otvory:** REW 30, v posledním nadzemním podlaží REW 15. Při vnějším požáru v cizím PNP se požaduje REI 30, resp. REI 15.
-- **Nosné konstrukce střechy:** R 15.
-- **Nosné konstrukce schodiště a podesty:** R 15.
-- **Nenosné vnitřní příčky:** bez požadavku na požární odolnost; nejsou hranicí požárních úseků.
+Posouzení:
+- Stěny a stropy s funkcí požárně dělících konstrukcí v objektu nejsou navrhovány.
 
-### 5.2 Zděné a betonové stěny
+### 5.2. Požární uzávěry otvorů
 
-Pro posouzení se uvažují následující požární odolnosti **bez započtení příspěvku omítek**:
+Požadavek:
+- podzemní podlaží: EW 15 DP1
+- nadzemní podlaží: EW 15 DP3
+- poslední nadzemní podlaží: EW 15 DP3
 
-- **Suterénní stěny ze ztraceného bednění tl. 300 mm**, souvisle vyplněného konstrukčním betonem nejméně C16/20 – **REI 180 DP1 – vyhovuje**.
-- **Vápenopískové nosné zdivo tl. 240 mm z plných bloků**, objemové třídy 1,8 a 2,0 – **REI 180 DP1 – vyhovuje**.
-- **Nosné vnitřní zdivo Porfix P2-440 PDK tl. 300 mm** – pro nosnou funkci se konzervativně uvažuje **R 180 DP1 – vyhovuje**.
+Posouzení:
+- Dveře s funkcí požárního uzávěru se nevyskytují
 
-Zdivo, betonová výplň a spáry budou provedeny podle systémových předpisů výrobců. Použité výrobky musí mít nejméně uvedenou odolnost. Nosné překlady a jejich uložení budou provedeny v odpovídajícím systému s odolností nejméně R 30, v posledním NP R 15.
+### 5.3. Nosné obvodové stěny
 
-### 5.3 Stropy a ocelové nosníky
+Požadavek:
+- podzemní podlaží: REI 30 DP1
+- nadzemní podlaží: REI 30 DP3
+- poslední nadzemní podlaží: REI 15 DP3
 
-- **Keramobetonové stropy MIAKO tl. 210 mm**, vložka 150 mm a nadbetonávka 60 mm, systém Porotherm POT + MIAKO nebo rovnocenný – **REI 120 DP1 bez omítky – vyhovuje**.
-- **Čtyři ocelové nosníky HEB180 s betonovou výplní mezi pásnicemi** – **R 30 – vyhovuje** podle ČSN EN 1994-1-2, čl. 4.2.2(10), tab. 4.3. Beton má izolační funkci; krytí pod spodní pásnicí není pro toto řešení R 30 požadováno.
+Posouzení:
+- **Suterénní stěny ze ztraceného bednění tl. 300 mm**, souvisle vyplněného konstrukčním betonem – **REI 180 DP1 – vyhovuje**.
+- **Vápenopískové nosné zdivo tl. 240 mm** – **REI 180 DP1 – vyhovuje**.
 
-Beton vyplní oba prostory mezi pásnicemi po celé chráněné délce nosníku a bude zajištěn proti uvolnění. Geometrie HEB ani spodní líc stropu se nemění. Spřažené zvýšení únosnosti se nezapočítává.
+### 5.4. Nosné konstrukce střechy
 
-Podlahy na základové desce jsou nenosné nášlapné skladby na železobetonové desce tl. 150 mm. V S.01, S.02 a S.04 je EPS 20 mm překrytý betonovým potěrem 60 mm, v garáži betonový potěr 70 mm. V S.05 je podlahový PIR 80 mm souvisle překrytý sádrovláknitým podlahovým prvkem 20 mm, Rigidur E20 nebo rovnocenným, s reakcí na oheň A2-s1,d0. Desky mají spojené polodrážky, izolace nezůstává odkrytá ani na okrajích a u prostupů. Hydroizolace pod skladbami má tloušťku 5 mm. Třída reakce na oheň desek není klasifikací požární odolnosti celé podlahy; nosnou funkci zajišťuje základová deska. Podpory schodiště mají roznášecí podklady; přenos zatížení přes podlahovou skladbu na nosnou desku je součástí konstrukčního řešení D.2.
+Požadavek:
+- R 15
 
-### 5.4 Schodiště a podpory podesty
+Posouzení:
+- Krov je dřevěný trámový, mezi krokvemi je tepelná izolace z minerální vaty tl. 200 mm. Pod krokvemi je dalších 200 mm minerální vaty, laťový rošt a podhled s **3×10 mm sádrovláknité desky Fermacell**. Vaznice jsou navrženy z jednoho kusu, průběžně přes podpory. V uliční části je vodorovný podhled veden pod sedly vaznic ve světlé výšce přibližně **3,05 m**, v zahradní části pod vaznicemi ve výšce přibližně **3,31 m**. Výškový odskok je uzavřen stejným třívrstvým opláštěním.
+- Fermacell uvádí pro **2×10 mm sádrovláknitých desek** požárně ochrannou účinnost opláštění **K₂ 30** podle ČSN EN 13501-2.
+- **Vyhovuje**
 
-Vnitřní schodiště jsou uvnitř společného PÚ RD a mimo chráněnou únikovou cestu. Pro schodiště, podesty a jejich podpory se stanovuje **R 15**. Přímá ramena mají dřevěné stupnice tl. **60 mm** na dvojicích schodnic **IPE120 S235**, osově 100 mm od krajů stupnic, s příčnými vazbami RHS 50 × 50 × 5 mm u každého stupně. Ocel je ze čtyř stran opláštěna deskami **PROMATECT-200 15 mm**, s mezerou 5 mm; celková výška chráněné schodnice kolmo ke sklonu je 160 mm. Ochrana se navrhuje systémem 245 pro R 30 při 450 °C a Ap/V nejvýše 310 m⁻¹. Dřevěná sedla stupnic jsou uzavřena deskami PROMATECT-H 15 mm. Ochrana je souvislá i u příčných vazeb, spojů a podpor.
+- Vaznice krovu jsou v jednom místě podepřené sloupky.
+- Napojení sádrovláknitého podhledu na dřevěné prvky bude provedeno těsně, se zachováním požárně ochranné funkce opláštění.
+- Statická funkce sloupků je omezení průhybu vaznic na L/300. I při kompletním přehoření sloupků by podle statického výpočtu nebyla překročena mezní únosnost vaznic a narušena nosná funkce krovu. **vyhovuje**
 
-Schodiště S.05 mezi 1.PP a 1.NP má 7 + 8 výšek po 179,67 mm. Dolních šest stupnic je kosých, s nášlapem **280 mm** měřeným jako tětivy na eliptické výstupní čáře a nejkratšími vzdálenostmi sousedních hran **140 mm**. Délky přímých nástupních hran jsou 997–1000 mm. Rameno má zábradlí podél obou volných okrajů a navazuje na rozšířenou levou podestu se šikmou nástupní hranou; výstupní čára je u podesty předtočena o 4°. Horní přímé rameno má šířku 980 mm. Kosé stupně a podestu nese uzavřená dřevěná konstrukce s roznášecími podklady a souvislým obkladem **PROMATECT-H 15 mm**, včetně podhledu, boků, podstupnic a ochrany pod stupnicemi. Pro tuto konstrukci včetně spojů a uložení platí požadavek **R 15**; provedení se uzavírá v K2. Původní podlahová uzávěra SK7 je zrušena.
+- Krytinu tvoří betonové tašky - **vyhovuje pro B_{ROOF}(t1)** - není v požárně nebezpečném prostoru podle ČSN 73 0810.
 
-Horní mezipodesta mezi 1.NP a podkrovím je podporována **dvěma příčnými nosníky HEB180 z oceli S235**, délky **2630 mm**, světlého rozpětí **2230 mm** a uložení **200 mm na každém konci** přes betonové roznášecí bloky 200 × 400 × 100 mm. Nosníky podpírají pouze schodišťovou podestu; nepodpírají stropy MIAKO, stěny ani krov. Zahradní okraj chráněného obrysu nosníku je 100 mm od zahradního okraje podesty směrem k ulici.
+### 5.5. Nosné konstrukce
 
-Ocelové nosníky jsou ve světlém rozpětí čtyřstranně uzavřeny obkladem **PROMATECT-200 tl. 15 mm**, systém ochrany ocelových nosníků **245**, navrženým pro **R 30** při návrhové teplotě oceli 450 °C. Konzervativní poměr Ap/V je nejvýše **114 m⁻¹**; tloušťka 15 mm je v rozsahu tabulky systému pro R 30. Horní deska chrání přírubu i pod dřevěnou podestou; samotné dřevo nenahrazuje masivní nehořlavé zakrytí. Styky, podkladní přířezy, upevnění, prostupy spojů a napojení na zdivo se provedou podle montážního detailu systému. Požadavek na nosníky a jejich nosné spoje je nejméně R 15; obklad nenahrazuje kontrolu únosnosti a uložení.
+Požadavek:
+- podzemní podlaží: R 30 DP1
+- nadzemní podlaží: R 30
+- poslední nadzemní podlaží: R 15
 
-Únosnost obou podest, schodišťových ramen, jejich spojů a konečné uspořádání otvoru v MIAKO se uzavírají v rámci **K2** v kapitole 11. Nejde o nosné prvky zajišťující stabilitu celé budovy v podzemním podlaží.
+- **Nosné vnitřní zdivo Porfix P2-440 PDK tl. 300 mm** – **REI 180 DP1 – vyhovuje**.
+- **Keramobetonové stropy MIAKO tl. 210 mm**, systém Porotherm POT + MIAKO nebo rovnocenný – **REI 120 DP1 – vyhovuje**.
+- **Čtyři ocelové nosníky HEB180 s betonovou výplní mezi pásnicemi** – **R 30 – vyhovuje**. Podle ČSN EN 1994-1-2, čl. 4.2.2(10), tab. 4.3. Beton má izolační funkci; krytí pod spodní pásnicí není pro toto řešení R 30 požadováno. Beton vyplní oba prostory mezi pásnicemi po celé chráněné délce nosníku.
 
-### 5.5 Krov a střešní plášť
+### 5.6. Nosné konstrukce schodiště a podesty
 
-Sedlová střecha má sklon přibližně **36°**. Dřevěný krov tvoří krokve **80 × 200 mm**, vaznice **180 × 260 mm** a sloupky **160 × 160 mm**; požaduje se **R 15** včetně spojů a podpor.
+Požadavek:
+- na únikové cestě sloužící méně než 10 osobám bez požadavku
 
-Skladba střechy od exteriéru: tašky 30 mm, latě 40 mm, kontralatě s větranou mezerou 60 mm, SOLITEX MENTO 3000, dřevěný záklop 24 mm, kamenná vata 200 + 200 mm, parobrzda INTELLO, prázdný instalační rošt z latí 40 × 60 mm, hloubka 40 mm a **3×10 mm sádrovláknité desky Fermacell**.
+### 5.7. Komín
 
-Fermacell uvádí pro **2×10 mm sádrovláknitých desek** požárně ochrannou účinnost opláštění **K₂ 30** podle ČSN EN 13501-2. **Vyhovuje**
+Komíny musí vyhovovat podle §8 vyhlášky č. 23 / 2008 Sb., tj. musí být ze stavebních výrobků třídy reakce na oheň nejméně A2. Dále musí splňovat požadavky podle ČSN EN 1443 - Komíny - všeobecné požadavky s označením ČSN EN 1443 T 600 N1 D3 G100. Komínové těleso musí vyhovovat ČSN 73 4201 Z1. Systémový komín z certifikovaných tvárnic systému Schiedel **vyhovuje**.
 
-Střešní plášť bude v provedení **BROOF(t1)**; při zásahu cizího PNP se použije odpovídající klasifikace pro vnější požár.
+Vybírací otvor bude z neobytné místnosti S.04.
 
-### 5.6 Fasáda a výplně otvorů
+Ke kolaudaci bude doložena revize spalinové cesty.
 
-Obytná podlaží jsou zateplena minerální vatou tl. **200 mm**, třídy **A1 nebo A2-s1,d0**, v kontaktním systému nejméně **B-s1,d0**. Suterén a sokl mají perimetrický XPS tl. **120 mm**, chráněný systémovým omítkovým souvrstvím. Napojení ostění, soklu a střechy bude provedeno podle předpisu ETICS.
+Podle čl.6.5.1 ČSN 73 4201 musí být konstrukce komínového pláště druhu DP 1. Doporučená teplota vnějšího povrchu jednovrstvého zděného komínového pláště by neměla být vyšší než 52 C.
 
-Běžná okna, vstupní dveře a garážová vrata se ve výpočtu odstupů uvažují jako **požárně otevřené plochy**. Požární uzávěry uvnitř společného PÚ RD nejsou navrženy.
+Podle ČSN 73 4201 čl.8.1 musí instalovaná spalinová cesta dosáhnou požární odolnosti z vnějšku EI 30 DP2, skutečná požární odolnost je EI 90 DP 1.
+
+Dle čl. 11.2.3 ČSN 73 4201 bude provedená zkouška těsnosti komínu kouřem, doklady budou doloženy ke kolaudaci.
+
+Navržený systémový komín musí být vzdálen dle ČSN 73 4201 min. 50 mm od všech stavebních konstrukcí z výrobků s třídou reakce na oheň B - F. Konstrukce krovu povede mimo komínové těleso ve vzdálenosti min. 50
+mm - **splněno**.
+
+Podlaha kolem vybíracího otvoru musí být nehořlavá nejméně 600 mm od povrchu komínu a do vzdálenosti 300 mm od vnější hrany komínových dvířek.
+
+### 5.8. Shrnutí
+
+Požární odolnost navržených konstrukcí vyhovuje požadavkům, stanoveným pro II. stupeň požární bezpečnosti. V případě záměny posouzených konstrukcí, tj. rozměrů nebo záměny za jiný materiál, během realizace, je nutno dodržet požadovanou odolnost a změnu konzultovat s projektantem požární ochrany.
 
 ## 6. Únikové cesty
 
-Únik z pokojů 1.NP vede do chodby 0.04, vstupními dveřmi na venkovní podestu a po venkovním schodišti na volné prostranství. Z podkroví vede únik přes chodbu 1.03 a vnitřní dvouramenné schodiště do stejné chodby a východu. Uvažuje se nechráněná úniková cesta. Okna nejsou započítána jako náhrada navrženého východu.
+Únikové cesty jsou znázorněné v `D.3-04. Požární dispozice – půdorysy.pdf`
 
-Ze suterénních prostorů vede únik vnitřními průchody k běžným dveřím v uliční stěně. Pěší trasa z garáže vede neuzavíratelným průchodem do S.04. Na elektricky ovládaná sekční vrata se nespoléhá jako na jediný pěší únikový východ.
+Minimální šířka chodeb a schodiště podle čl. 4.3 ČSN 73 0833 je 0.9 m, dveří 0.8 m.
 
-| Prvek | Rozměr nebo návrhové uspořádání |
-|---|---|
-| Dolní / horní vnitřní schodišťové rameno | Geometrická šířka 1 150 / 1 000 mm |
-| Mezipodesta | Hloubka 1 050 mm |
-| Vstupní dveře obytné části | Jmenovitá šířka křídla 900 mm; stavební otvor 1 125 mm |
-| Venkovní vstupní schodiště | Šířka 1 125 mm, osm výšek |
-| Běžné suterénní dveře a hlavní dveře pokojů | Jmenovitá šířka 900 mm |
-| Dveře hygienických místností | Jmenovitá šířka 700 mm; nejsou výstupem z obytného podlaží |
+Skutečná šířka otevíravého křídla vstupních dveří je 0.9 m, spodní chodby 1.2 m, horní chodny 1.0 m, schodiště 1.0 m - **vyhovuje**.
 
-Pro čtyři osoby v jednom bytě OB1 se návrhová šířka nechráněné únikové cesty stanovuje **nejméně 900 mm v chodbách a na schodišti a 800 mm ve dveřích hlavní únikové trasy**. Délka úniku se za podmínek OB1 neposuzuje jako kapacitní výpočet obecné budovy. Dveře 700 mm hygienických místností nejsou společným výstupem bytu a nenahrazují uvedené hlavní dveře.
+Délky únikových cest v rodinném domě se podle článku 4.3 ČSN 73 0833 neposuzují.
 
-Požadavky se vztahují na skutečný volný průchod. Horní rameno 1 000 mm dovoluje při zachování 900 mm součet zásahů madel nejvýše **100 mm**, např. 50 mm na každé straně. Dolní rameno 1 150 mm a podesta 1 050 mm mají pro tento požadavek větší rezervu. U hlavních dveří s křídlem 900 mm se vybere zárubeň a způsob otevření se světlým průchodem alespoň 800 mm.
+## 7. Odstupové vzdálenosti
 
-Trasa v chodbě 0.04 vede od pokojů kolem komína do prostoru před vstupem, dále na venkovní podestu a schodiště. Zásobník, buffer a hydrobox jsou mimo vyznačenou osu průchodu v D.3-04. Trvale zůstane volný pás 900 mm; při montáži potrubí, nábytku a zárubní se tento průchod nesmí zúžit. Otevřená servisní dvířka nejsou provozní polohou zařízení. Přesná šířka v místě komína a techniky se převezme z prováděcího půdorysu, nikoli z grafické tloušťky únikové šipky.
+Odstupové vzdálenosti od požárně otevřených ploch jsou posouzeny výpočtem sálání v návaznosti na ČSN 73 0802 a ČSN 73 0833.
 
-Z garáže S.03 vede pěší únik přes S.04 přímo k běžným uličním dveřím. Z S.02 vede druhá suterénní větev přes S.05 do S.04. Suterénní garážová vrata se do potřebného pěšího výstupu nezapočítávají. Dveře na trase lze zevnitř otevřít bez klíče a bez závislosti na elektrickém pohonu. Venkovní cesta včetně oplocení zůstane průchodná i při obsazení parkovacích míst. Chráněná úniková cesta se v této koncepci OB1 nenavrhuje.
+[pbr-opening-tables-start]: #
 
-## 7. Odstupové vzdálenosti a požárně nebezpečný prostor
+Otvory jsou seskupeny podle fasád. Každá skupina zahrnuje všechny uvedené otvory dané fasády včetně různých podlaží. Označení O1–O10 odpovídá výpočtu D.3-02 a situaci D.3-03.
 
-Odstupové vzdálenosti se stanoví nově pro skutečné fasády, požární úsek a požární zatížení. Posoudí se jednotlivé otvory i jejich případné seskupení, vliv obvodových a střešních konstrukcí, přesah střechy a vztah k sousedním stavbám a pozemkům. Ve vztahu k sousedům se hodnotí šíření požáru oběma směry.
+Základní výpočtové požární zatížení rodinného domu je **pᵥ = 40 kg/m²**. Pro výpočet odstupových vzdáleností je hodnota pᵥ zvýšena o **15 kg/m²** pro hořlavý konstrukční systém zahrnující konstrukce DP3 podle čl. 10.4.4 ČSN 73 0802. Použije se tedy **pᵥ = 40 + 15 = 55 kg/m²**, emitovaný tepelný tok **I₀ = 119,68 kW/m²** a mezní přijímaný tok **18,5 kW/m²**.
 
-Následující přehled poskytuje rozměry stavebních otvorů pro výpočet. Pro pracovní vstup se běžná okna, dveře a vrata uvažují jako požárně otevřené; konečné vymezení ploch a případně částečně otevřených částí provede specialista.
+| Fasáda / skupina | l [m] | hᵤ [m] | Sₚ [m²] | Sₚₒ [m²] | pₒ [%] | d [m] |
+|---|---:|---:|---:|---:|---:|---:|
+| Uliční fasáda (O1, O2, O3, O4, O5) | 4,900 | 7,955 | 38,980 | 11,284 | 28,9 | **3,60** |
+| Zahradní fasáda (O6, O7, O8, O9) | 4,250 | 4,930 | 20,953 | 9,312 | 44,4 | **3,25** |
+| Boční vstupní fasáda (O10) | 1,125 | 2,175 | 2,447 | 2,447 | 100,0 | **2,15** |
 
-| Fasáda a podlaží | Otvor | Počet | Šířka × výška [m] | Součet ploch [m²] |
-|---|---|---:|---|---:|
-| Uliční, 1.PP | Garážová vrata | 1 | 2,275 × 2,050 | 4,664 |
-| Uliční, 1.PP | Běžný vstup do suterénu | 1 | 1,000 × 2,050 | 2,050 |
-| Uliční, 1.NP | Okno pokoje 0.03 | 1 | 1,500 × 1,450 | 2,175 |
-| Uliční, 1.NP | Okno koupelny | 1 | 0,625 × 0,575 | 0,359 |
-| Uliční, 2.NP | Okno obývacího pokoje | 1 | 1,500 × 1,375 | 2,063 |
-| Zahradní, 1.NP | Okna pokojů 0.01 a 0.02 | 2 | 1,250 × 2,075 | 5,188 |
-| Zahradní, 2.NP | Okna obývacího pokoje | 2 | 1,500 × 1,375 | 4,125 |
-| Boční vstupní, 1.NP | Stavební otvor vstupních dveří | 1 | 1,125 × 2,175 | 2,447 |
+**Význam veličin:** l a hᵤ jsou šířka a výška nejmenšího obdélníku obsahujícího otvory skupiny; Sₚ = l × hᵤ; Sₚₒ je součet ploch stavebních otvorů; pₒ = 100 × Sₚₒ / Sₚ. Všechny uvedené otvory se uvažují jako zcela požárně otevřené.
 
-Otvory jsou uvedeny podle geometrie k datu podkladu. Výška stavebního otvoru vstupních dveří se liší od rozměru výrobku. Pro souřadnice, vzájemné vzdálenosti a polohu vůči terénu slouží půdorysy, pohledy a C.3; suterénní vrata nelze vypustit z hodnocení uliční fasády.
+**Vzdálenost d** je největší kolmý dosah společné obálky sálání od vnějšího líce příslušné fasády, včetně numerického přídavku 0,10 m, zaokrouhlený nahoru na 0,05 m. Zahrnuje současné sálání všech otvorů domu; nejde o odstup samostatného okna. Obdélníky a procenta v tabulce slouží k přehledu geometrie, nikoli k rovnoměrnému rozdělení sálání po celé fasádě. Skutečné polohy otvorů a jejich vzájemné působení zůstávají ve výpočtu zachovány i tam, kde pₒ nedosahuje 40 %. Podmínky platnosti obálky jsou uvedeny v navazujícím textu a ve výpočtu D.3-02.
 
-**Předběžný výpočet sálání je zpracován v D.3-02 a zakreslen v D.3-03 (viz K3).** Zahrnuje společné sálání všech uvedených otvorů včetně více podlaží, s variantami požárního zatížení 40, 45 a 55 kg/m²; pro zákres používá 55 kg/m² a numerický přídavek 0,10 m. Předpokládá požární uzavřenost ostatních ploch stěn a střechy. Jde o podmíněnou obálku sálání, nikoli konečné stanovení PNP. Při sklonu střechy přibližně 36°, tedy do 45°, se pro tuto sedlovou střechu neuvažuje samostatné zvětšení odstupu z důvodu dopadu hořících částí střechy za podmínek ČSN 73 0802. To není průkazem požární uzavřenosti pláště ani posouzením požáru sousedního domu; tyto dvě otázky zůstávají výslovně odlišeny. Výpočet zastínění C.4 ani akustické vzdálenosti k oknům sousedů požární posouzení nenahrazují. Konečný výsledek se promítne také do C.3.
+**Rozpis otvorů zahrnutých do jednotlivých skupin:**
 
-Pro zakreslenou podmíněnou obálku vycházejí maximální dosahy od fasády **3,60 m uliční, 3,25 m zahradní a 2,15 m vstupní** včetně numerického přídavku. Obálka leží uvnitř vlastních parcel a neprotíná katastrální obrysy sousedních domů. Nejbližší půdorysná vzdálenost našeho domu k domům na parcelách 107 a 102 je přibližně **5,21 m a 14,09 m**. Vzdálenost od zakreslené oblasti sálání k těmto obrysům činí přibližně **3,47 m a 14,75 m**. Oblast sálání je počítána od otvorů, takže její vzdálenost k sousední stavbě není prostým rozdílem vzájemné vzdálenosti domů a největšího dosahu od kterékoli fasády. Tyto výsledky neobsahují neznámé přesahy střech sousedů ani výpočet jejich vlastních požárně otevřených ploch.
+| Č. | Fasáda | Otvor | Šířka × výška [m] | Plocha [m²] |
+|---|---|---|---|---:|
+| O1 | Uliční | Garážová vrata | 2,275 × 2,045 | 4,652 |
+| O2 | Uliční | Vstup do suterénu | 1,000 × 2,035 | 2,035 |
+| O3 | Uliční | Okno pokoje 0.03 | 1,500 × 1,450 | 2,175 |
+| O4 | Uliční | Okno koupelny 0.05 | 0,625 × 0,575 | 0,359 |
+| O5 | Uliční | Uliční okno 2.NP | 1,500 × 1,375 | 2,062 |
+| O6 | Zahradní | Zahradní okno 0.01 | 1,250 × 2,075 | 2,594 |
+| O7 | Zahradní | Zahradní okno 0.02 | 1,250 × 2,075 | 2,594 |
+| O8 | Zahradní | Zahradní okno 2.NP – 2 | 1,500 × 1,375 | 2,062 |
+| O9 | Zahradní | Zahradní okno 2.NP – 1 | 1,500 × 1,375 | 2,062 |
+| O10 | Vstupní | Vstupní dveře 1.NP | 1,125 × 2,175 | 2,447 |
+
+[pbr-opening-tables-end]: #
+
+Při sklonu střechy přibližně 36°, tedy do 45°, se pro tuto sedlovou střechu neuvažuje samostatné zvětšení odstupu z důvodu dopadu hořících částí střechy za podmínek ČSN 73 0802.
+
+V požárně nebezpečném prostoru, vymezeném odstupovými vzdálenostmi, se nenachází žádný další požární úsek nebo objekt. Odstupové vzdálenosti nezasahují na sousední pozemky.
 
 ## 8. Technická zařízení v objektu
 
+Rodinný dům bude napojen na přípojkový a elektroměrový rozvaděč umístěný v oplocení u chodníku. Zásuvkové a světelné rozvody budou napojeny na domovní rozvaděč. Objekt bude vybaven běžnými domácími spotřebiči - počítač, lednička, pračka, sporák. Provedení elektroinstalací bude u kolaudace doloženo revizní zprávou.
+
+Objekt bude opatřen bleskosvodem podle ČSN EN 62 305 ed.2 a po obvodu uzemňovací soustavou, která bude provedena podle ČSN 33 2000-5-54 ed. 3.
+
 ### 8.1 Vytápění, chlazení a teplá voda
 
-Hlavním zdrojem je splitové tepelné čerpadlo **LG THERMA V HU071MR U44 + HN091MR NK5**, výkonové třídy 7 kW. Venkovní jednotka stojí samostatně před uličním východním rohem; vnitřní modul je v chodbě 0.04 na krátké SDK stěně, čelem k zahradě. Ve stejné chodbě je zásobník QUANTUM Q7-400-WWM 400 l a buffer 51 l. Šest vodních fan-coilů obsluhuje obytné místnosti a S.05. Těleso SL600 v S.05 pod horním ramenem suterénního schodiště slouží též chodbám 0.04 a 1.03 přirozeným prouděním. S.01–S.04 jsou nevytápěné. Nejde o plynovou kotelnu a nenavrhuje se přípojka plynu.
+Hlavním zdrojem tepla je tepelné čerpadlo **LG THERMA V HU071MR U44 + HN091MR NK5**, výkonové třídy 7 kW. Venkovní jednotka stojí samostatně před uličním východním rohem; vnitřní modul je v chodbě 0.04. Teplá užitková voda bude ohřívána v zásobníkovém ohřívači napojeném na tepelné čerpadlo, umístěném v chodbě 0.04.
 
-Split používá chladivo **R32, skupiny A2L**. Návrh VYT omezuje chladivové potrubí na **nejvýše 10 m**, takže se použije tovární náplň **1,5 kg bez doplňování**. Montážní pokyny pro HN091MR NK5 stanovují zvláštní podmínky minimální podlahové plochy při celkové náplni od přibližně **1,842 kg**. Při zde navržených 1,5 kg se toto dodatečné plošné kritérium neuplatní; chodba 0.04 má čistou podlahovou plochu 12,47 m² a navazuje na otevřené schodiště. Delší trasa s doplňováním chladiva by byla změnou tohoto vstupu a vyžadovala nové posouzení. Rozvody a spoje budou provedeny podle montážního návodu, chráněny před mechanickým poškozením a při uvedení do provozu zkoušeny na těsnost.
+### 8.2 Kamna
 
-### 8.2 Kamna, kouřovod a komín
+Doplňkovým zdrojem jsou kamna na kusové dřevo **HAAS+SOHN PISA RLU**, jmenovitě přibližně 5 kW, bez teplovodního výměníku. Umístění je v obývacím pokoji 1.01. Kouřové hrdlo kamen má Ø150 mm, předpokládá se systémový keramický komín **Schiedel ABSOLUT**.
 
-Doplňkovým zdrojem jsou **HAAS+SOHN PISA RLU**, jmenovitě přibližně 5 kW, na kusové dřevo, bez teplovodního výměníku. Umístění je v obývacím pokoji 1.01. Kouřové hrdlo kamen má Ø150 mm, předpokládá se systémový keramický komín **Schiedel ABSOLUT**. Průduch Ø200 mm a vnější obálka 500 × 400 mm jsou pracovními údaji stavebního návrhu, které se sjednotí s konkrétní systémovou sestavou a dimenzováním spalinové cesty.
+Kamna jsou typová volně stojící krbová kamna, bez stavební obestavby. Instalace bude provedena podle návodu výrobce, se zachováním bezpečných vzdáleností, ochranou podlahy a samostatným přívodem spalovacího vzduchu.
 
-Kamna dostanou samostatný přívod venkovního spalovacího vzduchu. Před uvedením do provozu se doloží revize spalinové cesty; pro provoz se stanoví čištění a kontroly podle vyhlášky č. 34/2016 Sb. Přístup k čisticím a vybíracím otvorům musí zůstat zachován.
+### 8.3 Plyn
 
-Pro kamna **PISA RLU 291.12** stanoví výrobkový technický list nejmenší vzdálenosti od hořlavých materiálů: **vzadu 200 mm, po stranách 300 mm, vpředu 800 mm a nad kamny 800 mm**. V tomto rozsahu nesmějí být hořlavý nábytek, textilie ani dřevěné obklady. Tyto hodnoty se vztahují ke kamnům; kouřovod a komín mají vlastní odstupy podle svých označení a návodů. U ABSOLUT uvádí výrobce pro příslušná provedení T400 označení G50; jeho použitelnost je vázána na provedení instalace. Navržená 30mm mezera v betonové výplni a podlahových vrstvách kolem komína není dokladem bezpečné vzdálenosti od dřevěného krovu a střešních fólií. V návaznosti na označení G50 se u hořlavých vrstev zachová **nejméně 50 mm**, nebo se použije konkrétní systémový prostup s doloženým menším odstupem. Minerální výplň, dilatace a napojení fólií musí odpovídat tomuto systému. Stávající 30mm stavební spára zůstává použitelná jen tam, kde neslouží jako odstup od hořlaviny.
+Přípojka plynu se nenavrhuje.
 
-Před kamny a kolem přikládacího otvoru bude nehořlavá ochrana podlahy. Rozměr se stanoví podle návodu dodávaných kamen, nejméně v rozsahu předepsaném pro spotřebič na pevná paliva; podlahová krytina se nesmí považovat za nehořlavou jen podle podkladního potěru. Koordinuje se také kotvení jímací soustavy u komína, aby neporušilo funkci komína ani požární detail střechy.
+### 8.4 Větrání
 
-### 8.3 Větrání
+Rovnotlaké větrání obytných podlaží zajišťuje rekuperace **Östberg HERU 100 T EC-y2** v S.05. Při navrženém jediném požárním úseku se na vnitřních rozvodech rekuperace mezi jeho podlažími nepředepisují požární klapky pouze z titulu průchodu stropem.
 
-Rovnotlaké větrání obytných podlaží zajišťuje **Östberg HERU 100 T EC-y2** v S.05. Normální průtok je 240/240 m³/h, ruční zvýšený režim 300/300 m³/h. Elektrický dohřev jednotky se nepoužívá. Sání i výfuk jsou na zahradní straně; trasy procházejí suterénem. Suterén a garáž nemají vyústky této soustavy. Kuchyňská digestoř je recirkulační.
+Kuchyňská digestoř je recirkulační.
 
-**Garáž bude větrána samostatným odtahem přímo ven**, bez recirkulace a bez propojení s HERU. Vzhledem k částečnému zapuštění a jediné volné uliční fasádě se nyní nespoléhá na příčné přirozené větrání dvěma protilehlými stěnami. Návrhově se stanoví přívod venkovního vzduchu nízko v uliční stěně/vratech a samostatný nucený odtah pod stropem u zadní části garáže, vyvedený ven. Výkon se dimenzuje podle ČSN 73 6058; provoz bude spínán při užití garáže s doběhem. Nejde o nové vyústky do obytné rekuperace. Toto je **doplněné návrhové opatření**, které se promítne do VZT; motor vozidla nebude v uzavřené garáži ponecháván v chodu mimo vjezd/výjezd. Sklady budou větrány samostatně podle vlhkostního režimu a ochrany vodovodu před mrazem. Provoz kamen se zkoordinuje s tlakovými poměry soustavy. Při navrženém jediném úseku se na vnitřních rozvodech HERU mezi jeho podlažími nepředepisují požární klapky pouze z titulu průchodu stropem. Rozvody nesmějí oslabit požadovanou nosnou funkci konstrukcí a jejich uložení; případné požární hranice, vnější vyústění a šíření do okolí se řeší podle ČSN 73 0872. Změna členění úseků vyžaduje přehodnocení prostupů a případné doplnění klapek.
+**Garáž S.03 bude větrána samostatně přímo do exteriéru**, bez recirkulace a bez propojení s rekuperací. Přívod venkovního vzduchu bude neuzavíratelnou větrací mřížkou ve spodní části garážových vrat. Odvod vzduchu bude pod stropem v zadní části garáže, otvorem ve východní obvodové stěně. Odvod zajistí ventilátor **V1 s průtokem nejméně 60 m³/h**, spínaný světlem garáže, s doběhem **10 minut**. Při užívání garáže bude ventilátor v provozu po celou dobu pobytu. Přívodní mřížka bude mít čistou volnou plochu nejméně **250 cm²**. Návrhová intenzita větrání je přibližně **1,54 h⁻¹**; větrání je koordinováno s částmi VZT a ELE. Motor vozidla nebude v uzavřené garáži ponecháván v chodu mimo vjezd a výjezd.
 
-### 8.4 Elektroinstalace a ostatní rozvody
+Dveře z garáže S.03 do S.01 a S.04 budou samozavírací, s obvodovým a spodním těsněním, bez větracích mřížek.
 
-Přívod NN vede od elektroměrného pilíře na hranici pozemku k rozvaděči v chodbě 0.04. Hlavní jistič je **3×32 A**. TČ, hydrobox, ohřev TV a HERU mají vyhrazená připojení podle ELE; dohřev hydroboxu je omezen na 3 kW a elektrický ohřev TV je řízen s ohledem na souběh spotřebičů. Varná deska a trouba mají samostatné přívody.
-
-V garáži se uvažuje možnost budoucího nabíjení elektromobilu z pevně instalovaného wallboxu. Napájení bude samostatným jištěným obvodem s odpovídající proudovou ochranou podle ČSN 33 2000-7-722 a s možností odpojení.
-
-**Vypnutí elektrické energie:** hlavní vypínač QS v domovním rozvaděči 0.04 a předřazené vypnutí v elektroměrném pilíři ER u ulice se označí trvalými štítky. Rozvaděč a cesta k němu budou přístupné. Při zásahu lze odpojit celý dům včetně venkovního TČ a přívodu ČOV; konkrétní přívody nesmějí zůstat napájeny za vypnutým hlavním vypínačem. Místa vypnutí jsou vyznačena v D.3-04 a poloha ER v C.3. Nejsou navrženy obvody vyžadující funkci při požáru, proto se nenavrhuje jejich samostatné záložní napájení ani oddělené TOTAL/CENTRAL STOP pro takové funkce. Autonomní hlásiče mají vlastní napájení; při propojení napájeném ze sítě se použije záloha podle výrobku. Fotovoltaika ani stacionární bateriové úložiště nejsou součástí návrhu.
-
-Uzemnění je navrženo základovým zemničem FeZn 30 × 4 mm; ochrana před bleskem je řešena v části ELE. Potrubí vody, kanalizace, kondenzátu a kabely musí mít na případných požárních hranicích systémově řešené prostupy včetně plastových trubek. Utěsnění běžnou montážní pěnou není náhradou požární ucpávky.
-
-Samostatný objekt IS01 zahrnuje domovní ČOV pro 5 EO, s elektrickým přívodem dmychadla. Tento údaj nemění obsazenost bytu na pět osob. Podzemní ČOV a nádrž dešťové vody musí zůstat mimo dráhu požární techniky, pokud nemají odpovídající pojezdové provedení.
+Ostatní prostory suterénu budou větrány samostatně podle vlhkostního režimu a ochrany před mrazem.
 
 ## 9. Zařízení pro protipožární zásah
 
 ### 9.1 Přístup a zásah
 
-Zásah je veden ze stávající veřejné komunikace před domem, s pěším přístupem k suterénu a po venkovním schodišti do obytné části. Přístupová komunikace má být pro požární vozidla použitelná v šířce nejméně **3,0 m** a vést do **50 m od vstupu**; zde přiléhá bezprostředně k uličnímu předprostoru domu. Průchod od komunikace ke vstupům zůstane volný, včetně bran a okolí nádrží. Při kontrole situace se zachová výšková průjezdnost pod nadzemním vedením. Údaje o skutečné šířce veřejné komunikace se nepředstírají jako nově zaměřené.
+Zásah je veden ze stávající veřejné komunikace před domem, s pěším přístupem k suterénu a po venkovním schodišti do obytné části. Přístupová komunikace má být pro požární vozidla použitelná v šířce nejméně 3.0 m a vést do 50 m od vstupu. **Vyhovuje**
 
-**Nástupní plocha se nenavrhuje**, neboť požární výška 2,935 m nedosahuje 12 m. **Vnitřní zásahová cesta se nenavrhuje** pro malý rodinný dům OB1 této výšky a rozsahu. Zásah je možný běžnými vstupy z volného prostranství; přístupové trasy nejsou vedeny přes podzemní nádrže bez příslušného pojezdového provedení.
+Nástupní plocha se nenavrhuje, neboť požární výška 2,935 m nedosahuje 12 m.
+
+Vnitřní zásahová cesta se nenavrhuje pro rodinný dům OB1 této výšky a rozsahu.
 
 ### 9.2 Požární voda
 
-Vnější požární voda se v návrhu zajišťuje **nadzemním odběrním místem na veřejném vodovodu ve vzdálenosti přibližně 360 m**, s disponibilním průtokem **6 l/s**. Jde o odběrní místo uvedené v místní dokumentaci pro rozšíření vodovodu dokončované v roce 2022; pro tento návrh se uvažuje jako existující. **Současná existence, poloha, provozuschopnost, průtok, tlak a možnost použití jako výtokového stojanu – k potvrzení správcem vodovodu.**
+**K vnějšímu hašení** posuzovaného objektu bude sloužit zařízení, které musí vyhovovat požadavkům tab. 1 a 2 ČSN 73 0873. Pokud není v dosahu příslušný podzemní nebo nadzemní hydrant či obecní požární nádrž, je nutné zřídit požární nádrž o objemu 14 m3.
 
-Vzdálenost 360 m se neposuzuje jako automaticky přípustná pro každý běžný hydrant. Vychází z varianty nadzemního hydrantu použitelného jako **výtokový stojan** podle ČSN 73 0873 a ČSN 75 5401, pro který je návrhový mezní dosah **600 m**. Konečné PBŘ ověří splnění podmínek této varianty; samotný údaj „nadzemní hydrant“ není jejím průkazem. Při nesplnění podmínek bude nutné zajistit bližší odpovídající odběrní místo nebo jiné normové zásobování požární vodou.
+Požadavky ČSN 73 0873 tab. 1 a 2:
+Dle tabulky 1 a 2 položky 1 ČSN 73 0873 musí být splněna jedna z následujících variant:
+- Vzdálenost vodního toku nebo nádrže od objektu – do 600 m, objem nádrže nejméně 22 m3,
+- Nejvzdálenější odběrné místo (hydrant) od objektu do 200 m, mezi sebou
+400 m. Nejmenší dimenze DN 80 mm, odběr Q = 4 l/s. U vnějších hydrantů
+musí být zajištěn statický přetlak 0,2 MPa.
+- Nejvzdálenější odběrné místo (nadzemní hydrant) od objektu do 600 m,
+mezi sebou 1200 m. Nejmenší dimenze DN 80 mm, odběr Q = 4 l/s.
 
-Pro konzervativní dimenzování zdroje, bez rozhodování mezi čistou a normovou podlahovou plochou vůči hranici 200 m², se přebírá vyšší rozsah **Q nejméně 6 l/s, síť nejméně DN100**, požadovaný statický přetlak u odběrního místa nejméně **0,20 MPa**. DN100 a tlak jsou zde požadované parametry, nikoli údaj o změřené nové síti. Starší hydrant u č. p. 173 ve vzdálenosti asi 850 m není v tomto návrhu použit jako vyhovující zdroj.
+Ve smyslu ČSN 75 5401 se za hydranty, které přednostně slouží pro požární účely (nadzemní provedení) považují takové, které nejsou od objektu nebo mezi sebou vzdáleny více, než je dle tab. 1 stanoveno pro výtokové stojany.
 
-**Vnitřní odběrní místo se pro tento rodinný dům OB1 nenavrhuje.** Akumulační nádrž **10 m³** slouží srážkové vodě a zálivce, s přepadem do dešťové kanalizace; není započítána jako požární nádrž.
+**Skutečnost**:
+V 1.polovině roku 2022 měla být ukončena výstavba nového vodovodního řadu v horní části Lažánek, osazené nadzemním hydrantem s odběrem 6 l/s. Hydrant má být ve vzdálenosti cca 360 m od objektu a měl by vyhovovat požadavkům ČSN 73 0873. **Existence, poloha, průtok, a tlak k potvrzení správcem vodovodu.**
+
+**Vnitřní požární hydrant** se podle čl. 4.4 b)5) ČSN 73 0873 v rodinných domech nenavrhuje.
 
 ### 9.3 Přenosné hasicí přístroje
 
@@ -270,15 +313,11 @@ Navrhuje se následující výbava, která vychází z požadavků přílohy č.
 | PHP-1 | Chodba 0.04 u východu, bez zúžení průchodu | Jeden přenosný práškový ABC, nejméně 34A; vhodné provedení 6 kg s klasifikací 34A/183B |
 | PHP-2 | Garáž S.03 v dosahu průchodu do S.04 | Jeden přenosný práškový ABC, nejméně 183B; vhodné provedení 6 kg s klasifikací 34A/183B |
 
-Rozhodující je hasicí schopnost na štítku, nikoli pouze hmotnost náplně. Přístroje budou snadno přístupné, zajištěné proti pádu a udržované podle provozních předpisů. Navržené polohy jsou zakresleny v D.3-04; přesné kotvení se umístí mimo dveřní křídla a požadovaný volný průchod.
+Navržené polohy jsou zakresleny v D.3-04.
 
-### 9.4 Autonomní detekce a další zařízení
+### 9.4 Signalizace
 
-Pro vícepodlažní byt se navrhují nejméně dva autonomní hlásiče kouře podle ČSN EN 14604: **AD-1 v chodbě 0.04 na cestě k východu a AD-2 v chodbě 1.03 u schodiště**. Navrhuje se jejich vzájemné propojení, aby poplach byl slyšitelný v pokojích přízemí i v podkroví. Osazení na stropě, odstupy od stěn, vyústek a kuchyňských zdrojů aerosolu se určí podle návodu hlásiče a tvaru podhledu.
-
-V S.04 se doplňuje **AD-3, autonomní hlásič kouře** podle ČSN EN 14604, propojený s obytnými podlažími; vybere se výrobek s dovolenou provozní teplotou pokrývající skutečný nevytápěný suterén. Případná detekce v garáži musí zohlednit výfukové plyny a prach. Detektor CO u kamen lze doplnit jako provozní ochranu; nenahrazuje hlásič požáru.
-
-Pro tento jednobytový dům OB1 se nenavrhují elektrická požární signalizace, stabilní hasicí zařízení, zařízení pro odvod kouře a tepla, požární výtah ani nouzové osvětlení společných veřejných cest. Značí se hasicí přístroje a vypínání energií; únikové schéma D.3-04 nenahrazuje předepsané výrobkové označení. Pro běžný provoz se zachovají volné únikové trasy a přístup k přístrojům, vypínačům a komínovým otvorům.
+Pro vícepodlažní byt se navrhují nejméně dva autonomní hlásiče kouře podle ČSN EN 14604. Zařízení musí být umístěno v nejvyšším místě chodby ve směru úniku nad schodištěm. U obytných buněk s podlahovou plochou přes 150 m2 musí být autonomní detekce v další části objektu, např. v obývacím pokoji.
 
 ## 10. Předpisy a technické normy
 
