@@ -8,7 +8,6 @@ import unittest
 from unittest.mock import patch
 
 import ifcopenshell.geom
-import ifcopenshell.util.element
 import numpy as np
 
 from ifc_utils import House
@@ -93,12 +92,43 @@ class RoofAssemblyTests(unittest.TestCase):
             if layer.material_name == "Gypsum fibreboard":
                 openings = [rel.RelatedOpeningElement.Name for rel in layer.HasOpenings]
                 self.assertFalse(any("Sedlo" in name for name in openings))
-        step = v["roof_lining_step"]
-        lo, hi = self.bounds(step)
-        self.assertAlmostEqual(lo[2], v["KITCHEN_GYPSUM_PLASTERBOARD_BOTTOM_Z"])
-        self.assertAlmostEqual(hi[2], v["FLAT_GYPSUM_PLASTERBOARD_BOTTOM_Z"])
-        material = ifcopenshell.util.element.get_material(step, should_skip_usage=True)
-        self.assertEqual([layer.LayerThickness for layer in material.MaterialLayers], [.010]*3)
+
+    def test_masonry_closes_the_ceiling_step_including_above_openings(self):
+        v = self.v
+        self.assertNotIn("roof_lining_step", v)
+        settings = ifcopenshell.geom.settings()
+        settings.set(settings.USE_WORLD_COORDS, True)
+        shape = ifcopenshell.geom.create_shape(settings, v["wall_living_room_back_u"])
+        vertices = np.asarray(shape.geometry.verts).reshape(-1, 3)
+        faces = np.asarray(shape.geometry.faces).reshape(-1, 3)
+        triangles = vertices[faces]
+        a = triangles[:, 0]
+        edge1, edge2 = triangles[:, 1]-a, triangles[:, 2]-a
+        direction = np.array((0., 1., 0.))
+        h = np.cross(direction, edge2)
+        det = np.einsum('ij,ij->i', edge1, h)
+        valid = abs(det) > 1e-9
+        inv = np.divide(1., det, out=np.zeros_like(det), where=valid)
+
+        def inside_masonry(point):
+            s = point-a
+            u = inv*np.einsum('ij,ij->i', s, h)
+            q = np.cross(s, edge1)
+            w = inv*(q@direction)
+            t = inv*np.einsum('ij,ij->i', edge2, q)
+            hit = valid & (u >= -1e-9) & (w >= -1e-9) & (u+w <= 1+1e-9) & (t > 1e-9)
+            # A ray on a triangulation seam meets the same wall face twice.
+            return len(np.unique(np.round(t[hit], 8))) % 2 == 1
+
+        bottom = v["KITCHEN_GYPSUM_PLASTERBOARD_BOTTOM_Z"]
+        left = v["roof_lining_junction_x"](v["roof_east"], bottom)
+        right = v["roof_lining_junction_x"](v["roof_west"], bottom)
+        for x in np.linspace(left+.01, right-.01, 21):
+            top = v["roof_lining_bottom_at"](x, v["ROOF_LINING_STEP_Y"]+.01)
+            for z in np.linspace(bottom+.001, top-.001, 3):
+                for dy in (-.10, 0., .10):
+                    point = np.array((x, v["ROOF_LINING_STEP_Y"]+dy, z))
+                    self.assertTrue(inside_masonry(point), f"Unclosed ceiling step at {point}")
 
     def test_ridge_eaves_and_floor_levels_are_preserved(self):
         v = self.v

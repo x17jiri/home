@@ -3928,25 +3928,9 @@ roof_layers = (
     *add_roof_build_up(roof_west, "West", 1, west_eave_x, HOUSE_WIDTH-BWT),
     *horizontal_roof_layers,
 )
-# Close the ceiling step with the same three 10 mm boards, trimmed to the
-# sloped lining.  The riser lies on the garden side of the dividing wall axis.
-roof_lining_step_type = house.wall_type(
-    "Fermacell ceiling step - 3x10 mm",
-    layers=[("Gypsum fibreboard", ROOF_FERMACELL_LAYER_THICKNESS)]*ROOF_FERMACELL_LAYER_COUNT,
-    color="#E8E5DE",
-)
-roof_lining_step = roof_layer_storeys["Gypsum fibreboard"].wall(
-    (roof_lining_junction_x(roof_east, KITCHEN_GYPSUM_PLASTERBOARD_BOTTOM_Z),
-     ROOF_LINING_STEP_Y+GYPSUM_PLASTERBOARD_THICKNESS/2),
-    (roof_lining_junction_x(roof_west, KITCHEN_GYPSUM_PLASTERBOARD_BOTTOM_Z),
-     ROOF_LINING_STEP_Y+GYPSUM_PLASTERBOARD_THICKNESS/2),
-    wall_type=roof_lining_step_type,
-    start_height=KITCHEN_GYPSUM_PLASTERBOARD_BOTTOM_Z-UPPER_FLOOR_START,
-    height=FLAT_GYPSUM_PLASTERBOARD_BOTTOM_Z-KITCHEN_GYPSUM_PLASTERBOARD_BOTTOM_Z,
-    cuts=tuple(offset_plane(*plane.points, offset=GYPSUM_PLASTERBOARD_BOTTOM)
-               for plane in (roof_east, roof_west)),
-)
-roof_lining_step.Name = "Kitchen/garden Fermacell ceiling step"
+# Both lining levels terminate inside the transverse masonry wall. Its solid
+# head continues above the higher ceiling, including over the openings, so
+# the change of height needs no separate Fermacell riser.
 # The masonry wall already ends below the purlins; the lining needs a timber pocket.
 cut_roof_layer_at_purlin(wall_technical_cross_u, 1)
 add_timber_clearances((wall_living_room_back_u, wall_kitchen_stairway_u, wall_technical_stairway_u,

@@ -62,13 +62,13 @@ Pro získání chybějících údajů je připraven konkrétní text dotazu v `p
 
 Stavebník potvrdil návrhový předpoklad vaznic z jednoho kusu. Vaznice se proto uvažují jako průběžné přes všechny podpory, bez kloubových nastavovaných spojů nad sloupky. Tento předpoklad je nově výchozí také v `roof_frame_3d_house2.py`; běžný provozní model podpory zachovává.
 
-Tím je odstraněna předchozí překážka kloubových spojů v uvažovaném scénáři ztráty sloupků. Samotná spojitost ještě nedokládá R15: požární scénář musí ověřit zbývající nosnou cestu bez přispění exponovaných podpor, účinné průřezy, spoje, stabilitu a deformace slučitelné s ochranou podhledu. Běžný limit L/300 nelze zaměňovat za mez únosnosti za požáru. Stav celkového průkazu R15 se touto volbou nemění.
+Tím je odstraněna předchozí překážka kloubových spojů v uvažovaném scénáři ztráty sloupků. Následná [početní kontrola](pbr_purlin_post_loss.md) doložila únosnost chráněných průřezů vaznic bez sloupků: využití při ohybu a stabilitě nejvýše 38,64 %, při smyku a kroucení 34,07 %, průhyb 17,23 mm. Zachování zděných podpor je podmínkou; reakce na vnitřní stěnu dosahuje 40,41 kN na jednu vaznici a musí být přenesena také přes zdivo/překlad nad otvorem. Běžný limit L/300 nelze zaměňovat za mez únosnosti za požáru. Samotná únosnost vaznic neuzavírá ochranu podhledu, jeho montáž, ostatní spoje ani celý průkaz R15.
 
 ## Podhled pod vaznicemi a sedly – 11. 12. 2026
 
 Podhled Fermacell je výškově rozdělen v ose stěny nad příčnou stěnou zahradních pokojů. V uliční/kuchyňské části je spodní líc ve výšce **3 049,6 mm nad hotovou podlahou 2.NP**: pod sedly zůstává 40 mm pro rošt a 3×10 mm desek. V zahradní části je spodní líc **3 309,6 mm**, pod vaznicemi opět s místem pro rošt 40 mm a tři vrstvy desek. Oproti původnímu vodorovnému podhledu je zadní část nižší jen o 52,6 mm. Nízké okraje šikmin zůstávají beze změny.
 
-Šikmé desky končí v průsečíku s příslušnou vodorovnou částí. Výškový odskok 260 mm uzavírá třívrstvá sádrovláknitá čelní plocha. Izolace a INTELLO zachovávají původní polohu; nad sníženými deskami je proto větší dutina. V deskách již nejsou výřezy pro sedla. Sloupky nadále procházejí podhledem a mají těsné geometrické výřezy; ochranný detail těchto prostupů a nosné připojení sníženého roštu dosud nejsou doloženy. Tato změna řeší geometrii zakrytí, nikoli sama o sobě celý průkaz R15 nebo použitelnost K₂30.
+Šikmé desky končí v průsečíku s příslušnou vodorovnou částí. Výškový odskok 260 mm leží uvnitř příčné zděné nosné stěny, jejíž plná část nad otvory pokračuje přibližně 70 mm nad vyšší podhled. Samostatná sádrovláknitá čelní plocha proto není potřeba a byla z modelu odstraněna; oba podhledy těsně navazují na zdivo. Izolace a INTELLO zachovávají původní polohu; nad sníženými deskami je proto větší dutina. V deskách již nejsou výřezy pro sedla. Sloupky nadále procházejí podhledem a mají těsné geometrické výřezy; ochranný detail těchto prostupů a nosné připojení sníženého roštu dosud nejsou doloženy. Tato změna řeší geometrii zakrytí, nikoli sama o sobě celý průkaz R15 nebo použitelnost K₂30.
 
 ## Zdroje
 

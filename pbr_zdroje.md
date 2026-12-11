@@ -1,6 +1,28 @@
 # PBŘ – podklady a předání specialistovi
 
-Stav k **9. 12. 2026**. Interní poznámky, nejsou součástí vydávané technické zprávy.
+Stav k **11. 12. 2026**. Interní poznámky, nejsou součástí vydávané technické zprávy.
+
+## Platná návrhová větev – 11. 12. 2026
+
+**Nehořlavý konstrukční systém, pᵥ = 40 kg/m² bez zvýšení.** Nosné stěny a stropy mezi podlažími jsou DP1; dřevěný krov a jeho podpory v posledním užitném NP se při zatřídění zohledňují podle výjimky v čl. 7.2.12 b) ČSN 73 0802. Pro střešní plášť se uplatňuje čl. **8.15.4 b)1)**: II. SPB, nulový požadavek na požární odolnost pláště a **40 ≤ 50 kg/m²**. Střešní plášť se proto do výpočtu nezadává jako požárně otevřená plocha; velké obálky celého otevřeného střešního průmětu se nepoužívají pro návrh. Požadavek R15 na nosný krov je samostatný a zůstává.
+
+D.3-01/02/03 používají pouze vypočtenou obálku oken, dveří a vrat při 40 kg/m². **Odhalené okraje a přesahy střechy se řeší v dalším kroku**, spolu s případným dopadem hořících částí a opačným směrem požáru. Předchozí zmínky o návrhových 55 kg/m² v historii níže jsou překonány touto volbou. [Původní celostřešní srovnání](pbr_roof_sensitivity.md) a [jeho zpřesnění](pbr_roof_refined.md) zůstávají historickými citlivostními scénáři, nikoli návrhovým PNP.
+
+Přepočet D.3-02/03: uliční dosah **3,20 m**, zahradní **2,75 m**, vstupní **1,95 m**, včetně přídavku 0,10 m a zaokrouhlení nahoru na 0,05 m. Obálka nezasahuje mimo vlastní parcely ani do katastrálních obrysů obou sousedních domů; nejkratší mezera k obrysu domu na parc. 107 je **3,66 m**, k domu na parc. 102 **14,88 m**. Změna při zjemnění sítě činí **0,041 m**. D.3-01/02/03 PDF byly obnoveny a vizuálně zkontrolovány; prošlo **22 testů** výpočtu a zachování ručně upravovaných částí zprávy. Model domu ani ostatní výkresy nebyly regenerovány.
+
+### Plan B – systémové požární opláštění podpor krovu
+
+Pokud zpracovatel PBŘ neuplatní výjimku pro poslední užitné NP a bude požadovat zvýšení zatížení i při posouzení limitu pro střešní plášť, záložním řešením je **systémově opláštit odkryté dřevěné podpory vaznic nehořlavými požárními deskami**, včetně návazností na stávající ochranu krovu. Opláštění se specifikuje tak, aby příslušná **celá konstrukční sestava** splnila DP2 po požadovanou dobu, včetně spojů a kotvení; nejde o automatickou klasifikaci přidáním libovolné desky.
+
+Při případném hodnocení systému jako hořlavého tvořeného **pouze DP2** je zvýšení pro odstupy +10 kg/m², tedy **40 + 10 = 50 kg/m²**, stále včetně limitu **pᵥ ≤ 50**. Smíšený systém by znamenal +5 a 45 kg/m². Tato větev je použitelná jen tehdy, nezůstane-li jiná rozhodující konstrukce DP3 mimo uplatněné výjimky; ochrana samotných sloupků bez posouzení ostatních rozhodujících prvků není automatickou zárukou DP2 celého systému. Nyní se nemění geometrie ani nepřidává nový obklad; jde o zálohu pro koordinaci se zpracovatelem PBŘ.
+
+Podklady:
+
+- [DEK 2026, tabulka 1.6.6–1, tištěná strana 74](https://atelier-dek.cz/file/vybrane-podklady-pro-projektovani-2026.pdf#page=20): DP1 stěny a stropy, dva a více NP, libovolný druh střechy → nehořlavý systém.
+- [Výklad čl. 7.2.12](https://pelcfrantisek.cz/novel/CSN02satx7212.php): výjimka pro poslední užitné NP; zdroj uvádí znění z roku 2009, nejde o úplné aktuální znění normy.
+- [ČVUT, §8.2, strany 2–3](https://fire.fsv.cvut.cz/vzdelavani/specialiste/2/2-8_Odstupove_vzdalenosti.pdf#page=3): výjimky z požárně otevřené plochy střechy; starší výukový podklad.
+- [DEKPROJEKT, studie 2026, strana 23](https://zakazky.ceska-trebova.cz/document_7700/0bb6aa169530a55c0d88a9d86ffb4dec-studie-dek-pdf#page=23): použití čl. 8.15.4 pro I./II. SPB a pᵥ nejvýše 50 kg/m².
+- [ČKAIT TP1.7, kapitola 13](https://profesis.ckait.cz/dokumenty-ckait/tp-1-7/): přídavky +5/+10/+15 podle konstrukčního systému.
 
 ## Výstupy
 
@@ -66,6 +88,7 @@ Otevřeno 9. 12. 2026; odkazy ponechány mimo vlastní zprávu.
 - [LG – katalog R32 Split](https://www.lg.com/content/dam/channel/wcms/uk/business/download/airsolution/THERMA%20V%20%28AWHP%29%20R32%20Split%20and%20R410A%20Split%20leaflet_20240521_140316_.pdf). Lokálně též podklady v `manufacturer_data/lg/` a `manufacturer_data/lg_hu071mr_hn091mr_electrical.json`.
 - [Schiedel ABSOLUT – aktuální výrobková stránka](https://www.schiedel.com/cz/produkty/kominy/keramicke-kominy/absolut), obsahuje technické a montážní listy, včetně řešení napojení fólií. Nutno určit skutečnou systémovou geometrii místo pracovní obálky 500 × 400 mm.
 - [Schiedel ABSOLUT – technický list](https://www.schiedel.com/downloads/cs-CZ/Projek%C4%8Dn%C3%AD%20podklady/2023-05-technicky-list-absolut-2019%20.pdf), pro popsaná provedení T400 G50; podmínky platnosti rozlišují okolní konstrukci/prostup. Nejde o souhlas s 30 mm u dřeva a fólií.
+- **Sjednocení §5.7, 11. 12. 2026:** aktuální česká výrobková stránka ABSOLUT uvádí **T400 N1 W 3 G50**; tím je nahrazeno historické T600 N1 D3 G100 v PBŘ. [Montážní návod CZ 09/2026](https://www.schiedel.com/downloads/cs-CZ/Mont%C3%A1%C5%BEn%C3%AD%20n%C3%A1vody/montazni-navod-absolut-tisk-a3-2026.pdf), §6.1–6.2: 50 mm od dřeva, 30 mm od nehořlavých konstrukcí, stropní mezera vyplněná nehořlavou izolací. [Systémové napojení střešních fólií](https://www.schiedel.com/downloads/cs-CZ/Mont%C3%A1%C5%BEn%C3%AD%20n%C3%A1vody/montazni-navod-Schiedel%20ABSOLUT-set-pro-napojeni-stresnich-folii.pdf) je samostatný výrobní detail. Na přání stavebníka se nyní nemění `chimney_roof_opening` ani jiné geometrické mezery; detail pro realizaci musí zahrnout odstupy od hořlavých vrstev, systémové utěsnění a oplechování. Samotné oplechování nenahrazuje požadovaný odstup. B již uvádí rozlišení 30/50 mm; tam není potřeba změna.
 - [Fermacell – řešení pro dřevostavby](https://www.fermacell.com/cz-cs/reseni/drevostavby), reakce desky A2-s1,d0; potřebná je systémová klasifikace celku pro konkrétní požadavek.
 - [INTELLO – technické údaje](https://www.proclima.com/products/internal-sealing/intello/technical-specs): B-s1,d0, přibližně 0,25 mm.
 - [SOLITEX MENTO 3000 – technické údaje](https://int.proclima.com/products/external-sealing/solitex-mento-3000/technical-specs): E, přibližně 0,45 mm.
@@ -303,7 +326,7 @@ Do kapitoly 7 D.3-01 a výpočtu D.3-02 doplněny společné tabulky po fasádá
 Obálka přepočtena z aktuálního IFC: garážová vrata mají stavební výšku 2,045 m a běžný suterénní vstup 2,035 m. Zaokrouhlené společné dosahy se nezměnily: uliční 3,60 m, zahradní 3,25 m, vstupní 2,15 m. Generátor obnovuje pouze vyznačený blok tabulek v hlavní zprávě; ruční úpravy ostatního textu zachovává.
 
 
-### Jednotné požární zatížení pro odstupy – 11. 12. 2026
+### Jednotné požární zatížení pro odstupy – 11. 12. 2026 (historická větev, nahrazena návrhem 40 kg/m² výše)
 
 Na základě volby konstrukčního systému s odkrytými dřevěnými podporami krovu se pro návrh používá hořlavý systém zahrnující DP3. Základní hodnota pro RD zůstává pᵥ=40 kg/m²; **pouze pro odstupové vzdálenosti** se podle čl.10.4.4 ČSN730802 zvyšuje o15kg/m² na55kg/m². Tento přídavek se již neoznačuje jako neurčená rezerva. V hlavní zprávě odstraněno rozporné označení „konstrukce smíšené“.
 

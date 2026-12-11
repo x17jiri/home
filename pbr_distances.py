@@ -35,8 +35,15 @@ CALC_TITLE = 'D.3-02. Odstupové vzdálenosti – předběžný výpočet'
 DRAWING_TITLE = 'D.3-03. Odstupové vzdálenosti – situace'
 CRITICAL_FLUX = 18.5  # kW/m², radiation to building materials, not escape routes.
 BASE_FIRE_LOAD = 40.
-SEPARATION_FIRE_LOAD_INCREMENT = 15.  # Combustible structural system including DP3.
+SEPARATION_FIRE_LOAD_INCREMENT = 0.  # DP1 main structure; top-storey roof exception.
 DESIGN_FIRE_LOAD = BASE_FIRE_LOAD+SEPARATION_FIRE_LOAD_INCREMENT
+SENSITIVITY_FIRE_LOADS = (40., 45., 50., 55.)  # Only DESIGN_FIRE_LOAD selects the issued envelope.
+ROOF_EXEMPTION_TEXT = (
+    'Střešní plášť se podle čl. 8.15.4 b)1) ČSN 73 0802 nepovažuje za požárně '
+    'otevřenou plochu: požární úsek je ve II. SPB, požadavek na požární odolnost '
+    'střešního pláště je nulový a pᵥ = 40 kg/m² ≤ 50 kg/m². '
+    'Požadavek R 15 na nosnou konstrukci střechy tím není dotčen.'
+)
 STEFAN_BOLTZMANN = 5.67e-11  # kW/(m² K⁴); matches historical reference rounding.
 LABELS = {'street': 'Uliční fasáda', 'garden': 'Zahradní fasáda', 'entry': 'Boční vstupní fasáda'}
 OPENING_LABELS = {
@@ -215,10 +222,10 @@ def calculate(openings, width, depth, *, step=.10, z_step=.10):
     factor = projected_field(openings, x, y, z_step=z_step)
     # Entire computed boundary must be inside the grid, not clipped to its edge.
     edge = np.r_[factor[0], factor[-1], factor[:, 0], factor[:, -1]]
-    if np.max(edge)*emitted_flux(DESIGN_FIRE_LOAD) >= CRITICAL_FLUX:
+    if np.max(edge)*emitted_flux(max(SENSITIVITY_FIRE_LOADS)) >= CRITICAL_FLUX:
         raise ValueError('Radiation field reaches the calculation boundary')
     polygons = {pv: contour_polygon(x, y, factor, CRITICAL_FLUX/emitted_flux(pv))
-                for pv in (40., 45., DESIGN_FIRE_LOAD)}
+                for pv in SENSITIVITY_FIRE_LOADS}
     return polygons
 
 
@@ -302,21 +309,27 @@ def facade_summary(result, openings):
     return rows
 
 
+def fire_load_statement(result):
+    """Keep the chosen load and its explanation consistent in both reports."""
+    load = result['selected_fire_load_kg_m2']
+    increment = load-BASE_FIRE_LOAD
+    basis = ('Pro nehořlavý konstrukční systém se pro odstupové vzdálenosti '
+             'neuplatňuje zvýšení podle čl. 10.4.4 ČSN 73 0802.' if increment == 0 else
+             f'Pro odstupové vzdálenosti je použito návrhové zvýšení '
+             f'o {fmt(increment, 0)} kg/m² podle čl. 10.4.4 ČSN 73 0802.')
+    return (f'Základní výpočtové požární zatížení rodinného domu je '
+            f'**pᵥ = {fmt(BASE_FIRE_LOAD, 0)} kg/m²**. {basis} '
+            f'Použije se **pᵥ = {fmt(load, 0)} kg/m²**, emitovaný tepelný tok '
+            f'**I₀ = {fmt(emitted_flux(load))} kW/m²** a mezní přijímaný tok '
+            f'**{fmt(result["critical_flux_kw_m2"], 1)} kW/m²**.')
+
+
 def facade_summary_markdown(result, openings):
     lines = [
         'Otvory jsou pro přehled seskupeny podle fasád. Každá skupina zahrnuje '
         'všechny uvedené otvory dané fasády včetně různých podlaží. '
         'Označení O1–O10 odpovídá výpočtu D.3-02 a situaci D.3-03.', '',
-        f'Základní výpočtové požární zatížení rodinného domu je '
-        f'**pᵥ = {fmt(BASE_FIRE_LOAD, 0)} kg/m²**. Pro výpočet odstupových '
-        f'vzdáleností je hodnota pᵥ zvýšena o **{fmt(SEPARATION_FIRE_LOAD_INCREMENT, 0)} kg/m²** '
-        'pro hořlavý konstrukční systém zahrnující konstrukce DP3 podle '
-        f'čl. 10.4.4 ČSN 73 0802. Použije se tedy **pᵥ = '
-        f'{fmt(BASE_FIRE_LOAD, 0)} + {fmt(SEPARATION_FIRE_LOAD_INCREMENT, 0)} = '
-        f'{fmt(result["selected_fire_load_kg_m2"], 0)} kg/m²**, '
-        f'emitovaný tepelný tok **I₀ = '
-        f'{fmt(emitted_flux(result["selected_fire_load_kg_m2"]))} kW/m²** '
-        f'a mezní přijímaný tok **{fmt(result["critical_flux_kw_m2"], 1)} kW/m²**.', '',
+        fire_load_statement(result), '',
         '| Fasáda / skupina | l [m] | hᵤ [m] | Sₚ [m²] | Sₚₒ [m²] | pₒ [%] | d [m] |',
         '|---|---:|---:|---:|---:|---:|---:|',
     ]
@@ -393,22 +406,26 @@ def write_report(result, openings):
              'výškový rozdíl sousedů ani jiné překážky nesnižují vypočtený dosah.', '',
              '| Vstup | Pracovní hodnota |', '|---|---|',
              f'| Základní výpočtové požární zatížení OB1 | {fmt(BASE_FIRE_LOAD, 0)} kg/m² |',
-             '| Konstrukční systém | Hořlavý, zahrnující konstrukce DP3 |',
-             f'| Zvýšení pro odstupové vzdálenosti podle čl. 10.4.4 ČSN 73 0802 | +{fmt(SEPARATION_FIRE_LOAD_INCREMENT, 0)} kg/m² |',
-             f'| Výpočtová hodnota pro všechny odstupy a zákres | **{fmt(BASE_FIRE_LOAD, 0)} + {fmt(SEPARATION_FIRE_LOAD_INCREMENT, 0)} = {fmt(DESIGN_FIRE_LOAD, 0)} kg/m²** |',
+             '| Konstrukční systém | Nehořlavý; nosné stěny a stropy DP1, výjimka pro poslední užitné NP podle čl. 7.2.12 b) ČSN 73 0802 |',
+             '| Zvýšení pro odstupové vzdálenosti podle čl. 10.4.4 ČSN 73 0802 | Neuplatňuje se, 0 kg/m² |',
+             f'| Výpočtová hodnota pro odstupy otvorů a zákres | **{fmt(DESIGN_FIRE_LOAD, 0)} kg/m²** |',
              '| Emisivita | 1,0 |',
              '| Kritický tepelný tok | 18,5 kW/m² pro přenos mezi stavbami |',
              '| Požární otevřenost výplní | 100 % každého stavebního otvoru |',
-             '| Ostatní plochy fasád a střechy | Předpokládají se požárně uzavřené; předpoklad vyžaduje doložení |',
+             '| Ostatní plochy fasád | Nehořlavé zděné konstrukce; bez dalších požárně otevřených ploch |',
+             '| Střešní plášť | Nepovažuje se za požárně otevřenou plochu podle čl. 8.15.4 b)1) ČSN 73 0802 |',
+             '| Okraje a přesahy střechy | Samostatné navazující posouzení; nejsou zahrnuty do obálky otvorů |',
              '| Numerický přídavek k obálce | 0,10 m směrem ven |', '',
-             '**Podmíněnost výsledku:** požárně otevřené nebo částečně otevřené části střechy '
-             'a obvodových stěn nejsou zahrnuty. Dopad částí sedlové střechy se řeší '
-             'v D.3-01 pro její sklon přibližně 36°. Zbývá uzavřenost skutečné střešní sestavy, '
-             'vliv plamenů, požár sousedních staveb a samostatné požadavky na únik osob. '
+             ROOF_EXEMPTION_TEXT, '',
+             '**Rozsah výsledku:** plocha střešního pláště se jako sálavý zdroj nepřidává; '
+             'velké odstupy ze scénáře celé požárně otevřené střechy se pro návrh nepoužívají. '
+             'Samostatně navazuje posouzení odhalených dřevěných okrajů a přesahů, '
+             'případného dopadu hořících částí, vlivu plamenů, požáru sousedních staveb '
+             'a požadavků na únik osob. '
              'Hodnota 18,5 kW/m² není kritériem bezpečného průchodu osob. Zobrazená oblast '
              'je obálkou uvedeného výpočtu sálání, **není konečnou hranicí PNP**.', '',
              '## 2. Výpočtový postup', '',
-             'Ze zvýšené hodnoty požárního zatížení p pro odstupy se určí teplota podle normové teplotní '
+             'Z návrhové hodnoty požárního zatížení p pro odstupy se určí teplota podle normové teplotní '
              'křivky a emitovaný tepelný tok. Jde o výpočetní náhradu pro odstupy, nikoli '
              'předpověď skutečné doby požáru:', '',
              '```text\nT = 20 + 345 × log10(8 × p + 1)                 [°C]\n'
@@ -457,7 +474,8 @@ def write_report(result, openings):
                      f' | **{fmt(rounded_up(result["facade_distances_m"][face]))} m** |')
     lines += ['', 'Poslední sloupec se zaokrouhluje nahoru na 0,05 m. Na boční fasádě bez '
               'otvorů není samostatný sálavý zdroj; případný dosah kolem nároží vychází '
-              'z oken sousedních fasád. Uzavřenost této stěny a střechy musí doložit PBŘ.', '',
+              'z oken sousedních fasád. Střešní plášť je vyňat na základě výše uvedené '
+              'výjimky; odhalené okraje a přesahy se hodnotí samostatně.', '',
               '## 5. Vztah k okolní zástavbě a pozemkům', '',
               'Půdorysné odstupy jsou měřeny mezi vnějším obrysem navrženého domu a '
               'katastrálním obrysem sousední budovy. Nezahrnují nezaměřené přesahy střech '
@@ -481,8 +499,9 @@ def write_report(result, openings):
               'hranice pozemků a půdorysné odstupy sousedních budov. Je podkladem pro '
               'dokončení okruhu K3 zprávy D.3-01. Pro odstupy je použita hodnota '
               f'pᵥ = {fmt(DESIGN_FIRE_LOAD, 0)} kg/m². Konečný zpracovatel ověří '
-              'uzavřenost fasád/střechy, případné '
-              'další zdroje a dopad hořících částí, přípustnost přesahů a působení '
+              'převzetí nehořlavého konstrukčního systému a uvedené výjimky pro střešní plášť, '
+              'odhalené okraje a přesahy, případné další zdroje a dopad hořících částí, '
+              'přípustnost přesahů obálky a působení '
               'sousedních staveb směrem k domu. Poté stanoví konečný PNP a výkres autorizuje.', '',
               'Metodické podklady: ČSN EN 1991-1-2, příloha G (polohové faktory), '
               'ČSN 73 0802 a ČSN 73 0833; odborné pomůcky ČKAIT TP 1.6 a TP 1.7. '
@@ -640,11 +659,12 @@ def render_drawing(result, site, house, envelope, openings):
         text(410,y,fmt(rounded_up(result['facade_distances_m'][face]))+' m',2.6,bold=True,anchor='end')
     if result['outside_site_area_m2'] < .005:
         text(310,119,'Zakreslená obálka je ve vlastních pozemcích.',2.2,bold=True)
-    y=wrapped(310,128,f'p = {fmt(BASE_FIRE_LOAD, 0)} + {fmt(SEPARATION_FIRE_LOAD_INCREMENT, 0)} = {fmt(DESIGN_FIRE_LOAD, 0)} kg/m² '
-              '(zvýšení pro hořlavý systém s DP3). ε = 1,0; Icrit = 18,5 kW/m². '
+    y=wrapped(310,128,f'pᵥ = {fmt(DESIGN_FIRE_LOAD, 0)} kg/m²; nehořlavý konstrukční systém, bez zvýšení. '
+              'ε = 1,0; Icrit = 18,5 kW/m². '
               'Vzdálenosti zahrnují numerický přídavek 0,10 m.',width=49)
     y=wrapped(310,y+4,'Sčítáno sálání všech otvorů včetně různých podlaží. Maximální příjem přes výšku a horní odhad přes natočení svislé plochy.',width=49)
-    y=wrapped(310,y+4,'Podmínka: ostatní plochy fasád a střechy jsou požárně uzavřené. Doložení střechy a opačný směr požáru: kontroly K2/K3 v D.3-01.',width=49)
+    y=wrapped(310,y+4,'Střešní plášť není požárně otevřenou plochou: čl. 8.15.4 b)1) ČSN 73 0802; II. SPB, pᵥ ≤ 50 kg/m².',width=49)
+    y=wrapped(310,y+4,'Odhalené okraje a přesahy střechy a opačný směr požáru se posuzují samostatně: K3 v D.3-01.',width=49)
     wrapped(310,y+4,'Viz výpočet D.3-02. Odborné dokončení a autorizace: zpracovatel PBŘ.',width=49)
     text(10,265,'Červeně: výpočet sálání pro pracovní vstupy. Nejde o konečný normový PNP.',2.6,bold=True)
     text(10,272,'Katastrální obrysy sousedů: ověřit přesahy střech a detaily při dokončení PBŘ.',2.4)
@@ -698,10 +718,12 @@ def main():
     result = dict(status='preliminary radiation only, conditional inputs',
                   base_fire_load_kg_m2=BASE_FIRE_LOAD,
                   separation_fire_load_increment_kg_m2=SEPARATION_FIRE_LOAD_INCREMENT,
-                  structural_system='combustible including DP3',
-                  fire_loads_kg_m2=[40, 45, 55], selected_fire_load_kg_m2=DESIGN_FIRE_LOAD,
+                  structural_system='noncombustible; DP1 main structure, top-storey exception',
+                  roof_fire_open=False, roof_exemption='CSN 73 0802, 8.15.4 b)1); II SPB; pv=40 <=50',
+                  roof_edges_assessment='deferred, outside this opening-radiation calculation',
+                  fire_loads_kg_m2=list(SENSITIVITY_FIRE_LOADS), selected_fire_load_kg_m2=DESIGN_FIRE_LOAD,
                   critical_flux_kw_m2=CRITICAL_FLUX, emissivity=1,
-                  emitted_flux_kw_m2={pv: emitted_flux(pv) for pv in (40., 45., 55.)},
+                  emitted_flux_kw_m2={pv: emitted_flux(pv) for pv in SENSITIVITY_FIRE_LOADS},
                   grid_xy_m=.05, grid_z_m=.05, mesh_change_m=difference,
                   outward_numerical_allowance_m=.10, openings=[asdict(o) for o in openings],
                   facade_distances_m=facade_extents(envelope, width, depth, facade),

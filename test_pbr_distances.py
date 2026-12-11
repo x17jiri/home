@@ -8,10 +8,11 @@ from unittest.mock import patch
 
 import numpy as np
 from scipy.integrate import dblquad
+from shapely.geometry import LineString
 
 from pbr_distances import (Opening, centred_distance, emitted_flux, projected_field,
                            rectangle_factors, rectangle_vertical_bound, facade_summary,
-                           update_main_report)
+                           update_main_report, calculate, fire_load_statement)
 
 
 class RadiationTests(unittest.TestCase):
@@ -29,7 +30,7 @@ class RadiationTests(unittest.TestCase):
 
     def test_main_report_refresh_preserves_prose_and_is_repeatable(self):
         openings = [Opening('example', 'garden', 0, 1, 0, 1, 10)]
-        result = dict(facade_distances_m={'garden': 2.1}, selected_fire_load_kg_m2=55,
+        result = dict(facade_distances_m={'garden': 2.1}, selected_fire_load_kg_m2=40,
                       critical_flux_kw_m2=18.5, outward_numerical_allowance_m=.1)
         with TemporaryDirectory() as directory:
             folder = Path(directory)
@@ -48,6 +49,26 @@ class RadiationTests(unittest.TestCase):
             self.assertTrue(first.endswith(after))
             self.assertNotIn('Old table', first)
             self.assertEqual(first.count('[pbr-opening-tables-start]'), 1)
+            self.assertIn('neuplatňuje zvýšení', first)
+            self.assertNotIn('55 kg/m²', first)
+
+    def test_selected_40_contour_matches_independent_single_opening_distance(self):
+        opening = Opening('test', 'street', -1., 1., 0., 2., 0.)
+        polygons = calculate([opening], 8., 8., step=.1, z_step=.1)
+        centreline = LineString(((0., -8.), (0., -.01)))
+        reach40 = -polygons[40.].intersection(centreline).bounds[1]
+        expected = centred_distance(2., 2., 40.)
+        self.assertAlmostEqual(reach40, expected, delta=.005)
+        self.assertLess(reach40, -polygons[55.].intersection(centreline).bounds[1])
+        self.assertEqual(set(polygons), {40., 45., 50., 55.})
+
+    def test_load_wording_uses_selected_result_without_stale_increment(self):
+        text = fire_load_statement(dict(selected_fire_load_kg_m2=40., critical_flux_kw_m2=18.5))
+        self.assertIn('nehořlavý', text)
+        self.assertIn('neuplatňuje zvýšení', text)
+        self.assertIn(f'{emitted_flux(40.):.2f}'.replace('.', ','), text)
+        self.assertNotIn('55', text)
+        self.assertNotIn('15 kg', text)
 
     def test_components_match_independent_area_integration(self):
         # Asymmetric receiver, neither horizontally nor vertically centred.
