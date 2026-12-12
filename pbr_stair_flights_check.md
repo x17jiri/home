@@ -275,13 +275,30 @@ Na další požadavek stavebníka připravena samostatná studie s vnějšími p
 
 [Nový experimentální PDF](build/house2/basement_ellipse_clipping_r2_180_offset_40_going_280_lead_05.pdf), `.svg/.png/.json`. Reprodukce: `.venv-pdf/bin/python basement_ellipse_clipping_study.py --r2 1.8 --main-offset .40 --going .28 --min-gap .14 --main-lead 5 --equal-gaps --minimum-nose-length .94 --single --output build/house2/basement_ellipse_clipping_r2_180_offset_40_going_280_lead_05`. **Tato varianta není zapracována do modelu.** Model dál používá33cm a290mm; nezměnění jeho bodů, zábradlí a souboru IFC bylo ověřeno.
 
-### Aktuální model:40cm zmenšení hlavních poloos,280mm nášlap,4° předtočení
+### Dřívější model, nyní plán B:40cm zmenšení hlavních poloos,280mm nášlap,4° předtočení
 
 Stavebník vybral40cm variantu a snížil předtočení z5° na4°. Do modelu jsou zapracovány hlavní poloosy800/1400mm při nezměněných vnějších1200/1800mm a vnitřních200/800mm. Šest hlavních tětiv měří280mm; šest nejkratších mezer nosů140mm. Prvních šest nosů má1000mm, koncový996,8mm. Podesta má1,131m². Výška všech stupňů i horní přímé rameno se nemění. Zábradlí zůstávají kotvena z boků vně stupnic; půdorysná kontrola os s odečtením šířek dává915,5mm a test skutečných IFC sítí potvrdil více než900mm. Dřívější33cm/290mm/5° a studijní40cm/280mm/5° varianty jsou tím nahrazeny; jejich historické záznamy výše nejsou popisem aktuálního modelu.
 
 Kontrola nové výstupní čáry z aktuálních IFC těles dává2388,2mm v rozvinutém řezu a2754,8mm svisle. Přesná kolmá projekce rohu HEB nad nezměněným horním ramenem zůstává2041,1mm. Výsledek `build/house2/stair_headroom.json` je svázán kontrolními součty s aktuálními zdroji modelu.
 
 [Aktuální geometrická studie](build/house2/basement_ellipse_clipping_r2_180_offset_40_going_280_lead_04.pdf), `.svg/.png/.json`. Reprodukce: `.venv-pdf/bin/python basement_ellipse_clipping_study.py --r2 1.8 --main-offset .40 --going .28 --min-gap .14 --main-lead 4 --equal-gaps --minimum-nose-length .99 --single --output build/house2/basement_ellipse_clipping_r2_180_offset_40_going_280_lead_04`. Model, poznámky, B/PBŘ a dotčené půdorysy/řezy používají tyto nové rozměry. Odečtení40cm od poloos stále není přesnou paralelní křivkou vůči hraně ani zábradlí; úplná kontrola výstupní čáry, průchodného profilu, spojů aR15 zůstává uvedena vTODO.
+
+## Aktuální přímá varianta se stupněm v podestě – 12. 12. 2026
+
+Suterénní schodiště má dvě přímá ramena a dvě vodorovné poloviny podesty, oddělené jednou výškou. Celkem 6 + 1 + 8 = 15 výšek po179,67mm, nášlap270mm. Horní ramena obou podlaží mají stupnice1000mm, shodné hrany X6,270–7,270m. Mezera mezi rameny je50mm; dolní začínají na X7,320m. Dolní rameno suterénu končí na X8,470m (1150mm), přízemí na X8,500m (1180mm); rozdíl je dán tenčí obvodovou stěnou. U společné300mm schodišťové stěny není mezera.
+
+Suterénní podesty mají společnou hranu X7,295m a rozsah Y0,270–1,320m. Nižší povrch je Z−1,397m, vyšší Z−1,21733m (relativní souřadnice modelu). Přímé dolní stupně a obě podesty mají podlahové dřevěné skříně s obkladem PROMATECT-H15mm; horní rameno využívá dosavadní dvojici chráněných IPE120. HEB nebyly posunuty. Zatížení, spoje, roznášení do podlahy a požární klasifikace celé sestavy nadále patří do K2.
+
+Aktualizovaná kontrola skutečných IFC sítí, 35 příčných ×601 podélných vzorků, bez20mm krajních pásů:
+
+| Rameno | Minimum svisle přes šířku | Minimum kolmo přes šířku | Rozhodující překážka kolmo |
+| --- | ---: | ---: | --- |
+| Dolní suterénní | 2593mm | 2065mm | Stropní HEB S.05 |
+| Horní suterénní | 2482mm | 2043mm | Obklad zahradního HEB přízemní podesty |
+
+Přesná projekce rohu nad horním ramenem dává2041mm; použitý orientační vztah pro tento sklon dává1999mm. Kontrola se týká geometrické výšky nad rameny; není úplným průkazem všech normových požadavků na schodiště. Stupnice1000mm není totéž co čistá šířka mezi zábradlím a hotovými povrchy. Jediný vyrovnávací stupeň mezi podestami vyžaduje kontrolu specialistou.
+
+**Plán B:** přepínač `BASEMENT_STAIR_LAYOUT = "elliptical"` v `house2.py` vrací předchozí vyvážené eliptické dolní rameno. Jeho stavba byla ověřena spuštěním modelu v paměti bez změny zdrojového souboru. Předchozí studie výše zůstávají historickými podklady a nepopisují současnou přímou variantu.
 
 ## Reprodukce a zdroje
 

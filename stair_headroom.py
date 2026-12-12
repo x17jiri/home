@@ -193,9 +193,13 @@ def calculate(*, landing_girder_streetward_shift=0., ceiling_heb_upward_shift=0.
                 'straight flight sampled every <=3.2 mm along run and across width; winders on curved walking line; structural bodies only',
                 source_sha256=hashlib.sha256(source.read_bytes()).hexdigest(),
                 component_source_sha256=hashlib.sha256((ROOT/'stair_components.py').read_bytes()).hexdigest(),
-                walking_line_geometry={key: np.asarray(v['basement_winder_layout'][key]).tolist() for key in
+                walking_line_geometry=({key: np.asarray(v['basement_winder_layout'][key]).tolist() for key in
                     ('going','main_lead_deg','outer_axes','main_axes','inner_axes','nosing_lengths',
-                     'minimum_nose_distances','minimum_edge_spacing')},
+                     'minimum_nose_distances','minimum_edge_spacing')}
+                    if v['basement_winder_layout'] is not None else dict(
+                        layout='split_landing',landing_rises=v['BASEMENT_STAIR_LANDING_RISERS'],
+                        lower_width=v['basement_lower_flight_width'],upper_width=v['basement_upper_flight_width'],
+                        gap=v['BASEMENT_STAIR_FLIGHT_GAP'])),
                 exact_upper_flight_girder_corner_clearance_mm=exact_upper*1000,
                 virtual_landing_girder_streetward_shift_mm=landing_girder_streetward_shift*1000,
                 virtual_ceiling_heb_upward_shift_mm=ceiling_heb_upward_shift*1000,

@@ -23,7 +23,8 @@ from shapely.geometry import LineString, Point, Polygon, box
 from shapely.ops import nearest_points, unary_union
 
 from ifc_utils import CutDefinition, DrawingSheet, House, RailingPath, offset_plane, plane_height_at, window_area
-from stair_components import ellipse_winder_layout, reshape_stair_landing, add_winder_supports, add_steel_stair_frame
+from stair_components import (ellipse_winder_layout, reshape_stair_landing, add_winder_supports,
+                              add_steel_stair_frame, add_split_basement_stairs)
 from foundations import FoundationHeightMap, step_strip_footings, strip_footing_footprint
 from materials import resolve_timber_grade
 from pdf_utils import PDFFolder
@@ -472,8 +473,8 @@ SECTION_CONSTRUCTION_ASSEMBLY_IDS = {
     "bb": (1, 2, 3, 4, 5, 6, 9),
     "cc": (1, 2, 3, 4, 5, 6, 8),
 }
-STAIR_LOWER_FLIGHT_WIDTH = 1.15
 STAIR_UPPER_FLIGHT_WIDTH = 1.0
+STAIR_FLIGHT_GAP = .05
 STAIR_LANDING_LENGTH = 1.05
 STAIR_TREAD_LENGTH = 0.27
 STAIR_LOWER_RISERS = 8
@@ -481,19 +482,31 @@ STAIR_UPPER_RISERS = 8
 STAIR_LOWER_RUN_LENGTH = (STAIR_LOWER_RISERS-1)*STAIR_TREAD_LENGTH
 STAIR_UPPER_RUN_LENGTH = (STAIR_UPPER_RISERS-1)*STAIR_TREAD_LENGTH
 STAIR_RISER_HEIGHT = (UPPER_FINISHED_FLOOR_HEIGHT-GROUND_FLOOR_THICKNESS)/(STAIR_LOWER_RISERS+STAIR_UPPER_RISERS)
-BASEMENT_STAIR_LOWER_RISERS = 7
+# Keep the accepted elliptical solution available if the single landing rise
+# is not accepted. Both alternatives retain fifteen equal rises in total.
+BASEMENT_STAIR_LAYOUT = "split_landing"  # Plan B: "elliptical".
+if BASEMENT_STAIR_LAYOUT not in {"split_landing", "elliptical"}:
+    raise ValueError("Unknown basement stair layout")
+BASEMENT_STAIR_LANDING_RISERS = 1 if BASEMENT_STAIR_LAYOUT == "split_landing" else 0
+BASEMENT_STAIR_LOWER_RISERS = 7-BASEMENT_STAIR_LANDING_RISERS
 BASEMENT_STAIR_UPPER_RISERS = 8
-BASEMENT_STAIR_FLIGHT_GAP = 0.24
+BASEMENT_STAIR_FLIGHT_GAP = STAIR_FLIGHT_GAP
 BASEMENT_STAIR_LOWER_RUN_LENGTH = (BASEMENT_STAIR_LOWER_RISERS-1)*STAIR_TREAD_LENGTH
 BASEMENT_STAIR_UPPER_RUN_LENGTH = (BASEMENT_STAIR_UPPER_RISERS-1)*STAIR_TREAD_LENGTH
-BASEMENT_STAIR_RISER_HEIGHT = BASEMENT_STAIR_RISE/(BASEMENT_STAIR_LOWER_RISERS+BASEMENT_STAIR_UPPER_RISERS)
+BASEMENT_STAIR_RISER_HEIGHT = BASEMENT_STAIR_RISE/(BASEMENT_STAIR_LOWER_RISERS
+    +BASEMENT_STAIR_LANDING_RISERS+BASEMENT_STAIR_UPPER_RISERS)
 # Keep the bathroom drywall face fixed; centre upper masonry above the ground wall.
 STAIR_LEFT_X = STAIRWAY_WALL_CENTER_X+INNER_BWT/2
 UPPER_STAIRWAY_WALL_X = STAIRWAY_WALL_CENTER_X+UPPER_STAIRWAY_WALL_THICKNESS/2
 GROUND_STAIR_LEFT_X = STAIRWAY_WALL_X
 STAIR_RIGHT_X = HOUSE_WIDTH-BWT
-STAIR_FLIGHT_GAP = STAIR_RIGHT_X-GROUND_STAIR_LEFT_X-STAIR_LOWER_FLIGHT_WIDTH-STAIR_UPPER_FLIGHT_WIDTH
-STAIR_UPPER_CENTER_X = GROUND_STAIR_LEFT_X+STAIR_UPPER_FLIGHT_WIDTH/2
+# Use the common stairway wall face as the shared upper-flight edge.
+# The thinner outer wall leaves the ground-floor lower flight 30 mm wider.
+STAIR_UPPER_LEFT_X = max(GROUND_STAIR_LEFT_X,
+    STAIRWAY_WALL_CENTER_X+BASEMENT_WALL_THICKNESS/2)
+STAIR_LOWER_LEFT_X = STAIR_UPPER_LEFT_X+STAIR_UPPER_FLIGHT_WIDTH+STAIR_FLIGHT_GAP
+STAIR_LOWER_FLIGHT_WIDTH = STAIR_RIGHT_X-STAIR_LOWER_LEFT_X
+STAIR_UPPER_CENTER_X = STAIR_UPPER_LEFT_X+STAIR_UPPER_FLIGHT_WIDTH/2
 STAIR_LOWER_CENTER_X = STAIR_RIGHT_X-STAIR_LOWER_FLIGHT_WIDTH/2
 STAIR_LANDING_START_Y = FRONT_WALL_THICKNESS
 STAIR_LANDING_END_Y = STAIR_LANDING_START_Y+STAIR_LANDING_LENGTH
@@ -916,23 +929,30 @@ def add_stairway_edge_heb(storey, name, *, left_face, right_face, front_y, beari
     )
 
 
-def add_stairway_plan_dimensions(drawing):
+def add_stairway_plan_dimensions(drawing, *, landing_bounds=None, flights=None):
     """Place the landing size and both flight widths inside the middle landing."""
+    if landing_bounds is None:
+        landing_bounds = (GROUND_STAIR_LEFT_X, STAIR_LANDING_START_Y,
+                          STAIR_RIGHT_X, STAIR_LANDING_END_Y)
+    if flights is None:
+        flights = (lower_stairs, upper_stairs)
+    x0, y0, x1, y1 = landing_bounds
     drawing.add_dimension(
-        (GROUND_STAIR_LEFT_X, STAIR_LANDING_START_Y),
-        (STAIR_RIGHT_X, STAIR_LANDING_START_Y),
+        (x0, y0), (x1, y0),
         offset=.25, highlight=True, name=f"{drawing.name} Stair landing width",
     )
     drawing.add_dimension(
-        (GROUND_STAIR_LEFT_X, STAIR_LANDING_START_Y),
-        (GROUND_STAIR_LEFT_X, STAIR_LANDING_END_Y),
+        (x0, y0), (x0, y1),
         offset=-.22, highlight=True, name=f"{drawing.name} Stair landing depth",
     )
-    for flight, label in ((lower_stairs, "Lower"), (upper_stairs, "Upper")):
+    for flight, label in zip(flights, ("Lower", "Upper")):
+        # A skew nosing on the rounded fallback is not a straight flight width.
+        if flight.construction == "custom":
+            continue
         x = flight.start[0]
         drawing.add_dimension(
-            (x-flight.width/2, STAIR_LANDING_END_Y),
-            (x+flight.width/2, STAIR_LANDING_END_Y),
+            (x-flight.width/2, y1),
+            (x+flight.width/2, y1),
             offset=-.25, highlight=True,
             name=f"{drawing.name} {label} stair flight width",
         )
@@ -1424,6 +1444,7 @@ basement_s03_s04_door = wall_basement_s03_s04.add_door(
     width=.9, opening_width=BASEMENT_OPENING_WIDTH,
     height=BASEMENT_OPENING_TOP_HEIGHT, sill_height=BASEMENT_FLOOR_THICKNESS,
     operation="SINGLE_SWING_RIGHT",
+	reverse_swing=True,
 )
 basement_garage_opening = basement_s03_s04_door.FillsVoids[0].RelatingOpeningElement
 basement_s01_s03_end_x = min(basement_rooms_by_id["S.01"].bounds[2], basement_rooms_by_id["S.03"].bounds[2])
@@ -1972,79 +1993,106 @@ basement_water_meter = basement.furniture(
 basement_stair_room = basement_rooms_by_id["S.05"]
 basement_stair_left_x, basement_landing_start_y, basement_stair_room_right_x, basement_stair_room_back_y = basement_stair_room.bounds
 basement_stair_right_x = basement_stair_room_right_x
-basement_stair_width = (basement_stair_right_x-basement_stair_left_x-BASEMENT_STAIR_FLIGHT_GAP)/2
+basement_upper_flight_width = STAIR_UPPER_FLIGHT_WIDTH
+basement_lower_flight_width = basement_stair_right_x-STAIR_LOWER_LEFT_X
+basement_stair_width = basement_upper_flight_width  # Historical helpers mean the upper flight.
 basement_landing_end_y = basement_landing_start_y+STAIR_LANDING_LENGTH
 basement_lower_start_y = basement_landing_end_y+BASEMENT_STAIR_LOWER_RUN_LENGTH
 basement_upper_end_y = basement_landing_end_y+BASEMENT_STAIR_UPPER_RUN_LENGTH
-if (basement_stair_width <= 0
+if (min(basement_upper_flight_width,basement_lower_flight_width) <= 0
         or max(basement_lower_start_y, basement_upper_end_y) > basement_stair_room_back_y+1e-9):
     raise ValueError("basement stairs do not fit inside the clear stairway room")
-basement_upper_center_x = basement_stair_left_x+basement_stair_width/2
-basement_lower_center_x = basement_stair_right_x-basement_stair_width/2
-basement_winder_layout = ellipse_winder_layout(dict(
-    basement_stair_room=basement_stair_room, basement_landing_end_y=basement_landing_end_y,
-    BASEMENT_STAIR_LOWER_RISERS=BASEMENT_STAIR_LOWER_RISERS,
-    STAIR_TREAD_LENGTH=STAIR_TREAD_LENGTH, BASEMENT_STAIR_RISER_HEIGHT=BASEMENT_STAIR_RISER_HEIGHT,
-    BASEMENT_ROOM_FINISHED_FLOOR_HEIGHTS=BASEMENT_ROOM_FINISHED_FLOOR_HEIGHTS,
-))
-basement_lower_stairs = basement.custom_stair(
-    [tuple(polygon.exterior.coords)[:-1] for polygon in basement_winder_layout['polygons']],
-    name="Basement lower stair flight",
-    color=INTERNAL_STAIR_COLOR, tread_thickness=.06,
-    start_height=BASEMENT_ROOM_FLOOR_THICKNESSES["S.05"],
-    height=BASEMENT_STAIR_RISER_HEIGHT*BASEMENT_STAIR_LOWER_RISERS,
-)
-for key, value in dict(risers=BASEMENT_STAIR_LOWER_RISERS,
-    width=basement_winder_layout['clear_width'], tread_length=basement_winder_layout['going'],
-    start=tuple(basement_winder_layout['walk_noses'][0]),
-    end=tuple(basement_winder_layout['walk_noses'][-1]),
-    walking_points=basement_winder_layout['xyz'],
-    walking_normals=basement_winder_layout['normals']).items():
-    object.__setattr__(basement_lower_stairs, key, value)
-basement_lower_stairs.flight.NumberOfRisers = BASEMENT_STAIR_LOWER_RISERS
-stair_pset = ifcopenshell.util.element.get_pset(basement_lower_stairs.flight, 'Pset_StairFlightCommon')
-ifcopenshell.api.pset.edit_pset(house.model, pset=house.model.by_id(stair_pset['id']),
-    properties={'NumberOfRiser': BASEMENT_STAIR_LOWER_RISERS, 'TreadLength': basement_winder_layout['going']})
-basement_lower_stairs.Description = ('Elliptical floor-supported winders; six 60 mm treads + extended landing; '
-    f"{basement_winder_layout['going']*1000:g} mm chord goings, 140 mm shortest nosing gaps; "
-    'outer semi-axes 1200/1800 mm; main semi-axes 800/1400 mm; '
-    f"{basement_winder_layout['main_lead_deg']:g} degree middle-curve lead; "
-    f"nosing lengths {min(basement_winder_layout['nosing_lengths'])*1000:.1f} to 1000 mm")
-walking_pset = ifcopenshell.api.pset.add_pset(house.model,
-    product=basement_lower_stairs, name='BBIM_StairWalkingLine')
-ifcopenshell.api.pset.edit_pset(house.model, pset=walking_pset, properties={
-    'MinimumNosingLength': float(min(basement_winder_layout['nosing_lengths'])),
-    'MinimumNosingGap': float(min(basement_winder_layout['minimum_nose_distances'])),
-    'OuterSemiAxisX': 1.20, 'OuterSemiAxisY': 1.80,
-    'MainSemiAxisX': float(basement_winder_layout['main_axes'][0]),
-    'MainSemiAxisY': float(basement_winder_layout['main_axes'][1]),
-    'MainLeadDegrees': basement_winder_layout['main_lead_deg'],
-    'ChordGoing': basement_winder_layout['going'],
-})
-basement_middle_stair_landing = basement.stair_landing(
-    (basement_stair_left_x, basement_landing_start_y),
-    (basement_stair_left_x+1., basement_landing_end_y),
-    name="Basement middle stair landing",
-    height=basement_lower_stairs.end_height,
-    thickness=STAIR_WAIST_THICKNESS,
-    material=INTERNAL_STAIR_MATERIAL, color=INTERNAL_STAIR_COLOR,
-)
-reshape_stair_landing(basement_middle_stair_landing,basement_winder_layout['retained'])
-basement_winder_supports = add_winder_supports(basement, basement_lower_stairs,
-    basement_winder_layout, basement_middle_stair_landing,
-    floor_z=BASEMENT_ROOM_FINISHED_FLOOR_HEIGHTS['S.05'])
-basement_upper_stairs = basement.stair(
-    (basement_upper_center_x, basement_landing_end_y),
-    (basement_upper_center_x, basement_upper_end_y),
-    name="Basement upper stair flight",
-    **INTERNAL_STAIR_TIMBER_SPEC,
-    construction=INTERNAL_STAIR_CONSTRUCTION, color=INTERNAL_STAIR_COLOR,
-    width=basement_stair_width,
-    start_height=basement_lower_stairs.end_height,
-    height=BASEMENT_STAIR_RISER_HEIGHT*BASEMENT_STAIR_UPPER_RISERS,
-    risers=BASEMENT_STAIR_UPPER_RISERS,
-    underside="sloped", waist_thickness=STAIR_WAIST_THICKNESS,
-)
+if not math.isclose(basement_stair_left_x,STAIR_UPPER_LEFT_X,abs_tol=1e-8):
+    raise ValueError("Basement and ground upper flights must share the same left edge")
+basement_upper_center_x = STAIR_UPPER_CENTER_X
+basement_lower_center_x = basement_stair_right_x-basement_lower_flight_width/2
+basement_winder_layout = None
+basement_split_layout = None
+basement_winder_supports = ()
+basement_split_stair_supports = ()
+if BASEMENT_STAIR_LAYOUT == "elliptical":
+    basement_winder_layout = ellipse_winder_layout(dict(
+        basement_stair_room=basement_stair_room, basement_landing_end_y=basement_landing_end_y,
+        BASEMENT_STAIR_LOWER_RISERS=BASEMENT_STAIR_LOWER_RISERS,
+        STAIR_TREAD_LENGTH=STAIR_TREAD_LENGTH, BASEMENT_STAIR_RISER_HEIGHT=BASEMENT_STAIR_RISER_HEIGHT,
+        BASEMENT_ROOM_FINISHED_FLOOR_HEIGHTS=BASEMENT_ROOM_FINISHED_FLOOR_HEIGHTS,
+    ))
+    basement_lower_stairs = basement.custom_stair(
+        [tuple(polygon.exterior.coords)[:-1] for polygon in basement_winder_layout['polygons']],
+        name="Basement lower stair flight",
+        color=INTERNAL_STAIR_COLOR, tread_thickness=.06,
+        start_height=BASEMENT_ROOM_FLOOR_THICKNESSES["S.05"],
+        height=BASEMENT_STAIR_RISER_HEIGHT*BASEMENT_STAIR_LOWER_RISERS,
+    )
+    for key, value in dict(risers=BASEMENT_STAIR_LOWER_RISERS,
+        width=basement_winder_layout['clear_width'], tread_length=basement_winder_layout['going'],
+        start=tuple(basement_winder_layout['walk_noses'][0]),
+        end=tuple(basement_winder_layout['walk_noses'][-1]),
+        walking_points=basement_winder_layout['xyz'],
+        walking_normals=basement_winder_layout['normals']).items():
+        object.__setattr__(basement_lower_stairs, key, value)
+    basement_lower_stairs.flight.NumberOfRisers = BASEMENT_STAIR_LOWER_RISERS
+    stair_pset = ifcopenshell.util.element.get_pset(basement_lower_stairs.flight, 'Pset_StairFlightCommon')
+    ifcopenshell.api.pset.edit_pset(house.model, pset=house.model.by_id(stair_pset['id']),
+        properties={'NumberOfRiser': BASEMENT_STAIR_LOWER_RISERS, 'TreadLength': basement_winder_layout['going']})
+    basement_lower_stairs.Description = ('Elliptical floor-supported winders; six 60 mm treads + extended landing; '
+        f"{basement_winder_layout['going']*1000:g} mm chord goings, 140 mm shortest nosing gaps; "
+        'outer semi-axes 1200/1800 mm; main semi-axes 800/1400 mm; '
+        f"{basement_winder_layout['main_lead_deg']:g} degree middle-curve lead; "
+        f"nosing lengths {min(basement_winder_layout['nosing_lengths'])*1000:.1f} to 1000 mm")
+    walking_pset = ifcopenshell.api.pset.add_pset(house.model,
+        product=basement_lower_stairs, name='BBIM_StairWalkingLine')
+    ifcopenshell.api.pset.edit_pset(house.model, pset=walking_pset, properties={
+        'MinimumNosingLength': float(min(basement_winder_layout['nosing_lengths'])),
+        'MinimumNosingGap': float(min(basement_winder_layout['minimum_nose_distances'])),
+        'OuterSemiAxisX': 1.20, 'OuterSemiAxisY': 1.80,
+        'MainSemiAxisX': float(basement_winder_layout['main_axes'][0]),
+        'MainSemiAxisY': float(basement_winder_layout['main_axes'][1]),
+        'MainLeadDegrees': basement_winder_layout['main_lead_deg'],
+        'ChordGoing': basement_winder_layout['going'],
+    })
+    basement_middle_stair_landing = basement.stair_landing(
+        (basement_stair_left_x, basement_landing_start_y),
+        (basement_stair_left_x+1., basement_landing_end_y),
+        name="Basement middle stair landing",
+        height=basement_lower_stairs.end_height,
+        thickness=STAIR_WAIST_THICKNESS,
+        material=INTERNAL_STAIR_MATERIAL, color=INTERNAL_STAIR_COLOR,
+    )
+    reshape_stair_landing(basement_middle_stair_landing,basement_winder_layout['retained'])
+    basement_winder_supports = add_winder_supports(basement, basement_lower_stairs,
+        basement_winder_layout, basement_middle_stair_landing,
+        floor_z=BASEMENT_ROOM_FINISHED_FLOOR_HEIGHTS['S.05'])
+    basement_upper_stairs = basement.stair(
+        (basement_upper_center_x, basement_landing_end_y),
+        (basement_upper_center_x, basement_upper_end_y),
+        name="Basement upper stair flight",
+        **INTERNAL_STAIR_TIMBER_SPEC,
+        construction=INTERNAL_STAIR_CONSTRUCTION, color=INTERNAL_STAIR_COLOR,
+        width=basement_stair_width,
+        start_height=basement_lower_stairs.end_height,
+        height=BASEMENT_STAIR_RISER_HEIGHT*BASEMENT_STAIR_UPPER_RISERS,
+        risers=BASEMENT_STAIR_UPPER_RISERS,
+        underside="sloped", waist_thickness=STAIR_WAIST_THICKNESS,
+    )
+    basement_stair_landings = (basement_middle_stair_landing,)
+else:
+    basement_split_layout = add_split_basement_stairs(
+        basement, left_x=basement_stair_left_x, right_x=basement_stair_right_x,
+        front_y=basement_landing_start_y, landing_end_y=basement_landing_end_y,
+        upper_width=basement_upper_flight_width, gap=BASEMENT_STAIR_FLIGHT_GAP,
+        lower_rises=BASEMENT_STAIR_LOWER_RISERS, upper_rises=BASEMENT_STAIR_UPPER_RISERS,
+        rise=BASEMENT_STAIR_RISER_HEIGHT,
+        floor_height=BASEMENT_ROOM_FLOOR_THICKNESSES["S.05"], going=STAIR_TREAD_LENGTH,
+        timber_spec=INTERNAL_STAIR_TIMBER_SPEC, construction=INTERNAL_STAIR_CONSTRUCTION,
+        colour=INTERNAL_STAIR_COLOR, landing_thickness=STAIR_WAIST_THICKNESS,
+        railing_height=STAIR_RAILING_HEIGHT,
+    )
+    basement_lower_stairs = basement_split_layout['lower']
+    basement_upper_stairs = basement_split_layout['upper']
+    basement_stair_landings = basement_split_layout['landings']
+    basement_lower_stair_landing, basement_middle_stair_landing = basement_stair_landings
+    basement_split_stair_supports = basement_split_layout['supports']
 # One SL600 heats S.05 and the open hallways above. Keep the retained name
 # for the common-space branch; its physical storey is now the basement.
 hallway_fan_coil_center = (
@@ -2059,54 +2107,60 @@ hallway_fan_coil = basement.fan_coil(
 )
 hallway_fan_coil.Description = "IVAR.SL DC 600, below the basement upper flight; serves S.05, 0.04 and 1.03"
 
-basement_stair_railings = tuple(
-    basement.railing(
-        name, path=flight.railing_path("right", inset=STAIR_RAILING_INSET),
+if BASEMENT_STAIR_LAYOUT == "elliptical":
+    basement_stair_railings = tuple(
+        basement.railing(
+            name, path=flight.railing_path("right", inset=STAIR_RAILING_INSET),
+            height=STAIR_RAILING_HEIGHT, color="#C8B090",
+        )
+        for name, flight in (("Basement upper flight railing", basement_upper_stairs),)
+    )
+    def basement_winder_support_height(point):
+        # The rail is inset from the narrow edge; its first post may overhang
+        # the nosing slightly. Resolve that post to the nearest actual tread.
+        index = min(range(len(basement_winder_layout['polygons'])),
+            key=lambda i: basement_winder_layout['polygons'][i].distance(Point(point[:2])))
+        return BASEMENT_ROOM_FINISHED_FLOOR_HEIGHTS['S.05']+(index+1)*BASEMENT_STAIR_RISER_HEIGHT
+    basement_winder_railing = basement.railing(
+        'Basement lower flight railing',
+        path=RailingPath(tuple(map(tuple,basement_winder_layout['inner_guard_path'])),
+            basement_winder_support_height),
+        height=STAIR_RAILING_HEIGHT, color='#C8B090')
+    def basement_winder_outer_support_height(point):
+        if basement_winder_layout['retained'].covers(Point(point[:2])):
+            return basement.elevation+basement_lower_stairs.end_height
+        if any(p.buffer(.035).covers(Point(point[:2])) for p in basement_winder_layout['polygons']):
+            return basement_winder_support_height(point)
+        return BASEMENT_ROOM_FINISHED_FLOOR_HEIGHTS['S.05']
+    basement_winder_outer_railing = basement.railing(
+        'Basement lower flight outer elliptical railing',
+        path=RailingPath(tuple(map(tuple, basement_winder_layout['outer_guard_path'])),
+                         basement_winder_outer_support_height),
+        height=STAIR_RAILING_HEIGHT, color='#C8B090')
+    basement_stair_railings = (basement_winder_railing, *basement_stair_railings,
+                              basement_winder_outer_railing)
+    basement_stair_landing_gap_railing = basement.railing(
+        "Basement middle landing - flight gap railing",
+        path=tuple(
+            (point[0], basement_landing_end_y-STAIR_RAILING_INSET,
+             basement.elevation+basement_lower_stairs.end_height)
+            for point in (basement_stair_railings[1].path[0], basement_stair_railings[0].path[-1])
+        ),
         height=STAIR_RAILING_HEIGHT, color="#C8B090",
     )
-    for name, flight in (("Basement upper flight railing", basement_upper_stairs),)
-)
-def basement_winder_support_height(point):
-    # The rail is inset from the narrow edge; its first post may overhang
-    # the nosing slightly. Resolve that post to the nearest actual tread.
-    index = min(range(len(basement_winder_layout['polygons'])),
-        key=lambda i: basement_winder_layout['polygons'][i].distance(Point(point[:2])))
-    return BASEMENT_ROOM_FINISHED_FLOOR_HEIGHTS['S.05']+(index+1)*BASEMENT_STAIR_RISER_HEIGHT
-basement_winder_railing = basement.railing(
-    'Basement lower flight railing',
-    path=RailingPath(tuple(map(tuple,basement_winder_layout['inner_guard_path'])),
-        basement_winder_support_height),
-    height=STAIR_RAILING_HEIGHT, color='#C8B090')
-def basement_winder_outer_support_height(point):
-    if basement_winder_layout['retained'].covers(Point(point[:2])):
-        return basement.elevation+basement_lower_stairs.end_height
-    if any(p.buffer(.035).covers(Point(point[:2])) for p in basement_winder_layout['polygons']):
-        return basement_winder_support_height(point)
-    return BASEMENT_ROOM_FINISHED_FLOOR_HEIGHTS['S.05']
-basement_winder_outer_railing = basement.railing(
-    'Basement lower flight outer elliptical railing',
-    path=RailingPath(tuple(map(tuple, basement_winder_layout['outer_guard_path'])),
-                     basement_winder_outer_support_height),
-    height=STAIR_RAILING_HEIGHT, color='#C8B090')
-basement_stair_railings = (basement_winder_railing, *basement_stair_railings,
-                          basement_winder_outer_railing)
-basement_stair_landing_gap_railing = basement.railing(
-    "Basement middle landing - flight gap railing",
-    path=tuple(
-        (point[0], basement_landing_end_y-STAIR_RAILING_INSET,
-         basement.elevation+basement_lower_stairs.end_height)
-        for point in (basement_stair_railings[1].path[0], basement_stair_railings[0].path[-1])
-    ),
-    height=STAIR_RAILING_HEIGHT, color="#C8B090",
-)
-basement_stair_walking_route = (
-    *(tuple(point) for point in basement_winder_layout['xyz'][::30,:2]),
-    (basement_upper_center_x, (basement_landing_start_y+basement_landing_end_y)/2),
-    basement_upper_stairs.end,
-)
-print(f"Basement stairs: {BASEMENT_STAIR_LOWER_RISERS}+{BASEMENT_STAIR_UPPER_RISERS} risers "
-      f"x {BASEMENT_STAIR_RISER_HEIGHT*1000:.1f} mm, flights {basement_stair_width*1000:.0f} mm; "
-      "existing MIAKO and HEB retained for coordination")
+    basement_stair_walking_route = (
+        *(tuple(point) for point in basement_winder_layout['xyz'][::30,:2]),
+        (basement_upper_center_x, (basement_landing_start_y+basement_landing_end_y)/2),
+        basement_upper_stairs.end,
+    )
+else:
+    basement_stair_railings = basement_split_layout['railings']
+    basement_stair_landing_gap_railing = basement_split_layout['connector']
+    basement_stair_walking_route = basement_split_layout['route']
+    basement_winder_railing = basement_winder_outer_railing = None
+print(f"Basement stairs: {BASEMENT_STAIR_LOWER_RISERS}+{BASEMENT_STAIR_LANDING_RISERS}+{BASEMENT_STAIR_UPPER_RISERS} rises "
+      f"x {BASEMENT_STAIR_RISER_HEIGHT*1000:.1f} mm; upper {basement_upper_flight_width*1000:.0f} mm, "
+      f"lower {basement_lower_flight_width*1000:.0f} mm; gap {BASEMENT_STAIR_FLIGHT_GAP*1000:.0f} mm")
 
 # Stairs use the ceiling and future upper-floor levels.
 lower_stairs = ground.stair(
@@ -2203,7 +2257,7 @@ stair_landing_fireboards = tuple(stair_landing_fireboards)
 stair_landing_padstones = tuple(stair_landing_padstones)
 stair_landing_posts = ()  # Former timber supports removed, including their 3D bodies.
 landing_girder_clearance = (landing_girder_bottom_z-landing_board
-                           -(basement.elevation+basement_lower_stairs.end_height))
+                           -(basement.elevation+basement_upper_stairs.start_height))
 print(f"Landing support: 2x HEB{STAIR_LANDING_HEB}, length {landing_girder_length:.3f} m, "
       f"bearings {STAIR_LANDING_HEB_BEARING*1000:.0f} mm, "
       f"clearance over basement landing {landing_girder_clearance:.3f} m")
@@ -4421,7 +4475,14 @@ def water_riser_positions():
 def add_basement_stair_plan(drawing):
     for flight in (basement_lower_stairs, basement_upper_stairs):
         drawing.add_stair_annotation(flight)
-    drawing.add_stair_landing_annotation(basement_middle_stair_landing)
+    for landing in basement_stair_landings:
+        drawing.add_stair_landing_annotation(landing)
+    if basement_split_layout is not None:
+        drawing.add_text(
+            (basement_split_layout['split_x']+.75,basement_landing_start_y+.57),
+            f"vyrovnávací\nstupeň\n{BASEMENT_STAIR_RISER_HEIGHT*1000:.0f} mm",font_size=1.3,
+            name=f"{drawing.name} Split basement landing rise",
+        )
     for railing in (*basement_stair_railings, basement_stair_landing_gap_railing):
         drawing.include_element(railing)
     drawing.add_poly_line(basement_stair_walking_route, arrow_end=True, circle_start=True,
@@ -4438,7 +4499,7 @@ def add_plumbing_plan(name, storey, cut_height, room_floors, *, room_positions=N
         right_panel_width=60,
         section_outline_width=SECTION_OUTLINE_WIDTH,
     )
-    if include_stairs and storey in (basement, ground):
+    if include_stairs and storey == basement:
         add_basement_stair_plan(drawing)
     if include_stairs and storey in (ground, upper):
         if storey == upper:
@@ -5696,6 +5757,12 @@ if "basement" in sys.argv:
                 door,
             )
     add_basement_stair_plan(drawing1)
+    add_stairway_plan_dimensions(
+        drawing1,
+        landing_bounds=(basement_stair_left_x, basement_landing_start_y,
+                        basement_stair_right_x, basement_landing_end_y),
+        flights=(basement_lower_stairs, basement_upper_stairs),
+    )
     add_basement_fan_coil_projection(drawing1)
     drawing1.add_material_legend([
         ("ztracene-bedneni", f"Ztracené bednění {BASEMENT_WALL_THICKNESS*1000:.0f} mm"),
@@ -5731,10 +5798,16 @@ if "basement" in sys.argv:
         "Podlahy nad hydroizolací 5 mm: S.01/02/04 EPS 20 + beton 60 mm; S.05 PIR 80 + sádrovlákno 20 mm; S.03 beton 70 mm.",
         "S.05 je o 20 mm výše než S.02/S.04; přechod těsněným prahem.",
         "Horní podesta: 2× HEB180, uložení 200 mm, PROMATECT-200 15 mm ze čtyř stran.",
-        f"Schodiště R15: kosé stupnice 60 mm, nášlap {basement_winder_layout['going']*1000:g} mm; nejkratší mezery nosů 140 mm.",
-        f"Eliptické rameno: poloosy 1200/1800 mm, předtočení {basement_winder_layout['main_lead_deg']:g}°; "
-        f"nosy {min(basement_winder_layout['nosing_lengths'])*1000:.0f}–1000 mm, rozšířená podesta.",
-        "Přímé rameno: 2× IPE120 + PROMATECT-200 15 mm. Kosé stupně: dřevěná skříň + PROMATECT-H 15 mm.",
+        *( [
+            f"Schodiště: 6 + 1 + 8 výšek po {BASEMENT_STAIR_RISER_HEIGHT*1000:.1f} mm, nášlap 270 mm; stupnice 60 mm.",
+            f"Ramena: horní {basement_upper_flight_width*1000:.0f} mm, dolní {basement_lower_flight_width*1000:.0f} mm; mezera 50 mm.",
+            "Podesty spojuje jeden stupeň; horní rameno IPE120 + PROMATECT-200 15 mm; dolní skříně + PROMATECT-H 15 mm. Spoje dle D.2.",
+        ] if basement_split_layout is not None else [
+            f"Eliptické rameno: nášlap {basement_winder_layout['going']*1000:g} mm; nejkratší mezery nosů 140 mm.",
+            f"Poloosy 1200/1800 mm, předtočení {basement_winder_layout['main_lead_deg']:g}°; "
+            f"nosy {min(basement_winder_layout['nosing_lengths'])*1000:.0f}–1000 mm, rozšířená podesta.",
+            "Přímé rameno: 2× IPE120 + PROMATECT-200 15 mm. Kosé stupně: dřevěná skříň + PROMATECT-H 15 mm.",
+        ]),
     ])
     for room in basement_rooms:
         region = room["region"]
@@ -7440,9 +7513,18 @@ def add_house_section(cut, name, pdf):
             end=(ground_height_dimension_y, ceiling_storey.elevation-CEILING_PLASTER_THICKNESS),
             name="Ground finished floor to plastered ceiling",
         )
+    if name == "bb":
+        # Dimension the two horizontal finished faces, not the nearby slope.
+        for zone, y0, y1, ceiling_z in ROOF_LINING_ZONES:
+            dimension_y = y0+0.70*(y1-y0)
+            drawing.add_dimension(
+                start=(dimension_y, UPPER_FINISHED_FLOOR_HEIGHT),
+                end=(dimension_y, ceiling_z),
+                name=f"BB upper {zone} finished floor to horizontal ceiling",
+                highlight=True,
+            )
     if name == "cc":
-        # The lower run is now curved. Dimension the remaining straight
-        # upper flight below the shifted landing girder in this Y/Z section.
+        # Dimension the upper basement flight below the landing girder.
         flight = basement_upper_stairs
         pitch = math.atan(flight.riser_height/flight.tread_length)
         tangent = np.array(((flight.end[1]-flight.start[1])/flight.length*math.cos(pitch),

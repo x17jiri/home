@@ -135,7 +135,7 @@ def generate():
             x,y=xy((4.09,5.57));text(x-10,y-4,'KAMNA',2.1,True)
         svg.append('</g>')
         text(left,164,'Stěny / stropy: min. R 30; poslední NP R 15.',2.25)
-        text(left,169,'Schodiště R 15; HEB180 s ochranou R 30.',2.25)
+        text(left,169,'Schodiště viz PBŘ §5.6; HEB180 s ochranou R 30.',2.25)
         if name=='basement':
             text(left,174,'Schodiště, podesty a spoje: kontrola K2.',2.25,True)
         elif name=='ground':

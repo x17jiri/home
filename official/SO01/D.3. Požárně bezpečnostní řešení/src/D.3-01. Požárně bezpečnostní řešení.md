@@ -2,7 +2,7 @@
 
 **SO 01 – RD Lažánky**
 
-**Návrh ke kontrole a autorizaci – revize 11. 12. 2026**
+**Návrh ke kontrole a autorizaci – revize 12. 12. 2026**
 
 | Identifikační údaj | Hodnota |
 |---|---|
@@ -14,7 +14,7 @@
 | Investor a autor stavebního návrhu | Ing. Jiří Bobek |
 | Hlavní inženýr projektu | Ing. Josef Chovan, ČKAIT 1005102 |
 | Stupeň dokumentace | Dokumentace pro povolení záměru |
-| Datum podkladu | 11. 12. 2026 |
+| Datum podkladu | 12. 12. 2026 |
 | Zpracovatel PBŘ | Dosud neurčen |
 
 **Stav dokumentace:** návrh požární koncepce s konkrétními požadavky na konstrukce, únik, technologie a vybavení. Součástí jsou výpočet odstupů D.3-02, situace D.3-03 a požární půdorysy D.3-04. Před vydáním autorizovaného PBŘ se uzavřou čtyři vymezené okruhy v kapitole 11.
@@ -153,7 +153,7 @@ Posouzení:
 
 - Krytinu tvoří betonové tašky - **vyhovuje pro B_{ROOF}(t1)** - není v požárně nebezpečném prostoru podle ČSN 73 0810.
 
-Střešní plášť se podle čl. 8.15.4 b)1) ČSN 73 0802 nepovažuje za požárně otevřenou plochu: požární úsek je ve II. SPB, požadavek na požární odolnost střešního pláště je nulový a pᵥ = 40 kg/m² ≤ 50 kg/m². Požadavek **R 15 na nosnou konstrukci střechy** tím není dotčen. Odhalené dřevěné okraje a přesahy se hodnotí samostatně.
+Střešní plášť se podle čl. 8.15.4 b)1) ČSN 73 0802 nepovažuje za požárně otevřenou plochu: požární úsek je ve II. SPB, požadavek na požární odolnost střešního pláště je nulový a pᵥ = 40 kg/m² ≤ 50 kg/m². Požadavek **R 15 na nosnou konstrukci střechy** tím není dotčen. Sálání odhalených okrajů a přesahů je zahrnuto ve společné obálce podle kapitoly 7 a D.3-02.
 
 ### 5.5. Nosné konstrukce
 
@@ -195,7 +195,7 @@ Požární odolnost navržených konstrukcí vyhovuje požadavkům, stanoveným 
 
 ## 6. Únikové cesty
 
-Únikové cesty jsou znázorněné v `D.3-04. Požární dispozice – půdorysy.pdf`
+Únikové cesty jsou znázorněné v `D.3-04. Požární dispozice – půdorysy.pdf`. Únik ze suterénu je veden přes S.04 přímo ven uličními dveřmi. Únik z podkroví vede schodištěm do přízemí a vstupními dveřmi ven.
 
 Minimální šířka chodeb a schodiště podle čl. 4.3 ČSN 73 0833 je 0.9 m, dveří 0.8 m.
 
@@ -240,9 +240,24 @@ Základní výpočtové požární zatížení rodinného domu je **pᵥ = 40 kg
 
 [pbr-opening-tables-end]: #
 
-Střešní plášť není na základě výjimky podle čl. 8.15.4 b)1) ČSN 73 0802 samostatnou požárně otevřenou plochou; plocha celé střechy se proto do výpočtu sálání nepřidává. Samostatně navazuje posouzení odhalených dřevěných okrajů a přesahů střechy včetně případného dopadu hořících částí; tyto prvky nejsou zahrnuty do obálky otvorů v D.3-02/03.
+[pbr-overhang-results-start]: #
 
-Vypočtená obálka sálání z oken, dveří a garážových vrat nezasahuje na sousední pozemky ani do katastrálních obrysů sousedních budov. Tento výsledek se vztahuje k uvedeným sálavým zdrojům; konečné vymezení PNP zahrne navazující posouzení okrajů a přesahů a působení požáru od sousedních staveb.
+**Společná obálka otvorů a dřevěných přesahů.** Výše uvedená tabulka otvorů je kontrolou samotných oken, dveří a vrat. Pro zakreslení D.3-03 se použije následující rozšířená obálka, zahrnující také okrajová prkna a plnou náhradní spodní plochu přesahů. Střešní plášť jako celek zůstává vyňat podle čl. 8.15.4 b)1) ČSN 73 0802.
+
+| Směr od hotové fasády | Otvory + dřevěné přesahy [m] |
+|---|---:|
+| Východní fasáda | **1,20** |
+| Boční vstupní fasáda | **2,30** |
+| Uliční fasáda | **3,60** |
+| Zahradní fasáda | **4,25** |
+
+Vzdálenosti obsahují numerický přídavek 0,20 m a zaokrouhlení nahoru na 0,05 m. Podrobnosti výpočtu přesahů obsahuje kapitola 7 D.3-02; kapitola 8 obsahuje označené zdroje, souřadnice, vzorce a kontrolní součty pro reprodukci v tabulkovém procesoru. Společná návrhová obálka se vejde na pozemky stavebníka a neprotíná katastrální obrysy sousedních budov.
+
+[pbr-overhang-results-end]: #
+
+Střešní plášť není na základě výjimky podle čl. 8.15.4 b)1) ČSN 73 0802 samostatnou požárně otevřenou plochou; plocha celé střechy se proto do výpočtu sálání nepřidává. Odhalená okrajová prkna a plná spodní obálka přesahů jsou zahrnuty ve společném výpočtu sálání. Sklon střechy je přibližně 36° a vyložení za hotovou fasádu je 390 mm u okapu a 165 mm u štítu. Uplatní se výjimka z hodnocení odpadávání podle poznámky k čl. 10.4.7 ČSN 73 0802 pro střešní pláště do 45° a římsy s hořlavým obkladem s vyložením nejvýše 1 m.
+
+Společná návrhová obálka se vejde na pozemky stavebníka a neprotíná katastrální obrysy sousedních budov. Výsledek se vztahuje k uvedeným sálavým zdrojům; samostatně zůstává působení požáru od sousedních staveb směrem k domu.
 
 ## 8. Technická zařízení v objektu
 
@@ -288,11 +303,11 @@ Vnitřní zásahová cesta se nenavrhuje pro rodinný dům OB1 této výšky a r
 
 ### 9.2 Požární voda
 
-**K vnějšímu hašení** posuzovaného objektu bude sloužit zařízení, které musí vyhovovat požadavkům tab. 1 a 2 ČSN 73 0873. Pokud není v dosahu příslušný podzemní nebo nadzemní hydrant či obecní požární nádrž, je nutné zřídit požární nádrž o objemu 14 m3.
+**K vnějšímu hašení** posuzovaného objektu bude sloužit zařízení, které musí vyhovovat požadavkům tab. 1 a 2 ČSN 73 0873. Pokud není v dosahu příslušný podzemní nebo nadzemní hydrant či obecní požární nádrž, je nutné zřídit požární nádrž s využitelnou zásobou požární vody nejméně 14 m³.
 
 Požadavky ČSN 73 0873 tab. 1 a 2:
 Dle tabulky 1 a 2 položky 1 ČSN 73 0873 musí být splněna jedna z následujících variant:
-- Vzdálenost vodního toku nebo nádrže od objektu – do 600 m, objem nádrže nejméně 22 m3,
+- Vzdálenost vodního toku nebo nádrže od objektu – do 600 m, využitelná zásoba požární vody v nádrži nejméně 14 m³,
 - Nejvzdálenější odběrné místo (hydrant) od objektu do 200 m, mezi sebou
 400 m. Nejmenší dimenze DN 80 mm, odběr Q = 4 l/s. U vnějších hydrantů
 musí být zajištěn statický přetlak 0,2 MPa.
@@ -349,8 +364,8 @@ Pro převzetí a vydání autorizovaného PBŘ zůstávají čtyři cílené okr
 | Kontrolní okruh | Konkrétní uzavření |
 |---|---|
 | K1 – Konstrukční systém a místní sklady | Převzít zatřídění nehořlavého konstrukčního systému s výjimkou podle čl. 7.2.12 b) ČSN 73 0802 a posoudit místní sklady pro návrhový II. SPB. Požární podlažnost je 1.PP + 2 NP, doložená terénním vyhodnocením v kapitole 3. |
-| K2 – Doložení nosné cesty a střechy | Uzavřít spoje a uložení schodnic IPE120, příčné ztužení a ochranu sedel, nosnou skříň kosých stupňů a její roznášecí uložení přes podlahovou skladbu S.05, únosnost a uložení podest, roznášecí bloky, spoje nových HEB180 a koordinaci otvoru v MIAKO. Pro nosníky pod podestou použít systémový čtyřstranný obklad PROMATECT-200 15 mm; pro čtyři stropní HEB převzít detail betonové výplně pro R 30 a jejího zajištění. Doložit požární odolnost skutečného podhledu/střechy výpočtem, klasifikací nebo jejich kombinací; zahrnout rošt 40 × 60 mm, kotvení tří vrstev, připojení přes podkrokevní izolaci a detail komínových prostupů. |
-| K3 – Konečný PNP a sousedé | Výpočet otvorů D.3-02/03 používá pᵥ = 40 kg/m²; střešní plášť je vyňat podle čl. 8.15.4 b)1) ČSN 73 0802. Dokončit samostatné posouzení odhalených okrajů a přesahů, případného dopadu hořících částí a opačného směru požáru včetně skutečných sousedních otvorů a přesahů střech. Katastrální obrys a fotografie nejsou náhradou těchto vstupů. |
+| K2 – Doložení nosné cesty a střechy | Uzavřít spoje a uložení schodnic IPE120, příčné ztužení a ochranu sedel, nosné skříně přímých dolních stupňů a obou částí mezipodesty a jejich roznášecí uložení přes podlahovou skladbu S.05, únosnost a uložení podest, roznášecí bloky, spoje nových HEB180 a koordinaci otvoru v MIAKO. Pro nosníky pod podestou použít systémový čtyřstranný obklad PROMATECT-200 15 mm; pro čtyři stropní HEB převzít detail betonové výplně pro R 30 a jejího zajištění. Doložit požární odolnost skutečného podhledu/střechy výpočtem, klasifikací nebo jejich kombinací; zahrnout rošt 40 × 60 mm, kotvení tří vrstev, připojení přes podkrokevní izolaci a detail komínových prostupů. |
+| K3 – Konečný PNP a sousedé | D.3-02/03 zahrnují otvory při pᵥ = 40 kg/m² i sálání okrajových prken a plné spodní obálky přesahů. Střešní plášť je vyňat podle čl. 8.15.4 b)1) ČSN 73 0802; sklon a vyložení splňují uvedenou výjimku z odpadávání. Dokončit opačný směr požáru včetně skutečných sousedních otvorů a přesahů střech, návaznost na únik a vliv plamenů. Katastrální obrys a fotografie nejsou náhradou těchto vstupů. |
 | K4 – Vnější požární voda | Potvrdit údaje odběrního místa přibližně 360 m, průtok 6 l/s, síť/tlak a použití jako výtokového stojanu; zakreslit jeho potvrzenou polohu. |
 
 Při vydání se sjednotí text s výkresy, doloženými výrobky, aktuálním zněním norem a návaznými částmi A/B/C, D.2 a profesemi. Požadavky nově stanovené touto zprávou, zejména ochrana HEB a samostatné větrání garáže, se promítnou do jejich specifikací. Autorizovaný zpracovatel stanoví konečný závěr na základě uzavřených bodů K1–K4; tento návrh jej nepředjímá.

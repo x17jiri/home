@@ -169,7 +169,8 @@ def parcel_impacts(outside, site):
     return affected
 
 
-def plot_results(result, house, roof, site, *, output=OUTPUT, baseline=None, title=None):
+def plot_results(result, house, roof, site, *, output=OUTPUT, baseline=None, title=None,
+                 legend_labels=None):
     import matplotlib
     matplotlib.use('Agg')
     matplotlib.rcParams['pdf.fonttype'] = 42
@@ -178,6 +179,7 @@ def plot_results(result, house, roof, site, *, output=OUTPUT, baseline=None, tit
     from matplotlib.patches import Patch, PathPatch
     from matplotlib.path import Path as MplPath
     from shapely.geometry import shape
+    labels = legend_labels or {}
 
     def paint(ax, geometry, **kwargs):
         if geometry.is_empty:
@@ -237,13 +239,13 @@ def plot_results(result, house, roof, site, *, output=OUTPUT, baseline=None, tit
     ax.set_title(title or ('Celá střecha jako požárně otevřená – porovnávací výpočet\n'
                  'Konzervativní obdélníkové průměty; nejde o konečný PNP'))
     handles = [Patch(facecolor='#e7efdf', edgecolor='#4e6744', label='Pozemky stavebníka'),
-        Patch(facecolor='#85b6de', edgecolor='#216696', label='Pouze okna a dveře, 55 kg/m²'),
-        Patch(facecolor='#e9b5b2', edgecolor='#ae2424', label='Střecha 30 + okna/dveře 55 kg/m²'),
+        Patch(facecolor='#85b6de', edgecolor='#216696', label=labels.get('windows','Pouze okna a dveře, 55 kg/m²')),
+        Patch(facecolor='#e9b5b2', edgecolor='#ae2424', label=labels.get('combined','Střecha 30 + okna/dveře 55 kg/m²')),
         Patch(facecolor='none', edgecolor='#ad1717', hatch='///', label='Přesah mimo pozemky stavebníka'),
         Patch(facecolor='none', edgecolor='#996b12', linestyle='--', label='Obrys střechy')]
     if baseline is not None:
         handles.append(Patch(facecolor='none', edgecolor='#777777', linestyle='--',
-                             label='Původní obdélníkové přiblížení'))
+                             label=labels.get('baseline','Původní obdélníkové přiblížení')))
     ax.legend(handles=handles, loc='best', fontsize=8)
     fig.text(.5, .015, f'Mez 18,5 kW/m²; numerický přídavek {result["allowance_m"]:.2f} m. '
              'Výšky okolních domů ani stínění neuplatněny.', ha='center', fontsize=8)

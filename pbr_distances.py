@@ -521,6 +521,9 @@ def render_drawing(result, site, house, envelope, openings):
     inkscape = shutil.which('inkscape')
     if not inkscape:
         raise FileNotFoundError('Inkscape is needed to export the drawing PDF')
+    has_edges = bool(result.get('overhangs'))
+    reach_labels = ({'east':'Východní fasáda', 'entry':'Boční vstupní fasáda',
+                     'street':'Uliční fasáda', 'garden':'Zahradní fasáda'} if has_edges else LABELS)
     scale, mm_per_m = 200, 5
     mx, my, mw, mh = 10, 26, 290, 230
     cx, cy = house.centroid.coords[0]
@@ -619,12 +622,14 @@ def render_drawing(result, site, house, envelope, openings):
     model_zone=shape(result['geometry_model_m'])
     polygons=model_zone.geoms if model_zone.geom_type=='MultiPolygon' else (model_zone,)
     vertices=[p for polygon in polygons for p in polygon.exterior.coords]
-    for face in LABELS:
+    for face in reach_labels:
         endpoint = {'street':min(vertices,key=lambda p:p[1]),
                     'garden':max(vertices,key=lambda p:p[1]),
+                    'east':min(vertices,key=lambda p:p[0]),
                     'entry':max(vertices,key=lambda p:p[0])}[face]
-        plane=next(o.plane for o in openings if o.facade==face)
-        start=(plane,endpoint[1]) if face=='entry' else (endpoint[0],plane)
+        plane=(result['facade_planes_m'][face] if has_edges else
+               next(o.plane for o in openings if o.facade==face))
+        start=(plane,endpoint[1]) if face in ('entry','east') else (endpoint[0],plane)
         a,b=[paper(*site['placed'](*p)) for p in (start,endpoint)]
         label=fmt(rounded_up(result['facade_distances_m'][face]))+' m'
         svg.append(dimension_svg(a,b,label,identifier=f'radiation-reach-{face}',offset=0,color='#a00028'))
@@ -645,7 +650,7 @@ def render_drawing(result, site, house, envelope, openings):
     svg.append(f'<rect x="{mx}" y="{my}" width="{mw}" height="{mh}" fill="none" stroke="#333" stroke-width=".25"/>')
     text(310,31,'LEGENDA',3,bold=True)
     for y,fill,color,label in ((40,'#fbe3e3','black','Navrhovaný rodinný dům'),
-                               (49,'#ffb3bb','#b00030','Předběžná obálka sálání'),
+                               (49,'#ffb3bb','#b00030','Obálka otvorů a přesahů' if has_edges else 'Předběžná obálka sálání'),
                                (58,'#ffb66c','#b46b00','Případný přesah mimo vlastní pozemky')):
         svg.append(f'<rect x="310" y="{y-3}" width="7" height="4" fill="{fill}" stroke="{color}" stroke-width=".3"/>')
         text(320,y,label,2.2)
@@ -654,17 +659,18 @@ def render_drawing(result, site, house, envelope, openings):
     svg.append('<path d="M310,75h7" stroke="#006790" stroke-width=".7"/>')
     text(320,76,'O1–O10: stavební otvory',2.2)
     text(310,89,'DOSAH OD LÍCE FASÁDY',2.9,bold=True)
-    for y,(face,label) in zip((97,104,111),LABELS.items()):
+    for y,(face,label) in zip((94,101,108,115) if has_edges else (97,104,111),reach_labels.items()):
         text(310,y,label,2.4)
         text(410,y,fmt(rounded_up(result['facade_distances_m'][face]))+' m',2.6,bold=True,anchor='end')
     if result['outside_site_area_m2'] < .005:
-        text(310,119,'Zakreslená obálka je ve vlastních pozemcích.',2.2,bold=True)
-    y=wrapped(310,128,f'pᵥ = {fmt(DESIGN_FIRE_LOAD, 0)} kg/m²; nehořlavý konstrukční systém, bez zvýšení. '
+        text(310,123 if has_edges else 119,'Zakreslená obálka je ve vlastních pozemcích.',2.2,bold=True)
+    allowance=result['outward_numerical_allowance_m']
+    y=wrapped(310,132 if has_edges else 128,f'pᵥ = {fmt(DESIGN_FIRE_LOAD, 0)} kg/m²; nehořlavý konstrukční systém, bez zvýšení. '
               'ε = 1,0; Icrit = 18,5 kW/m². '
-              'Vzdálenosti zahrnují numerický přídavek 0,10 m.',width=49)
-    y=wrapped(310,y+4,'Sčítáno sálání všech otvorů včetně různých podlaží. Maximální příjem přes výšku a horní odhad přes natočení svislé plochy.',width=49)
+              f'Vzdálenosti zahrnují numerický přídavek {fmt(allowance)} m.',width=49)
+    y=wrapped(310,y+4,('Sčítáno sálání otvorů, okrajových prken a plné spodní obálky přesahů. Maximální příjem přes výšku a horní odhad natočení.' if has_edges else 'Sčítáno sálání všech otvorů včetně různých podlaží. Maximální příjem přes výšku a horní odhad přes natočení svislé plochy.'),width=49)
     y=wrapped(310,y+4,'Střešní plášť není požárně otevřenou plochou: čl. 8.15.4 b)1) ČSN 73 0802; II. SPB, pᵥ ≤ 50 kg/m².',width=49)
-    y=wrapped(310,y+4,'Odhalené okraje a přesahy střechy a opačný směr požáru se posuzují samostatně: K3 v D.3-01.',width=49)
+    y=wrapped(310,y+4,('Přesahy jsou zahrnuty do sálání; sklon do 45° a vyložení do 1 m. Opačný směr požáru: K3 v D.3-01.' if has_edges else 'Odhalené okraje a přesahy střechy a opačný směr požáru se posuzují samostatně: K3 v D.3-01.'),width=49)
     wrapped(310,y+4,'Viz výpočet D.3-02. Odborné dokončení a autorizace: zpracovatel PBŘ.',width=49)
     text(10,265,'Červeně: výpočet sálání pro pracovní vstupy. Nejde o konečný normový PNP.',2.6,bold=True)
     text(10,272,'Katastrální obrysy sousedů: ověřit přesahy střech a detaily při dokončení PBŘ.',2.4)
@@ -741,6 +747,10 @@ def main():
     for face, distance in result['facade_distances_m'].items():
         print(LABELS[face]+': '+fmt(rounded_up(distance))+' m (including 0.10 m allowance)')
     print('Neighbours:', neighbours)
+    # Complete the situation with exposed timber rather than leaving a later
+    # run of this entry point to overwrite the combined envelope with windows.
+    from pbr_overhangs import main as overhang_main
+    overhang_main()
 
 
 if __name__ == '__main__':

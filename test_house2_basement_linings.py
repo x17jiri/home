@@ -132,12 +132,12 @@ class BasementLiningTests(unittest.TestCase):
         self.assertAlmostEqual(v["BASEMENT_STAIR_RISE"],
                                v["GROUND_FLOOR_THICKNESS"]-v["BASEMENT_ROOM_FINISHED_FLOOR_HEIGHTS"]["S.05"])
 
-    def test_basement_flights_join_finished_floors_and_the_same_middle_landing(self):
+    def test_basement_flights_join_finished_floors_and_split_middle_landings(self):
         v = self.v
         lower, upper = v["basement_lower_stairs"], v["basement_upper_stairs"]
-        self.assertEqual((lower.risers, upper.risers), (7, 8))
-        self.assertAlmostEqual(lower.width, .98)
-        self.assertAlmostEqual(upper.width, .98)
+        self.assertEqual((lower.risers, upper.risers), (6, 8))
+        self.assertAlmostEqual(lower.width, 1.15)
+        self.assertAlmostEqual(upper.width, 1.)
         self.assertAlmostEqual(lower.tread_length, .27)
         self.assertAlmostEqual(upper.tread_length, .27)
         self.assertAlmostEqual(lower.riser_height, upper.riser_height)
@@ -147,17 +147,15 @@ class BasementLiningTests(unittest.TestCase):
                                v["GROUND_FLOOR_THICKNESS"])
         lo, hi = self.bounds(v["basement_middle_stair_landing"])
         np.testing.assert_allclose(lo[:2], (6.27, .27))
-        np.testing.assert_allclose(hi[:2], (7.37, 1.32))
-        self.assertAlmostEqual(hi[2], lower.end_height+v["basement"].elevation)
+        np.testing.assert_allclose(hi[:2], (7.295, 1.32))
+        self.assertAlmostEqual(hi[2], lower.end_height+v["basement"].elevation+lower.riser_height)
         self.assertAlmostEqual(hi[2], upper.start_height+v["basement"].elevation)
 
-    def test_winders_and_protected_steel_frames_have_real_meshes(self):
+    def test_split_landing_supports_and_protected_steel_frames_have_real_meshes(self):
         v = self.v
-        trial = v['basement_winder_layout']
-        self.assertEqual(len(v['basement_lower_stairs'].tread_elements), 6)
-        np.testing.assert_allclose(np.linalg.norm(np.diff(trial['walk_noses'], axis=0), axis=1), .27)
+        self.assertEqual(v['basement_lower_stairs'].treads, 5)
         self.assertAlmostEqual(v['landing_girder_ys'][1], 1.085)
-        self.assertEqual(len(v['basement_winder_supports']) > 0, True)
+        self.assertTrue(v['basement_split_stair_supports'])
         flights = (v['basement_upper_stairs'], v['lower_stairs'], v['upper_stairs'])
         for flight in flights:
             self.assertEqual(flight.stringer_position, 'none')
@@ -168,10 +166,42 @@ class BasementLiningTests(unittest.TestCase):
             self.assertEqual(props['ProtectedSides'], 4)
             for beam in flight.steel_beams:
                 self.assertEqual(beam.ObjectType, 'IPE120')
-        for part in (*v['basement_winder_supports'], *v['steel_stair_frame_components']):
+        for part in (*v['basement_split_stair_supports'], *v['steel_stair_frame_components']):
             lo, hi = self.bounds(part)
             self.assertTrue(np.all(np.isfinite(lo)))
             self.assertTrue(np.all(hi-lo > 1e-8), part.Name)
+
+    def test_flight_edges_align_between_floors_with_a_50mm_gap(self):
+        v = self.v
+        for upper_key, lower_key, lower_width in (
+            ('basement_upper_stairs', 'basement_lower_stairs', 1.15),
+            ('upper_stairs', 'lower_stairs', 1.18),
+        ):
+            upper, lower = v[upper_key], v[lower_key]
+            upper_min, upper_max = self.bounds(upper.flight)
+            lower_min, lower_max = self.bounds(lower.flight)
+            self.assertAlmostEqual(upper_min[0], 6.27)
+            self.assertAlmostEqual(upper_max[0], 7.27)
+            self.assertAlmostEqual(lower_min[0], 7.32)
+            self.assertAlmostEqual(lower_max[0]-lower_min[0], lower_width)
+            self.assertAlmostEqual(lower_min[0]-upper_max[0], .05)
+        self.assertAlmostEqual(self.bounds(v['upper_stairs'].flight)[0][0], v['GROUND_STAIR_LEFT_X'])
+
+    def test_elliptical_plan_b_still_builds_without_modifying_the_source(self):
+        source = Path(__file__).with_name('house2.py')
+        text = source.read_text()
+        original = 'BASEMENT_STAIR_LAYOUT = "split_landing"'
+        self.assertEqual(text.count(original), 1)
+        namespace = {'__file__': str(source), '__name__': '__plan_b_check__'}
+        with patch.object(sys, 'argv', [str(source)]), patch.object(House, 'write'), \
+             redirect_stdout(StringIO()):
+            exec(compile(text.replace(original, 'BASEMENT_STAIR_LAYOUT = "elliptical"'),
+                         str(source), 'exec'), namespace)
+        self.assertIsNone(namespace['basement_split_layout'])
+        self.assertEqual(namespace['basement_lower_stairs'].risers, 7)
+        self.assertEqual(namespace['basement_upper_stairs'].risers, 8)
+        self.assertAlmostEqual(namespace['basement_upper_stairs'].width, 1.)
+        self.assertGreaterEqual(min(namespace['basement_winder_layout']['minimum_nose_distances']), .14-1e-7)
 
     def test_landing_girders_replace_posts_and_have_two_200mm_wall_bearings(self):
         v = self.v

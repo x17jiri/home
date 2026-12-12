@@ -483,6 +483,81 @@ def add_winder_supports(storey, stair, trial, landing, *, floor_z, board=.015):
     return tuple(parts)
 
 
+def add_split_basement_stairs(storey, *, left_x, right_x, front_y, landing_end_y,
+                              upper_width, gap, lower_rises, upper_rises, rise,
+                              floor_height, going, timber_spec, construction,
+                              colour, landing_thickness=.15, railing_height=1.):
+    """Two straight flights with one rise between adjacent flat half-landings.
+
+    Floor-supported, enclosed timber cells use the same material specification
+    as the former winders. The upper flight receives its protected IPE frame
+    through the shared house workflow. No fire classification is inferred.
+    """
+    from shapely.geometry import box
+    lower_left=left_x+upper_width+gap
+    lower_width=right_x-lower_left
+    if lower_width <= 0 or min(lower_rises,upper_rises) < 3:
+        raise ValueError('Split stairs require two positive-width straight flights')
+    upper_x=left_x+upper_width/2
+    lower_x=(lower_left+right_x)/2
+    split_x=left_x+upper_width+gap/2
+    lower_end_height=floor_height+lower_rises*rise
+    upper_start_height=lower_end_height+rise
+    spec=dict(timber_spec,construction=construction,color=colour,
+              underside='sloped',waist_thickness=landing_thickness)
+    lower=storey.stair((lower_x,landing_end_y+(lower_rises-1)*going),
+        (lower_x,landing_end_y),name='Basement lower stair flight',
+        width=lower_width,start_height=floor_height,height=lower_rises*rise,
+        risers=lower_rises,**spec)
+    low_landing=storey.stair_landing((split_x,front_y),(right_x,landing_end_y),
+        name='Basement lower middle stair landing',height=lower_end_height,
+        thickness=landing_thickness,material='Wood',color=colour)
+    high_landing=storey.stair_landing((left_x,front_y),(split_x,landing_end_y),
+        name='Basement middle stair landing',height=upper_start_height,
+        thickness=landing_thickness,material='Wood',color=colour)
+    upper=storey.stair((upper_x,landing_end_y),
+        (upper_x,landing_end_y+(upper_rises-1)*going),name='Basement upper stair flight',
+        width=upper_width,start_height=upper_start_height,height=upper_rises*rise,
+        risers=upper_rises,**spec)
+    supports=[]
+    floor_z=storey.elevation+floor_height
+    for i in range(lower.treads):
+        local=((i*going,-lower_width/2,0,1),((i+1)*going,-lower_width/2,0,1),
+               ((i+1)*going,lower_width/2,0,1),(i*going,lower_width/2,0,1))
+        polygon=Polygon([(lower.placement@np.array(p))[:2] for p in local])
+        supports.extend(framed_cell(storey,f'{lower.Name} cell {i+1}',polygon,
+            floor_z,floor_z+(i+1)*rise,wearing=lower.tread_thickness))
+    for label,landing,polygon,height in (
+            ('lower',low_landing,box(split_x,front_y,right_x,landing_end_y),lower_end_height),
+            ('upper',high_landing,box(left_x,front_y,split_x,landing_end_y),upper_start_height)):
+        supports.extend(framed_cell(storey,f'Basement split {label} landing support',
+            polygon,floor_z,storey.elevation+height,wearing=landing_thickness))
+        pset=ifcopenshell.api.pset.add_pset(storey.house.model,product=landing,
+                                         name='BBIM_SplitStairLanding')
+        ifcopenshell.api.pset.edit_pset(storey.house.model,pset=pset,properties={
+            'LandingRise':rise,'Part':label,'Arrangement':'Two flat landings with one intervening rise',
+            'Support':'Enclosed floor-supported timber cell; connections and bearing detailed in D.2'})
+    # Each inward guard fits within its flight; both faces leave the full
+    # requested 50 mm gap. The short connector follows the change of level
+    # at the garden edge, leaving the turning route through the landing open.
+    rails=[]
+    for label,flight in (('lower',lower),('upper',upper)):
+        rails.append(storey.railing(f'Basement {label} flight railing',
+            path=flight.railing_path('right',inset=.03),
+            height=railing_height,color=colour))
+    high=(left_x+upper_width-.03,landing_end_y-.03,storey.elevation+upper_start_height)
+    low=(lower_left+.03,landing_end_y-.03,storey.elevation+lower_end_height)
+    connector=storey.railing('Basement middle landing - flight gap railing',
+        path=(high,low),height=railing_height,color=colour)
+    mid_y=(front_y+landing_end_y)/2
+    route=(lower.start,(lower_x,mid_y),(upper_x,mid_y),upper.end)
+    lower.Description=('Straight floor-supported flight; enclosed timber cells with '
+                       '15 mm PROMATECT-H; tread/seat/bearing design in D.2')
+    return dict(lower=lower,upper=upper,landings=(low_landing,high_landing),
+                supports=tuple(supports),railings=tuple(rails),connector=connector,
+                route=route,split_x=split_x,lower_width=lower_width,upper_width=upper_width)
+
+
 def clip_floor(profile, floor):
     clipped=[]
     for a,b in zip(profile,profile[1:]+profile[:1]):

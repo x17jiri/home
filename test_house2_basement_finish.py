@@ -62,28 +62,20 @@ class BasementCeilingFinishTests(unittest.TestCase):
         self.assertFalse(any(e.Name == "CC rockwool below stair-opening timber board"
                              for e in v["house"].model.by_type("IfcAnnotation")))
 
-    def test_elliptical_stairs_and_extended_landing_match_the_actual_ifc(self):
+    def test_split_stairs_landings_match_the_actual_ifc(self):
         v=self.v
-        layout=v['basement_winder_layout']
-        stair=v['basement_lower_stairs']
-        self.assertAlmostEqual(stair.tread_length,.28)
-        self.assertEqual(stair.flight.NumberOfRisers,7)
-        np.testing.assert_allclose(layout['minimum_nose_distances'],.14,atol=1e-8)
-        self.assertGreater(layout['clear_width'],.915)
-        # Check the physical posts/handrails, including their mitered corners,
-        # rather than inferring the passage solely from rail centre lines.
-        self.assertGreater(self.footprint(v['basement_winder_railing']).distance(
-            self.footprint(v['basement_winder_outer_railing'])),.90)
-        self.assertLess(self.footprint(v['basement_middle_stair_landing']).symmetric_difference(layout['retained']).area,1e-8)
-        for tread,polygon in zip(stair.tread_elements,layout['polygons']):
-            self.assertLess(self.footprint(tread).symmetric_difference(polygon).area,1e-8)
-        props=element.get_pset(stair,'BBIM_StairWalkingLine')
-        self.assertEqual(props['MainLeadDegrees'],4.)
-        self.assertAlmostEqual(props['ChordGoing'],.28)
-        self.assertAlmostEqual(props['MainSemiAxisX'],.8)
-        self.assertAlmostEqual(props['MainSemiAxisY'],1.4)
-        self.assertNotIn('WalkingRadius',props)
-        self.assertNotIn('OffsetFromOuterGuardInnerFace',props)
+        split=v['basement_split_layout']['split_x']
+        lo,hi=v['basement_stair_landings']
+        a=self.footprint(lo);b=self.footprint(hi)
+        x0,y0,x1,_=v['basement_stair_room'].bounds
+        self.assertLess(a.symmetric_difference(box(split,y0,x1,v['basement_landing_end_y'])).area,1e-8)
+        self.assertLess(b.symmetric_difference(box(x0,y0,split,v['basement_landing_end_y'])).area,1e-8)
+        self.assertAlmostEqual(a.intersection(b).area,0)
+        low_z=self.bounds(lo)[1][2];high_z=self.bounds(hi)[1][2]
+        self.assertAlmostEqual(high_z-low_z,v['BASEMENT_STAIR_RISER_HEIGHT'])
+        self.assertAlmostEqual(low_z,v['basement'].elevation+v['basement_lower_stairs'].end_height)
+        self.assertAlmostEqual(high_z,v['basement'].elevation+v['basement_upper_stairs'].start_height)
+        self.assertIsNone(v['basement_winder_layout'])
 
     def test_former_sk7_is_absent_from_assembly_grid_and_section_markers(self):
         v = self.v
