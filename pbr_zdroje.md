@@ -356,3 +356,13 @@ Podklad: [ČSN736058:2011, přílohaA, veřejná projektová příloha](https://
 V1 zakreslen do půdorysů VZT a ELE v 1.PP; rozvaděč jej uvádí u stávajícího FA17. Geometrie S.03: 17,0775 m² × 2,28 m = 38,9367 m³. Zvolený skutečný průtok nejméně 60 m³/h dává 1,541 h⁻¹; čistá vstupní plocha 0,025 m² znamená 0,667 m/s. Průtok musí být dosažen včetně odporů zakončení. Podklad pro objemové kritérium a rychlost: [ČSN 73 6058:2011, příloha A.2](https://zakazky.krajbezkorupce.cz/document_185561/01f921d4e65ecb88fa79ce16aa3eaaf9-csn-73-6058_2011-pdf#page=32). V dispozici s přívodem vpředu a odvodem u zadního konce sousední východní stěny se zajišťuje nucené provětrání celé délky; nejde o převzetí přirozené varianty s protilehlými otvory z A.1.
 
 Napájení 230 V z FA17/L3, B10, A/30 mA, bilanční rezerva 20 VA nad rámec 100 VA na osvětlení podlaží. Trvalé L a ovládací Ls ze stejného obvodu, N a PE; běžný CYKY-J 5×1,5 poskytuje modrý N, zelenožlutý PE a rezervní žílu. V1 běží se světlem po celou dobu pobytu, doběh 10 minut. Místní odpojení zahrnuje i trvalé a ovládací napájení; PE se nepřerušuje. Rekuperace HERU a její bilance se nemění. V1 je výkresový návrh vysokého vývodu; skutečný otvor v nosném zdivu se zatím do 3D modelu neodečítá.
+
+
+### Hlásiče – minimum a doporučené doplnění – 12. 12. 2026
+
+Podle [§15 odst. 5 vyhlášky č. 23/2008 Sb., aktuální znění](https://www.zakonyprolidi.cz/cs/2008-23#p15-5) se základní hlásič umisťuje v části vedoucí k východu; pro vícepodlažní byt, mezonet nebo byt nad 150 m² je požadován další v jiné vhodné části. Pro náš jeden vícepodlažní byt je proto minimem AD-1 v 0.04 a AD-2 v 1.03. Ustanovení o dalším hlásiči v nejvyšším místě společné chodby patří k rodinným domům s více byty a na náš dům se nepřenáší. Třetí AD-3 v S.04 a vzájemné propojení zůstávají doporučeným doplněním, nikoli nově stanoveným povinným vybavením. §9.4, souhrn kapitoly 11 a legenda D.3-04 sjednoceny; webový zdroj zůstává v interních poznámkách.
+
+
+### Úprava požární dispozice – 12. 12. 2026
+
+PHP-1 přesunut ve výkresu pod značku AD-1, mimo nástup ke schodišti; text §9.3 upřesňuje osazení na stěně u AD-1 bez omezení průchodu. AD-1 zůstává na původní pozici. Dvojice souběžných vodorovných šipek v 1.01 je spojena v jedinou souvislou trasu k hornímu schodišti. Na pokyn stavebníka je AD-3 odstraněn z D.3-01/04 i legendy; případný další hlásič v suterénu a jeho poloha se nyní neurčují. Vzájemné propojení AD-1/AD-2 zůstává pouze doporučením. Tato změna nahrazuje předchozí návrh volitelného AD-3 v S.04.

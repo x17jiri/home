@@ -12,7 +12,7 @@
 .PredefinedType-FILLAREA.ventilation-symbol-fill.drawing-line-color-6fb9d6 { fill: #6fb9d6 !important; stroke: none !important; }
 .drawing-text-color-000000, .drawing-text-color-000000 tspan { fill: #000000 !important; stroke: none !important; }
 .PredefinedType-FILLAREA.drawing-fill-pattern-earth-section { fill: url(#basement-earth-section) !important; }
-.drawing-text-size-1p5, .drawing-text-size-1p5 tspan { font-size: 1.5px !important; }
+.drawing-text-size-1p3, .drawing-text-size-1p3 tspan { font-size: 1.3px !important; }
 .drawing-text-size-2, .drawing-text-size-2 tspan { font-size: 2px !important; }
 .drawing-text-size-2p2, .drawing-text-size-2p2 tspan { font-size: 2.2px !important; }
 .drawing-text-size-2p5, .drawing-text-size-2p5 tspan { font-size: 2.5px !important; }
@@ -1574,17 +1574,17 @@ tspan.door-dimension {
 </pattern>
 </defs>
   <g xmlns="http://www.w3.org/2000/svg" class="wall-insulation-backdrop">
-    <path class="GlobalId-0PXb6ZhDv83vACwmxkvpf5 IfcAnnotation PredefinedType-FILLAREA wall-insulation wall-insulation-xps" d="M 26.000008583068848 116.45000457763672 L 25.999999046325684 23.550004959106445 L 24.800000190734863 23.550004959106445 L 24.800009727478027 116.45000457763672 L 26.000008583068848 116.45000457763672" />
-    <path class="GlobalId-3qRgarTnXDN8XNQLEbJ7Iz IfcAnnotation PredefinedType-FILLAREA wall-insulation wall-insulation-xps" d="M 36.000001430511475 115.25000095367432 L 24.800000190734863 115.25000095367432 L 24.800000190734863 116.44999980926514 L 36.000001430511475 116.44999980926514 L 36.000001430511475 115.25000095367432" />
-    <path class="GlobalId-3qRgarTnXDN8XNQLEbJ7Iz IfcAnnotation PredefinedType-FILLAREA wall-insulation wall-insulation-xps" d="M 73.49999904632568 115.25000095367432 L 58.75000238418579 115.25000095367432 L 58.75000238418579 116.44999980926514 L 73.49999904632568 116.44999980926514 L 73.49999904632568 115.25000095367432" />
-    <path class="GlobalId-3qRgarTnXDN8XNQLEbJ7Iz IfcAnnotation PredefinedType-FILLAREA wall-insulation wall-insulation-xps" d="M 115.20000457763672 115.25000095367432 L 83.49999904632568 115.25000095367432 L 83.49999904632568 116.44999980926514 L 115.20000457763672 116.44999980926514 L 115.20000457763672 115.25000095367432" />
-    <line class="GlobalId-0TzCuWZYb00fHvAbzc92y8 IfcAnnotation PredefinedType-LINEWORK wall-insulation wall-insulation-xps-opening wall-insulation-opening" x1="36.0" x2="58.75" y1="116.45000457763672" y2="116.45000457763672" />
-    <line class="GlobalId-0TzCuWZYb00fHvAbzc92y8 IfcAnnotation PredefinedType-LINEWORK wall-insulation wall-insulation-xps-opening wall-insulation-opening" x1="73.5" x2="83.5" y1="116.45000457763672" y2="116.45000457763672" />
-    <path class="GlobalId-2GT45qtf5CzRjoLvuEksFC IfcAnnotation PredefinedType-FILLAREA wall-insulation wall-insulation-xps" d="M 114.0000057220459 23.54999542236328 L 113.99999618530273 116.44999980926514 L 115.20000457763672 116.44999980926514 L 115.20000457763672 23.54999542236328 L 114.0000057220459 23.54999542236328" />
-    <path class="GlobalId-3jZbciXqz7BPsSUS8RXy5K IfcAnnotation PredefinedType-FILLAREA wall-insulation wall-insulation-xps" d="M 24.800004959106445 24.750003814697266 L 115.20000457763672 24.750003814697266 L 115.20000457763672 23.54999542236328 L 24.800004959106445 23.550004959106445 L 24.800004959106445 24.750003814697266" />
+    <path class="GlobalId-3ZkNXsYQb9$O3CyBwrE04A IfcAnnotation PredefinedType-FILLAREA wall-insulation wall-insulation-xps" d="M 36.000001430511475 115.25000095367432 L 24.800000190734863 115.25000095367432 L 24.800000190734863 116.44999980926514 L 36.000001430511475 116.44999980926514 L 36.000001430511475 115.25000095367432" />
+    <path class="GlobalId-3ZkNXsYQb9$O3CyBwrE04A IfcAnnotation PredefinedType-FILLAREA wall-insulation wall-insulation-xps" d="M 73.49999904632568 115.25000095367432 L 58.75000238418579 115.25000095367432 L 58.75000238418579 116.44999980926514 L 73.49999904632568 116.44999980926514 L 73.49999904632568 115.25000095367432" />
+    <path class="GlobalId-3ZkNXsYQb9$O3CyBwrE04A IfcAnnotation PredefinedType-FILLAREA wall-insulation wall-insulation-xps" d="M 115.20000457763672 115.25000095367432 L 83.49999904632568 115.25000095367432 L 83.49999904632568 116.44999980926514 L 115.20000457763672 116.44999980926514 L 115.20000457763672 115.25000095367432" />
+    <path class="GlobalId-3CC4T2yRn2Kub1RslcsVXl IfcAnnotation PredefinedType-FILLAREA wall-insulation wall-insulation-xps" d="M 26.000008583068848 116.45000457763672 L 25.999999046325684 23.550004959106445 L 24.800000190734863 23.550004959106445 L 24.800009727478027 116.45000457763672 L 26.000008583068848 116.45000457763672" />
+    <line class="GlobalId-0YaC10yez6gBytnr374Nbf IfcAnnotation PredefinedType-LINEWORK wall-insulation wall-insulation-xps-opening wall-insulation-opening" x1="36.0" x2="58.75" y1="116.45000457763672" y2="116.45000457763672" />
+    <line class="GlobalId-0YaC10yez6gBytnr374Nbf IfcAnnotation PredefinedType-LINEWORK wall-insulation wall-insulation-xps-opening wall-insulation-opening" x1="73.5" x2="83.5" y1="116.45000457763672" y2="116.45000457763672" />
+    <path class="GlobalId-1n8zAvEpjDmg3eXQ5XIh2v IfcAnnotation PredefinedType-FILLAREA wall-insulation wall-insulation-xps" d="M 114.0000057220459 23.54999542236328 L 113.99999618530273 116.44999980926514 L 115.20000457763672 116.44999980926514 L 115.20000457763672 23.54999542236328 L 114.0000057220459 23.54999542236328" />
+    <path class="GlobalId-36HZOUUIDFbPpIr0J0XL_o IfcAnnotation PredefinedType-FILLAREA wall-insulation wall-insulation-xps" d="M 24.800004959106445 24.750003814697266 L 115.20000457763672 24.750003814697266 L 115.20000457763672 23.54999542236328 L 24.800004959106445 23.550004959106445 L 24.800004959106445 24.750003814697266" />
   </g>
     <g xmlns="http://www.w3.org/2000/svg" xmlns:ifc="http://www.ifcopenshell.org/ns" ifc:name="Elevation basement" class="section target-view-PLANVIEW scale-100" ifc:plane="[[1.000000,0.000000,0.000000,0.000000],[0.000000,1.000000,0.000000,0.000000],[0.000000,0.000000,1.000000,-0.845000],[0.000000,0.000000,0.000000,1.000000]]" ifc:matrix3="[[10.000000,0.000000,26.300000],[0.000000,10.000000,114.949998],[0.000000,0.000000,1.000000]]">
-        <g id="basement-product-e101361b-7297-4fc4-8b8b-3b0bfda6fcdc" class="IfcDoor material-null projection" ifc:name="Basement front door S.05" ifc:guid="3X0JORSfTFn8kBEmlzflpS">
+        <g id="basement-product-ed98bdcb-a515-4169-9944-e01220689ccd" class="IfcDoor material-null projection" ifc:name="Basement front door S.05" ifc:guid="3jcBtBfHL1QPb4u18WQ9pD">
             <path d="M82.749999150393336,103.74999868100677 L82.749999150393336,112.24999849101697" />
             <path d="M82.399999158216445,103.74999868100677 L82.749999150393336,103.74999868100677" />
             <path d="M82.399999158216445,112.24999849101697 L82.399999158216445,103.74999868100677" />
@@ -1609,11 +1609,11 @@ tspan.door-dimension {
             <path d="M80.497419485316797,103.98485435237708 L78.699976668041103,104.67644320469799" />
             <path d="M82.399999158216445,103.74999868100677 L80.497419485316797,103.98485435237708" />
         </g>
-        <g id="basement-product-5bc5a4b9-7516-4809-9d4a-4e0903aaf412" class="IfcDoor material-null projection" ifc:name="Basement door S.03 - S.04" ifc:guid="1RnQIvTHP82PrAJWa3glGI">
-            <path d="M54.999999770654178,73.499999357146976 L63.49999958066438,73.499999357146976" />
-            <path d="M54.999999770654178,73.849999349323866 L54.999999770654178,73.499999357146976" />
-            <path d="M63.49999958066438,73.849999349323866 L54.999999770654178,73.849999349323866" />
-            <path d="M63.49999958066438,73.499999357146976 L63.49999958066438,73.849999349323866" />
+        <g id="basement-product-be11abe6-1d5f-49d7-989e-aa84b4ff2b59" class="IfcDoor material-null projection" ifc:name="Basement door S.03 - S.04" ifc:guid="2_4Qlc7Lz9rvYUgeIq$ojP">
+            <path d="M74.999999323619335,73.499999357146976 L66.49999951360914,73.499999357146976" />
+            <path d="M74.999999323619335,73.849999349323866 L74.999999323619335,73.499999357146976" />
+            <path d="M66.49999951360914,73.849999349323866 L74.999999323619335,73.849999349323866" />
+            <path d="M66.49999951360914,73.499999357146976 L66.49999951360914,73.849999349323866" />
             <path d="M66.49999951360914,73.74999935155904 L66.49999951360914,73.249999362734911" />
             <path d="M66.24999951919709,73.74999935155904 L66.49999951360914,73.74999935155904" />
             <path d="M66.24999951919709,73.499999357146976 L66.24999951919709,73.74999935155904" />
@@ -1626,15 +1626,15 @@ tspan.door-dimension {
             <path d="M63.49999958066438,81.999999167157171 L66.24999951919709,81.999999167157171" />
             <path d="M63.49999958066438,82.249999161569235 L63.49999958066438,81.999999167157171" />
             <path d="M66.49999951360914,82.249999161569235 L63.49999958066438,82.249999161569235" />
-            <path d="M61.841731880592448,81.843399205943783 L63.49999958066438,81.999999167157171" />
-            <path d="M60.247190478267058,81.379617370990772 L61.841731880592448,81.843399205943783" />
-            <path d="M58.503825047851564,80.443487706103724 L60.247190478267058,81.379617370990772" />
-            <path d="M57.036549017533488,79.143000824907062 L58.503825047851564,80.443487706103724" />
-            <path d="M55.926444294345401,77.550021839499223 L57.036549017533488,79.143000824907062" />
-            <path d="M55.234855442024497,75.752579022223529 L55.926444294345401,77.550021839499223" />
-            <path d="M54.999999770654178,73.849999349323866 L55.234855442024497,75.752579022223529" />
+            <path d="M74.836674210697396,75.439985438216354 L74.999999323619335,73.849999349323866" />
+            <path d="M74.352975364427394,76.968869253387169 L74.836674210697396,75.439985438216354" />
+            <path d="M73.376643812091217,78.640449048432629 L74.352975364427394,76.968869253387169" />
+            <path d="M72.020307801027201,80.047307830443486 L73.376643812091217,78.640449048432629" />
+            <path d="M70.358918675141723,81.111702359147358 L72.020307801027201,80.047307830443486" />
+            <path d="M68.4842850620321,81.774814023431517 L70.358918675141723,81.111702359147358" />
+            <path d="M66.49999951360914,81.999999167157171 L68.4842850620321,81.774814023431517" />
         </g>
-        <g id="basement-product-f630ffd5-034e-4eb8-afbd-6991d2da32f4" class="IfcDoor material-null projection" ifc:name="Basement door S.01 - S.03" ifc:guid="3sCF$L0qvEkA_zQP7IsZBq">
+        <g id="basement-product-d9b1bfd6-75d6-4ddc-94ab-a9f15e4d296a" class="IfcDoor material-null projection" ifc:name="Basement door S.01 - S.03" ifc:guid="3PiR$MTTPDt9IhgV5UJIbg">
             <path d="M44.250000010935402,51.249999854473224 L44.250000010935402,59.749999664483418" />
             <path d="M44.600000003112299,51.249999854473224 L44.250000010935402,51.249999854473224" />
             <path d="M44.600000003112299,59.749999664483418 L44.600000003112299,51.249999854473224" />
@@ -1659,7 +1659,7 @@ tspan.door-dimension {
             <path d="M52.524814677219943,57.765714116060465 L51.861703012935784,55.891080502950842" />
             <path d="M52.749999820945597,59.749999664483418 L52.524814677219943,57.765714116060465" />
         </g>
-        <g id="basement-product-f4244183-2e4a-4cc2-b389-46e95da78c07" class="IfcDoor material-null projection" ifc:name="Basement door S.04 - S.05" ifc:guid="3q9463BafCmhE9HkbTfum7">
+        <g id="basement-product-fc4086c7-0887-4fb1-81f3-729004a005b6" class="IfcDoor material-null projection" ifc:name="Basement door S.04 - S.05" ifc:guid="3yG8R728TFiO7pSf04e0Ms">
             <path d="M97.499998820705144,73.499999357146976 L88.99999901069495,73.499999357146976" />
             <path d="M97.499998820705144,73.849999349323866 L97.499998820705144,73.499999357146976" />
             <path d="M88.99999901069495,73.849999349323866 L97.499998820705144,73.849999349323866" />
@@ -1684,7 +1684,7 @@ tspan.door-dimension {
             <path d="M90.98428455911791,81.774814023431517 L92.858918172227533,81.111702359147358" />
             <path d="M88.99999901069495,81.999999167157171 L90.98428455911791,81.774814023431517" />
         </g>
-        <g id="basement-product-2e65ace8-5836-40a5-8180-d3f49427219d" class="IfcDoor material-null projection" ifc:name="Basement door S.02 - S.05" ifc:guid="0kPQpeM3P0fO60q$IK9o6T">
+        <g id="basement-product-e7794f59-3878-43a5-b1af-14bba3b7fbf7" class="IfcDoor material-null projection" ifc:name="Basement door S.02 - S.05" ifc:guid="3dUKzPE7X3fR6l5BkZj$lt">
             <path d="M105.24999864747916,51.249999854473224 L105.24999864747916,59.749999664483418" />
             <path d="M104.89999865530227,51.249999854473224 L105.24999864747916,51.249999854473224" />
             <path d="M104.89999865530227,59.749999664483418 L104.89999865530227,51.249999854473224" />
@@ -1709,7 +1709,7 @@ tspan.door-dimension {
             <path d="M102.99741898240262,51.484855525843535 L101.19997616512693,52.17644437816444" />
             <path d="M104.89999865530227,51.249999854473224 L102.99741898240262,51.484855525843535" />
         </g>
-        <g id="basement-product-f0c2852b-376e-45bc-86c0-d2cd9987850a" class="IfcDoor material-null projection" ifc:name="Garage sectional door" ifc:guid="3mmeKhDsv5l8R0qisPXuKA">
+        <g id="basement-product-6418b371-6e37-4a41-9283-9cd2a53d4460" class="IfcDoor material-null projection" ifc:name="Garage sectional door" ifc:guid="1a6BDnRZTAGPA3dDAbFKHW">
             <path d="M36.600000181926234,114.74999843513761 L36.600000181926234,115.14999842619692" />
             <path d="M58.149999700246191,114.74999843513761 L36.600000181926234,114.74999843513761" />
             <path d="M58.149999700246191,115.14999842619692 L58.149999700246191,114.74999843513761" />
@@ -1721,19 +1721,19 @@ tspan.door-dimension {
             <path d="M36.600000181926234,115.24999842396174 L36.600000181926234,114.64999843737279" />
             <path d="M36.000000195337279,115.24999842396174 L36.600000181926234,115.24999842396174" />
         </g>
-        <g id="basement-product-6dcc71e0-f7fb-4d2a-96a1-710609e02f45" class="IfcFurniture material-null projection" ifc:name="Tepelné Čerpadlo" ifc:guid="1jp77Wz$jDAfQXSGO9u2z5">
+        <g id="basement-product-3e5d9884-a2f1-4c2a-8e4e-bd5f14a3bc4c" class="IfcFurniture material-null projection" ifc:name="Tepelné Čerpadlo" ifc:guid="0_NPY4el5CAevElLyKexnC">
             <path d="M11.550000741837362,126.79999816579912 L11.550000741837362,130.09999809203839" />
             <path d="M21.050000529495815,126.79999816579912 L11.550000741837362,126.79999816579912" />
             <path d="M21.050000529495815,130.09999809203839 L21.050000529495815,126.79999816579912" />
             <path d="M11.550000741837362,130.09999809203839 L21.050000529495815,130.09999809203839" />
         </g>
-        <g id="basement-product-742ed495-f22d-4f7c-8ee9-5205c0280874" class="IfcFurniture material-null projection" ifc:name="Vodo- měr" ifc:guid="1qBjILyYrFV8xfKWN0A0Xq">
+        <g id="basement-product-bb390081-8d5a-4a84-909f-1697a3e7f186" class="IfcFurniture material-null projection" ifc:name="Vodo- měr" ifc:guid="2xEG21ZLfAX92V5fUZv$66">
             <path d="M77.874999259358091,96.749998837468965 L77.874999259358091,102.24999871453439" />
             <path d="M83.874999125247626,96.749998837468965 L77.874999259358091,96.749998837468965" />
             <path d="M83.874999125247626,102.24999871453439 L83.874999125247626,96.749998837468965" />
             <path d="M77.874999259358091,102.24999871453439 L83.874999125247626,102.24999871453439" />
         </g>
-        <g id="basement-product-30c2a66e-3a19-4f2d-9e66-b77c05a15918" class="IfcRailing material-Wood projection" ifc:name="Basement lower flight railing" ifc:guid="0mmgPkEXbFBPvcjtm5eLaO">
+        <g id="basement-product-23d975c3-971b-418f-b595-9c1c7294a772" class="IfcRailing material-Wood projection" ifc:name="Basement lower flight railing" ifc:guid="0ZsNN3bnj1ZxMLd1nobATo">
             <path d="M99.924998766502171,101.74999872571026 L99.674998772090106,101.74999872571026" />
             <path d="M99.674998772090106,101.74999872571026 L99.674998772090106,96.33998029375789" />
             <path d="M99.924998766502171,96.33998029375789 L99.674998772090106,96.33998029375789" />
@@ -1753,7 +1753,7 @@ tspan.door-dimension {
             <path d="M100.09999876259062,94.987475685769809 L100.09999876259062,95.58858884487563" />
             <path d="M99.499998776001661,87.949999034164293 L100.09999876259062,87.949999034164293" />
         </g>
-        <g id="basement-product-a1f8a45a-8a25-4748-9737-78052fbf1702" class="IfcRailing material-Wood projection" ifc:name="Basement upper flight railing" ifc:guid="2X_AHQYYL7I9StU0KllnS2">
+        <g id="basement-product-27c47853-a4bd-4ea4-a2ae-f19306f10780" class="IfcRailing material-Wood projection" ifc:name="Basement upper flight railing" ifc:guid="0dn7XJfBrEfAAkyPC6yGU0">
             <path d="M98.824998791089101,99.636084116188144 L98.824998791089101,101.74999872571026" />
             <path d="M98.574998796677022,99.636084116188144 L98.574998796677022,101.74999872571026" />
             <path d="M98.824998791089101,101.74999872571026 L98.824998791089101,99.636084116188144" />
@@ -1762,7 +1762,7 @@ tspan.door-dimension {
             <path d="M98.824998791089101,101.74999872571026 L98.574998796677022,101.74999872571026" />
             <path d="M98.574998796677022,101.74999872571026 L98.824998791089101,101.74999872571026" />
         </g>
-        <g id="basement-product-ca28e630-b5ce-4976-b447-50253b4b4bf4" class="IfcRailing material-Wood projection" ifc:name="Basement middle landing - flight gap railing" ifc:guid="3AAEOmjSv9ThH7K2KxIqlq">
+        <g id="basement-product-25318f1d-7282-4abf-920a-bc225b5db9a4" class="IfcRailing material-Wood projection" ifc:name="Basement middle landing - flight gap railing" ifc:guid="0bCOyTSe9Alv8Al29RNRca">
             <path d="M99.799998769296153,101.9249987217987 L99.799998769296153,102.17499871621077" />
             <path d="M99.799998769296153,102.17499871621077 L98.699998793883069,102.17499871621077" />
             <path d="M99.799998769296153,101.9249987217987 L98.699998793883069,101.9249987217987" />
@@ -1774,78 +1774,126 @@ tspan.door-dimension {
             <path d="M98.699998793883069,102.17499871621077 L98.699998793883069,101.9249987217987" />
             <path d="M98.699998793883069,101.9249987217987 L98.699998793883069,102.17499871621077" />
         </g>
-        <g id="basement-product-8376a348-dc83-4fa5-b627-ca8f858bcfec" class="IfcFurniture material-null projection" ifc:name="Rekuperace" ifc:guid="23TgD8t8DFfROdoe_5Yy$i">
+        <g id="basement-product-ddfe61f1-7e4e-4bc8-8dc2-f4e1136e1a69" class="IfcFurniture material-null projection" ifc:name="Rekuperace" ifc:guid="3T$c7nVavBo8t2zE4JRXff">
             <path d="M89.499998999519079,71.20999940833245 L94.419998889548509,71.20999940833245" />
             <path d="M89.499998999519079,63.249999586252322 L89.499998999519079,71.20999940833245" />
             <path d="M94.419998889548523,63.249999586252322 L89.499998999519079,63.249999586252322" />
             <path d="M94.419998889548509,71.20999940833245 L94.419998889548523,63.249999586252322" />
         </g>
-        <g id="basement-product-0bd1bc53-6286-4f7f-9f6c-e357872004cc" class="IfcWall material-Basementwallztracenebedneni300mm projection" ifc:name="Basement - Wall 2" ifc:guid="0BqRnJOePFVvziurU780JC">
+        <g id="basement-product-6b09f919-8f2c-4c24-816f-6d7423b6b573" class="IfcWall material-Basementwallztracenebedneni300mm projection" ifc:name="Basement - Wall 2" ifc:guid="1h2VaPZonC985lRNGZjhLp">
             <path d="M113.99999845190143,27.150000393150222 L113.99999845190143,112.84999847760591" />
             <path d="M110.99999851895667,27.150000393150222 L113.99999845190143,27.150000393150222" />
             <path d="M110.99999851895664,112.84999847760592 L110.99999851895667,27.150000393150222" />
             <path d="M113.99999845190143,112.84999847760592 L110.99999851895664,112.84999847760592" />
         </g>
-        <g id="basement-product-31cb2a02-394c-41dc-89f3-057631c7dd24" class="IfcWall material-Basementwallztracenebedneni300mm projection" ifc:name="Basement - Wall 3" ifc:guid="0nooe2EKn1t8dp1NOnnzqa">
+        <g id="basement-product-524e1907-6e96-46da-9b8b-78ffd36374a3" class="IfcWall material-Basementwallztracenebedneni300mm projection" ifc:name="Basement - Wall 3" ifc:guid="1IJXa7RfP6sfkBUF$JOtIZ">
             <path d="M26.0000004188547,24.750000446794346 L113.99999845190142,24.75000044679436" />
             <path d="M26.0000004188547,27.75000037973912 L26.0000004188547,24.750000446794346" />
             <path d="M113.99999845190142,27.750000379739149 L26.0000004188547,27.75000037973912" />
             <path d="M113.99999845190142,24.75000044679436 L113.99999845190142,27.750000379739149" />
         </g>
-        <g id="basement-product-b82dc655-c00c-4260-8cb4-89cf72ac4787" class="IfcWall material-Basementwallztracenebedneni300mm projection" ifc:name="Basement - Wall 4" ifc:guid="2uBSPLm0n2O8oqYSzoh4U7">
+        <g id="basement-product-a17c9852-eafe-4140-85ca-8d0dd2e5292d" class="IfcWall material-Basementwallztracenebedneni300mm projection" ifc:name="Basement - Wall 4" ifc:guid="2XV9XIwlv1G8NAZGtIvIaj">
             <path d="M26.000000418854697,112.84999847760591 L26.000000418854693,27.150000393150194" />
             <path d="M29.000000351799471,112.84999847760591 L26.000000418854697,112.84999847760591" />
             <path d="M29.000000351799468,27.150000393150194 L29.000000351799471,112.84999847760591" />
             <path d="M26.000000418854693,27.150000393150194 L29.000000351799468,27.150000393150194" />
         </g>
-        <g id="basement-product-f86e83e1-1a6a-48e5-9535-730395d09f19" class="IfcSlab material-Floorbuildup0020minsulation0060mbuildup projection" ifc:name="Skladovací prostor" ifc:guid="3uReFX6cf8vPKrSmELq9yP">
+        <g id="basement-product-46c07e10-f524-4e4f-9161-8b77ffe3f17b" class="IfcSlab material-Floorbuildup0020minsulation0060mbuildup projection" ifc:name="Skladovací prostor" ifc:guid="16m7uGzIHEJv5XYtV$u$5x">
             <path d="M53.49999980418179,59.749999664483418 L43.500000027699187,59.749999664483418" />
             <path d="M68.499999468905671,39.750000111518247 L68.499999468905671,49.749999888000829" />
         </g>
-        <g id="basement-product-485d7ac3-a6ec-420d-9cfa-0949dd4d0d04" class="IfcSlab material-Floorbuildup0020minsulation0060mbuildup projection" ifc:name="Skladovací prostor" ifc:guid="18NNh3fkn23Ppw2KdTJGq4">
+        <g id="basement-product-77ec94da-140e-4395-a2d8-05936a239f97" class="IfcSlab material-Floorbuildup0020minsulation0060mbuildup projection" ifc:name="Skladovací prostor" ifc:guid="1tx9JQ50v3bQBO1PDg8v_N">
             <path d="M71.499999401850445,49.749999888000801 L71.499999401850445,39.750000111518247" />
             <path d="M105.99999863071534,58.124999700804999 L105.24999864747916,58.124999700804999" />
             <path d="M104.89999865530227,58.124999700804999 L95.999998854232587,58.124999700804999" />
         </g>
-        <g id="basement-product-106669ef-79d6-4a42-b5c0-a765c337e707" class="IfcSlab material-Baseplateconcrete projection" ifc:name="Foundation base plate" ifc:guid="0GPcdlUTPAGhN0fsN3D_S7">
-            <path d="M26.000000418854693,27.75000037973912 L26.000000418854693,112.24999849101695" />
-            <path d="M113.99999845190143,112.24999849101697 L113.99999845190143,27.750000379739149" />
-            <path d="M36.000000195337279,115.24999842396174 L83.499999133629515,115.24999842396174" />
-        </g>
-        <g id="basement-product-6e0a8926-7ad7-49c4-a5f3-b4a33d804317" class="IfcWall material-Basementlining10050mmmineralwooland125mmplasterboard projection" ifc:name="Insulated lining S.04 garden return" ifc:guid="1k2eacUjT9nANpjACzW4CN">
+        <g id="basement-product-3114238f-56a6-44cf-a681-b1c68cdde3b5" class="IfcWall material-Basementlining10050mmmineralwooland125mmplasterboard projection" ifc:name="Insulated lining S.04 garden return" ifc:guid="0n52EFLgP4pwQ1iSQCtUEr">
             <path d="M84.374999114071755,64.37499956110662 L72.799999372793181,64.37499956110662" />
             <path d="M84.374999114071755,62.7499995974282 L84.374999114071755,64.37499956110662" />
             <path d="M72.799999372793181,62.7499995974282 L84.374999114071755,62.7499995974282" />
             <path d="M72.799999372793181,64.37499956110662 L72.799999372793181,62.7499995974282" />
         </g>
-        <g id="basement-product-c8a4dee6-863f-4711-89b9-2e8109d8cf1b" class="IfcSlab material-Floorbuildup projection" ifc:name="Garáž" ifc:guid="38fDxcXZz74OcvBe49sCyR">
+        <g id="basement-product-d96e72b1-8ab4-4f1d-a24d-78b4eaf4ec00" class="IfcSlab material-Floorbuildup projection" ifc:name="Garáž" ifc:guid="3PRdAnYhHF7Q9DUBJgzEm0">
             <path d="M43.500000027699208,62.7499995974282 L53.499999804181854,62.7499995974282" />
             <path d="M58.749999686835153,112.24999849101697 L36.000000195337279,112.24999849101697" />
             <path d="M63.49999958066438,72.749999373910782 L63.49999958066438,82.749999150393364" />
         </g>
-        <g id="basement-product-cdd21e5a-372d-4c62-997f-491ad16c73ff" class="IfcSlab material-Waterproofing projection" ifc:name="Floor waterproofing S.02" ifc:guid="3DqXvQDorCOfb$IHhHR7F$">
-            <path d="M105.99999863071534,59.749999664483418 L95.999998854232757,59.749999664483418" />
+        <g id="basement-product-53eb9a85-a40e-42c8-8463-bc8d37c8b3ea" class="IfcSlab material-Baseplateconcrete projection" ifc:name="Foundation base plate" ifc:guid="1Jwvg5f0v2o8HZl8qtoBFg">
+            <path d="M26.000000418854693,27.75000037973912 L26.000000418854693,112.24999849101695" />
+            <path d="M113.99999845190143,112.24999849101697 L113.99999845190143,27.750000379739149" />
+            <path d="M36.000000195337279,115.24999842396174 L83.499999133629515,115.24999842396174" />
         </g>
-        <g id="basement-product-dace161a-acf4-4c9c-8494-57d372f528f0" class="IfcSlab material-Floorbuildup0020minsulation0060mbuildup projection" ifc:name="Skladovací prostor" ifc:guid="3QpXOQhFHCd8IKLzDozIZm">
+        <g id="basement-product-8d5482bf-6093-4d54-8e17-d6b57d7e982e" class="IfcSlab material-Floorbuildup0020minsulation0060mbuildup projection" ifc:name="Skladovací prostor" ifc:guid="2DL8A$O9DDL8uNrhLzVfWk">
             <path d="M66.49999951360914,82.749999150393378 L66.49999951360914,72.749999373910782" />
             <path d="M83.499999133629544,112.24999849101697 L73.499999357146962,112.24999849101697" />
             <path d="M84.374999114071755,72.749999373910782 L84.374999114071755,82.749999150393322" />
         </g>
-        <g id="basement-product-53f2d4aa-4361-4304-bb03-63a1a5e5a03d" class="IfcSlab material-Floorbuildup0080minsulation0020mbuildup projection" ifc:name="Schodiště" ifc:guid="1JyjIgGs531Bi3Ow6bvQ0z">
+        <g id="basement-product-8b95306c-13ad-4baa-8798-b4f31b392489" class="IfcSlab material-Waterproofing projection" ifc:name="Floor waterproofing S.02" ifc:guid="2BbJ1i4wrBgeUOjFCREII9">
+            <path d="M105.99999863071534,59.749999664483418 L95.999998854232757,59.749999664483418" />
+        </g>
+        <g id="basement-product-b8e4fb62-719c-4bd4-b430-ab7ffe4257af" class="IfcSlab material-Floorbuildup0080minsulation0020mbuildup projection" ifc:name="Schodiště" ifc:guid="2uvFjYSPnBrBGmgt$_GbUl">
             <path d="M95.999998854232771,62.7499995974282 L105.99999863071535,62.7499995974282" />
             <path d="M88.99999901069495,82.74999915039335 L88.99999901069495,72.749999373910768" />
         </g>
-        <g id="basement-product-848d1b37-bbac-4011-a1bf-340cbf4b818b" class="IfcSlab material-Waterproofing projection" ifc:name="Floor waterproofing S.04" ifc:guid="24ZHitkwn04Q6$D0o$Iu6B">
+        <g id="basement-product-ef87c007-b0b6-4803-9896-6d7461622bb9" class="IfcSlab material-Waterproofing projection" ifc:name="Floor waterproofing S.04" ifc:guid="3lXy07iBP80vYMRNHXOYkv">
             <path d="M85.999999077750175,72.749999373910782 L85.999999077750175,82.749999150393364" />
         </g>
-        <g id="basement-product-7a3f2bc2-4046-424d-80be-9b812a04a847" class="IfcSlab material-Wood projection" ifc:name="Basement lower middle stair landing" ifc:guid="1wFol2G4P2JO2_cu4g1AX7">
+        <g id="basement-product-b037e733-98fe-411b-abf9-ba3d4439f7ce" class="IfcSlab material-Wood projection" ifc:name="Basement lower middle stair landing" ifc:guid="2mD_SpcFv16wlvkZr4EVVE">
             <path d="M110.99999851895664,101.74999872571026 L99.249998781589611,101.74999872571026" />
         </g>
-        <g id="basement-product-b605d24c-58a8-4d75-bdbc-f72fc9a3b2c8" class="IfcSlab material-Wood projection" ifc:name="Basement middle stair landing" ifc:guid="2s1T9CMAXDTRsyzo$9exB8">
+        <g id="basement-product-972dd07e-84bd-48cc-8705-8eaf05eba6f3" class="IfcWall material-Basementwallztracenebedneni300mm projection" ifc:name="Basement - Hallway - Pokoj 3 lower wall" ifc:guid="2NBT1_XBr8p8S5Zgy5wwRp">
+            <path d="M63.49999958066438,72.749999373910782 L63.49999958066438,82.749999150393364" />
+            <path d="M66.49999951360914,72.749999373910782 L66.49999951360914,82.749999150393364" />
+            <path d="M63.49999958066438,112.84999847760592 L66.49999951360914,112.84999847760592" />
+            <path d="M66.49999951360914,82.749999150393364 L66.49999951360914,112.84999847760592" />
+            <path d="M63.49999958066438,82.749999150393364 L66.49999951360914,82.749999150393364" />
+            <path d="M63.49999958066438,82.749999150393364 L63.49999958066438,112.84999847760592" />
+            <path d="M63.49999958066438,62.149999610839238 L63.49999958066438,72.749999373910782" />
+            <path d="M63.49999958066438,72.749999373910782 L66.49999951360914,72.749999373910782" />
+            <path d="M66.49999951360914,62.149999610839238 L66.49999951360914,72.749999373910782" />
+            <path d="M63.49999958066438,62.149999610839238 L66.49999951360914,62.149999610839238" />
+        </g>
+        <g id="basement-product-6564aa5f-5ef2-4cf2-ba60-edced2fcd685" class="IfcSlab material-Wood projection" ifc:name="Basement middle stair landing" ifc:guid="1bPAfVNl9CyhfWxSxI$DQ5">
             <path d="M99.249998781589611,101.74999872571026 L98.999998787177546,101.74999872571026" />
             <path d="M99.249998781589611,112.24999849101697 L99.249998781589611,101.74999872571026" />
         </g>
-        <g id="basement-product-bfcdde77-d438-4161-afbe-fed4f076732b" class="IfcWall material-Basementlining10050mmmineralwooland125mmplasterboard projection" ifc:name="Insulated lining S.02 street" ifc:guid="2$pTvtr3X1OQ__$jJmTdCh">
+        <g id="basement-product-4dbba012-9728-400f-8df7-61c802941d6e" class="IfcWall material-Basementwallztracenebedneni300mm projection" ifc:name="Basement - Wall 6" ifc:guid="1Dkw0IboX03uttOSW2b1rk">
+            <path d="M68.499999468905671,39.750000111518247 L68.499999468905671,49.749999888000829" />
+            <path d="M71.499999401850445,39.750000111518247 L71.499999401850445,49.749999888000829" />
+            <path d="M68.499999468905671,60.049999657777896 L71.499999401850445,60.049999657777896" />
+            <path d="M71.499999401850431,49.749999888000829 L71.499999401850445,60.049999657777896" />
+            <path d="M68.499999468905671,49.749999888000829 L71.499999401850431,49.749999888000829" />
+            <path d="M68.499999468905671,49.749999888000829 L68.499999468905671,60.049999657777896" />
+            <path d="M68.499999468905671,27.450000386444671 L68.499999468905671,39.750000111518247" />
+            <path d="M68.499999468905671,39.750000111518247 L71.499999401850431,39.750000111518247" />
+            <path d="M71.499999401850445,27.450000386444671 L71.499999401850431,39.750000111518247" />
+            <path d="M68.499999468905671,27.450000386444671 L71.499999401850445,27.450000386444671" />
+        </g>
+        <g id="basement-product-94162751-ef44-43de-888f-56bef00bd093" class="IfcWall material-Basementwallztracenebedneni300mm projection" ifc:name="Basement - Stairway - hallway and bathroom wall" ifc:guid="2K5YTHxqH3teYFLhxm2z2J">
+            <path d="M85.999999077750189,72.749999373910782 L85.999999077750189,82.749999150393364" />
+            <path d="M88.99999901069495,72.749999373910782 L88.99999901069495,82.749999150393364" />
+            <path d="M85.999999077750175,112.84999847760592 L88.99999901069495,112.84999847760592" />
+            <path d="M88.99999901069495,82.749999150393364 L88.99999901069495,112.84999847760592" />
+            <path d="M85.999999077750189,82.749999150393364 L88.99999901069495,82.749999150393364" />
+            <path d="M85.999999077750189,82.749999150393364 L85.999999077750175,112.84999847760592" />
+            <path d="M85.999999077750175,62.149999610839238 L85.999999077750175,72.749999373910782" />
+            <path d="M85.999999077750175,72.749999373910782 L88.99999901069495,72.749999373910782" />
+            <path d="M88.99999901069495,62.149999610839238 L88.99999901069495,72.749999373910782" />
+            <path d="M85.999999077750175,62.149999610839238 L88.99999901069495,62.149999610839238" />
+        </g>
+        <g id="basement-product-1684f302-ac11-43bd-bb82-7ad50e4175c1" class="IfcWall material-Basementlining10050mmmineralwooland125mmplasterboard projection" ifc:name="Insulated lining S.04 right" ifc:guid="0MXFC2h153lRk2UjKEGNN1">
+            <path d="M85.999999077750175,82.749999150393364 L85.999999077750175,72.749999373910782" />
+            <path d="M84.374999114071755,82.749999150393364 L84.374999114071755,72.749999373910782" />
+            <path d="M85.999999077750175,62.7499995974282 L84.374999114071755,62.7499995974282" />
+            <path d="M84.374999114071755,72.749999373910782 L84.374999114071755,62.7499995974282" />
+            <path d="M85.999999077750175,72.749999373910782 L84.374999114071755,72.749999373910782" />
+            <path d="M85.999999077750175,72.749999373910782 L85.999999077750175,62.7499995974282" />
+            <path d="M85.999999077750175,112.24999849101697 L85.999999077750175,82.749999150393364" />
+            <path d="M85.999999077750175,82.749999150393364 L84.374999114071755,82.749999150393364" />
+            <path d="M84.374999114071755,112.24999849101698 L84.374999114071755,82.749999150393364" />
+            <path d="M85.999999077750175,112.24999849101697 L84.374999114071755,112.24999849101698" />
+        </g>
+        <g id="basement-product-44932465-3962-42ee-a673-df42f472c0a1" class="IfcWall material-Basementlining10050mmmineralwooland125mmplasterboard projection" ifc:name="Insulated lining S.02 street" ifc:guid="14aoHbEM92xgPptqBqSi2X">
             <path d="M95.999998854232757,59.749999664483418 L105.99999863071534,59.749999664483418" />
             <path d="M95.999998854232757,58.124999700804992 L104.89999865530227,58.124999700804992" />
             <path d="M105.24999864747916,58.124999700804992 L105.99999863071534,58.124999700804992" />
@@ -1858,43 +1906,7 @@ tspan.door-dimension {
             <path d="M71.499999401850445,58.124999700804992 L95.999998854232757,58.124999700804992" />
             <path d="M71.499999401850445,59.749999664483404 L71.499999401850445,58.124999700804992" />
         </g>
-        <g id="basement-product-ada7a831-f848-4f77-9f50-64fe52c18229" class="IfcWall material-Basementwallztracenebedneni300mm projection" ifc:name="Basement - Stairway - hallway and bathroom wall" ifc:guid="2jfwWn_4XFTvzGPFvImO8f">
-            <path d="M85.999999077750189,72.749999373910782 L85.999999077750189,82.749999150393364" />
-            <path d="M88.99999901069495,72.749999373910782 L88.99999901069495,82.749999150393364" />
-            <path d="M85.999999077750175,112.84999847760592 L88.99999901069495,112.84999847760592" />
-            <path d="M88.99999901069495,82.749999150393364 L88.99999901069495,112.84999847760592" />
-            <path d="M85.999999077750189,82.749999150393364 L88.99999901069495,82.749999150393364" />
-            <path d="M85.999999077750189,82.749999150393364 L85.999999077750175,112.84999847760592" />
-            <path d="M85.999999077750175,62.149999610839238 L85.999999077750175,72.749999373910782" />
-            <path d="M85.999999077750175,72.749999373910782 L88.99999901069495,72.749999373910782" />
-            <path d="M88.99999901069495,62.149999610839238 L88.99999901069495,72.749999373910782" />
-            <path d="M85.999999077750175,62.149999610839238 L88.99999901069495,62.149999610839238" />
-        </g>
-        <g id="basement-product-6ba38eed-cfd2-4692-ad15-bcfd165fb77b" class="IfcWall material-Basementlining10050mmmineralwooland125mmplasterboard projection" ifc:name="Insulated lining S.04 right" ifc:guid="1heuxjpz96agqLlFqMNxTx">
-            <path d="M85.999999077750175,82.749999150393364 L85.999999077750175,72.749999373910782" />
-            <path d="M84.374999114071755,82.749999150393364 L84.374999114071755,72.749999373910782" />
-            <path d="M85.999999077750175,62.7499995974282 L84.374999114071755,62.7499995974282" />
-            <path d="M84.374999114071755,72.749999373910782 L84.374999114071755,62.7499995974282" />
-            <path d="M85.999999077750175,72.749999373910782 L84.374999114071755,72.749999373910782" />
-            <path d="M85.999999077750175,72.749999373910782 L85.999999077750175,62.7499995974282" />
-            <path d="M85.999999077750175,112.24999849101697 L85.999999077750175,82.749999150393364" />
-            <path d="M85.999999077750175,82.749999150393364 L84.374999114071755,82.749999150393364" />
-            <path d="M84.374999114071755,112.24999849101698 L84.374999114071755,82.749999150393364" />
-            <path d="M85.999999077750175,112.24999849101697 L84.374999114071755,112.24999849101698" />
-        </g>
-        <g id="basement-product-a4bdc93a-eb39-46c8-bb28-d8e0f9fa3e2f" class="IfcWall material-Basementwallztracenebedneni300mm projection" ifc:name="Basement - Wall 6" ifc:guid="2alSawwpb6oBiesE3v_Zul">
-            <path d="M68.499999468905671,39.750000111518247 L68.499999468905671,49.749999888000829" />
-            <path d="M71.499999401850445,39.750000111518247 L71.499999401850445,49.749999888000829" />
-            <path d="M68.499999468905671,60.049999657777896 L71.499999401850445,60.049999657777896" />
-            <path d="M71.499999401850431,49.749999888000829 L71.499999401850445,60.049999657777896" />
-            <path d="M68.499999468905671,49.749999888000829 L71.499999401850431,49.749999888000829" />
-            <path d="M68.499999468905671,49.749999888000829 L68.499999468905671,60.049999657777896" />
-            <path d="M68.499999468905671,27.450000386444671 L68.499999468905671,39.750000111518247" />
-            <path d="M68.499999468905671,39.750000111518247 L71.499999401850431,39.750000111518247" />
-            <path d="M71.499999401850445,27.450000386444671 L71.499999401850431,39.750000111518247" />
-            <path d="M68.499999468905671,27.450000386444671 L71.499999401850445,27.450000386444671" />
-        </g>
-        <g id="basement-product-83e546a3-23ac-46b5-a4cb-7862fb9c6fa0" class="IfcWall material-Basementwallztracenebedneni300mm projection" ifc:name="Basement - Wall 1" ifc:guid="23vKQZ8wn6jQJBU6Bxd6_W">
+        <g id="basement-product-d5c3b21d-523f-4800-bbd2-a65c3ffd45ff" class="IfcWall material-Basementwallztracenebedneni300mm projection" ifc:name="Basement - Wall 1" ifc:guid="3Lmx8TKZz80BlIfbm$$KN$">
             <path d="M83.499999133629544,112.24999849101697 L73.499999357146962,112.24999849101697" />
             <path d="M83.499999133629544,115.24999842396174 L73.499999357146962,115.24999842396174" />
             <path d="M73.499999357146962,112.24999849101697 L58.749999686835153,112.24999849101697" />
@@ -1912,7 +1924,7 @@ tspan.door-dimension {
             <path d="M113.99999845190142,115.24999842396174 L83.499999133629544,115.24999842396174" />
             <path d="M113.99999845190142,112.24999849101697 L113.99999845190142,115.24999842396174" />
         </g>
-        <g id="basement-product-1f8d0239-e235-4959-b9a0-66a8c8e3922f" class="IfcWall material-Basementwallztracenebedneni300mm projection" ifc:name="Basement - Wall 5" ifc:guid="0VZG8vuZL9MRcWPgZ8uv8l">
+        <g id="basement-product-fe3af541-dc6b-4dea-81dd-daae437d5eba" class="IfcWall material-Basementwallztracenebedneni300mm projection" ifc:name="Basement - Wall 5" ifc:guid="3_ElL1t6jDwe7Tsgv3VLww">
             <path d="M105.99999863071535,59.749999664483418 L95.999998854232771,59.749999664483418" />
             <path d="M105.99999863071535,62.7499995974282 L95.999998854232771,62.7499995974282" />
             <path d="M53.49999980418179,59.749999664483418 L53.49999980418179,62.7499995974282" />
@@ -1930,19 +1942,7 @@ tspan.door-dimension {
             <path d="M111.5999985055456,62.7499995974282 L105.99999863071535,62.7499995974282" />
             <path d="M111.5999985055456,59.749999664483418 L111.5999985055456,62.7499995974282" />
         </g>
-        <g id="basement-product-a5e717a1-e4e6-4475-b366-2d84871985a0" class="IfcWall material-Basementwallztracenebedneni300mm projection" ifc:name="Basement - Hallway - Pokoj 3 lower wall" ifc:guid="2bvnUXvEP4TRDcBOI76OMW">
-            <path d="M63.49999958066438,72.749999373910782 L63.49999958066438,82.749999150393364" />
-            <path d="M66.49999951360914,72.749999373910782 L66.49999951360914,82.749999150393364" />
-            <path d="M63.49999958066438,112.84999847760592 L66.49999951360914,112.84999847760592" />
-            <path d="M66.49999951360914,82.749999150393364 L66.49999951360914,112.84999847760592" />
-            <path d="M63.49999958066438,82.749999150393364 L66.49999951360914,82.749999150393364" />
-            <path d="M63.49999958066438,82.749999150393364 L63.49999958066438,112.84999847760592" />
-            <path d="M63.49999958066438,62.149999610839238 L63.49999958066438,72.749999373910782" />
-            <path d="M63.49999958066438,72.749999373910782 L66.49999951360914,72.749999373910782" />
-            <path d="M66.49999951360914,62.149999610839238 L66.49999951360914,72.749999373910782" />
-            <path d="M63.49999958066438,62.149999610839238 L66.49999951360914,62.149999610839238" />
-        </g>
-        <g id="basement-product-c90059d1-e420-441b-8699-6aaadcd2953a" class="IfcStairFlight material-Wood projection" ifc:name="Basement lower stair flight Flight" ifc:guid="3905dHv2146uQPQghSqfKw">
+        <g id="basement-product-a9860e60-d4f2-4e5f-863f-aa638e7560a9" class="IfcStairFlight material-Wood projection" ifc:name="Basement lower stair flight Flight" ifc:guid="2fXWvWrF9ENuO$gcEETM2f">
             <path d="M99.499998776001675,99.049998786059959 L99.674998772090106,99.049998786059959" />
             <path d="M99.924998766502171,99.049998786059959 L110.99999851895664,99.049998786059959" />
             <path d="M99.499998776001675,99.049998786059959 L99.499998776001675,101.74999872571026" />
@@ -1954,7 +1954,7 @@ tspan.door-dimension {
             <path d="M100.09999876259062,90.949998967109067 L110.99999851895664,90.949998967109067" />
             <path d="M100.09999876259062,88.24999902745877 L110.99999851895664,88.24999902745877" />
         </g>
-        <g id="basement-product-39d1ba74-834f-4036-9687-c4642ca9dbc8" class="IfcStairFlight material-Wood projection" ifc:name="Basement upper stair flight Flight" ifc:guid="0vqRfqWqz0DfQ7n6GigTl8">
+        <g id="basement-product-fd78319c-7296-40fe-b05e-07d9d3deb9de" class="IfcStairFlight material-Wood projection" ifc:name="Basement upper stair flight Flight" ifc:guid="3zU36SSfP0$h1U1zdJthdU">
             <path d="M98.999998787177546,85.549999087808473 L88.99999901069495,85.549999087808473" />
             <path d="M98.999998787177546,82.849999148158176 L88.99999901069495,82.849999148158176" />
             <path d="M88.99999901069495,82.849999148158176 L88.99999901069495,85.549999087808473" />
@@ -1976,25 +1976,25 @@ tspan.door-dimension {
             <path d="M98.999998787177546,101.74999872571026 L88.99999901069495,101.74999872571026" />
             <path d="M98.999998787177546,101.74999872571026 L98.999998787177546,99.049998786059959" />
         </g>
-        <g id="basement-product-d60c60d1-d025-4e6a-828e-929673a14ed3" class="IfcCovering material-Perimeterfacadefinish projection" ifc:name="Garden facade - grey perimeter" ifc:guid="3M363Hq2LEQeAEafPpeKxJ">
-            <path d="M24.700000447911957,23.450000475851638 L115.29999842284417,23.450000475851638" />
-            <path d="M24.700000447911957,23.550000473616464 L24.700000447911957,23.450000475851638" />
-            <path d="M115.29999842284417,23.550000473616464 L24.700000447911957,23.550000473616464" />
-            <path d="M115.29999842284417,23.450000475851638 L115.29999842284417,23.550000473616464" />
-        </g>
-        <g id="basement-product-81970cb3-f645-4113-a843-0ff1787267e7" class="IfcCovering material-Perimeterfacadefinish projection" ifc:name="East facade - grey perimeter" ifc:guid="21bmopzaL14wX33$5uScVd">
+        <g id="basement-product-36c37306-4bf8-465e-a832-06616bd11b78" class="IfcCovering material-Perimeterfacadefinish projection" ifc:name="East facade - grey perimeter" ifc:guid="0smtC6I$X6NgWo1c5hqHju">
             <path d="M24.700000447911957,116.44999839713964 L24.700000447911957,23.550000473616464" />
             <path d="M24.800000445676783,116.44999839713964 L24.700000447911957,116.44999839713964" />
             <path d="M24.800000445676783,23.550000473616464 L24.800000445676783,116.44999839713964" />
             <path d="M24.700000447911957,23.550000473616464 L24.800000445676783,23.550000473616464" />
         </g>
-        <g id="basement-product-0b5001ff-57e9-410f-b4a1-ad92b70d646b" class="IfcCovering material-Perimeterfacadefinish projection" ifc:name="West facade - grey perimeter" ifc:guid="0BK07$L_b13xIXhPAt3MHh">
+        <g id="basement-product-3fff92e6-2242-4e75-abe6-df40ae35f892" class="IfcCovering material-Perimeterfacadefinish projection" ifc:name="West facade - grey perimeter" ifc:guid="0$$vBc8a9ETQlctq2kDVYI">
             <path d="M115.29999842284415,23.550000473616464 L115.29999842284415,116.44999839713965" />
             <path d="M115.19999842507933,23.550000473616464 L115.29999842284415,23.550000473616464" />
             <path d="M115.19999842507933,116.44999839713965 L115.19999842507933,23.550000473616464" />
             <path d="M115.29999842284415,116.44999839713965 L115.19999842507933,116.44999839713965" />
         </g>
-        <g id="basement-product-26cec69e-aeae-4405-b733-611afa9d6f44" class="IfcChimney material-Chimney projection" ifc:name="Main chimney" ifc:guid="0cpiQUhgv41RSpOHhwdMz4">
+        <g id="basement-product-49478507-a410-4b1c-841d-5a93a676cd37" class="IfcCovering material-Perimeterfacadefinish projection" ifc:name="Garden facade - grey perimeter" ifc:guid="19HuK7f11B78GTMfEcTiqt">
+            <path d="M24.700000447911957,23.450000475851638 L115.29999842284417,23.450000475851638" />
+            <path d="M24.700000447911957,23.550000473616464 L24.700000447911957,23.450000475851638" />
+            <path d="M115.29999842284417,23.550000473616464 L24.700000447911957,23.550000473616464" />
+            <path d="M115.29999842284417,23.450000475851638 L115.29999842284417,23.550000473616464" />
+        </g>
+        <g id="basement-product-d8469527-8a56-4cda-ad6d-aebdf0dde67a" class="IfcChimney material-Chimney projection" ifc:name="Main chimney" ifc:guid="3OHfKdYbPCsgrjhhtmtUPw">
             <path d="M70.970941231101861,65.010683882610408 L70.999999413026316,65.249999541548846" />
             <path d="M70.885455441239785,64.785276379892451 L70.970941231101861,65.010683882610408" />
             <path d="M70.748510166818633,64.586876898129987 L70.885455441239785,64.785276379892451" />
@@ -2026,7 +2026,7 @@ tspan.door-dimension {
             <path d="M72.499999379498703,63.249999586252322 L67.499999491257412,63.249999586252322" />
             <path d="M67.499999491257412,63.249999586252322 L67.499999491257412,67.249999496845362" />
         </g>
-        <g id="basement-product-33b6001b-bfbc-4256-9a66-fa019d5a42d7" class="IfcCovering material-Perimeterfacadefinish projection" ifc:name="Street facade - grey perimeter" ifc:guid="0pjW0Rlxn2Lffc_W6TMaBN">
+        <g id="basement-product-193c546c-98f1-4e94-8b1d-69b09fa77afd" class="IfcCovering material-Perimeterfacadefinish projection" ifc:name="Street facade - grey perimeter" ifc:guid="0PF5HicF5Eb8iTQR2Vfthz">
             <path d="M83.499999133629544,116.44999839713965 L73.499999357146962,116.44999839713965" />
             <path d="M83.499999133629544,116.54999839490448 L73.499999357146962,116.54999839490448" />
             <path d="M73.499999357146962,116.44999839713965 L58.749999686835153,116.44999839713965" />
@@ -2044,121 +2044,20 @@ tspan.door-dimension {
             <path d="M115.29999842284417,116.54999839490448 L83.499999133629544,116.54999839490448" />
             <path d="M115.29999842284417,116.44999839713965 L115.29999842284417,116.54999839490448" />
         </g>
-    <g ifc:guid="0vqRfqWqz0DfQ7n6GigTl8" ifc:name="Basement upper stair flight Flight" class="IfcStairFlight material-Wood cut" /><g ifc:guid="0mmgPkEXbFBPvcjtm5eLaO" ifc:name="Basement lower flight railing" class="IfcRailing material-Wood cut"><path d="M99.6750020980835,101.74999713897705 L99.77907180786133,101.74999713897705 L99.92500305175781,101.74999713897705 L99.92500305175781,99.00137424468994 L99.92500305175781,96.37003421783447 L99.77463245391846,96.37003421783447 L99.6750020980835,96.37003421783447 Z" /><path d="M99.50000286102295,95.01753091812134 L99.50000286102295,95.33225059509277 L99.50000286102295,95.61864376068115 L99.82632637023926,95.61864376068115 L100.10000228881836,95.61864376068115 L100.10000228881836,95.30508041381836 L100.10000228881836,95.01753091812134 L99.79925632476807,95.01753091812134 Z" /></g><g ifc:guid="3AAEOmjSv9ThH7K2KxIqlq" ifc:name="Basement middle landing - flight gap railing" class="IfcRailing material-Wood cut"><path d="M99.80000019073486,102.17499732971191 L99.80000019073486,102.07092761993408 L99.80000019073486,101.92499876022339 L99.22116756439209,101.92499876022339 L98.69999885559082,101.92499876022339 L98.69999885559082,102.081298828125 L98.69999885559082,102.17499732971191 L99.26886558532715,102.17499732971191 Z" /></g><g ifc:guid="2X_AHQYYL7I9StU0KllnS2" ifc:name="Basement upper flight railing" class="IfcRailing material-Wood cut"><path d="M98.57500076293945,99.60602760314941 L98.57500076293945,100.4767107963562 L98.57500076293945,101.74999713897705 L98.78352642059326,101.74999713897705 L98.82500171661377,101.74999713897705 L98.82500171661377,99.60602760314941 L98.79664421081543,99.60602760314941 Z" /></g><g ifc:guid="0$UCCvfFn5nBi7oYa1Fym2" ifc:name="Basement upper stair flight left IPE120 fireboard left" class="IfcCovering material-PROMATECT200 cut"><path d="M98.36999893188477,94.7567868232727 L98.47204685211182,94.7567868232727 L98.5200023651123,94.7567868232727 L98.5200023651123,93.16037178039551 L98.5200023651123,92.41016864776611 L98.42537879943848,92.41016864776611 L98.36999893188477,92.41016864776611 L98.36999893188477,93.89042377471924 Z" /></g><g ifc:guid="3ZKYZGEobCdBUdn8YfmmTX" ifc:name="Basement upper stair flight left IPE120 fireboard top" class="IfcCovering material-PROMATECT200 cut"><path d="M97.48000144958496,95.02755165100098 L98.19258213043213,95.02755165100098 L98.5200023651123,95.02755165100098 L98.5200023651123,94.84202861785889 L98.5200023651123,94.7567868232727 L97.81248569488525,94.7567868232727 L97.48000144958496,94.7567868232727 L97.48000144958496,94.94098663330078 Z" /></g><g ifc:guid="2B30vtxJ12Iv$atts1RdXO" ifc:name="Basement upper stair flight left IPE120 fireboard bottom" class="IfcCovering material-PROMATECT200 cut"><path d="M98.1360387802124,92.41016864776611 L98.5200023651123,92.41016864776611 L98.5200023651123,92.30838298797607 L98.5200023651123,92.13940382003784 L97.87095069885254,92.13940382003784 L97.48000144958496,92.13940382003784 L97.48000144958496,92.30838298797607 L97.48000144958496,92.41016864776611 Z" /></g><g ifc:guid="246oUJTZP5kxevEFvOUKaj" ifc:name="Basement upper stair flight left IPE120 fireboard right" class="IfcCovering material-PROMATECT200 cut"><path d="M97.48000144958496,94.7567868232727 L97.58204460144043,94.7567868232727 L97.63000011444092,94.7567868232727 L97.63000011444092,93.16037178039551 L97.63000011444092,92.41016864776611 L97.53538131713867,92.41016864776611 L97.48000144958496,92.41016864776611 L97.48000144958496,93.89042377471924 Z" /></g><g ifc:guid="3JgL45oTb70uH_rlc8JH1B" ifc:name="Basement upper stair flight left IPE120 timber seat 3" class="IfcBuildingElementPart material-Wood cut"><path d="M97.9924488067627,95.02754926681519 L97.63000011444092,95.02754926681519 L97.63000011444092,96.34999752044678 L98.00755023956299,96.34999752044678 L98.36999893188477,96.34999752044678 L98.36999893188477,95.02754926681519 Z" /></g><g ifc:guid="1Un3l5L$rFkgxvnfWTJzCg" ifc:name="Basement upper stair flight left IPE120 seat 3 left fireboard" class="IfcCovering material-PROMATECTH cut"><path d="M98.4434700012207,95.02754926681519 L98.36999893188477,95.02754926681519 L98.36999893188477,96.34999752044678 L98.44653129577637,96.34999752044678 L98.5200023651123,96.34999752044678 L98.5200023651123,95.02754926681519 Z" /></g><g ifc:guid="29QF7u77T29h50cJG52GSp" ifc:name="Basement upper stair flight left IPE120 seat 3 right fireboard" class="IfcCovering material-PROMATECTH cut"><path d="M97.5534725189209,95.02754926681519 L97.48000144958496,95.02754926681519 L97.48000144958496,96.34999752044678 L97.55652904510498,96.34999752044678 L97.63000011444092,96.34999752044678 L97.63000011444092,95.02754926681519 Z" /></g><g ifc:guid="3DpfQymHDCDuE0QfB5Kifx" ifc:name="Basement upper stair flight left IPE120 seat 3 front fireboard" class="IfcCovering material-PROMATECTH cut"><path d="M98.5200023651123,96.19999885559082 L97.95817852020264,96.19999885559082 L97.48000144958496,96.19999885559082 L97.48000144958496,96.26896619796753 L97.48000144958496,96.34999752044678 L98.01061630249023,96.34999752044678 L98.5200023651123,96.34999752044678 L98.5200023651123,96.27652883529663 Z" /></g><g ifc:guid="1bN5xzkpzD4gPE0nCi3JvV" ifc:name="Basement upper stair flight right IPE120 timber seat 3" class="IfcBuildingElementPart material-Wood cut"><path d="M89.99245166778564,95.02754926681519 L89.63000297546387,95.02754926681519 L89.63000297546387,96.34999752044678 L90.00755310058594,96.34999752044678 L90.37000179290771,96.34999752044678 L90.37000179290771,95.02754926681519 Z" /></g><g ifc:guid="3E4pacrwD7zwMqgI17P7Ks" ifc:name="Basement upper stair flight right IPE120 seat 3 left fireboard" class="IfcCovering material-PROMATECTH cut"><path d="M90.44347286224365,95.02754926681519 L90.37000179290771,95.02754926681519 L90.37000179290771,96.34999752044678 L90.44652938842773,96.34999752044678 L90.52000045776367,96.34999752044678 L90.52000045776367,95.02754926681519 Z" /></g><g ifc:guid="19TbtzVSzCkfrF4MG0vyf9" ifc:name="Basement upper stair flight right IPE120 seat 3 right fireboard" class="IfcCovering material-PROMATECTH cut"><path d="M89.55347061157227,95.02754926681519 L89.47999954223633,95.02754926681519 L89.47999954223633,96.34999752044678 L89.55653190612793,96.34999752044678 L89.63000297546387,96.34999752044678 L89.63000297546387,95.02754926681519 Z" /></g><g ifc:guid="0HwlROMaHAZBR_IlFfD7__" ifc:name="Basement upper stair flight right IPE120 seat 3 front fireboard" class="IfcCovering material-PROMATECTH cut"><path d="M90.52000045776367,96.19999885559082 L89.958176612854,96.19999885559082 L89.47999954223633,96.19999885559082 L89.47999954223633,96.26896619796753 L89.47999954223633,96.34999752044678 L90.0106143951416,96.34999752044678 L90.52000045776367,96.34999752044678 L90.52000045776367,96.27652883529663 Z" /></g><g ifc:guid="3M65FfpDbBxw5$4q1IXyRY" ifc:name="Basement upper stair flight right IPE120 fireboard top" class="IfcCovering material-PROMATECT200 cut"><path d="M89.47999954223633,95.02755165100098 L90.1925802230835,95.02755165100098 L90.52000045776367,95.02755165100098 L90.52000045776367,94.84202861785889 L90.52000045776367,94.7567868232727 L89.81248378753662,94.7567868232727 L89.47999954223633,94.7567868232727 L89.47999954223633,94.94098663330078 Z" /></g><g ifc:guid="3TuHGpbJH4luYXt7G3WvUm" ifc:name="Basement upper stair flight right IPE120 fireboard bottom" class="IfcCovering material-PROMATECT200 cut"><path d="M90.13603687286377,92.41016864776611 L90.52000045776367,92.41016864776611 L90.52000045776367,92.30838298797607 L90.52000045776367,92.13940382003784 L89.8709487915039,92.13940382003784 L89.47999954223633,92.13940382003784 L89.47999954223633,92.30838298797607 L89.47999954223633,92.41016864776611 Z" /></g><g ifc:guid="3E9mjQxwr2ihkV6UIlwE36" ifc:name="Basement upper stair flight right IPE120 fireboard left" class="IfcCovering material-PROMATECT200 cut"><path d="M90.37000179290771,94.7567868232727 L90.47204494476318,94.7567868232727 L90.52000045776367,94.7567868232727 L90.52000045776367,93.16037178039551 L90.52000045776367,92.41016864776611 L90.42538166046143,92.41016864776611 L90.37000179290771,92.41016864776611 L90.37000179290771,93.89042377471924 Z" /></g><g ifc:guid="2HtNxnErbEDeDVLfbFvpEW" ifc:name="Basement upper stair flight right IPE120 fireboard right" class="IfcCovering material-PROMATECT200 cut"><path d="M89.47999954223633,94.7567868232727 L89.58204746246338,94.7567868232727 L89.63000297546387,94.7567868232727 L89.63000297546387,93.16037178039551 L89.63000297546387,92.41016864776611 L89.53537940979004,92.41016864776611 L89.47999954223633,92.41016864776611 L89.47999954223633,93.89042377471924 Z" /></g><g ifc:guid="158f97rtD5LvHMmMPprWB4" ifc:name="Basement upper stair flight transverse tie 3 fireboard bottom" class="IfcCovering material-PROMATECT200 cut"><path d="M90.32000064849854,93.6737322807312 L97.04578876495361,93.6737322807312 L97.6800012588501,93.6737322807312 L97.6800012588501,93.58057737350464 L92.85215377807617,93.58057737350464 L90.32000064849854,93.58057737350464 L90.32000064849854,93.65507364273071 Z" /></g><g ifc:guid="2mNfDVUhT9M8gNreufcz3H" ifc:name="Basement upper stair flight transverse tie 3" class="IfcBeam material-Structuralsteel cut"><path d="M92.01467514038086,94.36133623123169 L90.32000064849854,94.36133623123169 L90.32000064849854,94.37378406524658 L90.32000064849854,94.42139387130737 L96.80159091949463,94.42139387130737 L97.6800012588501,94.42139387130737 L97.6800012588501,94.37378406524658 L97.6800012588501,94.36133623123169 Z" /><path d="M90.32000064849854,93.89298677444458 L93.41406345367432,93.89298677444458 L97.6800012588501,93.89298677444458 L97.6800012588501,93.87919902801514 L97.6800012588501,93.84394645690918 L94.2753791809082,93.84394645690918 L90.32000064849854,93.84394884109497 L90.32000064849854,93.87919902801514 Z" /></g><g ifc:guid="0Ide5NKRPDKvNR2fbhIj7i" ifc:name="Basement upper stair flight transverse tie 3 fireboard right" class="IfcCovering material-PROMATECT200 cut"><path d="M97.03333377838135,94.6616268157959 L97.6800012588501,94.6616268157959 L97.6800012588501,94.64263677597046 L97.6800012588501,94.48145151138306 L92.19106674194336,94.48145151138306 L90.32000064849854,94.48145151138306 L90.32000064849854,94.52072143554688 L90.32000064849854,94.6616268157959 Z" /></g><g ifc:guid="1B54l6s3H6Buq1cBt76XC9" ifc:name="Basement upper stair flight transverse tie 3 fireboard left" class="IfcCovering material-PROMATECT200 cut"><path d="M90.9113597869873,93.76075267791748 L97.6800012588501,93.76075267791748 L97.6800012588501,93.6737322807312 L94.12527561187744,93.6737322807312 L90.32000064849854,93.6737322807312 L90.32000064849854,93.74834060668945 L90.32000064849854,93.76075267791748 Z" /></g><g ifc:guid="2kXZNYP0T38ub5l3dMSCFK" ifc:name="Basement upper stair flight left IPE120" class="IfcBeam material-Structuralsteel cut"><path d="M98.0254077911377,92.7096152305603 L98.02732944488525,92.69214391708374 L98.0370044708252,92.66600608825684 L98.04250717163086,92.65115022659302 L98.056960105896,92.63371467590332 L98.06521415710449,92.62376070022583 L98.08225154876709,92.61764287948608 L98.09200286865234,92.61414051055908 L98.23694229125977,92.61414051055908 L98.32000255584717,92.61414051055908 L98.32000255584717,92.5418496131897 L98.32000255584717,92.50042200088501 L97.91489124298096,92.50042200088501 L97.6800012588501,92.50042200088501 L97.6800012588501,92.5418472290039 L97.6800012588501,92.61414051055908 L97.8249454498291,92.61414051055908 L97.90800094604492,92.61414051055908 L97.91775703430176,92.61764287948608 L97.93478965759277,92.62376070022583 L97.94304370880127,92.63371467590332 L97.95750141143799,92.65115022659302 L97.96299934387207,92.66600608825684 L97.97267436981201,92.69214391708374 L97.97460079193115,92.7096152305603 L97.97800064086914,92.74049758911133 L97.97800064086914,93.28985929489136 L97.97800064086914,94.4264554977417 L97.97626972198486,94.44216728210449 L97.97267436981201,94.47480916976929 L97.96775341033936,94.48809623718262 L97.95750141143799,94.51580047607422 L97.9501485824585,94.524667263031 L97.93478965759277,94.5431923866272 L97.92612552642822,94.54630374908447 L97.90800094604492,94.55281019210815 L97.75375366210938,94.55281019210815 L97.6800012588501,94.55281019210815 L97.6800012588501,94.58935499191284 L97.6800012588501,94.66653108596802 L98.11433792114258,94.66653108596802 L98.32000255584717,94.66653108596802 L98.32000255584717,94.58935499191284 L98.32000255584717,94.55281019210815 L98.16575050354004,94.55281019210815 L98.09200286865234,94.55281019210815 L98.07387828826904,94.54630374908447 L98.06521415710449,94.5431923866272 L98.04985523223877,94.524667263031 L98.04250717163086,94.51580047607422 L98.03225040435791,94.48809623718262 L98.02732944488525,94.47480916976929 L98.0237340927124,94.44216728210449 L98.02200317382812,94.4264554977417 L98.02200317382812,93.28985929489136 L98.02200317382812,92.74049758911133 Z" /></g><g ifc:guid="3ptAddCtP44g_0crGmsZTV" ifc:name="Basement upper stair flight right IPE120" class="IfcBeam material-Structuralsteel cut"><path d="M90.02540588378906,92.7096176147461 L90.02732753753662,92.69214391708374 L90.03700256347656,92.66600847244263 L90.04250526428223,92.65115261077881 L90.05695819854736,92.63371706008911 L90.06521224975586,92.62376308441162 L90.08224964141846,92.61764526367188 L90.09200096130371,92.61414289474487 L90.23694038391113,92.61414289474487 L90.32000064849854,92.61414289474487 L90.32000064849854,92.54185199737549 L90.32000064849854,92.5004243850708 L89.91488933563232,92.5004243850708 L89.67999935150146,92.5004243850708 L89.67999935150146,92.5418496131897 L89.67999935150146,92.61414289474487 L89.82494354248047,92.61414289474487 L89.90799903869629,92.61414289474487 L89.91775512695312,92.61764526367188 L89.93478775024414,92.62376308441162 L89.94304180145264,92.63371706008911 L89.95749950408936,92.65115261077881 L89.96299743652344,92.66600847244263 L89.97267246246338,92.69214391708374 L89.97459888458252,92.7096176147461 L89.97799873352051,92.74049997329712 L89.97799873352051,93.28986167907715 L89.97799873352051,94.4264554977417 L89.97626781463623,94.44216728210449 L89.97267246246338,94.47480916976929 L89.96775150299072,94.48809623718262 L89.95749950408936,94.51580286026001 L89.95014667510986,94.5246696472168 L89.93478775024414,94.54319477081299 L89.92612361907959,94.54630374908447 L89.90799903869629,94.55281257629395 L89.8342514038086,94.55281257629395 L89.67999935150146,94.55281257629395 L89.67999935150146,94.58935737609863 L89.67999935150146,94.66653347015381 L90.11433601379395,94.66653347015381 L90.32000064849854,94.66653347015381 L90.32000064849854,94.58935737609863 L90.32000064849854,94.55281257629395 L90.1657485961914,94.55281257629395 L90.09200096130371,94.55281257629395 L90.07387638092041,94.54630374908447 L90.06521224975586,94.54319477081299 L90.04985332489014,94.5246696472168 L90.04250526428223,94.51580286026001 L90.03224849700928,94.48809623718262 L90.02732753753662,94.47480916976929 L90.02373218536377,94.44216728210449 L90.02200126647949,94.4264554977417 L90.02200126647949,93.28986167907715 L90.02200126647949,92.74049997329712 Z" /></g><g ifc:guid="0cpiQUhgv41RSpOHhwdMz4" ifc:name="Main chimney" class="IfcChimney material-Chimney cut"><path /><path d="M67.5,63.25000286102295 L67.5,66.67047023773193 L67.5,67.24999904632568 L71.77558422088623,67.24999904632568 L72.5,67.24999904632568 L72.5,63.82953643798828 L72.5,63.25000286102295 L68.22441577911377,63.25000286102295 Z M70.99999904632568,65.25000095367432 L70.93490600585938,65.57723999023438 L70.92388153076172,65.63268661499023 L70.73851585388184,65.91010570526123 L70.707106590271,65.95710754394531 L70.4296875,66.1424732208252 L70.38268566131592,66.17388248443604 L70.05544662475586,66.23897075653076 L70.0,66.25 L69.67276096343994,66.18490695953369 L69.61731433868408,66.17388248443604 L69.33989524841309,65.98851680755615 L69.292893409729,65.95710754394531 L69.10752773284912,65.67968845367432 L69.07611846923828,65.63268661499023 L69.01103019714355,65.30544757843018 L69.00000095367432,65.25000095367432 L69.06509399414062,64.92276191711426 L69.07611846923828,64.8673152923584 L69.26148414611816,64.5898962020874 L69.292893409729,64.54289436340332 L69.5703125,64.35752868652344 L69.61731433868408,64.3261194229126 L69.94455337524414,64.26103115081787 L70.0,64.25000190734863 L70.32723903656006,64.31509494781494 L70.38268566131592,64.3261194229126 L70.66010475158691,64.51148509979248 L70.707106590271,64.54289436340332 L70.89247226715088,64.82031345367432 L70.92388153076172,64.8673152923584 L70.98896980285645,65.19455432891846 Z" /></g><g ifc:guid="3M363Hq2LEQeAEafPpeKxJ" ifc:name="Garden facade - grey perimeter" class="IfcCovering material-Perimeterfacadefinish cut"><path d="M92.47023582458496,23.450002670288086 L24.699993133544922,23.45001220703125 L24.699993133544922,23.475208282470703 L24.699993133544922,23.550004959106445 L47.529754638671875,23.550004959106445 L115.29999732971191,23.54999542236328 L115.29999732971191,23.524799346923828 L115.29999732971191,23.450002670288086 Z" /></g><g ifc:guid="21bmopzaL14wX33$5uScVd" ifc:name="East facade - grey perimeter" class="IfcCovering material-Perimeterfacadefinish cut"><path d="M24.700002670288086,46.95931911468506 L24.700007438659668,116.44999504089355 L24.725208282470703,116.44999504089355 L24.800009727478027,116.44999504089355 L24.800004959106445,93.04067134857178 L24.800000190734863,23.54999542236328 L24.77480411529541,23.54999542236328 L24.700002670288086,23.54999542236328 Z" /></g><g ifc:guid="0BK07$L_b13xIXhPAt3MHh" ifc:name="West facade - grey perimeter" class="IfcCovering material-Perimeterfacadefinish cut"><path d="M115.29999732971191,93.04067611694336 L115.30000686645508,23.54999542236328 L115.27481079101562,23.54999542236328 L115.20000457763672,23.54999542236328 L115.20000457763672,46.95932388305664 L115.20000457763672,116.44999980926514 L115.22520065307617,116.44999980926514 L115.29999732971191,116.44999980926514 Z" /></g><g ifc:guid="0pjW0Rlxn2Lffc_W6TMaBN" ifc:name="Street facade - grey perimeter" class="IfcCovering material-Perimeterfacadefinish cut"><path d="M36.000001430511475,116.44999980926514 L27.82658100128174,116.44999980926514 L24.700002670288086,116.44999980926514 L24.700002670288086,116.52825355529785 L24.700002670288086,116.54999732971191 L27.82658100128174,116.54999732971191 L36.000001430511475,116.54999732971191 L36.000001430511475,116.53117179870605 Z" /><path d="M61.540539264678955,116.44999980926514 L58.75,116.44999980926514 L58.75,116.53117179870605 L58.75,116.54999732971191 L61.540539264678955,116.54999732971191 L73.50000381469727,116.54999732971191 L73.50000381469727,116.531081199646 L73.50000381469727,116.44999980926514 Z" /><path d="M106.46281242370605,116.44999980926514 L83.50000381469727,116.44999980926514 L83.50000381469727,116.531081199646 L83.50000381469727,116.54999732971191 L106.46281242370605,116.54999732971191 L115.30000686645508,116.54999732971191 L115.30000686645508,116.52825355529785 L115.30000686645508,116.44999980926514 Z" /></g><g class="IfcWall 2uBSPLm0n2O8oqYSzoh4U7 material-Basementwallztracenebedneni300mm 23vKQZ8wn6jQJBU6Bxd6_W 0VZG8vuZL9MRcWPgZ8uv8l cut"><path d="M29.0,59.75 L29.0,27.15 L28.196,27.15 L26.0,27.15 L26.0,50.112 L26.0,112.25 L26.0,112.85 L26.0,114.446 L26.0,115.25 L34.184,115.25 L36.0,115.25 L36.0,114.685 L36.0,112.25 L34.184,112.25 L29.0,112.25 L29.0,89.888 L29.0,62.75 L40.758,62.75 L43.5,62.75 L43.5,62.182 L43.5,59.75 L40.758,59.75 Z" /></g><g class="2alSawwpb6oBiesE3v_Zul IfcWall 2uBSPLm0n2O8oqYSzoh4U7 material-Basementwallztracenebedneni300mm 23vKQZ8wn6jQJBU6Bxd6_W 2jfwWn_4XFTvzGPFvImO8f 2bvnUXvEP4TRDcBOI76OMW 0VZG8vuZL9MRcWPgZ8uv8l cut"><path d="M71.5,49.75 L70.932,49.75 L68.5,49.75 L68.5,51.621 L68.5,59.75 L61.62,59.75 L53.5,59.75 L53.5,62.182 L53.5,62.75 L61.62,62.75 L63.5,62.75 L63.5,70.825 L63.5,72.75 L65.932,72.75 L66.5,72.75 L66.5,70.825 L66.5,62.75 L86.0,62.75 L86.0,70.825 L86.0,72.75 L88.427,72.75 L89.0,72.75 L89.0,70.825 L89.0,62.75 L96.0,62.75 L96.0,62.177 L96.0,59.75 L71.5,59.75 L71.5,51.621 Z" /></g><g class="2alSawwpb6oBiesE3v_Zul IfcWall 2uBSPLm0n2O8oqYSzoh4U7 material-Basementwallztracenebedneni300mm 23vKQZ8wn6jQJBU6Bxd6_W 2jfwWn_4XFTvzGPFvImO8f 0nooe2EKn1t8dp1NOnnzqa 2bvnUXvEP4TRDcBOI76OMW 0VZG8vuZL9MRcWPgZ8uv8l cut 0BqRnJOePFVvziurU780JC"><path d="M111.0,62.75 L111.0,112.25 L89.039,112.25 L89.0,112.25 L89.0,88.216 L89.0,82.75 L88.427,82.75 L86.0,82.75 L86.0,88.216 L86.0,112.25 L83.5,112.25 L83.5,114.682 L83.5,115.25 L89.039,115.25 L114.0,115.25 L114.0,114.446 L114.0,112.85 L114.0,112.25 L114.0,89.888 L114.0,27.75 L114.0,27.15 L114.0,26.946 L114.0,24.75 L90.422,24.75 L26.0,24.75 L26.0,25.554 L26.0,27.75 L49.578,27.75 L68.5,27.75 L68.5,37.516 L68.5,39.75 L70.932,39.75 L71.5,39.75 L71.5,37.516 L71.5,27.75 L111.0,27.75 L111.0,50.112 L111.0,59.75 L107.017,59.75 L106.0,59.75 L106.0,62.177 L106.0,62.75 L107.017,62.75 Z" /></g><g class="IfcWall material-Basementwallztracenebedneni300mm 23vKQZ8wn6jQJBU6Bxd6_W 2bvnUXvEP4TRDcBOI76OMW cut"><path d="M63.5,88.216 L63.5,112.25 L61.541,112.25 L58.75,112.25 L58.75,114.685 L58.75,115.25 L61.541,115.25 L73.5,115.25 L73.5,114.682 L73.5,112.25 L66.5,112.25 L66.5,88.216 L66.5,82.75 L65.932,82.75 L63.5,82.75 Z" /></g><g class="material-Basementlining10050mmmineralwooland125mmplasterboard IfcWall cut 2$pTvtr3X1OQ__$jJmTdCh"><path d="M106.0,58.125 L106.0,59.75 L111.0,59.75 L111.0,58.125 Z" /></g><g class="material-Basementlining10050mmmineralwooland125mmplasterboard IfcWall cut 2$pTvtr3X1OQ__$jJmTdCh"><path d="M91.54,59.75 L96.0,59.75 L96.0,58.125 L71.5,58.125 L71.5,59.75 Z" /></g><g class="material-Basementlining10050mmmineralwooland125mmplasterboard IfcWall cut 1heuxjpz96agqLlFqMNxTx"><path d="M86.0,82.75 L84.375,82.75 L84.375,88.12 L84.375,112.25 L86.0,112.25 Z" /></g><g class="IfcWall material-Basementlining10050mmmineralwooland125mmplasterboard 1k2eacUjT9nANpjACzW4CN cut 1heuxjpz96agqLlFqMNxTx"><path d="M86.0,72.75 L86.0,62.75 L84.375,62.75 L72.8,62.75 L72.8,64.375 L84.375,64.375 L84.375,72.75 Z" /></g><g class="2alSawwpb6oBiesE3v_Zul IfcWall 2uBSPLm0n2O8oqYSzoh4U7 material-Basementwallztracenebedneni300mm 23vKQZ8wn6jQJBU6Bxd6_W 2jfwWn_4XFTvzGPFvImO8f IfcMaterialLayer 0nooe2EKn1t8dp1NOnnzqa layer-material-ztracenebedneni 0VZG8vuZL9MRcWPgZ8uv8l cut 0BqRnJOePFVvziurU780JC"><path d="M89.0,112.25 L89.0,88.216 L89.0,82.75 L88.427,82.75 L86.0,82.75 L86.0,88.216 L86.0,112.25 L83.5,112.25 L83.5,114.682 L83.5,115.25 L89.039,115.25 L114.0,115.25 L114.0,114.446 L114.0,112.85 L114.0,112.25 L114.0,89.888 L114.0,27.75 L114.0,27.15 L114.0,26.946 L114.0,24.75 L90.422,24.75 L26.0,24.75 L26.0,25.554 L26.0,27.15 L26.0,27.75 L26.0,50.112 L26.0,112.25 L26.0,112.85 L26.0,114.446 L26.0,115.25 L34.184,115.25 L36.0,115.25 L36.0,114.685 L36.0,112.25 L34.184,112.25 L29.0,112.25 L29.0,89.888 L29.0,62.75 L40.758,62.75 L43.5,62.75 L43.5,62.182 L43.5,59.75 L40.758,59.75 L29.0,59.75 L29.0,27.75 L49.578,27.75 L68.5,27.75 L68.5,37.516 L68.5,39.75 L70.932,39.75 L71.5,39.75 L71.5,37.516 L71.5,27.75 L111.0,27.75 L111.0,50.112 L111.0,59.75 L107.017,59.75 L106.0,59.75 L106.0,62.177 L106.0,62.75 L107.017,62.75 L111.0,62.75 L111.0,112.25 L89.039,112.25 Z" /></g><g class="2alSawwpb6oBiesE3v_Zul IfcWall 2uBSPLm0n2O8oqYSzoh4U7 material-Basementwallztracenebedneni300mm 23vKQZ8wn6jQJBU6Bxd6_W 2jfwWn_4XFTvzGPFvImO8f IfcMaterialLayer 0nooe2EKn1t8dp1NOnnzqa layer-material-ztracenebedneni 2bvnUXvEP4TRDcBOI76OMW 0VZG8vuZL9MRcWPgZ8uv8l cut 0BqRnJOePFVvziurU780JC"><path d="M71.5,49.75 L70.932,49.75 L68.5,49.75 L68.5,51.621 L68.5,59.75 L61.62,59.75 L53.5,59.75 L53.5,62.182 L53.5,62.75 L61.62,62.75 L63.5,62.75 L63.5,70.825 L63.5,72.75 L65.932,72.75 L66.5,72.75 L66.5,70.825 L66.5,62.75 L86.0,62.75 L86.0,70.825 L86.0,72.75 L88.427,72.75 L89.0,72.75 L89.0,70.825 L89.0,62.75 L96.0,62.75 L96.0,62.177 L96.0,59.75 L71.5,59.75 L71.5,51.621 Z" /></g><g class="IfcWall material-Basementwallztracenebedneni300mm 23vKQZ8wn6jQJBU6Bxd6_W IfcMaterialLayer layer-material-ztracenebedneni 2bvnUXvEP4TRDcBOI76OMW cut"><path d="M63.5,88.216 L63.5,112.25 L61.541,112.25 L58.75,112.25 L58.75,114.685 L58.75,115.25 L61.541,115.25 L73.5,115.25 L73.5,114.682 L73.5,112.25 L66.5,112.25 L66.5,88.216 L66.5,82.75 L65.932,82.75 L63.5,82.75 Z" /></g><g class="layer-material-Basementliningmineralwool IfcWall 2$pTvtr3X1OQ__$jJmTdCh IfcMaterialLayer material-Basementlining10050mmmineralwooland125mmplasterboard cut"><path d="M111.0,58.25 L106.0,58.25 L106.0,58.75 L106.0,59.75 L111.0,59.75 L111.0,58.75 Z" /></g><g class="layer-material-Basementliningmineralwool IfcWall 2$pTvtr3X1OQ__$jJmTdCh IfcMaterialLayer material-Basementlining10050mmmineralwooland125mmplasterboard cut"><path d="M96.0,58.25 L71.5,58.25 L71.5,58.75 L71.5,59.75 L91.54,59.75 L96.0,59.75 L96.0,58.75 Z" /></g><g class="layer-material-Basementliningmineralwool IfcWall IfcMaterialLayer material-Basementlining10050mmmineralwooland125mmplasterboard cut 1heuxjpz96agqLlFqMNxTx"><path d="M84.5,82.75 L84.5,112.25 L85.0,112.25 L86.0,112.25 L86.0,82.75 L85.0,82.75 Z" /></g><g class="layer-material-Basementliningmineralwool IfcWall IfcMaterialLayer material-Basementlining10050mmmineralwooland125mmplasterboard cut 1heuxjpz96agqLlFqMNxTx"><path d="M84.5,62.75 L84.5,72.75 L85.0,72.75 L86.0,72.75 L86.0,62.75 L85.0,62.75 Z" /></g><g class="layer-material-Basementliningmineralwool IfcWall IfcMaterialLayer material-Basementlining10050mmmineralwooland125mmplasterboard 1k2eacUjT9nANpjACzW4CN cut"><path d="M72.8,64.25 L84.375,64.25 L84.375,63.75 L84.375,62.75 L72.8,62.75 L72.8,63.75 Z" /></g><g class="IfcWall 2$pTvtr3X1OQ__$jJmTdCh IfcMaterialLayer material-Basementlining10050mmmineralwooland125mmplasterboard cut layer-material-SDK"><path d="M96.0,58.125 L71.5,58.125 L71.5,58.25 L96.0,58.25 Z" /></g><g class="IfcWall 2$pTvtr3X1OQ__$jJmTdCh IfcMaterialLayer material-Basementlining10050mmmineralwooland125mmplasterboard cut layer-material-SDK"><path d="M106.0,58.125 L106.0,58.25 L111.0,58.25 L111.0,58.125 Z" /></g><g class="IfcWall IfcMaterialLayer material-Basementlining10050mmmineralwooland125mmplasterboard 1heuxjpz96agqLlFqMNxTx cut layer-material-SDK"><path d="M84.375,82.75 L84.375,88.12 L84.375,112.25 L84.5,112.25 L84.5,82.75 Z" /></g><g class="IfcWall IfcMaterialLayer material-Basementlining10050mmmineralwooland125mmplasterboard 1k2eacUjT9nANpjACzW4CN 1heuxjpz96agqLlFqMNxTx cut layer-material-SDK"><path d="M84.5,72.75 L84.5,62.75 L84.375,62.75 L84.375,64.25 L72.8,64.25 L72.8,64.375 L84.375,64.375 L84.375,72.75 Z" /></g></g>
+    <g ifc:guid="3zU36SSfP0$h1U1zdJthdU" ifc:name="Basement upper stair flight Flight" class="IfcStairFlight material-Wood cut" /><g ifc:guid="0bCOyTSe9Alv8Al29RNRca" ifc:name="Basement middle landing - flight gap railing" class="IfcRailing material-Wood cut"><path d="M99.80000019073486,102.17499732971191 L99.80000019073486,102.07092761993408 L99.80000019073486,101.92499876022339 L99.22116756439209,101.92499876022339 L98.69999885559082,101.92499876022339 L98.69999885559082,102.081298828125 L98.69999885559082,102.17499732971191 L99.26886558532715,102.17499732971191 Z" /></g><g ifc:guid="0ZsNN3bnj1ZxMLd1nobATo" ifc:name="Basement lower flight railing" class="IfcRailing material-Wood cut"><path d="M99.6750020980835,101.74999713897705 L99.77907180786133,101.74999713897705 L99.92500305175781,101.74999713897705 L99.92500305175781,99.00137424468994 L99.92500305175781,96.37003421783447 L99.77463245391846,96.37003421783447 L99.6750020980835,96.37003421783447 Z" /><path d="M99.50000286102295,95.01753091812134 L99.50000286102295,95.33225059509277 L99.50000286102295,95.61864376068115 L99.82632637023926,95.61864376068115 L100.10000228881836,95.61864376068115 L100.10000228881836,95.30508041381836 L100.10000228881836,95.01753091812134 L99.79925632476807,95.01753091812134 Z" /></g><g ifc:guid="0dn7XJfBrEfAAkyPC6yGU0" ifc:name="Basement upper flight railing" class="IfcRailing material-Wood cut"><path d="M98.57500076293945,99.60602760314941 L98.57500076293945,100.4767107963562 L98.57500076293945,101.74999713897705 L98.78352642059326,101.74999713897705 L98.82500171661377,101.74999713897705 L98.82500171661377,99.60602760314941 L98.79664421081543,99.60602760314941 Z" /></g><g ifc:guid="2M7PHNdhvCmfEeshwY8pVk" ifc:name="Basement upper stair flight left IPE120 fireboard top" class="IfcCovering material-PROMATECT200 cut"><path d="M97.48000144958496,95.02755165100098 L98.19258213043213,95.02755165100098 L98.5200023651123,95.02755165100098 L98.5200023651123,94.84202861785889 L98.5200023651123,94.7567868232727 L97.81248569488525,94.7567868232727 L97.48000144958496,94.7567868232727 L97.48000144958496,94.94098663330078 Z" /></g><g ifc:guid="0Cx_QECS53bfgh8uTQKgKi" ifc:name="Basement upper stair flight left IPE120 fireboard bottom" class="IfcCovering material-PROMATECT200 cut"><path d="M98.1360387802124,92.41016864776611 L98.5200023651123,92.41016864776611 L98.5200023651123,92.30838298797607 L98.5200023651123,92.13940382003784 L97.87095069885254,92.13940382003784 L97.48000144958496,92.13940382003784 L97.48000144958496,92.30838298797607 L97.48000144958496,92.41016864776611 Z" /></g><g ifc:guid="1Fq34kcmH8Ix_KErThQEJ1" ifc:name="Basement upper stair flight left IPE120 fireboard left" class="IfcCovering material-PROMATECT200 cut"><path d="M98.36999893188477,94.7567868232727 L98.47204685211182,94.7567868232727 L98.5200023651123,94.7567868232727 L98.5200023651123,93.16037178039551 L98.5200023651123,92.41016864776611 L98.42537879943848,92.41016864776611 L98.36999893188477,92.41016864776611 L98.36999893188477,93.89042377471924 Z" /></g><g ifc:guid="2WdkCz11r4pwrElmF5J4Vp" ifc:name="Basement upper stair flight left IPE120 fireboard right" class="IfcCovering material-PROMATECT200 cut"><path d="M97.48000144958496,94.7567868232727 L97.58204460144043,94.7567868232727 L97.63000011444092,94.7567868232727 L97.63000011444092,93.16037178039551 L97.63000011444092,92.41016864776611 L97.53538131713867,92.41016864776611 L97.48000144958496,92.41016864776611 L97.48000144958496,93.89042377471924 Z" /></g><g ifc:guid="2uR_RS6117LAHeF8FbwJLW" ifc:name="Basement upper stair flight left IPE120 seat 3 left fireboard" class="IfcCovering material-PROMATECTH cut"><path d="M98.4434700012207,95.02754926681519 L98.36999893188477,95.02754926681519 L98.36999893188477,96.34999752044678 L98.44653129577637,96.34999752044678 L98.5200023651123,96.34999752044678 L98.5200023651123,95.02754926681519 Z" /></g><g ifc:guid="0yDr2c6JHAVRfLOey0bk6b" ifc:name="Basement upper stair flight left IPE120 timber seat 3" class="IfcBuildingElementPart material-Wood cut"><path d="M97.9924488067627,95.02754926681519 L97.63000011444092,95.02754926681519 L97.63000011444092,96.34999752044678 L98.00755023956299,96.34999752044678 L98.36999893188477,96.34999752044678 L98.36999893188477,95.02754926681519 Z" /></g><g ifc:guid="2u_k62$a553uVLM6rOTmKe" ifc:name="Basement upper stair flight left IPE120 seat 3 front fireboard" class="IfcCovering material-PROMATECTH cut"><path d="M98.5200023651123,96.19999885559082 L97.95817852020264,96.19999885559082 L97.48000144958496,96.19999885559082 L97.48000144958496,96.26896619796753 L97.48000144958496,96.34999752044678 L98.01061630249023,96.34999752044678 L98.5200023651123,96.34999752044678 L98.5200023651123,96.27652883529663 Z" /></g><g ifc:guid="36zMpVwtL8WwE8lm8mtJdH" ifc:name="Basement upper stair flight left IPE120 seat 3 right fireboard" class="IfcCovering material-PROMATECTH cut"><path d="M97.5534725189209,95.02754926681519 L97.48000144958496,95.02754926681519 L97.48000144958496,96.34999752044678 L97.55652904510498,96.34999752044678 L97.63000011444092,96.34999752044678 L97.63000011444092,95.02754926681519 Z" /></g><g ifc:guid="0oL3h8cdvBrOfVGGIs3Gk3" ifc:name="Basement upper stair flight right IPE120 fireboard bottom" class="IfcCovering material-PROMATECT200 cut"><path d="M90.13603687286377,92.41016864776611 L90.52000045776367,92.41016864776611 L90.52000045776367,92.30838298797607 L90.52000045776367,92.13940382003784 L89.8709487915039,92.13940382003784 L89.47999954223633,92.13940382003784 L89.47999954223633,92.30838298797607 L89.47999954223633,92.41016864776611 Z" /></g><g ifc:guid="2cucOYotX7fxJLFCXh9nI$" ifc:name="Basement upper stair flight right IPE120 fireboard left" class="IfcCovering material-PROMATECT200 cut"><path d="M90.37000179290771,94.7567868232727 L90.47204494476318,94.7567868232727 L90.52000045776367,94.7567868232727 L90.52000045776367,93.16037178039551 L90.52000045776367,92.41016864776611 L90.42538166046143,92.41016864776611 L90.37000179290771,92.41016864776611 L90.37000179290771,93.89042377471924 Z" /></g><g ifc:guid="2jrxJCGA50bAzf7by$82Sw" ifc:name="Basement upper stair flight right IPE120 fireboard right" class="IfcCovering material-PROMATECT200 cut"><path d="M89.47999954223633,94.7567868232727 L89.58204746246338,94.7567868232727 L89.63000297546387,94.7567868232727 L89.63000297546387,93.16037178039551 L89.63000297546387,92.41016864776611 L89.53537940979004,92.41016864776611 L89.47999954223633,92.41016864776611 L89.47999954223633,93.89042377471924 Z" /></g><g ifc:guid="0DRuY2ITPCufEyKYaWCYs4" ifc:name="Basement upper stair flight right IPE120 fireboard top" class="IfcCovering material-PROMATECT200 cut"><path d="M89.47999954223633,95.02755165100098 L90.1925802230835,95.02755165100098 L90.52000045776367,95.02755165100098 L90.52000045776367,94.84202861785889 L90.52000045776367,94.7567868232727 L89.81248378753662,94.7567868232727 L89.47999954223633,94.7567868232727 L89.47999954223633,94.94098663330078 Z" /></g><g ifc:guid="3Nxoi9YVT9Wghc$cabu9FL" ifc:name="Basement upper stair flight right IPE120 timber seat 3" class="IfcBuildingElementPart material-Wood cut"><path d="M89.99245166778564,95.02754926681519 L89.63000297546387,95.02754926681519 L89.63000297546387,96.34999752044678 L90.00755310058594,96.34999752044678 L90.37000179290771,96.34999752044678 L90.37000179290771,95.02754926681519 Z" /></g><g ifc:guid="1$4VWMY4PBEP9IJp5Z7uc6" ifc:name="Basement upper stair flight right IPE120 seat 3 left fireboard" class="IfcCovering material-PROMATECTH cut"><path d="M90.44347286224365,95.02754926681519 L90.37000179290771,95.02754926681519 L90.37000179290771,96.34999752044678 L90.44652938842773,96.34999752044678 L90.52000045776367,96.34999752044678 L90.52000045776367,95.02754926681519 Z" /></g><g ifc:guid="3JY_6dClD0uwSCPDp6h1py" ifc:name="Basement upper stair flight right IPE120 seat 3 right fireboard" class="IfcCovering material-PROMATECTH cut"><path d="M89.55347061157227,95.02754926681519 L89.47999954223633,95.02754926681519 L89.47999954223633,96.34999752044678 L89.55653190612793,96.34999752044678 L89.63000297546387,96.34999752044678 L89.63000297546387,95.02754926681519 Z" /></g><g ifc:guid="2hfD8bY_L6Kg6A1C5t8b7r" ifc:name="Basement upper stair flight right IPE120 seat 3 front fireboard" class="IfcCovering material-PROMATECTH cut"><path d="M90.52000045776367,96.19999885559082 L89.958176612854,96.19999885559082 L89.47999954223633,96.19999885559082 L89.47999954223633,96.26896619796753 L89.47999954223633,96.34999752044678 L90.0106143951416,96.34999752044678 L90.52000045776367,96.34999752044678 L90.52000045776367,96.27652883529663 Z" /></g><g ifc:guid="3yu46SBL18MRSAaH_YpzTm" ifc:name="Basement upper stair flight transverse tie 3 fireboard bottom" class="IfcCovering material-PROMATECT200 cut"><path d="M90.32000064849854,93.6737322807312 L97.04578876495361,93.6737322807312 L97.6800012588501,93.6737322807312 L97.6800012588501,93.58057737350464 L92.85215377807617,93.58057737350464 L90.32000064849854,93.58057737350464 L90.32000064849854,93.65507364273071 Z" /></g><g ifc:guid="03c16oW25AHQMFShgrfSRs" ifc:name="Basement upper stair flight transverse tie 3 fireboard right" class="IfcCovering material-PROMATECT200 cut"><path d="M97.03333377838135,94.6616268157959 L97.6800012588501,94.6616268157959 L97.6800012588501,94.64263677597046 L97.6800012588501,94.48145151138306 L92.19106674194336,94.48145151138306 L90.32000064849854,94.48145151138306 L90.32000064849854,94.52072143554688 L90.32000064849854,94.6616268157959 Z" /></g><g ifc:guid="0hj7LUHY10k9opicndbt5e" ifc:name="Basement upper stair flight transverse tie 3 fireboard left" class="IfcCovering material-PROMATECT200 cut"><path d="M90.9113597869873,93.76075267791748 L97.6800012588501,93.76075267791748 L97.6800012588501,93.6737322807312 L94.12527561187744,93.6737322807312 L90.32000064849854,93.6737322807312 L90.32000064849854,93.74834060668945 L90.32000064849854,93.76075267791748 Z" /></g><g ifc:guid="01lumoQzjADgP2k7mwS4bt" ifc:name="Basement upper stair flight transverse tie 3" class="IfcBeam material-Structuralsteel cut"><path d="M92.01467514038086,94.36133623123169 L90.32000064849854,94.36133623123169 L90.32000064849854,94.37378406524658 L90.32000064849854,94.42139387130737 L96.80159091949463,94.42139387130737 L97.6800012588501,94.42139387130737 L97.6800012588501,94.37378406524658 L97.6800012588501,94.36133623123169 Z" /><path d="M90.32000064849854,93.89298677444458 L93.41406345367432,93.89298677444458 L97.6800012588501,93.89298677444458 L97.6800012588501,93.87919902801514 L97.6800012588501,93.84394645690918 L94.2753791809082,93.84394645690918 L90.32000064849854,93.84394884109497 L90.32000064849854,93.87919902801514 Z" /></g><g ifc:guid="2baaD1S5LEBPzZwWJjKOi7" ifc:name="Basement upper stair flight left IPE120" class="IfcBeam material-Structuralsteel cut"><path d="M98.0254077911377,92.7096152305603 L98.02732944488525,92.69214391708374 L98.0370044708252,92.66600608825684 L98.04250717163086,92.65115022659302 L98.056960105896,92.63371467590332 L98.06521415710449,92.62376070022583 L98.08225154876709,92.61764287948608 L98.09200286865234,92.61414051055908 L98.23694229125977,92.61414051055908 L98.32000255584717,92.61414051055908 L98.32000255584717,92.5418496131897 L98.32000255584717,92.50042200088501 L97.91489124298096,92.50042200088501 L97.6800012588501,92.50042200088501 L97.6800012588501,92.5418472290039 L97.6800012588501,92.61414051055908 L97.8249454498291,92.61414051055908 L97.90800094604492,92.61414051055908 L97.91775703430176,92.61764287948608 L97.93478965759277,92.62376070022583 L97.94304370880127,92.63371467590332 L97.95750141143799,92.65115022659302 L97.96299934387207,92.66600608825684 L97.97267436981201,92.69214391708374 L97.97460079193115,92.7096152305603 L97.97800064086914,92.74049758911133 L97.97800064086914,93.28985929489136 L97.97800064086914,94.4264554977417 L97.97626972198486,94.44216728210449 L97.97267436981201,94.47480916976929 L97.96775341033936,94.48809623718262 L97.95750141143799,94.51580047607422 L97.9501485824585,94.524667263031 L97.93478965759277,94.5431923866272 L97.92612552642822,94.54630374908447 L97.90800094604492,94.55281019210815 L97.75375366210938,94.55281019210815 L97.6800012588501,94.55281019210815 L97.6800012588501,94.58935499191284 L97.6800012588501,94.66653108596802 L98.11433792114258,94.66653108596802 L98.32000255584717,94.66653108596802 L98.32000255584717,94.58935499191284 L98.32000255584717,94.55281019210815 L98.16575050354004,94.55281019210815 L98.09200286865234,94.55281019210815 L98.07387828826904,94.54630374908447 L98.06521415710449,94.5431923866272 L98.04985523223877,94.524667263031 L98.04250717163086,94.51580047607422 L98.03225040435791,94.48809623718262 L98.02732944488525,94.47480916976929 L98.0237340927124,94.44216728210449 L98.02200317382812,94.4264554977417 L98.02200317382812,93.28985929489136 L98.02200317382812,92.74049758911133 Z" /></g><g ifc:guid="2A5L47i9bDYgw7ZfXLjDC6" ifc:name="Basement upper stair flight right IPE120" class="IfcBeam material-Structuralsteel cut"><path d="M90.02540588378906,92.7096176147461 L90.02732753753662,92.69214391708374 L90.03700256347656,92.66600847244263 L90.04250526428223,92.65115261077881 L90.05695819854736,92.63371706008911 L90.06521224975586,92.62376308441162 L90.08224964141846,92.61764526367188 L90.09200096130371,92.61414289474487 L90.23694038391113,92.61414289474487 L90.32000064849854,92.61414289474487 L90.32000064849854,92.54185199737549 L90.32000064849854,92.5004243850708 L89.91488933563232,92.5004243850708 L89.67999935150146,92.5004243850708 L89.67999935150146,92.5418496131897 L89.67999935150146,92.61414289474487 L89.82494354248047,92.61414289474487 L89.90799903869629,92.61414289474487 L89.91775512695312,92.61764526367188 L89.93478775024414,92.62376308441162 L89.94304180145264,92.63371706008911 L89.95749950408936,92.65115261077881 L89.96299743652344,92.66600847244263 L89.97267246246338,92.69214391708374 L89.97459888458252,92.7096176147461 L89.97799873352051,92.74049997329712 L89.97799873352051,93.28986167907715 L89.97799873352051,94.4264554977417 L89.97626781463623,94.44216728210449 L89.97267246246338,94.47480916976929 L89.96775150299072,94.48809623718262 L89.95749950408936,94.51580286026001 L89.95014667510986,94.5246696472168 L89.93478775024414,94.54319477081299 L89.92612361907959,94.54630374908447 L89.90799903869629,94.55281257629395 L89.8342514038086,94.55281257629395 L89.67999935150146,94.55281257629395 L89.67999935150146,94.58935737609863 L89.67999935150146,94.66653347015381 L90.11433601379395,94.66653347015381 L90.32000064849854,94.66653347015381 L90.32000064849854,94.58935737609863 L90.32000064849854,94.55281257629395 L90.1657485961914,94.55281257629395 L90.09200096130371,94.55281257629395 L90.07387638092041,94.54630374908447 L90.06521224975586,94.54319477081299 L90.04985332489014,94.5246696472168 L90.04250526428223,94.51580286026001 L90.03224849700928,94.48809623718262 L90.02732753753662,94.47480916976929 L90.02373218536377,94.44216728210449 L90.02200126647949,94.4264554977417 L90.02200126647949,93.28986167907715 L90.02200126647949,92.74049997329712 Z" /></g><g ifc:guid="3OHfKdYbPCsgrjhhtmtUPw" ifc:name="Main chimney" class="IfcChimney material-Chimney cut"><path /><path d="M67.5,63.25000286102295 L67.5,66.67047023773193 L67.5,67.24999904632568 L71.77558422088623,67.24999904632568 L72.5,67.24999904632568 L72.5,63.82953643798828 L72.5,63.25000286102295 L68.22441577911377,63.25000286102295 Z M70.99999904632568,65.25000095367432 L70.93490600585938,65.57723999023438 L70.92388153076172,65.63268661499023 L70.73851585388184,65.91010570526123 L70.707106590271,65.95710754394531 L70.4296875,66.1424732208252 L70.38268566131592,66.17388248443604 L70.05544662475586,66.23897075653076 L70.0,66.25 L69.67276096343994,66.18490695953369 L69.61731433868408,66.17388248443604 L69.33989524841309,65.98851680755615 L69.292893409729,65.95710754394531 L69.10752773284912,65.67968845367432 L69.07611846923828,65.63268661499023 L69.01103019714355,65.30544757843018 L69.00000095367432,65.25000095367432 L69.06509399414062,64.92276191711426 L69.07611846923828,64.8673152923584 L69.26148414611816,64.5898962020874 L69.292893409729,64.54289436340332 L69.5703125,64.35752868652344 L69.61731433868408,64.3261194229126 L69.94455337524414,64.26103115081787 L70.0,64.25000190734863 L70.32723903656006,64.31509494781494 L70.38268566131592,64.3261194229126 L70.66010475158691,64.51148509979248 L70.707106590271,64.54289436340332 L70.89247226715088,64.82031345367432 L70.92388153076172,64.8673152923584 L70.98896980285645,65.19455432891846 Z" /></g><g ifc:guid="19HuK7f11B78GTMfEcTiqt" ifc:name="Garden facade - grey perimeter" class="IfcCovering material-Perimeterfacadefinish cut"><path d="M92.47023582458496,23.450002670288086 L24.699993133544922,23.45001220703125 L24.699993133544922,23.475208282470703 L24.699993133544922,23.550004959106445 L47.529754638671875,23.550004959106445 L115.29999732971191,23.54999542236328 L115.29999732971191,23.524799346923828 L115.29999732971191,23.450002670288086 Z" /></g><g ifc:guid="0smtC6I$X6NgWo1c5hqHju" ifc:name="East facade - grey perimeter" class="IfcCovering material-Perimeterfacadefinish cut"><path d="M24.700002670288086,46.95931911468506 L24.700007438659668,116.44999504089355 L24.725208282470703,116.44999504089355 L24.800009727478027,116.44999504089355 L24.800004959106445,93.04067134857178 L24.800000190734863,23.54999542236328 L24.77480411529541,23.54999542236328 L24.700002670288086,23.54999542236328 Z" /></g><g ifc:guid="0$$vBc8a9ETQlctq2kDVYI" ifc:name="West facade - grey perimeter" class="IfcCovering material-Perimeterfacadefinish cut"><path d="M115.29999732971191,93.04067611694336 L115.30000686645508,23.54999542236328 L115.27481079101562,23.54999542236328 L115.20000457763672,23.54999542236328 L115.20000457763672,46.95932388305664 L115.20000457763672,116.44999980926514 L115.22520065307617,116.44999980926514 L115.29999732971191,116.44999980926514 Z" /></g><g ifc:guid="0PF5HicF5Eb8iTQR2Vfthz" ifc:name="Street facade - grey perimeter" class="IfcCovering material-Perimeterfacadefinish cut"><path d="M36.000001430511475,116.44999980926514 L27.82658100128174,116.44999980926514 L24.700002670288086,116.44999980926514 L24.700002670288086,116.52825355529785 L24.700002670288086,116.54999732971191 L27.82658100128174,116.54999732971191 L36.000001430511475,116.54999732971191 L36.000001430511475,116.53117179870605 Z" /><path d="M61.540539264678955,116.44999980926514 L58.75,116.44999980926514 L58.75,116.53117179870605 L58.75,116.54999732971191 L61.540539264678955,116.54999732971191 L73.50000381469727,116.54999732971191 L73.50000381469727,116.531081199646 L73.50000381469727,116.44999980926514 Z" /><path d="M106.46281242370605,116.44999980926514 L83.50000381469727,116.44999980926514 L83.50000381469727,116.531081199646 L83.50000381469727,116.54999732971191 L106.46281242370605,116.54999732971191 L115.30000686645508,116.54999732971191 L115.30000686645508,116.52825355529785 L115.30000686645508,116.44999980926514 Z" /></g><g class="IfcWall cut 3_ElL1t6jDwe7Tsgv3VLww 2XV9XIwlv1G8NAZGtIvIaj 3Lmx8TKZz80BlIfbm$$KN$ material-Basementwallztracenebedneni300mm"><path d="M29.0,59.75 L29.0,27.15 L28.196,27.15 L26.0,27.15 L26.0,50.112 L26.0,112.25 L26.0,112.85 L26.0,114.446 L26.0,115.25 L34.184,115.25 L36.0,115.25 L36.0,114.685 L36.0,112.25 L34.184,112.25 L29.0,112.25 L29.0,89.888 L29.0,62.75 L40.758,62.75 L43.5,62.75 L43.5,62.182 L43.5,59.75 L40.758,59.75 Z" /></g><g class="IfcWall cut 3_ElL1t6jDwe7Tsgv3VLww 2XV9XIwlv1G8NAZGtIvIaj 1Dkw0IboX03uttOSW2b1rk 2K5YTHxqH3teYFLhxm2z2J 3Lmx8TKZz80BlIfbm$$KN$ material-Basementwallztracenebedneni300mm 2NBT1_XBr8p8S5Zgy5wwRp"><path d="M71.5,49.75 L70.932,49.75 L68.5,49.75 L68.5,51.621 L68.5,59.75 L61.62,59.75 L53.5,59.75 L53.5,62.182 L53.5,62.75 L61.62,62.75 L63.5,62.75 L63.5,70.825 L63.5,72.75 L65.932,72.75 L66.5,72.75 L66.5,70.825 L66.5,62.75 L86.0,62.75 L86.0,70.825 L86.0,72.75 L88.427,72.75 L89.0,72.75 L89.0,70.825 L89.0,62.75 L96.0,62.75 L96.0,62.177 L96.0,59.75 L71.5,59.75 L71.5,51.621 Z" /></g><g class="IfcWall cut 3_ElL1t6jDwe7Tsgv3VLww 2XV9XIwlv1G8NAZGtIvIaj 1Dkw0IboX03uttOSW2b1rk 2K5YTHxqH3teYFLhxm2z2J 1IJXa7RfP6sfkBUF$JOtIZ 3Lmx8TKZz80BlIfbm$$KN$ 1h2VaPZonC985lRNGZjhLp material-Basementwallztracenebedneni300mm 2NBT1_XBr8p8S5Zgy5wwRp"><path d="M111.0,62.75 L111.0,112.25 L89.039,112.25 L89.0,112.25 L89.0,88.216 L89.0,82.75 L88.427,82.75 L86.0,82.75 L86.0,88.216 L86.0,112.25 L83.5,112.25 L83.5,114.682 L83.5,115.25 L89.039,115.25 L114.0,115.25 L114.0,114.446 L114.0,112.85 L114.0,112.25 L114.0,89.888 L114.0,27.75 L114.0,27.15 L114.0,26.946 L114.0,24.75 L90.422,24.75 L26.0,24.75 L26.0,25.554 L26.0,27.75 L49.578,27.75 L68.5,27.75 L68.5,37.516 L68.5,39.75 L70.932,39.75 L71.5,39.75 L71.5,37.516 L71.5,27.75 L111.0,27.75 L111.0,50.112 L111.0,59.75 L107.017,59.75 L106.0,59.75 L106.0,62.177 L106.0,62.75 L107.017,62.75 Z" /></g><g class="IfcWall cut 3Lmx8TKZz80BlIfbm$$KN$ material-Basementwallztracenebedneni300mm 2NBT1_XBr8p8S5Zgy5wwRp"><path d="M66.5,112.25 L66.5,88.216 L66.5,82.75 L65.932,82.75 L63.5,82.75 L63.5,88.216 L63.5,112.25 L61.541,112.25 L58.75,112.25 L58.75,114.685 L58.75,115.25 L61.541,115.25 L73.5,115.25 L73.5,114.682 L73.5,112.25 Z" /></g><g class="material-Basementlining10050mmmineralwooland125mmplasterboard 0MXFC2h153lRk2UjKEGNN1 IfcWall cut"><path d="M86.0,82.75 L84.375,82.75 L84.375,88.12 L84.375,112.25 L86.0,112.25 Z" /></g><g class="IfcWall cut material-Basementlining10050mmmineralwooland125mmplasterboard 0MXFC2h153lRk2UjKEGNN1 0n52EFLgP4pwQ1iSQCtUEr"><path d="M86.0,72.75 L86.0,62.75 L84.375,62.75 L72.8,62.75 L72.8,64.375 L84.375,64.375 L84.375,72.75 Z" /></g><g class="material-Basementlining10050mmmineralwooland125mmplasterboard 14aoHbEM92xgPptqBqSi2X IfcWall cut"><path d="M106.0,58.125 L106.0,59.75 L111.0,59.75 L111.0,58.125 Z" /></g><g class="material-Basementlining10050mmmineralwooland125mmplasterboard 14aoHbEM92xgPptqBqSi2X IfcWall cut"><path d="M91.54,59.75 L96.0,59.75 L96.0,58.125 L71.5,58.125 L71.5,59.75 Z" /></g><g class="IfcWall IfcMaterialLayer cut 3_ElL1t6jDwe7Tsgv3VLww layer-material-ztracenebedneni 2XV9XIwlv1G8NAZGtIvIaj 1Dkw0IboX03uttOSW2b1rk 1IJXa7RfP6sfkBUF$JOtIZ 2K5YTHxqH3teYFLhxm2z2J 1h2VaPZonC985lRNGZjhLp 3Lmx8TKZz80BlIfbm$$KN$ material-Basementwallztracenebedneni300mm"><path d="M89.0,112.25 L89.0,88.216 L89.0,82.75 L88.427,82.75 L86.0,82.75 L86.0,88.216 L86.0,112.25 L83.5,112.25 L83.5,114.682 L83.5,115.25 L89.039,115.25 L114.0,115.25 L114.0,114.446 L114.0,112.85 L114.0,112.25 L114.0,89.888 L114.0,27.75 L114.0,27.15 L114.0,26.946 L114.0,24.75 L90.422,24.75 L26.0,24.75 L26.0,25.554 L26.0,27.15 L26.0,27.75 L26.0,50.112 L26.0,112.25 L26.0,112.85 L26.0,114.446 L26.0,115.25 L34.184,115.25 L36.0,115.25 L36.0,114.685 L36.0,112.25 L34.184,112.25 L29.0,112.25 L29.0,89.888 L29.0,62.75 L40.758,62.75 L43.5,62.75 L43.5,62.182 L43.5,59.75 L40.758,59.75 L29.0,59.75 L29.0,27.75 L49.578,27.75 L68.5,27.75 L68.5,37.516 L68.5,39.75 L70.932,39.75 L71.5,39.75 L71.5,37.516 L71.5,27.75 L111.0,27.75 L111.0,50.112 L111.0,59.75 L107.017,59.75 L106.0,59.75 L106.0,62.177 L106.0,62.75 L107.017,62.75 L111.0,62.75 L111.0,112.25 L89.039,112.25 Z" /></g><g class="IfcWall IfcMaterialLayer cut 2XV9XIwlv1G8NAZGtIvIaj 1IJXa7RfP6sfkBUF$JOtIZ 2K5YTHxqH3teYFLhxm2z2J 3Lmx8TKZz80BlIfbm$$KN$ 3_ElL1t6jDwe7Tsgv3VLww layer-material-ztracenebedneni 1Dkw0IboX03uttOSW2b1rk 1h2VaPZonC985lRNGZjhLp material-Basementwallztracenebedneni300mm 2NBT1_XBr8p8S5Zgy5wwRp"><path d="M71.5,49.75 L70.932,49.75 L68.5,49.75 L68.5,51.621 L68.5,59.75 L61.62,59.75 L53.5,59.75 L53.5,62.182 L53.5,62.75 L61.62,62.75 L63.5,62.75 L63.5,70.825 L63.5,72.75 L65.932,72.75 L66.5,72.75 L66.5,70.825 L66.5,62.75 L86.0,62.75 L86.0,70.825 L86.0,72.75 L88.427,72.75 L89.0,72.75 L89.0,70.825 L89.0,62.75 L96.0,62.75 L96.0,62.177 L96.0,59.75 L71.5,59.75 L71.5,51.621 Z" /></g><g class="IfcWall IfcMaterialLayer cut layer-material-ztracenebedneni 3Lmx8TKZz80BlIfbm$$KN$ material-Basementwallztracenebedneni300mm 2NBT1_XBr8p8S5Zgy5wwRp"><path d="M66.5,112.25 L66.5,88.216 L66.5,82.75 L65.932,82.75 L63.5,82.75 L63.5,88.216 L63.5,112.25 L61.541,112.25 L58.75,112.25 L58.75,114.685 L58.75,115.25 L61.541,115.25 L73.5,115.25 L73.5,114.682 L73.5,112.25 Z" /></g><g class="cut IfcWall IfcMaterialLayer material-Basementlining10050mmmineralwooland125mmplasterboard layer-material-Basementliningmineralwool 0MXFC2h153lRk2UjKEGNN1"><path d="M84.5,82.75 L84.5,112.25 L85.0,112.25 L86.0,112.25 L86.0,82.75 L85.0,82.75 Z" /></g><g class="cut IfcWall IfcMaterialLayer material-Basementlining10050mmmineralwooland125mmplasterboard layer-material-Basementliningmineralwool 0MXFC2h153lRk2UjKEGNN1"><path d="M84.5,62.75 L84.5,72.75 L85.0,72.75 L86.0,72.75 L86.0,62.75 L85.0,62.75 Z" /></g><g class="cut IfcWall IfcMaterialLayer material-Basementlining10050mmmineralwooland125mmplasterboard layer-material-Basementliningmineralwool 14aoHbEM92xgPptqBqSi2X"><path d="M111.0,58.25 L106.0,58.25 L106.0,58.75 L106.0,59.75 L111.0,59.75 L111.0,58.75 Z" /></g><g class="cut IfcWall IfcMaterialLayer material-Basementlining10050mmmineralwooland125mmplasterboard layer-material-Basementliningmineralwool 14aoHbEM92xgPptqBqSi2X"><path d="M96.0,58.25 L71.5,58.25 L71.5,58.75 L71.5,59.75 L91.54,59.75 L96.0,59.75 L96.0,58.75 Z" /></g><g class="cut IfcWall IfcMaterialLayer material-Basementlining10050mmmineralwooland125mmplasterboard layer-material-Basementliningmineralwool 0n52EFLgP4pwQ1iSQCtUEr"><path d="M72.8,64.25 L84.375,64.25 L84.375,63.75 L84.375,62.75 L72.8,62.75 L72.8,63.75 Z" /></g><g class="cut IfcWall IfcMaterialLayer material-Basementlining10050mmmineralwooland125mmplasterboard 0MXFC2h153lRk2UjKEGNN1 layer-material-SDK"><path d="M84.375,82.75 L84.375,88.12 L84.375,112.25 L84.5,112.25 L84.5,82.75 Z" /></g><g class="cut IfcWall IfcMaterialLayer material-Basementlining10050mmmineralwooland125mmplasterboard 0MXFC2h153lRk2UjKEGNN1 0n52EFLgP4pwQ1iSQCtUEr layer-material-SDK"><path d="M84.5,72.75 L84.5,62.75 L84.375,62.75 L84.375,64.25 L72.8,64.25 L72.8,64.375 L84.375,64.375 L84.375,72.75 Z" /></g><g class="cut IfcWall IfcMaterialLayer material-Basementlining10050mmmineralwooland125mmplasterboard 14aoHbEM92xgPptqBqSi2X layer-material-SDK"><path d="M96.0,58.125 L71.5,58.125 L71.5,58.25 L96.0,58.25 Z" /></g><g class="cut IfcWall IfcMaterialLayer material-Basementlining10050mmmineralwooland125mmplasterboard 14aoHbEM92xgPptqBqSi2X layer-material-SDK"><path d="M106.0,58.125 L106.0,58.25 L111.0,58.25 L111.0,58.125 Z" /></g></g>
   <defs xmlns="http://www.w3.org/2000/svg" />
-  <path xmlns="http://www.w3.org/2000/svg" class="GlobalId-2qZD_Apcj3iuN8nR$FL9HT IfcAnnotation PredefinedType-FILLAREA chimney-flue-fill" d="M 69.16852951049805 64.69442844390869 L 69.07611846923828 64.8673152923584 L 69.01921272277832 65.05491256713867 L 69.00000095367432 65.25000095367432 L 69.01921272277832 65.44508934020996 L 69.07611846923828 65.63268661499023 L 69.16852951049805 65.80557346343994 L 69.292893409729 65.95710754394531 L 70.707106590271 64.54289436340332 L 70.55557250976562 64.41853046417236 L 70.38268566131592 64.3261194229126 L 70.19508838653564 64.26921367645264 L 70.0 64.25000190734863 L 69.80491161346436 64.26921367645264 L 69.61731433868408 64.3261194229126 L 69.44442749023438 64.41853046417236 L 69.292893409729 64.54289436340332 L 69.16852951049805 64.69442844390869" />
-  
-  
-  
-  
-  
-  
-  <polygon xmlns="http://www.w3.org/2000/svg" class="door-overhead-mask" points="66.5,82.5 66.5,73.0 63.500003814697266,73.0 63.5,82.5" />
-  <line xmlns="http://www.w3.org/2000/svg" class="GlobalId-1rMRQJ1x12GBb_58NHWpzO IfcAnnotation PredefinedType-LINEWORK door-overhead" x1="66.5" x2="66.5" y1="82.5" y2="73.0" />
-  <line xmlns="http://www.w3.org/2000/svg" class="GlobalId-1rMRQJ1x12GBb_58NHWpzO IfcAnnotation PredefinedType-LINEWORK door-overhead" x1="63.5" x2="63.500003814697266" y1="82.5" y2="73.0" />
-  
-  
-  
-  <line xmlns="http://www.w3.org/2000/svg" class="GlobalId-1OhNASsnvFTvb1WhPwJCAm IfcAnnotation PredefinedType-LINEWORK stair dashed" x1="99.0" x2="99.0" y1="101.74999237060547" y2="82.8499984741211" />
-  <line xmlns="http://www.w3.org/2000/svg" class="GlobalId-1OhNASsnvFTvb1WhPwJCAm IfcAnnotation PredefinedType-LINEWORK stair dashed" x1="99.0" x2="89.0" y1="82.8499984741211" y2="82.8499984741211" />
-  <line xmlns="http://www.w3.org/2000/svg" class="GlobalId-1OhNASsnvFTvb1WhPwJCAm IfcAnnotation PredefinedType-LINEWORK stair dashed" x1="89.0" x2="89.0" y1="82.8499984741211" y2="101.74999237060547" />
-  <line xmlns="http://www.w3.org/2000/svg" class="GlobalId-1OhNASsnvFTvb1WhPwJCAm IfcAnnotation PredefinedType-LINEWORK stair dashed" x1="89.0" x2="99.0" y1="101.74999237060547" y2="101.74999237060547" />
-  <line xmlns="http://www.w3.org/2000/svg" class="GlobalId-1OhNASsnvFTvb1WhPwJCAm IfcAnnotation PredefinedType-LINEWORK stair dashed" x1="99.0" x2="89.0" y1="99.04999542236328" y2="99.04999542236328" />
-  <line xmlns="http://www.w3.org/2000/svg" class="GlobalId-1OhNASsnvFTvb1WhPwJCAm IfcAnnotation PredefinedType-LINEWORK stair dashed" x1="99.0" x2="89.0" y1="96.35000610351562" y2="96.35000610351562" />
-  <line xmlns="http://www.w3.org/2000/svg" class="GlobalId-1OhNASsnvFTvb1WhPwJCAm IfcAnnotation PredefinedType-LINEWORK stair dashed" x1="99.0" x2="89.0" y1="93.64999389648438" y2="93.64999389648438" />
-  <line xmlns="http://www.w3.org/2000/svg" class="GlobalId-1OhNASsnvFTvb1WhPwJCAm IfcAnnotation PredefinedType-LINEWORK stair dashed" x1="99.0" x2="89.0" y1="90.94999694824219" y2="90.94999694824219" />
-  <line xmlns="http://www.w3.org/2000/svg" class="GlobalId-1OhNASsnvFTvb1WhPwJCAm IfcAnnotation PredefinedType-LINEWORK stair dashed" x1="99.0" x2="89.0" y1="88.25" y2="88.25" />
-  <line xmlns="http://www.w3.org/2000/svg" class="GlobalId-1OhNASsnvFTvb1WhPwJCAm IfcAnnotation PredefinedType-LINEWORK stair dashed" x1="99.0" x2="89.0" y1="85.55000305175781" y2="85.55000305175781" />
-  
-  
-  
-  
-  
-  
-  
-  
-  <line xmlns="http://www.w3.org/2000/svg" class="GlobalId-31oe8JtPn6pgFhLuHXICoI IfcAnnotation PredefinedType-LINEWORK stair dashed" x1="99.50000762939453" x2="99.50000762939453" y1="88.25" y2="101.74999237060547" />
-  <line xmlns="http://www.w3.org/2000/svg" class="GlobalId-31oe8JtPn6pgFhLuHXICoI IfcAnnotation PredefinedType-LINEWORK stair dashed" x1="99.50000762939453" x2="111.0" y1="101.74999237060547" y2="101.74999237060547" />
-  <line xmlns="http://www.w3.org/2000/svg" class="GlobalId-31oe8JtPn6pgFhLuHXICoI IfcAnnotation PredefinedType-LINEWORK stair dashed" x1="111.0" x2="111.0" y1="101.74999237060547" y2="88.25" />
-  <line xmlns="http://www.w3.org/2000/svg" class="GlobalId-31oe8JtPn6pgFhLuHXICoI IfcAnnotation PredefinedType-LINEWORK stair dashed" x1="111.0" x2="99.50000762939453" y1="88.25" y2="88.25" />
-  <line xmlns="http://www.w3.org/2000/svg" class="GlobalId-31oe8JtPn6pgFhLuHXICoI IfcAnnotation PredefinedType-LINEWORK stair dashed" x1="99.50000762939453" x2="111.0" y1="90.94999694824219" y2="90.94999694824219" />
-  <line xmlns="http://www.w3.org/2000/svg" class="GlobalId-31oe8JtPn6pgFhLuHXICoI IfcAnnotation PredefinedType-LINEWORK stair dashed" x1="99.50000762939453" x2="111.0" y1="93.64999389648438" y2="93.64999389648438" />
-  <line xmlns="http://www.w3.org/2000/svg" class="GlobalId-31oe8JtPn6pgFhLuHXICoI IfcAnnotation PredefinedType-LINEWORK stair dashed" x1="99.50000762939453" x2="111.0" y1="96.35000610351562" y2="96.35000610351562" />
-  <line xmlns="http://www.w3.org/2000/svg" class="GlobalId-31oe8JtPn6pgFhLuHXICoI IfcAnnotation PredefinedType-LINEWORK stair dashed" x1="99.50000762939453" x2="111.0" y1="99.04999542236328" y2="99.04999542236328" />
-  
-  
-  <polygon xmlns="http://www.w3.org/2000/svg" class="door-overhead-mask" points="105.75,58.125 96.25,58.125 96.25,59.75 105.75,59.75" />
-  <line xmlns="http://www.w3.org/2000/svg" class="GlobalId-1YFN0yF_XFAQeSIeN9EIZP IfcAnnotation PredefinedType-LINEWORK opening-mask-source" x1="105.75" x2="96.25" y1="58.125" y2="58.125" />
-  <line xmlns="http://www.w3.org/2000/svg" class="GlobalId-1YFN0yF_XFAQeSIeN9EIZP IfcAnnotation PredefinedType-LINEWORK opening-mask-source" x1="105.75" x2="96.25" y1="59.75" y2="59.75" />
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  <line xmlns="http://www.w3.org/2000/svg" class="GlobalId-0JCY$MZQv5NO6wFPjjFcSa IfcAnnotation PredefinedType-LINEWORK chimney-flue" x1="71.0" x2="70.98078918457031" y1="65.25" y2="65.05491638183594" />
-  <line xmlns="http://www.w3.org/2000/svg" class="GlobalId-0JCY$MZQv5NO6wFPjjFcSa IfcAnnotation PredefinedType-LINEWORK chimney-flue" x1="70.98078918457031" x2="70.92388153076172" y1="65.05491638183594" y2="64.86731719970703" />
-  <line xmlns="http://www.w3.org/2000/svg" class="GlobalId-0JCY$MZQv5NO6wFPjjFcSa IfcAnnotation PredefinedType-LINEWORK chimney-flue" x1="70.92388153076172" x2="70.83146667480469" y1="64.86731719970703" y2="64.69442749023438" />
-  <line xmlns="http://www.w3.org/2000/svg" class="GlobalId-0JCY$MZQv5NO6wFPjjFcSa IfcAnnotation PredefinedType-LINEWORK chimney-flue" x1="70.83146667480469" x2="70.70710754394531" y1="64.69442749023438" y2="64.54289245605469" />
-  <line xmlns="http://www.w3.org/2000/svg" class="GlobalId-0JCY$MZQv5NO6wFPjjFcSa IfcAnnotation PredefinedType-LINEWORK chimney-flue" x1="70.70710754394531" x2="70.55557250976562" y1="64.54289245605469" y2="64.41853332519531" />
-  <line xmlns="http://www.w3.org/2000/svg" class="GlobalId-0JCY$MZQv5NO6wFPjjFcSa IfcAnnotation PredefinedType-LINEWORK chimney-flue" x1="70.55557250976562" x2="70.38268280029297" y1="64.41853332519531" y2="64.32611846923828" />
-  <line xmlns="http://www.w3.org/2000/svg" class="GlobalId-0JCY$MZQv5NO6wFPjjFcSa IfcAnnotation PredefinedType-LINEWORK chimney-flue" x1="70.38268280029297" x2="70.1950912475586" y1="64.32611846923828" y2="64.26921081542969" />
-  <line xmlns="http://www.w3.org/2000/svg" class="GlobalId-0JCY$MZQv5NO6wFPjjFcSa IfcAnnotation PredefinedType-LINEWORK chimney-flue" x1="70.1950912475586" x2="70.0" y1="64.26921081542969" y2="64.25" />
-  <line xmlns="http://www.w3.org/2000/svg" class="GlobalId-0JCY$MZQv5NO6wFPjjFcSa IfcAnnotation PredefinedType-LINEWORK chimney-flue" x1="70.0" x2="69.8049087524414" y1="64.25" y2="64.26921081542969" />
-  <line xmlns="http://www.w3.org/2000/svg" class="GlobalId-0JCY$MZQv5NO6wFPjjFcSa IfcAnnotation PredefinedType-LINEWORK chimney-flue" x1="69.8049087524414" x2="69.61731719970703" y1="64.26921081542969" y2="64.32611846923828" />
-  <line xmlns="http://www.w3.org/2000/svg" class="GlobalId-0JCY$MZQv5NO6wFPjjFcSa IfcAnnotation PredefinedType-LINEWORK chimney-flue" x1="69.61731719970703" x2="69.44442749023438" y1="64.32611846923828" y2="64.41853332519531" />
-  <line xmlns="http://www.w3.org/2000/svg" class="GlobalId-0JCY$MZQv5NO6wFPjjFcSa IfcAnnotation PredefinedType-LINEWORK chimney-flue" x1="69.44442749023438" x2="69.29289245605469" y1="64.41853332519531" y2="64.54289245605469" />
-  <line xmlns="http://www.w3.org/2000/svg" class="GlobalId-0JCY$MZQv5NO6wFPjjFcSa IfcAnnotation PredefinedType-LINEWORK chimney-flue" x1="69.29289245605469" x2="69.16853332519531" y1="64.54289245605469" y2="64.69442749023438" />
-  <line xmlns="http://www.w3.org/2000/svg" class="GlobalId-0JCY$MZQv5NO6wFPjjFcSa IfcAnnotation PredefinedType-LINEWORK chimney-flue" x1="69.16853332519531" x2="69.07611846923828" y1="64.69442749023438" y2="64.86731719970703" />
-  <line xmlns="http://www.w3.org/2000/svg" class="GlobalId-0JCY$MZQv5NO6wFPjjFcSa IfcAnnotation PredefinedType-LINEWORK chimney-flue" x1="69.07611846923828" x2="69.01921081542969" y1="64.86731719970703" y2="65.05491638183594" />
-  <line xmlns="http://www.w3.org/2000/svg" class="GlobalId-0JCY$MZQv5NO6wFPjjFcSa IfcAnnotation PredefinedType-LINEWORK chimney-flue" x1="69.01921081542969" x2="69.0" y1="65.05491638183594" y2="65.25" />
-  <line xmlns="http://www.w3.org/2000/svg" class="GlobalId-0JCY$MZQv5NO6wFPjjFcSa IfcAnnotation PredefinedType-LINEWORK chimney-flue" x1="69.0" x2="69.01921081542969" y1="65.25" y2="65.4450912475586" />
-  <line xmlns="http://www.w3.org/2000/svg" class="GlobalId-0JCY$MZQv5NO6wFPjjFcSa IfcAnnotation PredefinedType-LINEWORK chimney-flue" x1="69.01921081542969" x2="69.07611846923828" y1="65.4450912475586" y2="65.6326904296875" />
-  <line xmlns="http://www.w3.org/2000/svg" class="GlobalId-0JCY$MZQv5NO6wFPjjFcSa IfcAnnotation PredefinedType-LINEWORK chimney-flue" x1="69.07611846923828" x2="69.16853332519531" y1="65.6326904296875" y2="65.80557250976562" />
-  <line xmlns="http://www.w3.org/2000/svg" class="GlobalId-0JCY$MZQv5NO6wFPjjFcSa IfcAnnotation PredefinedType-LINEWORK chimney-flue" x1="69.16853332519531" x2="69.29289245605469" y1="65.80557250976562" y2="65.95710754394531" />
-  <line xmlns="http://www.w3.org/2000/svg" class="GlobalId-0JCY$MZQv5NO6wFPjjFcSa IfcAnnotation PredefinedType-LINEWORK chimney-flue" x1="69.29289245605469" x2="69.44442749023438" y1="65.95710754394531" y2="66.08147430419922" />
-  <line xmlns="http://www.w3.org/2000/svg" class="GlobalId-0JCY$MZQv5NO6wFPjjFcSa IfcAnnotation PredefinedType-LINEWORK chimney-flue" x1="69.44442749023438" x2="69.61731719970703" y1="66.08147430419922" y2="66.17388153076172" />
-  <line xmlns="http://www.w3.org/2000/svg" class="GlobalId-0JCY$MZQv5NO6wFPjjFcSa IfcAnnotation PredefinedType-LINEWORK chimney-flue" x1="69.61731719970703" x2="69.8049087524414" y1="66.17388153076172" y2="66.23078918457031" />
-  <line xmlns="http://www.w3.org/2000/svg" class="GlobalId-0JCY$MZQv5NO6wFPjjFcSa IfcAnnotation PredefinedType-LINEWORK chimney-flue" x1="69.8049087524414" x2="70.0" y1="66.23078918457031" y2="66.25" />
-  <line xmlns="http://www.w3.org/2000/svg" class="GlobalId-0JCY$MZQv5NO6wFPjjFcSa IfcAnnotation PredefinedType-LINEWORK chimney-flue" x1="70.0" x2="70.1950912475586" y1="66.25" y2="66.23078918457031" />
-  <line xmlns="http://www.w3.org/2000/svg" class="GlobalId-0JCY$MZQv5NO6wFPjjFcSa IfcAnnotation PredefinedType-LINEWORK chimney-flue" x1="70.1950912475586" x2="70.38268280029297" y1="66.23078918457031" y2="66.17388153076172" />
-  <line xmlns="http://www.w3.org/2000/svg" class="GlobalId-0JCY$MZQv5NO6wFPjjFcSa IfcAnnotation PredefinedType-LINEWORK chimney-flue" x1="70.38268280029297" x2="70.55557250976562" y1="66.17388153076172" y2="66.08147430419922" />
-  <line xmlns="http://www.w3.org/2000/svg" class="GlobalId-0JCY$MZQv5NO6wFPjjFcSa IfcAnnotation PredefinedType-LINEWORK chimney-flue" x1="70.55557250976562" x2="70.70710754394531" y1="66.08147430419922" y2="65.95710754394531" />
-  <line xmlns="http://www.w3.org/2000/svg" class="GlobalId-0JCY$MZQv5NO6wFPjjFcSa IfcAnnotation PredefinedType-LINEWORK chimney-flue" x1="70.70710754394531" x2="70.83146667480469" y1="65.95710754394531" y2="65.80557250976562" />
-  <line xmlns="http://www.w3.org/2000/svg" class="GlobalId-0JCY$MZQv5NO6wFPjjFcSa IfcAnnotation PredefinedType-LINEWORK chimney-flue" x1="70.83146667480469" x2="70.92388153076172" y1="65.80557250976562" y2="65.6326904296875" />
-  <line xmlns="http://www.w3.org/2000/svg" class="GlobalId-0JCY$MZQv5NO6wFPjjFcSa IfcAnnotation PredefinedType-LINEWORK chimney-flue" x1="70.92388153076172" x2="70.98078918457031" y1="65.6326904296875" y2="65.4450912475586" />
-  <line xmlns="http://www.w3.org/2000/svg" class="GlobalId-0JCY$MZQv5NO6wFPjjFcSa IfcAnnotation PredefinedType-LINEWORK chimney-flue" x1="70.98078918457031" x2="71.0" y1="65.4450912475586" y2="65.25" />
-  
-  
-  <polygon xmlns="http://www.w3.org/2000/svg" class="door-overhead-mask" points="71.5,49.5 71.5,40.0 68.5,40.0 68.5,49.5" />
-  <line xmlns="http://www.w3.org/2000/svg" class="GlobalId-1rvo4HFVT5YxxHkom3DvTt IfcAnnotation PredefinedType-LINEWORK opening-mask-source" x1="71.5" x2="71.5" y1="49.5" y2="40.0" />
-  <line xmlns="http://www.w3.org/2000/svg" class="GlobalId-1rvo4HFVT5YxxHkom3DvTt IfcAnnotation PredefinedType-LINEWORK opening-mask-source" x1="68.5" x2="68.5" y1="49.5" y2="40.0" />
-  <polygon xmlns="http://www.w3.org/2000/svg" class="door-overhead-mask" points="36.25,115.25 58.500003814697266,115.25 58.500003814697266,112.25 36.25,112.25" />
-  <line xmlns="http://www.w3.org/2000/svg" class="GlobalId-0mfXlc7kzFIANNkk60lIUt IfcAnnotation PredefinedType-LINEWORK opening-mask-source" x1="36.25" x2="58.500003814697266" y1="115.25" y2="115.25" />
-  <line xmlns="http://www.w3.org/2000/svg" class="GlobalId-0mfXlc7kzFIANNkk60lIUt IfcAnnotation PredefinedType-LINEWORK opening-mask-source" x1="36.25" x2="58.500003814697266" y1="112.25" y2="112.25" />
-  
-  <polygon xmlns="http://www.w3.org/2000/svg" class="door-overhead-mask" points="89.0,82.5 89.0,73.0 86.0,73.0 86.0,82.5" />
-  <line xmlns="http://www.w3.org/2000/svg" class="GlobalId-3KS9ARe9LFFu82T4pzZY8D IfcAnnotation PredefinedType-LINEWORK door-overhead" x1="89.0" x2="89.0" y1="82.5" y2="73.0" />
-  <line xmlns="http://www.w3.org/2000/svg" class="GlobalId-3KS9ARe9LFFu82T4pzZY8D IfcAnnotation PredefinedType-LINEWORK door-overhead" x1="86.0" x2="86.0" y1="82.5" y2="73.0" />
-  <line xmlns="http://www.w3.org/2000/svg" class="GlobalId-2wQLKe1KT9sRSbKgbevfQA IfcAnnotation PredefinedType-LINEWORK stair-landing dashed" x1="99.25" x2="111.0" y1="112.25" y2="112.25" />
-  <line xmlns="http://www.w3.org/2000/svg" class="GlobalId-2wQLKe1KT9sRSbKgbevfQA IfcAnnotation PredefinedType-LINEWORK stair-landing dashed" x1="111.0" x2="111.0" y1="112.25" y2="101.75" />
-  <line xmlns="http://www.w3.org/2000/svg" class="GlobalId-2wQLKe1KT9sRSbKgbevfQA IfcAnnotation PredefinedType-LINEWORK stair-landing dashed" x1="111.0" x2="99.25" y1="101.75" y2="101.75" />
-  <line xmlns="http://www.w3.org/2000/svg" class="GlobalId-2wQLKe1KT9sRSbKgbevfQA IfcAnnotation PredefinedType-LINEWORK stair-landing dashed" x1="99.25" x2="99.25" y1="101.75" y2="112.25" />
-  
-  
-  
   
   
   <polygon xmlns="http://www.w3.org/2000/svg" class="door-overhead-mask" points="73.75,115.25 83.25,115.25 83.25,112.25 73.75,112.25" />
-  <line xmlns="http://www.w3.org/2000/svg" class="GlobalId-3mZFX55Pf1EPZoaTxCgXh$ IfcAnnotation PredefinedType-LINEWORK door-overhead" x1="73.75" x2="83.25" y1="115.25" y2="115.25" />
-  <line xmlns="http://www.w3.org/2000/svg" class="GlobalId-3mZFX55Pf1EPZoaTxCgXh$ IfcAnnotation PredefinedType-LINEWORK door-overhead" x1="73.75" x2="83.25" y1="112.25" y2="112.25" />
+  <line xmlns="http://www.w3.org/2000/svg" class="GlobalId-1mUT8KxGX3cwe4Gkm_1arM IfcAnnotation PredefinedType-LINEWORK door-overhead" x1="73.75" x2="83.25" y1="115.25" y2="115.25" />
+  <line xmlns="http://www.w3.org/2000/svg" class="GlobalId-1mUT8KxGX3cwe4Gkm_1arM IfcAnnotation PredefinedType-LINEWORK door-overhead" x1="73.75" x2="83.25" y1="112.25" y2="112.25" />
+  
+  
+  
+  
+  
+  
+  
   
   
   
@@ -2169,20 +2068,8 @@ tspan.door-dimension {
   
   
   <polygon xmlns="http://www.w3.org/2000/svg" class="door-overhead-mask" points="84.375,73.0 84.375,82.5 86.0,82.5 86.0,73.0" />
-  <line xmlns="http://www.w3.org/2000/svg" class="GlobalId-2yqt_wgJvD$fkLfuL7IR8Y IfcAnnotation PredefinedType-LINEWORK opening-mask-source" x1="84.375" x2="84.375" y1="73.0" y2="82.5" />
-  <line xmlns="http://www.w3.org/2000/svg" class="GlobalId-2yqt_wgJvD$fkLfuL7IR8Y IfcAnnotation PredefinedType-LINEWORK opening-mask-source" x1="86.0" x2="86.0" y1="73.0" y2="82.5" />
-  
-  
-  
-  
-  
-  
-  
-  
-  <line xmlns="http://www.w3.org/2000/svg" class="GlobalId-27u$mMWXH1LAh6Qa0FX9FW IfcAnnotation PredefinedType-LINEWORK stair-landing dashed" x1="89.0" x2="99.25" y1="112.25" y2="112.25" />
-  <line xmlns="http://www.w3.org/2000/svg" class="GlobalId-27u$mMWXH1LAh6Qa0FX9FW IfcAnnotation PredefinedType-LINEWORK stair-landing dashed" x1="99.25" x2="99.25" y1="112.25" y2="101.75" />
-  <line xmlns="http://www.w3.org/2000/svg" class="GlobalId-27u$mMWXH1LAh6Qa0FX9FW IfcAnnotation PredefinedType-LINEWORK stair-landing dashed" x1="99.25" x2="89.0" y1="101.75" y2="101.75" />
-  <line xmlns="http://www.w3.org/2000/svg" class="GlobalId-27u$mMWXH1LAh6Qa0FX9FW IfcAnnotation PredefinedType-LINEWORK stair-landing dashed" x1="89.0" x2="89.0" y1="101.75" y2="112.25" />
+  <line xmlns="http://www.w3.org/2000/svg" class="GlobalId-0wUxgcORf3vgaKiKb9rdeW IfcAnnotation PredefinedType-LINEWORK opening-mask-source" x1="84.375" x2="84.375" y1="73.0" y2="82.5" />
+  <line xmlns="http://www.w3.org/2000/svg" class="GlobalId-0wUxgcORf3vgaKiKb9rdeW IfcAnnotation PredefinedType-LINEWORK opening-mask-source" x1="86.0" x2="86.0" y1="73.0" y2="82.5" />
   
   
   
@@ -2211,24 +2098,189 @@ tspan.door-dimension {
   
   
   
+  
+  
+  
+  
+  
+  
+  
+  <line xmlns="http://www.w3.org/2000/svg" class="GlobalId-1V0xzXMU1Abg$0Fuqd60La IfcAnnotation PredefinedType-LINEWORK stair-landing dashed" x1="89.0" x2="99.25" y1="112.25" y2="112.25" />
+  <line xmlns="http://www.w3.org/2000/svg" class="GlobalId-1V0xzXMU1Abg$0Fuqd60La IfcAnnotation PredefinedType-LINEWORK stair-landing dashed" x1="99.25" x2="99.25" y1="112.25" y2="101.75" />
+  <line xmlns="http://www.w3.org/2000/svg" class="GlobalId-1V0xzXMU1Abg$0Fuqd60La IfcAnnotation PredefinedType-LINEWORK stair-landing dashed" x1="99.25" x2="89.0" y1="101.75" y2="101.75" />
+  <line xmlns="http://www.w3.org/2000/svg" class="GlobalId-1V0xzXMU1Abg$0Fuqd60La IfcAnnotation PredefinedType-LINEWORK stair-landing dashed" x1="89.0" x2="89.0" y1="101.75" y2="112.25" />
   <polygon xmlns="http://www.w3.org/2000/svg" class="door-overhead-mask" points="43.75,62.75 53.250003814697266,62.75 53.250003814697266,59.75 43.75,59.75" />
-  <line xmlns="http://www.w3.org/2000/svg" class="GlobalId-3cC_Mmoe5Cxxdn4N_Y9XgO IfcAnnotation PredefinedType-LINEWORK door-overhead" x1="43.75" x2="53.250003814697266" y1="62.75" y2="62.75" />
-  <line xmlns="http://www.w3.org/2000/svg" class="GlobalId-3cC_Mmoe5Cxxdn4N_Y9XgO IfcAnnotation PredefinedType-LINEWORK door-overhead" x1="43.75" x2="53.250003814697266" y1="59.75" y2="59.75" />
+  <line xmlns="http://www.w3.org/2000/svg" class="GlobalId-1DhA0mQzj0UONJvX_7PnSi IfcAnnotation PredefinedType-LINEWORK door-overhead" x1="43.75" x2="53.250003814697266" y1="62.75" y2="62.75" />
+  <line xmlns="http://www.w3.org/2000/svg" class="GlobalId-1DhA0mQzj0UONJvX_7PnSi IfcAnnotation PredefinedType-LINEWORK door-overhead" x1="43.75" x2="53.250003814697266" y1="59.75" y2="59.75" />
   
   
   
+  
+  
+  <path xmlns="http://www.w3.org/2000/svg" class="GlobalId-1oefp1Wf109wOrWFm36UHk IfcAnnotation PredefinedType-FILLAREA chimney-flue-fill" d="M 69.16852951049805 64.69442844390869 L 69.07611846923828 64.8673152923584 L 69.01921272277832 65.05491256713867 L 69.00000095367432 65.25000095367432 L 69.01921272277832 65.44508934020996 L 69.07611846923828 65.63268661499023 L 69.16852951049805 65.80557346343994 L 69.292893409729 65.95710754394531 L 70.707106590271 64.54289436340332 L 70.55557250976562 64.41853046417236 L 70.38268566131592 64.3261194229126 L 70.19508838653564 64.26921367645264 L 70.0 64.25000190734863 L 69.80491161346436 64.26921367645264 L 69.61731433868408 64.3261194229126 L 69.44442749023438 64.41853046417236 L 69.292893409729 64.54289436340332 L 69.16852951049805 64.69442844390869" />
   <polygon xmlns="http://www.w3.org/2000/svg" class="door-overhead-mask" points="96.25,62.75 105.75,62.75 105.75,59.75 96.25,59.75" />
-  <line xmlns="http://www.w3.org/2000/svg" class="GlobalId-1U58AKISfCtQTpBFaagrlM IfcAnnotation PredefinedType-LINEWORK door-overhead" x1="96.25" x2="105.75" y1="62.75" y2="62.75" />
-  <line xmlns="http://www.w3.org/2000/svg" class="GlobalId-1U58AKISfCtQTpBFaagrlM IfcAnnotation PredefinedType-LINEWORK door-overhead" x1="96.25" x2="105.75" y1="59.75" y2="59.75" />
+  <line xmlns="http://www.w3.org/2000/svg" class="GlobalId-1$DgAeti95RRt0S6bIdfr9 IfcAnnotation PredefinedType-LINEWORK door-overhead" x1="96.25" x2="105.75" y1="62.75" y2="62.75" />
+  <line xmlns="http://www.w3.org/2000/svg" class="GlobalId-1$DgAeti95RRt0S6bIdfr9 IfcAnnotation PredefinedType-LINEWORK door-overhead" x1="96.25" x2="105.75" y1="59.75" y2="59.75" />
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  <line xmlns="http://www.w3.org/2000/svg" class="GlobalId-2ozvsY9aT8ouegBh3ps5KR IfcAnnotation PredefinedType-LINEWORK chimney-flue" x1="71.0" x2="70.98078918457031" y1="65.25" y2="65.05491638183594" />
+  <line xmlns="http://www.w3.org/2000/svg" class="GlobalId-2ozvsY9aT8ouegBh3ps5KR IfcAnnotation PredefinedType-LINEWORK chimney-flue" x1="70.98078918457031" x2="70.92388153076172" y1="65.05491638183594" y2="64.86731719970703" />
+  <line xmlns="http://www.w3.org/2000/svg" class="GlobalId-2ozvsY9aT8ouegBh3ps5KR IfcAnnotation PredefinedType-LINEWORK chimney-flue" x1="70.92388153076172" x2="70.83146667480469" y1="64.86731719970703" y2="64.69442749023438" />
+  <line xmlns="http://www.w3.org/2000/svg" class="GlobalId-2ozvsY9aT8ouegBh3ps5KR IfcAnnotation PredefinedType-LINEWORK chimney-flue" x1="70.83146667480469" x2="70.70710754394531" y1="64.69442749023438" y2="64.54289245605469" />
+  <line xmlns="http://www.w3.org/2000/svg" class="GlobalId-2ozvsY9aT8ouegBh3ps5KR IfcAnnotation PredefinedType-LINEWORK chimney-flue" x1="70.70710754394531" x2="70.55557250976562" y1="64.54289245605469" y2="64.41853332519531" />
+  <line xmlns="http://www.w3.org/2000/svg" class="GlobalId-2ozvsY9aT8ouegBh3ps5KR IfcAnnotation PredefinedType-LINEWORK chimney-flue" x1="70.55557250976562" x2="70.38268280029297" y1="64.41853332519531" y2="64.32611846923828" />
+  <line xmlns="http://www.w3.org/2000/svg" class="GlobalId-2ozvsY9aT8ouegBh3ps5KR IfcAnnotation PredefinedType-LINEWORK chimney-flue" x1="70.38268280029297" x2="70.1950912475586" y1="64.32611846923828" y2="64.26921081542969" />
+  <line xmlns="http://www.w3.org/2000/svg" class="GlobalId-2ozvsY9aT8ouegBh3ps5KR IfcAnnotation PredefinedType-LINEWORK chimney-flue" x1="70.1950912475586" x2="70.0" y1="64.26921081542969" y2="64.25" />
+  <line xmlns="http://www.w3.org/2000/svg" class="GlobalId-2ozvsY9aT8ouegBh3ps5KR IfcAnnotation PredefinedType-LINEWORK chimney-flue" x1="70.0" x2="69.8049087524414" y1="64.25" y2="64.26921081542969" />
+  <line xmlns="http://www.w3.org/2000/svg" class="GlobalId-2ozvsY9aT8ouegBh3ps5KR IfcAnnotation PredefinedType-LINEWORK chimney-flue" x1="69.8049087524414" x2="69.61731719970703" y1="64.26921081542969" y2="64.32611846923828" />
+  <line xmlns="http://www.w3.org/2000/svg" class="GlobalId-2ozvsY9aT8ouegBh3ps5KR IfcAnnotation PredefinedType-LINEWORK chimney-flue" x1="69.61731719970703" x2="69.44442749023438" y1="64.32611846923828" y2="64.41853332519531" />
+  <line xmlns="http://www.w3.org/2000/svg" class="GlobalId-2ozvsY9aT8ouegBh3ps5KR IfcAnnotation PredefinedType-LINEWORK chimney-flue" x1="69.44442749023438" x2="69.29289245605469" y1="64.41853332519531" y2="64.54289245605469" />
+  <line xmlns="http://www.w3.org/2000/svg" class="GlobalId-2ozvsY9aT8ouegBh3ps5KR IfcAnnotation PredefinedType-LINEWORK chimney-flue" x1="69.29289245605469" x2="69.16853332519531" y1="64.54289245605469" y2="64.69442749023438" />
+  <line xmlns="http://www.w3.org/2000/svg" class="GlobalId-2ozvsY9aT8ouegBh3ps5KR IfcAnnotation PredefinedType-LINEWORK chimney-flue" x1="69.16853332519531" x2="69.07611846923828" y1="64.69442749023438" y2="64.86731719970703" />
+  <line xmlns="http://www.w3.org/2000/svg" class="GlobalId-2ozvsY9aT8ouegBh3ps5KR IfcAnnotation PredefinedType-LINEWORK chimney-flue" x1="69.07611846923828" x2="69.01921081542969" y1="64.86731719970703" y2="65.05491638183594" />
+  <line xmlns="http://www.w3.org/2000/svg" class="GlobalId-2ozvsY9aT8ouegBh3ps5KR IfcAnnotation PredefinedType-LINEWORK chimney-flue" x1="69.01921081542969" x2="69.0" y1="65.05491638183594" y2="65.25" />
+  <line xmlns="http://www.w3.org/2000/svg" class="GlobalId-2ozvsY9aT8ouegBh3ps5KR IfcAnnotation PredefinedType-LINEWORK chimney-flue" x1="69.0" x2="69.01921081542969" y1="65.25" y2="65.4450912475586" />
+  <line xmlns="http://www.w3.org/2000/svg" class="GlobalId-2ozvsY9aT8ouegBh3ps5KR IfcAnnotation PredefinedType-LINEWORK chimney-flue" x1="69.01921081542969" x2="69.07611846923828" y1="65.4450912475586" y2="65.6326904296875" />
+  <line xmlns="http://www.w3.org/2000/svg" class="GlobalId-2ozvsY9aT8ouegBh3ps5KR IfcAnnotation PredefinedType-LINEWORK chimney-flue" x1="69.07611846923828" x2="69.16853332519531" y1="65.6326904296875" y2="65.80557250976562" />
+  <line xmlns="http://www.w3.org/2000/svg" class="GlobalId-2ozvsY9aT8ouegBh3ps5KR IfcAnnotation PredefinedType-LINEWORK chimney-flue" x1="69.16853332519531" x2="69.29289245605469" y1="65.80557250976562" y2="65.95710754394531" />
+  <line xmlns="http://www.w3.org/2000/svg" class="GlobalId-2ozvsY9aT8ouegBh3ps5KR IfcAnnotation PredefinedType-LINEWORK chimney-flue" x1="69.29289245605469" x2="69.44442749023438" y1="65.95710754394531" y2="66.08147430419922" />
+  <line xmlns="http://www.w3.org/2000/svg" class="GlobalId-2ozvsY9aT8ouegBh3ps5KR IfcAnnotation PredefinedType-LINEWORK chimney-flue" x1="69.44442749023438" x2="69.61731719970703" y1="66.08147430419922" y2="66.17388153076172" />
+  <line xmlns="http://www.w3.org/2000/svg" class="GlobalId-2ozvsY9aT8ouegBh3ps5KR IfcAnnotation PredefinedType-LINEWORK chimney-flue" x1="69.61731719970703" x2="69.8049087524414" y1="66.17388153076172" y2="66.23078918457031" />
+  <line xmlns="http://www.w3.org/2000/svg" class="GlobalId-2ozvsY9aT8ouegBh3ps5KR IfcAnnotation PredefinedType-LINEWORK chimney-flue" x1="69.8049087524414" x2="70.0" y1="66.23078918457031" y2="66.25" />
+  <line xmlns="http://www.w3.org/2000/svg" class="GlobalId-2ozvsY9aT8ouegBh3ps5KR IfcAnnotation PredefinedType-LINEWORK chimney-flue" x1="70.0" x2="70.1950912475586" y1="66.25" y2="66.23078918457031" />
+  <line xmlns="http://www.w3.org/2000/svg" class="GlobalId-2ozvsY9aT8ouegBh3ps5KR IfcAnnotation PredefinedType-LINEWORK chimney-flue" x1="70.1950912475586" x2="70.38268280029297" y1="66.23078918457031" y2="66.17388153076172" />
+  <line xmlns="http://www.w3.org/2000/svg" class="GlobalId-2ozvsY9aT8ouegBh3ps5KR IfcAnnotation PredefinedType-LINEWORK chimney-flue" x1="70.38268280029297" x2="70.55557250976562" y1="66.17388153076172" y2="66.08147430419922" />
+  <line xmlns="http://www.w3.org/2000/svg" class="GlobalId-2ozvsY9aT8ouegBh3ps5KR IfcAnnotation PredefinedType-LINEWORK chimney-flue" x1="70.55557250976562" x2="70.70710754394531" y1="66.08147430419922" y2="65.95710754394531" />
+  <line xmlns="http://www.w3.org/2000/svg" class="GlobalId-2ozvsY9aT8ouegBh3ps5KR IfcAnnotation PredefinedType-LINEWORK chimney-flue" x1="70.70710754394531" x2="70.83146667480469" y1="65.95710754394531" y2="65.80557250976562" />
+  <line xmlns="http://www.w3.org/2000/svg" class="GlobalId-2ozvsY9aT8ouegBh3ps5KR IfcAnnotation PredefinedType-LINEWORK chimney-flue" x1="70.83146667480469" x2="70.92388153076172" y1="65.80557250976562" y2="65.6326904296875" />
+  <line xmlns="http://www.w3.org/2000/svg" class="GlobalId-2ozvsY9aT8ouegBh3ps5KR IfcAnnotation PredefinedType-LINEWORK chimney-flue" x1="70.92388153076172" x2="70.98078918457031" y1="65.6326904296875" y2="65.4450912475586" />
+  <line xmlns="http://www.w3.org/2000/svg" class="GlobalId-2ozvsY9aT8ouegBh3ps5KR IfcAnnotation PredefinedType-LINEWORK chimney-flue" x1="70.98078918457031" x2="71.0" y1="65.4450912475586" y2="65.25" />
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  <line xmlns="http://www.w3.org/2000/svg" class="GlobalId-2HPiihi31CC8RQAyjo7yQX IfcAnnotation PredefinedType-LINEWORK stair dashed" x1="99.50000762939453" x2="99.50000762939453" y1="88.25" y2="101.74999237060547" />
+  <line xmlns="http://www.w3.org/2000/svg" class="GlobalId-2HPiihi31CC8RQAyjo7yQX IfcAnnotation PredefinedType-LINEWORK stair dashed" x1="99.50000762939453" x2="111.0" y1="101.74999237060547" y2="101.74999237060547" />
+  <line xmlns="http://www.w3.org/2000/svg" class="GlobalId-2HPiihi31CC8RQAyjo7yQX IfcAnnotation PredefinedType-LINEWORK stair dashed" x1="111.0" x2="111.0" y1="101.74999237060547" y2="88.25" />
+  <line xmlns="http://www.w3.org/2000/svg" class="GlobalId-2HPiihi31CC8RQAyjo7yQX IfcAnnotation PredefinedType-LINEWORK stair dashed" x1="111.0" x2="99.50000762939453" y1="88.25" y2="88.25" />
+  <line xmlns="http://www.w3.org/2000/svg" class="GlobalId-2HPiihi31CC8RQAyjo7yQX IfcAnnotation PredefinedType-LINEWORK stair dashed" x1="99.50000762939453" x2="111.0" y1="90.94999694824219" y2="90.94999694824219" />
+  <line xmlns="http://www.w3.org/2000/svg" class="GlobalId-2HPiihi31CC8RQAyjo7yQX IfcAnnotation PredefinedType-LINEWORK stair dashed" x1="99.50000762939453" x2="111.0" y1="93.64999389648438" y2="93.64999389648438" />
+  <line xmlns="http://www.w3.org/2000/svg" class="GlobalId-2HPiihi31CC8RQAyjo7yQX IfcAnnotation PredefinedType-LINEWORK stair dashed" x1="99.50000762939453" x2="111.0" y1="96.35000610351562" y2="96.35000610351562" />
+  <line xmlns="http://www.w3.org/2000/svg" class="GlobalId-2HPiihi31CC8RQAyjo7yQX IfcAnnotation PredefinedType-LINEWORK stair dashed" x1="99.50000762939453" x2="111.0" y1="99.04999542236328" y2="99.04999542236328" />
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  <polygon xmlns="http://www.w3.org/2000/svg" class="door-overhead-mask" points="105.75,58.125 96.25,58.125 96.25,59.75 105.75,59.75" />
+  <line xmlns="http://www.w3.org/2000/svg" class="GlobalId-1WNO2XBen43x1yIDy0p68p IfcAnnotation PredefinedType-LINEWORK opening-mask-source" x1="105.75" x2="96.25" y1="58.125" y2="58.125" />
+  <line xmlns="http://www.w3.org/2000/svg" class="GlobalId-1WNO2XBen43x1yIDy0p68p IfcAnnotation PredefinedType-LINEWORK opening-mask-source" x1="105.75" x2="96.25" y1="59.75" y2="59.75" />
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  <polygon xmlns="http://www.w3.org/2000/svg" class="door-overhead-mask" points="66.5,82.5 66.5,73.0 63.500003814697266,73.0 63.5,82.5" />
+  <line xmlns="http://www.w3.org/2000/svg" class="GlobalId-3oLNiiuajC9BBn3UcEpDGV IfcAnnotation PredefinedType-LINEWORK door-overhead" x1="66.5" x2="66.5" y1="82.5" y2="73.0" />
+  <line xmlns="http://www.w3.org/2000/svg" class="GlobalId-3oLNiiuajC9BBn3UcEpDGV IfcAnnotation PredefinedType-LINEWORK door-overhead" x1="63.5" x2="63.500003814697266" y1="82.5" y2="73.0" />
+  <line xmlns="http://www.w3.org/2000/svg" class="GlobalId-2wblhfNYzFyhXdungeG9kV IfcAnnotation PredefinedType-LINEWORK stair dashed" x1="99.0" x2="99.0" y1="101.74999237060547" y2="82.8499984741211" />
+  <line xmlns="http://www.w3.org/2000/svg" class="GlobalId-2wblhfNYzFyhXdungeG9kV IfcAnnotation PredefinedType-LINEWORK stair dashed" x1="99.0" x2="89.0" y1="82.8499984741211" y2="82.8499984741211" />
+  <line xmlns="http://www.w3.org/2000/svg" class="GlobalId-2wblhfNYzFyhXdungeG9kV IfcAnnotation PredefinedType-LINEWORK stair dashed" x1="89.0" x2="89.0" y1="82.8499984741211" y2="101.74999237060547" />
+  <line xmlns="http://www.w3.org/2000/svg" class="GlobalId-2wblhfNYzFyhXdungeG9kV IfcAnnotation PredefinedType-LINEWORK stair dashed" x1="89.0" x2="99.0" y1="101.74999237060547" y2="101.74999237060547" />
+  <line xmlns="http://www.w3.org/2000/svg" class="GlobalId-2wblhfNYzFyhXdungeG9kV IfcAnnotation PredefinedType-LINEWORK stair dashed" x1="99.0" x2="89.0" y1="99.04999542236328" y2="99.04999542236328" />
+  <line xmlns="http://www.w3.org/2000/svg" class="GlobalId-2wblhfNYzFyhXdungeG9kV IfcAnnotation PredefinedType-LINEWORK stair dashed" x1="99.0" x2="89.0" y1="96.35000610351562" y2="96.35000610351562" />
+  <line xmlns="http://www.w3.org/2000/svg" class="GlobalId-2wblhfNYzFyhXdungeG9kV IfcAnnotation PredefinedType-LINEWORK stair dashed" x1="99.0" x2="89.0" y1="93.64999389648438" y2="93.64999389648438" />
+  <line xmlns="http://www.w3.org/2000/svg" class="GlobalId-2wblhfNYzFyhXdungeG9kV IfcAnnotation PredefinedType-LINEWORK stair dashed" x1="99.0" x2="89.0" y1="90.94999694824219" y2="90.94999694824219" />
+  <line xmlns="http://www.w3.org/2000/svg" class="GlobalId-2wblhfNYzFyhXdungeG9kV IfcAnnotation PredefinedType-LINEWORK stair dashed" x1="99.0" x2="89.0" y1="88.25" y2="88.25" />
+  <line xmlns="http://www.w3.org/2000/svg" class="GlobalId-2wblhfNYzFyhXdungeG9kV IfcAnnotation PredefinedType-LINEWORK stair dashed" x1="99.0" x2="89.0" y1="85.55000305175781" y2="85.55000305175781" />
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  <polygon xmlns="http://www.w3.org/2000/svg" class="door-overhead-mask" points="71.5,49.5 71.5,40.0 68.5,40.0 68.5,49.5" />
+  <line xmlns="http://www.w3.org/2000/svg" class="GlobalId-3Op4Pes7nD$PU5jxmClZwZ IfcAnnotation PredefinedType-LINEWORK opening-mask-source" x1="71.5" x2="71.5" y1="49.5" y2="40.0" />
+  <line xmlns="http://www.w3.org/2000/svg" class="GlobalId-3Op4Pes7nD$PU5jxmClZwZ IfcAnnotation PredefinedType-LINEWORK opening-mask-source" x1="68.5" x2="68.5" y1="49.5" y2="40.0" />
+  <polygon xmlns="http://www.w3.org/2000/svg" class="door-overhead-mask" points="36.25,115.25 58.500003814697266,115.25 58.500003814697266,112.25 36.25,112.25" />
+  <line xmlns="http://www.w3.org/2000/svg" class="GlobalId-0FqkjyjEL6Ag9j84yyfhC7 IfcAnnotation PredefinedType-LINEWORK opening-mask-source" x1="36.25" x2="58.500003814697266" y1="115.25" y2="115.25" />
+  <line xmlns="http://www.w3.org/2000/svg" class="GlobalId-0FqkjyjEL6Ag9j84yyfhC7 IfcAnnotation PredefinedType-LINEWORK opening-mask-source" x1="36.25" x2="58.500003814697266" y1="112.25" y2="112.25" />
+  
+  
+  
+  
+  <polygon xmlns="http://www.w3.org/2000/svg" class="door-overhead-mask" points="89.0,82.5 89.0,73.0 86.0,73.0 86.0,82.5" />
+  <line xmlns="http://www.w3.org/2000/svg" class="GlobalId-1XqukCoDb7HueDznX1v2Ch IfcAnnotation PredefinedType-LINEWORK door-overhead" x1="89.0" x2="89.0" y1="82.5" y2="73.0" />
+  <line xmlns="http://www.w3.org/2000/svg" class="GlobalId-1XqukCoDb7HueDznX1v2Ch IfcAnnotation PredefinedType-LINEWORK door-overhead" x1="86.0" x2="86.0" y1="82.5" y2="73.0" />
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  <line xmlns="http://www.w3.org/2000/svg" class="GlobalId-3WYyvubbz6p9Vg867LV8Iy IfcAnnotation PredefinedType-LINEWORK stair-landing dashed" x1="99.25" x2="111.0" y1="112.25" y2="112.25" />
+  <line xmlns="http://www.w3.org/2000/svg" class="GlobalId-3WYyvubbz6p9Vg867LV8Iy IfcAnnotation PredefinedType-LINEWORK stair-landing dashed" x1="111.0" x2="111.0" y1="112.25" y2="101.75" />
+  <line xmlns="http://www.w3.org/2000/svg" class="GlobalId-3WYyvubbz6p9Vg867LV8Iy IfcAnnotation PredefinedType-LINEWORK stair-landing dashed" x1="111.0" x2="99.25" y1="101.75" y2="101.75" />
+  <line xmlns="http://www.w3.org/2000/svg" class="GlobalId-3WYyvubbz6p9Vg867LV8Iy IfcAnnotation PredefinedType-LINEWORK stair-landing dashed" x1="99.25" x2="99.25" y1="101.75" y2="112.25" />
+  
+  
+  
+  
   
   
   <g xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" class="door-symbol-overlays">
-    <use href="#basement-product-e101361b-7297-4fc4-8b8b-3b0bfda6fcdc" xlink:href="#basement-product-e101361b-7297-4fc4-8b8b-3b0bfda6fcdc" />
-    <use href="#basement-product-5bc5a4b9-7516-4809-9d4a-4e0903aaf412" xlink:href="#basement-product-5bc5a4b9-7516-4809-9d4a-4e0903aaf412" />
-    <use href="#basement-product-f630ffd5-034e-4eb8-afbd-6991d2da32f4" xlink:href="#basement-product-f630ffd5-034e-4eb8-afbd-6991d2da32f4" />
-    <use href="#basement-product-f4244183-2e4a-4cc2-b389-46e95da78c07" xlink:href="#basement-product-f4244183-2e4a-4cc2-b389-46e95da78c07" />
-    <use href="#basement-product-2e65ace8-5836-40a5-8180-d3f49427219d" xlink:href="#basement-product-2e65ace8-5836-40a5-8180-d3f49427219d" />
-    <use href="#basement-product-f0c2852b-376e-45bc-86c0-d2cd9987850a" xlink:href="#basement-product-f0c2852b-376e-45bc-86c0-d2cd9987850a" />
+    <use href="#basement-product-ed98bdcb-a515-4169-9944-e01220689ccd" xlink:href="#basement-product-ed98bdcb-a515-4169-9944-e01220689ccd" />
+    <use href="#basement-product-be11abe6-1d5f-49d7-989e-aa84b4ff2b59" xlink:href="#basement-product-be11abe6-1d5f-49d7-989e-aa84b4ff2b59" />
+    <use href="#basement-product-d9b1bfd6-75d6-4ddc-94ab-a9f15e4d296a" xlink:href="#basement-product-d9b1bfd6-75d6-4ddc-94ab-a9f15e4d296a" />
+    <use href="#basement-product-fc4086c7-0887-4fb1-81f3-729004a005b6" xlink:href="#basement-product-fc4086c7-0887-4fb1-81f3-729004a005b6" />
+    <use href="#basement-product-e7794f59-3878-43a5-b1af-14bba3b7fbf7" xlink:href="#basement-product-e7794f59-3878-43a5-b1af-14bba3b7fbf7" />
+    <use href="#basement-product-6418b371-6e37-4a41-9283-9cd2a53d4460" xlink:href="#basement-product-6418b371-6e37-4a41-9283-9cd2a53d4460" />
   </g>
   </g>
 <polyline points="47.2,68 47.2,88 47.2,100.8 71.5,100.8 77.7,127.5 77.7,146" class="pbr-escape" style="fill:none !important;stroke:#007744 !important;stroke-width:.7 !important;marker-end:url(#fire-arrow)"/>
@@ -2241,9 +2293,6 @@ tspan.door-dimension {
 <rect x="54.4" y="105.4" width="5.2" height="5.2" style="fill:white !important;stroke:#b00030 !important;stroke-width:.55 !important"/>
 <text class="pbr-text" x="57" y="108.9" style="font-family:DejaVu Sans,sans-serif !important;font-size:2.5px !important;fill:#b00030 !important;stroke:none !important;font-weight:bold !important;text-anchor:middle">H</text>
 <text class="pbr-text" x="48" y="104" style="font-family:DejaVu Sans,sans-serif !important;font-size:2.1px !important;fill:#b00030 !important;stroke:none !important;font-weight:bold !important;text-anchor:start">PHP-2</text>
-<circle cx="75" cy="91" r="2.4" style="fill:white !important;stroke:#bd7800 !important;stroke-width:.55 !important"/>
-<text class="pbr-text" x="75" y="91.9" style="font-family:DejaVu Sans,sans-serif !important;font-size:2.4px !important;fill:#bd7800 !important;stroke:none !important;font-weight:bold !important;text-anchor:middle">D</text>
-<text class="pbr-text" x="75" y="98" style="font-family:DejaVu Sans,sans-serif !important;font-size:2.1px !important;fill:#bd7800 !important;stroke:none !important;font-weight:bold !important;text-anchor:start">AD-3</text>
 </g>
 <text class="pbr-text" x="10" y="164" style="font-family:DejaVu Sans,sans-serif !important;font-size:2.25px !important;fill:#000 !important;stroke:none !important;font-weight:normal !important;text-anchor:start">Stěny / stropy: min. R 30; poslední NP R 15.</text>
 <text class="pbr-text" x="10" y="169" style="font-family:DejaVu Sans,sans-serif !important;font-size:2.25px !important;fill:#000 !important;stroke:none !important;font-weight:normal !important;text-anchor:start">Schodiště viz PBŘ §5.6; HEB180 s ochranou R 30.</text>
@@ -5012,15 +5061,15 @@ tspan.door-dimension {
 <polyline points="187,71 195,78 195,92 239,92 258,92" class="pbr-escape" style="fill:none !important;stroke:#007744 !important;stroke-width:.7 !important;marker-end:url(#fire-arrow)"/>
 <polyline points="222,71 212.5,78 212.5,92" class="pbr-escape" style="fill:none !important;stroke:#007744 !important;stroke-width:.7 !important;marker-end:url(#fire-arrow)"/>
 <polyline points="176,104 183,91.3 195,91.3" class="pbr-escape" style="fill:none !important;stroke:#007744 !important;stroke-width:.7 !important;marker-end:url(#fire-arrow)"/>
-<polyline points="228,118 228,92" class="pbr-escape" style="fill:none !important;stroke:#007744 !important;stroke-width:.7 !important;marker-end:url(#fire-arrow)"/>
+<polyline points="239.1,118 239.1,92" class="pbr-escape" style="fill:none !important;stroke:#007744 !important;stroke-width:.7 !important;marker-end:url(#fire-arrow)"/>
 <text class="pbr-text" x="175" y="60" style="font-family:DejaVu Sans,sans-serif !important;font-size:2.7px !important;fill:#000 !important;stroke:none !important;font-weight:bold !important;text-anchor:middle">0.01</text>
 <text class="pbr-text" x="230" y="60" style="font-family:DejaVu Sans,sans-serif !important;font-size:2.7px !important;fill:#000 !important;stroke:none !important;font-weight:bold !important;text-anchor:middle">0.02</text>
 <text class="pbr-text" x="173" y="110" style="font-family:DejaVu Sans,sans-serif !important;font-size:2.7px !important;fill:#000 !important;stroke:none !important;font-weight:bold !important;text-anchor:middle">0.03</text>
 <text class="pbr-text" x="234.5" y="101" style="font-family:DejaVu Sans,sans-serif !important;font-size:2.7px !important;fill:#000 !important;stroke:none !important;font-weight:bold !important;text-anchor:middle">0.04</text>
 <text class="pbr-text" x="207.5" y="131.5" style="font-family:DejaVu Sans,sans-serif !important;font-size:2.7px !important;fill:#000 !important;stroke:none !important;font-weight:bold !important;text-anchor:middle">0.05</text>
-<rect x="238.9" y="97.4" width="5.2" height="5.2" style="fill:white !important;stroke:#b00030 !important;stroke-width:.55 !important"/>
-<text class="pbr-text" x="241.5" y="100.9" style="font-family:DejaVu Sans,sans-serif !important;font-size:2.5px !important;fill:#b00030 !important;stroke:none !important;font-weight:bold !important;text-anchor:middle">H</text>
-<text class="pbr-text" x="228.5" y="105" style="font-family:DejaVu Sans,sans-serif !important;font-size:2.1px !important;fill:#b00030 !important;stroke:none !important;font-weight:bold !important;text-anchor:start">PHP-1</text>
+<rect x="228.4" y="93.4" width="5.2" height="5.2" style="fill:white !important;stroke:#b00030 !important;stroke-width:.55 !important"/>
+<text class="pbr-text" x="231" y="96.9" style="font-family:DejaVu Sans,sans-serif !important;font-size:2.5px !important;fill:#b00030 !important;stroke:none !important;font-weight:bold !important;text-anchor:middle">H</text>
+<text class="pbr-text" x="235" y="99" style="font-family:DejaVu Sans,sans-serif !important;font-size:2.1px !important;fill:#b00030 !important;stroke:none !important;font-weight:bold !important;text-anchor:start">PHP-1</text>
 <circle cx="231" cy="88.5" r="2.4" style="fill:white !important;stroke:#bd7800 !important;stroke-width:.55 !important"/>
 <text class="pbr-text" x="231" y="89.4" style="font-family:DejaVu Sans,sans-serif !important;font-size:2.4px !important;fill:#bd7800 !important;stroke:none !important;font-weight:bold !important;text-anchor:middle">D</text>
 <text class="pbr-text" x="225" y="94.5" style="font-family:DejaVu Sans,sans-serif !important;font-size:2.1px !important;fill:#bd7800 !important;stroke:none !important;font-weight:bold !important;text-anchor:start">AD-1</text>
@@ -7454,15 +7503,14 @@ tspan.door-dimension {
     <use href="#upper-product-21502cf6-fe11-4e0d-a4a5-a66d6668bba0" xlink:href="#upper-product-21502cf6-fe11-4e0d-a4a5-a66d6668bba0" />
   </g>
   </g>
-<polyline points="327,68 357.5,68 357.5,92 374.5,92 374.5,103.5" class="pbr-escape" style="fill:none !important;stroke:#007744 !important;stroke-width:.7 !important;marker-end:url(#fire-arrow)"/>
-<polyline points="327,125 327,71 357.5,71" class="pbr-escape" style="fill:none !important;stroke:#007744 !important;stroke-width:.7 !important;marker-end:url(#fire-arrow)"/>
+<polyline points="327,125 327,68 357.5,68 357.5,92 362.7,92 362.7,103.5" class="pbr-escape" style="fill:none !important;stroke:#007744 !important;stroke-width:.7 !important;marker-end:url(#fire-arrow)"/>
 <text class="pbr-text" x="319" y="60" style="font-family:DejaVu Sans,sans-serif !important;font-size:2.7px !important;fill:#000 !important;stroke:none !important;font-weight:bold !important;text-anchor:middle">1.01</text>
 <text class="pbr-text" x="351.5" y="104" style="font-family:DejaVu Sans,sans-serif !important;font-size:2.7px !important;fill:#000 !important;stroke:none !important;font-weight:bold !important;text-anchor:middle">1.02</text>
 <text class="pbr-text" x="367.5" y="98" style="font-family:DejaVu Sans,sans-serif !important;font-size:2.7px !important;fill:#000 !important;stroke:none !important;font-weight:bold !important;text-anchor:middle">1.03</text>
 <circle cx="368" cy="88.5" r="2.4" style="fill:white !important;stroke:#bd7800 !important;stroke-width:.55 !important"/>
 <text class="pbr-text" x="368" y="89.4" style="font-family:DejaVu Sans,sans-serif !important;font-size:2.4px !important;fill:#bd7800 !important;stroke:none !important;font-weight:bold !important;text-anchor:middle">D</text>
 <text class="pbr-text" x="364" y="94.5" style="font-family:DejaVu Sans,sans-serif !important;font-size:2.1px !important;fill:#bd7800 !important;stroke:none !important;font-weight:bold !important;text-anchor:start">AD-2</text>
-<text class="pbr-text" x="374.5" y="106" style="font-family:DejaVu Sans,sans-serif !important;font-size:2.4px !important;fill:#007744 !important;stroke:none !important;font-weight:bold !important;text-anchor:middle">↓ do 1.NP</text>
+<text class="pbr-text" x="362.7" y="106" style="font-family:DejaVu Sans,sans-serif !important;font-size:2.4px !important;fill:#007744 !important;stroke:none !important;font-weight:bold !important;text-anchor:middle">↓ do 1.NP</text>
 <text class="pbr-text" x="325.9" y="78.3" style="font-family:DejaVu Sans,sans-serif !important;font-size:2.1px !important;fill:#000 !important;stroke:none !important;font-weight:bold !important;text-anchor:start">KAMNA</text>
 </g>
 <text class="pbr-text" x="280" y="164" style="font-family:DejaVu Sans,sans-serif !important;font-size:2.25px !important;fill:#000 !important;stroke:none !important;font-weight:normal !important;text-anchor:start">Stěny / stropy: min. R 30; poslední NP R 15.</text>
@@ -7471,9 +7519,15 @@ tspan.door-dimension {
 <text class="pbr-text" x="10" y="187" style="font-family:DejaVu Sans,sans-serif !important;font-size:3.3px !important;fill:#000 !important;stroke:none !important;font-weight:bold !important;text-anchor:start">LEGENDA A NÁVRHOVÉ POŽADAVKY</text>
 <path d="M10,195h14" style="stroke:#007744;stroke-width:.7;fill:none;marker-end:url(#fire-arrow)"/>
 <text class="pbr-text" x="28" y="196" style="font-family:DejaVu Sans,sans-serif !important;font-size:2.6px !important;fill:#000 !important;stroke:none !important;font-weight:normal !important;text-anchor:start">Směr úniku; šipka nevyjadřuje šířku průchodu.</text>
-<text class="pbr-text" x="10" y="203" style="font-family:DejaVu Sans,sans-serif !important;font-size:2.6px !important;fill:#000 !important;stroke:none !important;font-weight:normal !important;text-anchor:start">H / PHP-1,2: ABC 6 kg, nejméně 34A/183B; umístit mimo křídla dveří.</text>
-<text class="pbr-text" x="10" y="210" style="font-family:DejaVu Sans,sans-serif !important;font-size:2.6px !important;fill:#000 !important;stroke:none !important;font-weight:normal !important;text-anchor:start">D / AD-1,2,3: propojené autonomní hlásiče kouře podle ČSN EN 14604.</text>
-<text class="pbr-text" x="10" y="217" style="font-family:DejaVu Sans,sans-serif !important;font-size:2.6px !important;fill:#000 !important;stroke:none !important;font-weight:normal !important;text-anchor:start">Q / QS: hlavní vypínač rozvaděče; předřazené vypnutí v ER u ulice – viz C.3.</text>
+<rect class="pbr-legend-symbol" x="10" y="199.5" width="5.2" height="5.2" style="fill:white !important;stroke:#b00030 !important;stroke-width:.55 !important"/>
+<text class="pbr-text" x="12.6" y="203" style="font-family:DejaVu Sans,sans-serif !important;font-size:2.5px !important;fill:#b00030 !important;stroke:none !important;font-weight:bold !important;text-anchor:middle">H</text>
+<text class="pbr-text" x="28" y="203" style="font-family:DejaVu Sans,sans-serif !important;font-size:2.6px !important;fill:#000 !important;stroke:none !important;font-weight:normal !important;text-anchor:start">PHP-1,2: ABC 6 kg, nejméně 34A/183B; umístit mimo křídla dveří.</text>
+<circle class="pbr-legend-symbol" cx="12.6" cy="209.1" r="2.4" style="fill:white !important;stroke:#bd7800 !important;stroke-width:.55 !important"/>
+<text class="pbr-text" x="12.6" y="210" style="font-family:DejaVu Sans,sans-serif !important;font-size:2.4px !important;fill:#bd7800 !important;stroke:none !important;font-weight:bold !important;text-anchor:middle">D</text>
+<text class="pbr-text" x="28" y="210" style="font-family:DejaVu Sans,sans-serif !important;font-size:2.6px !important;fill:#000 !important;stroke:none !important;font-weight:normal !important;text-anchor:start">AD-1,2: autonomní hlásiče kouře ČSN EN 14604 – minimum. Propojení doporučeno.</text>
+<rect class="pbr-legend-symbol" x="10" y="213.5" width="5.2" height="5.2" style="fill:white !important;stroke:#b00030 !important;stroke-width:.55 !important"/>
+<text class="pbr-text" x="12.6" y="217" style="font-family:DejaVu Sans,sans-serif !important;font-size:2.5px !important;fill:#b00030 !important;stroke:none !important;font-weight:bold !important;text-anchor:middle">Q</text>
+<text class="pbr-text" x="28" y="217" style="font-family:DejaVu Sans,sans-serif !important;font-size:2.6px !important;fill:#000 !important;stroke:none !important;font-weight:normal !important;text-anchor:start">QS: hlavní vypínač rozvaděče; předřazené vypnutí v ER u ulice – viz C.3.</text>
 <text class="pbr-text" x="10" y="226" style="font-family:DejaVu Sans,sans-serif !important;font-size:2.5px !important;fill:#000 !important;stroke:none !important;font-weight:bold !important;text-anchor:start">* Jeden společný PÚ RD, II. SPB: 1.PP + 2 NP; požární výška h = 2,935 m.</text>
 <text class="pbr-text" x="10" y="233" style="font-family:DejaVu Sans,sans-serif !important;font-size:2.4px !important;fill:#000 !important;stroke:none !important;font-weight:normal !important;text-anchor:start">Suterén je podzemním podlažím podle výšky přilehlé zahrady v pásmu 3 m; viz D.3-01.</text>
 <text class="pbr-text" x="10" y="240" style="font-family:DejaVu Sans,sans-serif !important;font-size:2.4px !important;fill:#000 !important;stroke:none !important;font-weight:normal !important;text-anchor:start">Rozhraní podlaží uvnitř společného PÚ nejsou vyznačena jako hranice samostatných úseků.</text>
@@ -7485,4 +7539,4 @@ tspan.door-dimension {
 <text class="pbr-text" x="10" y="289" style="font-family:DejaVu Sans,sans-serif !important;font-size:2.3px !important;fill:#000 !important;stroke:none !important;font-weight:normal !important;text-anchor:start">0</text>
 <text class="pbr-text" x="60" y="289" style="font-family:DejaVu Sans,sans-serif !important;font-size:2.3px !important;fill:#000 !important;stroke:none !important;font-weight:normal !important;text-anchor:middle">5 m</text>
 <g class="drawing-title-block" transform="translate(330, 228)" data-width="85" data-height="64"><rect x="0" y="0" width="85" height="64" style="fill:white;stroke:none"/><rect x="0" y="6" width="85" height="58" style="fill:white;stroke:black;stroke-width:.35"/><path d="M0 11H55 M0 16H55 M0 21H55 M0 26H55 M55 6V36 M0 36H85 M55 36V64 M55 43H85 M55 50H85 M55 57H85" style="fill:none;stroke:black;stroke-width:.18"/><g class="title-block-logo" data-x="55" data-y="6" data-width="30" data-height="30"/><text x="42.5" y="4.6" style="font-family:DejaVu Sans,sans-serif;font-size:4.5px;font-weight:bold;text-anchor:middle;fill:black;stroke:none">DSP – NÁVRH</text><text x="2" y="9.4" style="font-family:DejaVu Sans,sans-serif;font-size:1.7px;font-weight:bold;text-anchor:start;fill:black;stroke:none">AUTOR NÁVRHU:</text><text x="25" y="9.4" style="font-family:DejaVu Sans,sans-serif;font-size:2.7px;font-weight:normal;text-anchor:start;fill:black;stroke:none">Ing. Jiří Bobek</text><text x="2" y="14.4" style="font-family:DejaVu Sans,sans-serif;font-size:1.7px;font-weight:bold;text-anchor:start;fill:black;stroke:none">HL. ING. PROJEKTU:</text><text x="25" y="14.4" style="font-family:DejaVu Sans,sans-serif;font-size:2.7px;font-weight:normal;text-anchor:start;fill:black;stroke:none">Ing. Josef Chovan</text><text x="2" y="19.4" style="font-family:DejaVu Sans,sans-serif;font-size:1.7px;font-weight:bold;text-anchor:start;fill:black;stroke:none">ZOD. PROJEKTANT:</text><text x="25" y="19.4" style="font-family:DejaVu Sans,sans-serif;font-size:2.7px;font-weight:normal;text-anchor:start;fill:black;stroke:none"></text><text x="2" y="24.4" style="font-family:DejaVu Sans,sans-serif;font-size:1.7px;font-weight:bold;text-anchor:start;fill:black;stroke:none">INVESTOR:</text><text x="25" y="24.4" style="font-family:DejaVu Sans,sans-serif;font-size:2.7px;font-weight:normal;text-anchor:start;fill:black;stroke:none">Ing. Jiří Bobek</text><text x="2" y="29" style="font-family:DejaVu Sans,sans-serif;font-size:1.7px;font-weight:normal;text-anchor:start;fill:black;stroke:none">AKCE:</text><text x="2" y="34" style="font-family:DejaVu Sans,sans-serif;font-size:3.8px;font-weight:bold;text-anchor:start;fill:black;stroke:none">RD Lažánky</text><text x="2" y="39" style="font-family:DejaVu Sans,sans-serif;font-size:1.7px;font-weight:normal;text-anchor:start;fill:black;stroke:none">VÝKRES:</text><text x="2" y="44" style="font-family:DejaVu Sans,sans-serif;font-size:3px;font-weight:bold;text-anchor:start;fill:black;stroke:none">Požární dispozice –</text><text x="2" y="48" style="font-family:DejaVu Sans,sans-serif;font-size:3px;font-weight:bold;text-anchor:start;fill:black;stroke:none">půdorysy</text><text x="57" y="38.5" style="font-family:DejaVu Sans,sans-serif;font-size:1.6px;font-weight:normal;text-anchor:start;fill:black;stroke:none">DATUM:</text><text x="57" y="41.9" style="font-family:DejaVu Sans,sans-serif;font-size:2.5px;font-weight:normal;text-anchor:start;fill:black;stroke:none">12/2026</text><text x="57" y="45.5" style="font-family:DejaVu Sans,sans-serif;font-size:1.6px;font-weight:normal;text-anchor:start;fill:black;stroke:none">FORMÁT:</text><text x="57" y="48.9" style="font-family:DejaVu Sans,sans-serif;font-size:2.5px;font-weight:normal;text-anchor:start;fill:black;stroke:none">A3</text><text x="57" y="52.5" style="font-family:DejaVu Sans,sans-serif;font-size:1.6px;font-weight:normal;text-anchor:start;fill:black;stroke:none">MĚŘÍTKO:</text><text x="57" y="55.9" style="font-family:DejaVu Sans,sans-serif;font-size:2.5px;font-weight:normal;text-anchor:start;fill:black;stroke:none">1:100</text><text x="57" y="59.5" style="font-family:DejaVu Sans,sans-serif;font-size:1.6px;font-weight:normal;text-anchor:start;fill:black;stroke:none">Č. VÝKRESU:</text><text x="57" y="62.9" style="font-family:DejaVu Sans,sans-serif;font-size:3px;font-weight:bold;text-anchor:start;fill:black;stroke:none">D.3-04</text></g>
-<metadata id="architectural-sources">{&quot;basement&quot;: &quot;1f95bd6d08336f54e57d6cde799ab72d99f6db786c14dbd686cb0b32ab15c960&quot;, &quot;ground&quot;: &quot;1c3a4a19d2ac57ee325ea3ba7a2940e28c7b34c3ac9cd24e661095bf0a354a6d&quot;, &quot;upper&quot;: &quot;2fc1ebf21d177c3a6bdb36e597c750d094a91fece2bbc67bf5a9d036630d3f78&quot;}</metadata></svg>
+<metadata id="architectural-sources">{&quot;basement&quot;: &quot;8d6b3fb04d3a6a4ab97b43131d387e6b5af7ab18167322aae7ec0bf667c5430d&quot;, &quot;ground&quot;: &quot;1c3a4a19d2ac57ee325ea3ba7a2940e28c7b34c3ac9cd24e661095bf0a354a6d&quot;, &quot;upper&quot;: &quot;2fc1ebf21d177c3a6bdb36e597c750d094a91fece2bbc67bf5a9d036630d3f78&quot;}</metadata></svg>

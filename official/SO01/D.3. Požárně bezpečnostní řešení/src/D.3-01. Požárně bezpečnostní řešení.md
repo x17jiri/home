@@ -327,14 +327,16 @@ Navrhuje se následující výbava, která vychází z požadavků přílohy č.
 
 | Označení | Umístění | Navržená výbava |
 |---|---|---|
-| PHP-1 | Chodba 0.04 u východu, bez zúžení průchodu | Jeden přenosný práškový ABC, nejméně 34A; vhodné provedení 6 kg s klasifikací 34A/183B |
+| PHP-1 | Chodba 0.04 na stěně u AD-1, mimo schodiště a bez zúžení průchodu | Jeden přenosný práškový ABC, nejméně 34A; vhodné provedení 6 kg s klasifikací 34A/183B |
 | PHP-2 | Garáž S.03 v dosahu průchodu do S.04 | Jeden přenosný práškový ABC, nejméně 183B; vhodné provedení 6 kg s klasifikací 34A/183B |
 
 Navržené polohy jsou zakresleny v D.3-04.
 
 ### 9.4 Signalizace
 
-Pro vícepodlažní byt se navrhují nejméně dva autonomní hlásiče kouře podle ČSN EN 14604. Zařízení musí být umístěno v nejvyšším místě chodby ve směru úniku nad schodištěm. U obytných buněk s podlahovou plochou přes 150 m2 musí být autonomní detekce v další části objektu, např. v obývacím pokoji.
+Rodinný dům s jedním vícepodlažním bytem bude podle §15 odst. 5 vyhlášky č. 23/2008 Sb. vybaven nejméně dvěma autonomními hlásiči kouře podle ČSN EN 14604. **AD-1** bude v chodbě 0.04 v části vedoucí k hlavnímu východu; **AD-2** bude v další vhodné části bytu, v horní chodbě 1.03 u schodiště. Osazení bude provedeno podle montážního návodu výrobce.
+
+Vzájemné propojení hlásičů AD-1 a AD-2 se doporučuje. Jejich polohy jsou zakresleny v D.3-04.
 
 ## 10. Předpisy a technické normy
 
@@ -357,7 +359,7 @@ Konkrétní normové postupy, články, vstupní požární zatížení a klasif
 
 ## 11. Souhrn řešení a kontrola před autorizací
 
-Návrh stanovuje rodinný dům **OB1, kategorie I**, jeden společný **PÚ RD** do 600 m², **II. SPB** při podlažnosti 1.PP + 2 NP s **nehořlavým konstrukčním systémem**. Pro odstupy otvorů používá **pᵥ = 40 kg/m²** a výjimku pro střešní plášť podle čl. 8.15.4 b)1) ČSN 73 0802. Stanovuje minimální odolnosti, ochranu všech HEB, volné únikové průchody 900/800 mm, dva přenosné hasicí přístroje, tři propojené autonomní hlásiče, vypnutí energií a konkrétní podmínky kamen, komína, R32 a větrání garáže. Návrhové polohy a únik jsou zakresleny v D.3-04.
+Návrh stanovuje rodinný dům **OB1, kategorie I**, jeden společný **PÚ RD** do 600 m², **II. SPB** při podlažnosti 1.PP + 2 NP s **nehořlavým konstrukčním systémem**. Pro odstupy otvorů používá **pᵥ = 40 kg/m²** a výjimku pro střešní plášť podle čl. 8.15.4 b)1) ČSN 73 0802. Stanovuje minimální odolnosti, ochranu všech HEB, volné únikové průchody 900/800 mm, dva přenosné hasicí přístroje, nejméně dva autonomní hlásiče (AD-1 a AD-2), vypnutí energií a konkrétní podmínky kamen, komína, R32 a větrání garáže. Vzájemné propojení hlásičů je doporučeno podle kapitoly 9.4. Návrhové polohy a únik jsou zakresleny v D.3-04.
 
 Pro převzetí a vydání autorizovaného PBŘ zůstávají čtyři cílené okruhy:
 

@@ -43,9 +43,8 @@ ROUTES = {
     'ground': [[(2.7,6.7),(3.50,6.0),(3.50,4.6),(7.9,4.6),(9.8,4.6)],
                [(6.2,6.7),(5.25,6.0),(5.25,4.6)],
                [(1.6,3.4),(2.3,4.67),(3.50,4.67)],
-               [(6.8,2.0),(6.8,4.6)]],
-    'upper': [[(3.2,7.0),(6.25,7.0),(6.25,4.6),(7.95,4.6),(7.95,3.45)],
-              [(3.2,1.3),(3.2,6.7),(6.25,6.7)]],
+               [(7.91,2.0),(7.91,4.6)]],
+    'upper': [[(3.2,1.3),(3.2,7.0),(6.25,7.0),(6.25,4.6),(6.77,4.6),(6.77,3.45)]],
 }
 
 
@@ -122,16 +121,15 @@ def generate():
             text(x+dx,y+dy,tag,2.1,True,color=color)
         if name=='basement':
             marker('PHP-2',(3.20,3.00),'#b00030','php',(-9,-4))
-            marker('AD-3',(5.0,4.7),'#bd7800',label_at=(0,7))
         elif name=='ground':
-            marker('PHP-1',(8.15,3.8),'#b00030','php',(-13,5))
+            marker('PHP-1',(7.1,4.2),'#b00030','php',(4,3))
             marker('AD-1',(7.1,4.95),'#bd7800',label_at=(-6,6))
             marker('QS',(5.62,3.745),'#b00030','qs',(-6,-4))
             x,y=xy((5.15,2.5));text(x,y,'TV',2.2)
             x,y=xy((5.52,3.3975));text(x-11,y+2,'TČ',2.2)
         else:
             marker('AD-2',(7.3,4.95),'#bd7800',label_at=(-4,6))
-            x,y=xy((7.95,3.2));text(x,y,'↓ do 1.NP',2.4,True,'middle',color='#007744')
+            x,y=xy((6.77,3.2));text(x,y,'↓ do 1.NP',2.4,True,'middle',color='#007744')
             x,y=xy((4.09,5.57));text(x-10,y-4,'KAMNA',2.1,True)
         svg.append('</g>')
         text(left,164,'Stěny / stropy: min. R 30; poslední NP R 15.',2.25)
@@ -145,9 +143,20 @@ def generate():
     text(10,187,'LEGENDA A NÁVRHOVÉ POŽADAVKY',3.3,True)
     svg.append('<path d="M10,195h14" style="stroke:#007744;stroke-width:.7;fill:none;marker-end:url(#fire-arrow)"/>')
     text(28,196,'Směr úniku; šipka nevyjadřuje šířku průchodu.',2.6)
-    text(10,203,'H / PHP-1,2: ABC 6 kg, nejméně 34A/183B; umístit mimo křídla dveří.',2.6)
-    text(10,210,'D / AD-1,2,3: propojené autonomní hlásiče kouře podle ČSN EN 14604.',2.6)
-    text(10,217,'Q / QS: hlavní vypínač rozvaděče; předřazené vypnutí v ER u ulice – viz C.3.',2.6)
+    for letter, y, description in (
+        ('H',203,'PHP-1,2: ABC 6 kg, nejméně 34A/183B; umístit mimo křídla dveří.'),
+        ('D',210,'AD-1,2: autonomní hlásiče kouře ČSN EN 14604 – minimum. Propojení doporučeno.'),
+        ('Q',217,'QS: hlavní vypínač rozvaděče; předřazené vypnutí v ER u ulice – viz C.3.'),
+    ):
+        if letter == 'D':
+            svg.append(f'<circle class="pbr-legend-symbol" cx="12.6" cy="{y-.9:g}" r="2.4" '
+                       'style="fill:white !important;stroke:#bd7800 !important;stroke-width:.55 !important"/>')
+            text(12.6,y,letter,2.4,True,'middle','#bd7800')
+        else:
+            svg.append(f'<rect class="pbr-legend-symbol" x="10" y="{y-3.5:g}" width="5.2" height="5.2" '
+                       'style="fill:white !important;stroke:#b00030 !important;stroke-width:.55 !important"/>')
+            text(12.6,y,letter,2.5,True,'middle','#b00030')
+        text(28,y,description,2.6)
     text(10,226,'* Jeden společný PÚ RD, II. SPB: 1.PP + 2 NP; požární výška h = 2,935 m.',2.5,True)
     text(10,233,'Suterén je podzemním podlažím podle výšky přilehlé zahrady v pásmu 3 m; viz D.3-01.',2.4)
     text(10,240,'Rozhraní podlaží uvnitř společného PÚ nejsou vyznačena jako hranice samostatných úseků.',2.4)
