@@ -55,6 +55,18 @@ podrobnosti mohou navázat v prováděcí dokumentaci.
 | Sloupky, sedla a otlačení | Zbývá základní průřezová a uložení kontrola. |
 | Vítr, prostorové ztužení a kotvení | Zbývá ověřit koncepci a reprezentativní proveditelné řešení. Nejsou uzavřeny samotným gravitačním modelem. |
 
+Příčný pohyb vaznic kolem sloupků je prověřen samostatně v
+[purlin_lateral_check.md](purlin_lateral_check.md): v gravitačních/sněhových
+variantách posuny do 0,76 mm se současnými příčnými trámy. Dodatečné šikmé
+vzpěry u sloupků z této kontroly nevyplynuly. Závěr vyžaduje skutečně zajištěná
+zděná uložení a spoje trámů; neuzavírá vítr ani podélné zavětrování střechy.
+
+Další koncepční možností je [tlakový pás stěny mezi vaznicemi](purlin_wall_compression_concept.md):
+geometrie umožňuje boční kontakt na vnitřních plochách vaznic. Průměrná
+kontaktní napětí od dosavadní obálky jsou 0,16–0,22 MPa; zbývá ověřit
+vodorovnou únosnost zdiva, napojení pásu a účinky větru. Nejde o již
+zapracovanou změnu modelu ani o náhradu všech kotev.
+
 Aktuálnost čísel je podmíněna shodou geometrie s jednotlivými výpočty a jejich
 kontrolními součty. Změny modelu neznamenají automatické přepočítání všech
 pracovních analýz.
