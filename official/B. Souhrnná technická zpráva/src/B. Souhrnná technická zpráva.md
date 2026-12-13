@@ -72,14 +72,14 @@ Nejsou navrhována ani nevznikají žádná ochranná a bezpečnostní pásma.
 
 Zastavěná plocha hlavního objemu domu včetně zateplení je návrhově **86,20 m²** (obrys 9,16 × 9,41 m, shodně s C.3). Pro tuto bilanci se k rozměrům nosného zdiva 8,74 × 8,99 m připočítává na každé straně 200 mm izolace a souhrnně 10 mm vnějšího fasádního souvrství.
 
-Základní obestavěný prostor hlavního objemu domu podle ČSN 73 4055 je **816,1 m³**, včetně základových konstrukcí a celého suterénu, tedy i jeho části pod terénem.
+Základní obestavěný prostor hlavního objemu domu podle ČSN 73 4055 je **816,6 m³**, včetně základových konstrukcí a celého suterénu, tedy i jeho části pod terénem.
 
 | Část stavby | Obestavěný prostor [m³] |
 |---|---:|
-| Základové pasy a komínová patka, doplňující základové stěny a základová deska | 39,6 |
+| Základové pasy a komínová patka, doplňující základové stěny a základová deska | 40,1 |
 | Spodní stavba – suterén po horní líc nosného stropu | 217,6 |
 | Vrchní stavba včetně zastřešení | 558,9 |
-| Celkem | **816,1** |
+| Celkem | **816,6** |
 
 Základy jsou započteny skutečným objemem konstrukcí po odečtení vzájemných průniků, nikoli objemem výkopu. Suterén je vymezen vnějším obrysem 9,06 × 9,31 m včetně perimetrické izolace a fasádního souvrství a výškou 2,58 m od horního líce základové desky po horní líc stropu. Vrchní stavba je počítána v návrhovém obrysu 9,16 × 9,41 m od této úrovně po vnější plochy střešní krytiny. Fasádní souvrství je pro obě části uvažováno souhrnnou návrhovou tloušťkou 10 mm vně tepelné izolace. Volně přesahující střešní římsy a komín nad střechou se nezapočítávají; samostatné venkovní schodiště a opěrné stěny nejsou součástí uvedeného hlavního objemu. Nejde o vytápěný objem ani energeticky vztažnou plochu pro PENB; energetické hodnocení samostatně vymezí obytná podlaží a vytápěnou S.05 odděleně od studených místností S.01–S.04.
 
@@ -228,8 +228,10 @@ Pod obvodovými a vnitřními nosnými stěnami jsou navrženy betonové základ
 
 | Základový pas pod stěnou | Šířka |
 |---|---:|
-| Obvodové stěny – uliční, zahradní, východní a západní | 800 mm |
-| Vnitřní stěny S.03–S.04 a S.04–S.05 | 900 mm |
+| Obvodová stěna – východní | 900 mm |
+| Obvodové stěny – uliční, zahradní a západní | 800 mm |
+| Vnitřní stěna S.03–S.04 | 900 mm |
+| Vnitřní stěna S.04–S.05 | 900 mm |
 | Příčná stěna mezi zahradními a uličními místnostmi | 700 mm |
 | Stěna S.01–S.02 | 600 mm |
 
@@ -330,7 +332,7 @@ Energetické výpočty jsou součástí průkazu energetické náročnosti budov
 
 Obestavěný prostor
 
-SO 01: **816,1 m³**, základní obestavěný prostor hlavního objemu včetně základových konstrukcí a suterénu podle ČSN 73 4055; členění a vymezení jsou uvedeny v kapitole B.1 bodu 10.
+SO 01: **816,6 m³**, základní obestavěný prostor hlavního objemu včetně základových konstrukcí a suterénu podle ČSN 73 4055; členění a vymezení jsou uvedeny v kapitole B.1 bodu 10.
 
 Výška stavby
 

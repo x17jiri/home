@@ -66,7 +66,7 @@ Rozsah stavby, hranice řešeného území, dopravní přístupy a napojení na 
 
 | Atribut | Hodnota |
 |---|---|
-| Obestavěný prostor | **816,1 m³**, základní obestavěný prostor hlavního objemu podle ČSN 73 4055, včetně základových konstrukcí a celého suterénu |
+| Obestavěný prostor | **816,6 m³**, základní obestavěný prostor hlavního objemu podle ČSN 73 4055, včetně základových konstrukcí a celého suterénu |
 | Zastavěná plocha | **86,20 m²**, návrhový obrys hlavního objemu 9,16 × 9,41 m včetně zateplení a fasádního souvrství |
 | Podlahová plocha | **179,13 m²**, součet čistých půdorysných ploch místností podle B.1 bodu 10 |
 | Počet podzemních podlaží | **1** |
@@ -75,7 +75,7 @@ Rozsah stavby, hranice řešeného území, dopravní přístupy a napojení na 
 | Způsob využití | Rodinný dům |
 | Druh konstrukce | Zděná stavba s keramobetonovými stropy a dřevěným krovem |
 
-Obestavěný prostor tvoří základové konstrukce 39,6 m³, suterén 217,6 m³ a vrchní stavba včetně zastřešení 558,9 m³. Uvedená podlahová plocha zahrnuje také studené místnosti suterénu; není celkovou energeticky vztažnou plochou pro PENB. Vymezení ploch a objemu je shodné s kapitolou B.1 bodem 10.
+Obestavěný prostor tvoří základové konstrukce 40,1 m³, suterén 217,6 m³ a vrchní stavba včetně zastřešení 558,9 m³. Uvedená podlahová plocha zahrnuje také studené místnosti suterénu; není celkovou energeticky vztažnou plochou pro PENB. Vymezení ploch a objemu je shodné s kapitolou B.1 bodem 10.
 
 ### Způsob vytápění a přípravy teplé vody
 

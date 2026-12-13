@@ -131,6 +131,7 @@ def markdown_to_pdf(
     paper: str = "A4",
     orientation: str = "portrait",
     margin: float = 20,
+    extra_css: str = "",
 ) -> Path:
     """Render UTF-8 Markdown to a paginated, selectable-text PDF.
 
@@ -156,6 +157,8 @@ def markdown_to_pdf(
         raise ValueError("paper must be A4, A3, A2, A1, or A0")
     if orientation not in {"portrait", "landscape"}:
         raise ValueError("orientation must be portrait or landscape")
+    if not isinstance(extra_css, str):
+        raise TypeError("extra_css must be a CSS string")
     if isinstance(margin, bool):
         raise TypeError("margin must be a number in millimetres")
     try:
@@ -172,7 +175,7 @@ def markdown_to_pdf(
         '<!DOCTYPE html><html lang="cs"><head><meta charset="utf-8">'
         f'<title>{escape(source_path.stem)}</title></head><body>{body}</body></html>'
     )
-    css = f"@page {{ size: {paper} {orientation}; margin: {margin:g}mm; }}\n" + _MARKDOWN_CSS
+    css = f"@page {{ size: {paper} {orientation}; margin: {margin:g}mm; }}\n" + _MARKDOWN_CSS + "\n" + extra_css
     target.parent.mkdir(parents=True, exist_ok=True)
     with TemporaryDirectory(prefix=f".{target.stem}-markdown-", dir=target.parent) as directory:
         temporary_pdf = Path(directory) / target.name

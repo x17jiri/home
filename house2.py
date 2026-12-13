@@ -1599,7 +1599,7 @@ heat_pump = basement.furniture(
 heat_pump.Description = "LG THERMA V HU071MR U44, 7 kW R32 refrigerant split, single-phase 230 V; hydrobox HN091MR NK5"
 # Per-wall (width, height) overrides in metres; other strips keep the defaults.
 foundation_footing_dimensions = {
-    wall_basement_east: (0.8, 0.60),
+    wall_basement_east: (0.9, 0.60),
     wall_basement_west: (0.8, 0.60),
     wall_basement_back: (0.8, 0.60),
     wall_basement_s03_s04: (0.9, 0.60),
