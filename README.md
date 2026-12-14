@@ -284,7 +284,7 @@ internal/west wall bearings. The garden MIAKO starts 50 mm beyond the HEB.
 There is no street-side MIAKO section; the beam schedule counts only the
 four remaining S.05 beams.
 
-The native I-section `basement_s05_edge_heb` (HEB180) now aligns in plan with
+The native I-section `basement_s05_edge_heb` (HEB160) now aligns in plan with
 `ceiling_stairway_edge_heb`: its street flange edge is Y = 3.240 m, its garden
 edge Y = 3.420 m. This is 3000 mm from the ground-floor front wall's inside
 face, or 2970 mm from the basement wall's. The basement HEB retains its
@@ -929,7 +929,7 @@ anchors its street edge beyond the HEB's garden face; its garden edge
 extends 100 mm onto the garden-room wall. The unchanged room-2 beams remain
 5 mm clear of this layout. Its 1910 mm width leaves the full 3000 mm stair
 opening on the street side of the HEB; there is no street-side MIAKO section.
-Both levels retain independent HEB180 positions. `ceiling_stairway_edge_heb`
+Both levels retain independent HEB160 positions. `ceiling_stairway_edge_heb`
 spans between this level's wall faces with `STAIRWAY_HEB_BEARING = 0.10 m`
 at each end. Its front flange edge is 3000 mm from the ground-floor front
 wall's inside face, controlled by `STAIRWAY_HEB_FRONT_WALL_DISTANCE`.
@@ -959,7 +959,7 @@ as described below. Both plans dimension the
 separate spans and bearings. Schedule rows merge only equal beam lengths;
 room labels and counts are derived from the current room assemblies.
 The basement S.03/S.04 layouts have independent specifications, as described above.
-`purlin_support_girders` adds two separate bare HEB180 steel beams at each
+`purlin_support_girders` adds two separate HEB160 steel beams with concrete infill at each
 distinct Y coordinate of the timber posts, without concrete wrapping.
 The room-3 span runs between the east wall and the middle wall; the bathroom
 span runs between the middle wall and the stairway wall.

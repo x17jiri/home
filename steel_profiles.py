@@ -53,6 +53,21 @@ _HEB_MM = {
 HEB_SECTIONS = {size: HEBSection(size, *(value/1000 for value in dimensions))
                 for size, dimensions in _HEB_MM.items()}
 
+# Manufacturer's HE B tables (Stahlwerk Thüringen, SWT-HE-Details.pdf).
+# Mass kg/m, area cm², moments cm⁴/cm³; warping constant in 10⁹ mm⁶.
+HEB_DESIGN_PROPERTIES = {
+    100: dict(mass=20.4, A_cm2=26.0, Iy_cm4=449.5, Wel_cm3=89.91, Av_cm2=9.04,
+              Iz_cm4=167.3, It_cm4=9.25, Iw_1e9mm6=3.38),
+    120: dict(mass=26.7, A_cm2=34.0, Iy_cm4=864.4, Wel_cm3=144.1, Av_cm2=10.96,
+              Iz_cm4=317.5, It_cm4=13.84, Iw_1e9mm6=9.41),
+    140: dict(mass=33.7, A_cm2=43.0, Iy_cm4=1509., Wel_cm3=215.6, Av_cm2=13.08,
+              Iz_cm4=549.7, It_cm4=20.06, Iw_1e9mm6=22.48),
+    160: dict(mass=42.6, A_cm2=54.3, Iy_cm4=2492., Wel_cm3=311.5, Av_cm2=17.59,
+              Iz_cm4=889.2, It_cm4=31.24, Iw_1e9mm6=47.94),
+    180: dict(mass=51.2, A_cm2=65.25, Iy_cm4=3831., Wel_cm3=425.6, Av_cm2=20.24,
+              Iz_cm4=1362., It_cm4=42.16, Iw_1e9mm6=93.75),
+}
+
 
 def heb_section(value: int | float | str) -> HEBSection:
     """Resolve a nominal size, e.g. 180, 'HEB180' or 'HE 180 B'."""

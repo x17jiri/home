@@ -295,7 +295,7 @@ class SegmentLoads:
     def beams_and_stairs(self):
         v=self.v
         for beam in v['house'].model.by_type('IfcBeam'):
-            if 'HEB180' not in (beam.ObjectType or '') and not (beam.Name or '').startswith('Concrete infill -'):continue
+            if not (beam.ObjectType or '').startswith('HEB') and not (beam.Name or '').startswith('Concrete infill -'):continue
             verts,_,vol=self.e.mesh(beam);p=verts.mean(axis=0)[:2]
             density=25. if beam.Name.startswith('Concrete infill -') else 78.5
             for x in (verts[:,0].min(),verts[:,0].max()):

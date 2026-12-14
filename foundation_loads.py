@@ -281,7 +281,7 @@ class Estimate:
         # These parts have a common east/west span, hence the same two strip supports.
         # Include every non-MIAKO steel HEB and its concrete infill exactly once.
         for beam in v['house'].model.by_type('IfcBeam'):
-            if 'HEB180' not in (beam.ObjectType or '') and not (beam.Name or '').startswith('Concrete infill -'):
+            if not (beam.ObjectType or '').startswith('HEB') and not (beam.Name or '').startswith('Concrete infill -'):
                 continue
             verts,_,vol=self.mesh(beam)
             point=verts.mean(axis=0)[:2]

@@ -164,7 +164,7 @@ Požadavek:
 
 - **Nosné vnitřní zdivo Porfix P2-440 PDK tl. 300 mm** – **REI 180 DP1 – vyhovuje**.
 - **Keramobetonové stropy MIAKO tl. 210 mm**, systém Porotherm POT + MIAKO nebo rovnocenný – **REI 120 DP1 – vyhovuje**.
-- **Čtyři ocelové nosníky HEB180 s betonovou výplní mezi pásnicemi** – **R 30 – vyhovuje**. Podle ČSN EN 1994-1-2, čl. 4.2.2(10), tab. 4.3. Beton má izolační funkci; krytí pod spodní pásnicí není pro toto řešení R 30 požadováno. Beton vyplní oba prostory mezi pásnicemi po celé chráněné délce nosníku.
+- **Čtyři ocelové nosníky HEB160 s betonovou výplní mezi pásnicemi** – **R 30 – vyhovuje**. Podle ČSN EN 1994-1-2, čl. 4.2.2(10), tab. 4.3. Beton má izolační funkci; krytí pod spodní pásnicí není pro toto řešení R 30 požadováno. Beton vyplní oba prostory mezi pásnicemi po celé chráněné délce nosníku.
 
 ### 5.6. Nosné konstrukce schodiště a podesty
 

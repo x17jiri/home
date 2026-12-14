@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="174mm" height="48mm" viewBox="0 0 870 240">
+<defs><marker id="arr" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto"><path d="M0 0 L6 3 L0 6 Z" fill="#333"/></marker></defs>
+<g font-family="DejaVu Sans, sans-serif" font-size="16" fill="#111" stroke-linecap="round">
+<line x1="65.000" y1="100" x2="805.000" y2="100" stroke="#222" stroke-width="5" />
+<line x1="80.857" y1="65" x2="80.857" y2="93" stroke="#222" stroke-width="1" marker-end="url(#arr)"/>
+<line x1="133.714" y1="65" x2="133.714" y2="93" stroke="#222" stroke-width="1" marker-end="url(#arr)"/>
+<line x1="186.571" y1="65" x2="186.571" y2="93" stroke="#222" stroke-width="1" marker-end="url(#arr)"/>
+<line x1="239.429" y1="65" x2="239.429" y2="93" stroke="#222" stroke-width="1" marker-end="url(#arr)"/>
+<line x1="292.286" y1="65" x2="292.286" y2="93" stroke="#222" stroke-width="1" marker-end="url(#arr)"/>
+<line x1="345.143" y1="65" x2="345.143" y2="93" stroke="#222" stroke-width="1" marker-end="url(#arr)"/>
+<line x1="398.000" y1="65" x2="398.000" y2="93" stroke="#222" stroke-width="1" marker-end="url(#arr)"/>
+<line x1="450.857" y1="65" x2="450.857" y2="93" stroke="#222" stroke-width="1" marker-end="url(#arr)"/>
+<line x1="503.714" y1="65" x2="503.714" y2="93" stroke="#222" stroke-width="1" marker-end="url(#arr)"/>
+<line x1="556.571" y1="65" x2="556.571" y2="93" stroke="#222" stroke-width="1" marker-end="url(#arr)"/>
+<line x1="609.429" y1="65" x2="609.429" y2="93" stroke="#222" stroke-width="1" marker-end="url(#arr)"/>
+<line x1="662.286" y1="65" x2="662.286" y2="93" stroke="#222" stroke-width="1" marker-end="url(#arr)"/>
+<line x1="715.143" y1="65" x2="715.143" y2="93" stroke="#222" stroke-width="1" marker-end="url(#arr)"/>
+<line x1="768.000" y1="65" x2="768.000" y2="93" stroke="#222" stroke-width="1" marker-end="url(#arr)"/>
+<line x1="666.508" y1="25" x2="666.508" y2="91" stroke="#222" stroke-width="4" marker-end="url(#arr)"/>
+<text x="380.000" y="28" text-anchor="middle" font-size="15">P – sloupek vaznice 1</text>
+<path d="M65.0 100 l-12 22 h24 Z" fill="white" stroke="#222" stroke-width="2"/>
+<line x1="47.000" y1="127" x2="83.000" y2="127" stroke="#222" stroke-width="2" />
+<text x="65.000" y="153" text-anchor="middle" font-size="14">Východní stěna</text>
+<path d="M805.0 100 l-12 22 h24 Z" fill="white" stroke="#222" stroke-width="2"/>
+<line x1="787.000" y1="127" x2="823.000" y2="127" stroke="#222" stroke-width="2" />
+<text x="805.000" y="153" text-anchor="middle" font-size="14">Stěna u koupelny</text>
+<line x1="65.000" y1="174" x2="666.508" y2="174" stroke="#222" stroke-width="2" />
+<line x1="65.000" y1="168" x2="65.000" y2="180" stroke="#222" stroke-width="2" />
+<line x1="666.508" y1="168" x2="666.508" y2="180" stroke="#222" stroke-width="2" />
+<text x="365.754" y="201" text-anchor="middle" font-size="16">2,910 m</text>
+<line x1="666.508" y1="174" x2="805.000" y2="174" stroke="#222" stroke-width="2" />
+<line x1="666.508" y1="168" x2="666.508" y2="180" stroke="#222" stroke-width="2" />
+<line x1="805.000" y1="168" x2="805.000" y2="180" stroke="#222" stroke-width="2" />
+<text x="735.754" y="201" text-anchor="middle" font-size="16">0,670 m</text>
+<text x="435.000" y="232" text-anchor="middle" font-size="14">HEB160 · S235 · uložení 100 mm na obou koncích</text>
+</g></svg>

@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="174mm" height="48mm" viewBox="0 0 870 240">
+<defs><marker id="arr" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto"><path d="M0 0 L6 3 L0 6 Z" fill="#333"/></marker></defs>
+<g font-family="DejaVu Sans, sans-serif" font-size="16" fill="#111" stroke-linecap="round">
+<line x1="55.000" y1="100" x2="815.000" y2="100" stroke="#222" stroke-width="4" />
+<line x1="76.714" y1="54" x2="76.714" y2="93" stroke="#222" stroke-width="2" marker-end="url(#arr)"/>
+<line x1="131.000" y1="54" x2="131.000" y2="93" stroke="#222" stroke-width="2" marker-end="url(#arr)"/>
+<line x1="185.286" y1="54" x2="185.286" y2="93" stroke="#222" stroke-width="2" marker-end="url(#arr)"/>
+<line x1="239.571" y1="54" x2="239.571" y2="93" stroke="#222" stroke-width="2" marker-end="url(#arr)"/>
+<line x1="293.857" y1="54" x2="293.857" y2="93" stroke="#222" stroke-width="2" marker-end="url(#arr)"/>
+<line x1="348.143" y1="54" x2="348.143" y2="93" stroke="#222" stroke-width="2" marker-end="url(#arr)"/>
+<line x1="402.429" y1="54" x2="402.429" y2="93" stroke="#222" stroke-width="2" marker-end="url(#arr)"/>
+<line x1="456.714" y1="54" x2="456.714" y2="93" stroke="#222" stroke-width="2" marker-end="url(#arr)"/>
+<line x1="511.000" y1="54" x2="511.000" y2="93" stroke="#222" stroke-width="2" marker-end="url(#arr)"/>
+<line x1="565.286" y1="54" x2="565.286" y2="93" stroke="#222" stroke-width="2" marker-end="url(#arr)"/>
+<line x1="619.571" y1="54" x2="619.571" y2="93" stroke="#222" stroke-width="2" marker-end="url(#arr)"/>
+<line x1="673.857" y1="54" x2="673.857" y2="93" stroke="#222" stroke-width="2" marker-end="url(#arr)"/>
+<line x1="728.143" y1="54" x2="728.143" y2="93" stroke="#222" stroke-width="2" marker-end="url(#arr)"/>
+<line x1="782.429" y1="54" x2="782.429" y2="93" stroke="#222" stroke-width="2" marker-end="url(#arr)"/>
+<text x="435.000" y="30" text-anchor="middle" font-size="16">Zatížení od krokví a vlastní tíha · průběžná vaznice</text>
+<path d="M80.89989350372737 100 l-12 22 h24 Z" fill="white" stroke="#222" stroke-width="2"/>
+<line x1="62.900" y1="127" x2="98.900" y2="127" stroke="#222" stroke-width="2" />
+<text x="80.900" y="153" text-anchor="middle" font-size="14">Štít</text>
+<path d="M292.9552715654952 100 l-12 22 h24 Z" fill="white" stroke="#222" stroke-width="2"/>
+<line x1="274.955" y1="127" x2="310.955" y2="127" stroke="#222" stroke-width="2" />
+<text x="292.955" y="153" text-anchor="middle" font-size="14">Sloupek + sedlo</text>
+<path d="M505.8200212992545 100 l-12 22 h24 Z" fill="white" stroke="#222" stroke-width="2"/>
+<line x1="487.820" y1="127" x2="523.820" y2="127" stroke="#222" stroke-width="2" />
+<text x="505.820" y="153" text-anchor="middle" font-size="14">Nosná stěna</text>
+<path d="M789.1001064962726 100 l-12 22 h24 Z" fill="white" stroke="#222" stroke-width="2"/>
+<line x1="771.100" y1="127" x2="807.100" y2="127" stroke="#222" stroke-width="2" />
+<text x="789.100" y="153" text-anchor="middle" font-size="14">Štít</text>
+<line x1="232.252" y1="111" x2="353.658" y2="111" stroke="#777" stroke-width="5" />
+<line x1="80.900" y1="178" x2="292.955" y2="178" stroke="#222" stroke-width="2" />
+<line x1="80.900" y1="170" x2="80.900" y2="186" stroke="#222" stroke-width="2" />
+<line x1="292.955" y1="170" x2="292.955" y2="186" stroke="#222" stroke-width="2" />
+<text x="186.928" y="204" text-anchor="middle" font-size="16">2,62 m</text>
+<line x1="292.955" y1="178" x2="505.820" y2="178" stroke="#222" stroke-width="2" />
+<line x1="292.955" y1="170" x2="292.955" y2="186" stroke="#222" stroke-width="2" />
+<line x1="505.820" y1="170" x2="505.820" y2="186" stroke="#222" stroke-width="2" />
+<text x="399.388" y="204" text-anchor="middle" font-size="16">2,63 m</text>
+<line x1="505.820" y1="178" x2="789.100" y2="178" stroke="#222" stroke-width="2" />
+<line x1="505.820" y1="170" x2="505.820" y2="186" stroke="#222" stroke-width="2" />
+<line x1="789.100" y1="170" x2="789.100" y2="186" stroke="#222" stroke-width="2" />
+<text x="647.460" y="204" text-anchor="middle" font-size="16">3,50 m</text>
+<text x="435.000" y="235" text-anchor="middle" font-size="14">C22 180 × 260 mm · vlevo ulice, vpravo zahrada</text>
+</g></svg>

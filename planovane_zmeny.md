@@ -287,3 +287,14 @@ HERU 100 T EC-y2 je přesunuta ze studené S.04 do horního levého (zahradního
 Spodní hrana je 800 mm nad podlahou S.05 (nikoli S.04), z = −1,675 m, horní hrana z = −0,916 m. Ke spodnímu líci dokončeného stropu zbývá 691 mm. Servisní obdélník 800 × 796 mm je celý v S.05, vpravo od čela, bez průniku do půdorysu schodišťových ramen nebo mezipodesty. Dveře na zahradní stěně se otevírají do S.02; nový přístroj jejich otvor nezakrývá. Uchycení je přímo do betonové stěny z teplé strany; minerální předstěna zůstává na studeném líci v S.04. Prostupy zachovat vzduchotěsné, odhlučnění a horní napojení dopracovat podle VZT.
 
 Samostatný elektrický okruh HERU a jeho identifikátor se nemění. Zásuvka a trasa jsou posunuty na líc v S.05, do mezery mezi skříní a zahradním ostěním dveří; popis místnosti v rozvaděči je nyní S.05. Sjednocena také stará věta ELE reportu z L1 na skutečnou L2, kterou už používají bilanční tabulka, FA20 i schéma; zapojení fází se tímto přesunem nemění. Aktualizovány polohové odkazy v A/B, VZT, VYT, ZTI, ELE a návrhu PBŘ.
+
+
+### 14. 12. 2026 – čtyři stropní HEB160
+
+Realizováno: oba průvlaky pod sloupky vaznic a oba okraje schodišťových
+stropních otvorů změněny z HEB180 na HEB160. Beton mezi pásnicemi pro R30
+ponechán. Zachovány délky uložení, přední hrany schodišťových nosníků,
+osy pod sloupky a polohy MIAKO. Oba HEB pod horní mezipodestou zůstávají
+180 s deskovou požární ochranou. Zpráva D.2.2-03 obsahuje přepočtený delší
+HEB160 (průhyb 4,55 mm, ohyb 38,7 %, klopení 59,6 %); ostatní tři stropní
+nosníky a jejich zděná uložení tím nejsou samostatně staticky ověřeny.

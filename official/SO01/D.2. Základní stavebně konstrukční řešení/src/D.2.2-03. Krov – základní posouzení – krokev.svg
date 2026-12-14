@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="174mm" height="48mm" viewBox="0 0 870 240">
+<defs><marker id="arr" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto"><path d="M0 0 L6 3 L0 6 Z" fill="#333"/></marker></defs>
+<g font-family="DejaVu Sans, sans-serif" font-size="16" fill="#111" stroke-linecap="round">
+<line x1="80.000" y1="100" x2="790.000" y2="100" stroke="#222" stroke-width="4" />
+<line x1="96.385" y1="52" x2="96.385" y2="93" stroke="#222" stroke-width="2" marker-end="url(#arr)"/>
+<line x1="151.000" y1="52" x2="151.000" y2="93" stroke="#222" stroke-width="2" marker-end="url(#arr)"/>
+<line x1="205.615" y1="52" x2="205.615" y2="93" stroke="#222" stroke-width="2" marker-end="url(#arr)"/>
+<line x1="260.231" y1="52" x2="260.231" y2="93" stroke="#222" stroke-width="2" marker-end="url(#arr)"/>
+<line x1="314.846" y1="52" x2="314.846" y2="93" stroke="#222" stroke-width="2" marker-end="url(#arr)"/>
+<line x1="369.462" y1="52" x2="369.462" y2="93" stroke="#222" stroke-width="2" marker-end="url(#arr)"/>
+<line x1="424.077" y1="52" x2="424.077" y2="93" stroke="#222" stroke-width="2" marker-end="url(#arr)"/>
+<line x1="478.692" y1="52" x2="478.692" y2="93" stroke="#222" stroke-width="2" marker-end="url(#arr)"/>
+<line x1="533.308" y1="52" x2="533.308" y2="93" stroke="#222" stroke-width="2" marker-end="url(#arr)"/>
+<line x1="587.923" y1="52" x2="587.923" y2="93" stroke="#222" stroke-width="2" marker-end="url(#arr)"/>
+<line x1="642.538" y1="52" x2="642.538" y2="93" stroke="#222" stroke-width="2" marker-end="url(#arr)"/>
+<line x1="697.154" y1="52" x2="697.154" y2="93" stroke="#222" stroke-width="2" marker-end="url(#arr)"/>
+<line x1="751.769" y1="52" x2="751.769" y2="93" stroke="#222" stroke-width="2" marker-end="url(#arr)"/>
+<text x="435.000" y="30" text-anchor="middle" font-size="16">q⊥ = g⊥ + s⊥ · rozvinuté pole krokve</text>
+<path d="M80.0 100 l-12 22 h24 Z" fill="white" stroke="#222" stroke-width="2"/>
+<line x1="62.000" y1="127" x2="98.000" y2="127" stroke="#222" stroke-width="2" />
+<text x="80.000" y="153" text-anchor="middle" font-size="14">Pozednice</text>
+<path d="M790.0 100 l-12 22 h24 Z" fill="white" stroke="#222" stroke-width="2"/>
+<line x1="772.000" y1="127" x2="808.000" y2="127" stroke="#222" stroke-width="2" />
+<text x="790.000" y="153" text-anchor="middle" font-size="14">Vaznice</text>
+<line x1="80.000" y1="174" x2="790.000" y2="174" stroke="#222" stroke-width="2" />
+<line x1="80.000" y1="167" x2="80.000" y2="181" stroke="#222" stroke-width="2" />
+<line x1="790.000" y1="167" x2="790.000" y2="181" stroke="#222" stroke-width="2" />
+<text x="435.000" y="199" text-anchor="middle" font-size="16">L = 3,682 m · C22 80 × 200 mm</text>
+<text x="435.000" y="229" text-anchor="middle" font-size="14">Sklon 35,96° · zatěžovací šířka 1,00 m</text>
+</g></svg>

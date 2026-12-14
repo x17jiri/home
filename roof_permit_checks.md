@@ -50,10 +50,12 @@ podrobnosti mohou navázat v prováděcí dokumentaci.
 | Oblast | Stav |
 |---|---|
 | Celková tíha a sníh | Vyčísleny; rezerva 150 kg/m² se posuzuje místně, nelze ji přesouvat mezi střešními rovinami. |
-| Krokve | Úsek pozednice–vaznice předběžně posouzen. Při šířce 0,95 m konečný průhyb 14,41 mm vůči L/250 = 14,73 mm. Zbývá celý krokvový systém, uložení a skutečné oslabení. |
+| Krokve | Ve zprávě D.2.2-03 je úsek pozednice–vaznice posouzen pro vrstvy 135 kg/m² a výpočtovou šířku 1,00 m: konečný průhyb 14,13 mm vůči L/250 = 14,73 mm. Skutečná největší zatěžovací šířka je 0,95 m. Otlačení ověřeno vyšší rámovou obálkou 150 kg/m². Zbývá celý krokvový systém a skutečné oslabení. |
 | Vaznice | Průřezová kontrola pro tíhu a 64 sněhových vzorů hotova; obálka obou variant vodorovného uložení krokví. Ohyb 78,3 %, doplňková interakce smyk–kroucení 91,8 %. Konečný průhyb nejvýše 6,31 mm. |
-| Sloupky, sedla a otlačení | Zbývá základní průřezová a uložení kontrola. |
+| Sloupky, sedla a otlačení | Otlačení dřeva ve všech hlavních stycích je uvedeno v D.2.2-03 s minimálními kontaktními plochami. Zbývá průřezová kontrola sloupků/sedel a posouzení zdiva, podkladů a překladů. |
+| Delší HEB pod sloupkem | D.2.2-03, kap. 6: HEB160 S235, světlost 3,48 m, uložení 100 mm, rozpětí 3,58 m. PEd 43,90 kN; ohyb 38,7 %, klopení 59,6 %, smyk 18,3 %, místní tlak do stojiny a pata dřevěného sloupku vyhovují. Průhyb 4,55 mm vůči L/300 11,93 mm. Reakce do stěn 16,31 / 43,78 kN; zdivo a roznášecí podklady nejsou zatím posouzeny, tlak pod pásnicí až 2,74 MPa. Kratší HEB a oba okrajové HEB schodiště jsou nyní také HEB160, jejich změna není samostatným statickým posouzením. |
 | Vítr, prostorové ztužení a kotvení | Zbývá ověřit koncepci a reprezentativní proveditelné řešení. Nejsou uzavřeny samotným gravitačním modelem. |
+| Vodorovné zatížení věnců od krovu | [ring_beam_roof_forces.md](ring_beam_roof_forces.md): 64 sněhových vzorů, pevná příčná osedlání; boční podpory potvrzené stavebníkem u uliční, příčné zahradních pokojů a zahradní stěny. Rozpětí 5,25 +3,50 m, průběžný věnec: MSÚ M+ 21,41 /15,90 kNm, M− nad středem 26,34 kNm, V 25,01 /28,54 kN. Reakce do podpor nejvýše17,22 /52,03 /14,41 kN na jednu stranu domu. Bez momentové kontinuity uliční pole MEd31,28 kNm. Únosnost, zakotvení, trhliny a deformace věnce ani vítr nejsou uzavřeny tímto výpočtem zatížení. |
 
 Příčný pohyb vaznic kolem sloupků je prověřen samostatně v
 [purlin_lateral_check.md](purlin_lateral_check.md): v gravitačních/sněhových
@@ -66,6 +68,12 @@ geometrie umožňuje boční kontakt na vnitřních plochách vaznic. Průměrn�
 kontaktní napětí od dosavadní obálky jsou 0,16–0,22 MPa; zbývá ověřit
 vodorovnou únosnost zdiva, napojení pásu a účinky větru. Nejde o již
 zapracovanou změnu modelu ani o náhradu všech kotev.
+
+**Alternativa 14. 12. 2026:** místo vyzděného pásu lze předběžně uvažovat
+rozpěru C22 160 × 160 mm nad stěnou. Pro délku 2,36 m vychází jednoduchá
+tlaková/vzpěrná kontrola při 17 kN na 7 % a boční otlačení vaznice při plném
+kontaktu na 45 %. Tato možnost je popsána v témže podkladu; není dosud
+zapracována do modelu a nevylučuje kontrolu přerozdělení reakcí a větru.
 
 Aktuálnost čísel je podmíněna shodou geometrie s jednotlivými výpočty a jejich
 kontrolními součty. Změny modelu neznamenají automatické přepočítání všech

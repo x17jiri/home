@@ -307,7 +307,8 @@ WALL_PLATE_Z = UPPER_FLOOR_START+NADEZDIVKA+WALL_PLATE_SIZE[1]/2
 PURLIN_CENTER_HEIGHT = ROOF_REFERENCE_PURLIN_TOP_HEIGHT+ROOF_SUPPORT_VERTICAL_ADJUSTMENT
 PURLIN_Z = UPPER_FLOOR_START+PURLIN_CENTER_HEIGHT-PURLIN_SIZE[1]/2
 PURLIN_SUPPORT_SIZE = (0.16, 0.16)
-PURLIN_SUPPORT_GIRDER_HEB = 180
+PURLIN_SUPPORT_GIRDER_HEB = 160
+STAIRWAY_EDGE_HEB = 160
 PURLIN_SUPPORT_GIRDER_BEARING = 0.10
 # Centre the remaining posts between the facing masonry surfaces.
 PURLIN_BEARING_WALL_Y = GARDEN_ROOMS_WALL_Y+GARDEN_ROOMS_WALL_THICKNESS/2
@@ -919,13 +920,13 @@ def add_landing_support_block(storey, name, bounds, *, material, covering=True):
 
 
 def add_stairway_edge_heb(storey, name, *, left_face, right_face, front_y, bearing, end_bearing=None):
-    """Place a centred HEB180 at the stair edge with wall-derived bearings."""
-    section = heb_section(180)
+    """Place the selected stair-edge HEB with wall-derived bearings."""
+    section = heb_section(STAIRWAY_EDGE_HEB)
     if end_bearing is None:
         end_bearing = bearing
     return add_ceiling_heb(
         storey, name, start_x=left_face-bearing, end_x=right_face+end_bearing,
-        axis_y=front_y+section.width/2,
+        axis_y=front_y+section.width/2, heb=STAIRWAY_EDGE_HEB,
     )
 
 
@@ -968,7 +969,7 @@ def add_stairway_edge_heb_plan(drawing, beam, *, front_wall_y, dimension_x):
         name=f"{beam.Name} Plan outline",
     )
     drawing.add_text(
-        ((x0+x1)/2, y), "HEB180", font_size=1.5,
+        ((x0+x1)/2, y), beam.ObjectType, font_size=1.5,
         name=f"{beam.Name} Plan label",
     )
     drawing.add_dimension(
@@ -2585,7 +2586,7 @@ BATHROOM_CEILING_BEAM_LENGTH = ceiling_bathroom_end_x-ceiling_bathroom_start_x
 
 
 # Independently editable room-3 sections, each referenced to its HEB face.
-ROOM3_CEILING_HEB_CLEARANCE = 0.05
+ROOM3_CEILING_HEB_CLEARANCE = 0.06  # Retain MIAKO positions with HEB160 instead of HEB180.
 ceiling_front_girder_edge_y = min(
     y for positions in PURLIN_SUPPORT_Y_POSITIONS for y in positions
 )-heb_section(PURLIN_SUPPORT_GIRDER_HEB).width/2
@@ -2614,7 +2615,7 @@ ceiling_room3 = ceiling_storey.miako_slab(
 )
 
 # Match S.04 around the chimney; the room-1/2 beams intentionally stay in place.
-BATHROOM_CEILING_HEB_CLEARANCE = 0.05
+BATHROOM_CEILING_HEB_CLEARANCE = 0.06  # Same MIAKO grid; narrower HEB increases the gap.
 upper_bathroom_garden_y = chimney_ceiling_opening_region.bounds[3]+CEILING_STRIP_WIDTHS["beam"]
 ceiling_bathroom = ceiling_storey.miako_slab(
     "Ceiling - 0.05 Koupelna a chodba",
@@ -2687,7 +2688,7 @@ STAIRWAY_CEILING_WEST_BEARING = (
 STAIRWAY_CEILING_STAIRWAY_BEARING = STAIRWAY_CEILING_WEST_BEARING
 ceiling_stairway_start_x = stairway_ceiling_stairway_face_x-STAIRWAY_CEILING_STAIRWAY_BEARING
 ceiling_stairway_end_x = stairway_ceiling_west_face_x+STAIRWAY_CEILING_WEST_BEARING
-STAIRWAY_CEILING_HEB_CLEARANCE = 0.05
+STAIRWAY_CEILING_HEB_CLEARANCE = 0.07  # Keep MIAKO and the stair-opening edge in place.
 ceiling_stairway_structure = [  # Garden to HEB; wide end bays and one narrow bay.
     "beam",
     "space", "wide", "space", "beam",
@@ -2793,7 +2794,7 @@ basement_chimney_opening = trim_first_miako_block_row(
 
 BASEMENT_S05_BEAM_LENGTH = 2.50
 BASEMENT_S05_STAIRWAY_BEARING = 0.125
-BASEMENT_S05_HEB_CLEARANCE = 0.05
+BASEMENT_S05_HEB_CLEARANCE = 0.07  # Preserve MIAKO positions after reducing the HEB width.
 BASEMENT_S05_MIN_STAIR_OPENING = 1.20
 basement_s05_ceiling_start_x = basement_s05_x0-BASEMENT_S05_STAIRWAY_BEARING
 basement_s05_ceiling_end_x = basement_s05_ceiling_start_x+BASEMENT_S05_BEAM_LENGTH
@@ -2809,17 +2810,17 @@ BASEMENT_S05_HEB_WEST_BEARING = 0.15
 ground_front_wall_inner_y = wall_front_g.start[1]+wall_front_g.body_offset+wall_front_g.thickness
 ceiling_stairway_heb_front_y = BWT+STAIRWAY_HEB_FRONT_WALL_DISTANCE
 basement_s05_heb_front_y = ceiling_stairway_heb_front_y
-BASEMENT_S05_HEB_GARDEN_Y = basement_s05_heb_front_y+heb_section(180).width
+BASEMENT_S05_HEB_GARDEN_Y = basement_s05_heb_front_y+heb_section(STAIRWAY_EDGE_HEB).width
 BASEMENT_S05_HEB_FRONT_WALL_DISTANCE = basement_s05_heb_front_y-ground_front_wall_inner_y
 basement_s05_edge_heb = add_stairway_edge_heb(
     basement_ceiling_storey,
-    "Basement ceiling - S.05 stair-opening HEB180",
+    f"Basement ceiling - S.05 stair-opening HEB{STAIRWAY_EDGE_HEB}",
     left_face=basement_s05_x0, right_face=basement_s05_x1,
     front_y=basement_s05_heb_front_y,
     bearing=BASEMENT_S05_HEB_MIDDLE_BEARING, end_bearing=BASEMENT_S05_HEB_WEST_BEARING,
 )
 ceiling_stairway_edge_heb = add_stairway_edge_heb(
-    ceiling_storey, "Ceiling - Schodiště stair-opening HEB180",
+    ceiling_storey, f"Ceiling - Schodiště stair-opening HEB{STAIRWAY_EDGE_HEB}",
     left_face=stairway_ceiling_stairway_face_x, right_face=stairway_ceiling_west_face_x,
     front_y=ceiling_stairway_heb_front_y, bearing=STAIRWAY_HEB_BEARING,
 )
@@ -6666,7 +6667,7 @@ if "ceiling2" in sys.argv:
         "Uložení nosníků je nutné upravit podle stěn v 1.NP.",
         f"Pod sloupky vaznic: HEB{PURLIN_SUPPORT_GIRDER_HEB} s betonovou výplní mezi pásnicemi pro R30; uložení {PURLIN_SUPPORT_GIRDER_BEARING*1000:.0f} mm na všech stěnách.",
         f"Otvor schodiště: {(ceiling_stair_opening_end_y-FRONT_WALL_THICKNESS)*1000:.0f} mm od vnitřního líce uliční stěny.",
-        f"Schodiště: HEB180 s uložením {STAIRWAY_HEB_BEARING*1000:.0f} mm.",
+        f"Schodiště: HEB{STAIRWAY_EDGE_HEB} s uložením {STAIRWAY_HEB_BEARING*1000:.0f} mm.",
         f"0.03: dvě samostatné skladby, odstup od HEB {ROOM3_CEILING_HEB_CLEARANCE*1000:g} mm na obou stranách.",
         f"0.04: odstup MIAKO od HEB {STAIRWAY_CEILING_HEB_CLEARANCE*1000:g} mm; uliční strana zůstává otvorem schodiště.",
         f"0.05: nosníky po obou stranách komínu, odstup {CHIMNEY_CEILING_INFILL_CLEARANCE*1000:g} mm; první široká řada vyříznuta kolem komínu. Bez betonové výplně.",
@@ -6806,7 +6807,7 @@ if "basement_ceiling2" in sys.argv:
          if basement_stair_opening_length > 1e-9
          else "S.05: uliční část dosahuje k čelní stěně; u stěny není volný otvor."),
         f"S.05: {len(basement_ceiling_s05.beams)} nosníky, {basement_ceiling_s05.structure.count('wide')} široká a {basement_ceiling_s05.structure.count('narrow')} úzké řady.",
-        f"S.05 HEB180: přední hrana {BASEMENT_S05_HEB_FRONT_WALL_DISTANCE*1000:.0f} mm od líce uliční stěny 1.NP, {(basement_s05_heb_front_y-basement_s05_y0)*1000:.0f} mm v suterénu; uložení {(basement_s05_x0-basement_s05_edge_heb.start[0])*1000:.0f}/{(basement_s05_edge_heb.end[0]-basement_s05_x1)*1000:.0f} mm.",
+        f"S.05 HEB{STAIRWAY_EDGE_HEB}: přední hrana {BASEMENT_S05_HEB_FRONT_WALL_DISTANCE*1000:.0f} mm od líce uliční stěny 1.NP, {(basement_s05_heb_front_y-basement_s05_y0)*1000:.0f} mm v suterénu; uložení {(basement_s05_x0-basement_s05_edge_heb.start[0])*1000:.0f}/{(basement_s05_edge_heb.end[0]-basement_s05_x1)*1000:.0f} mm.",
         "Styk protilehlých nosníků na společných stěnách zatím není řešen.",
         (f"S.04: první nosník na zahradní straně komínu, odstup {CHIMNEY_CEILING_INFILL_CLEARANCE*1000:g} mm; "
          f"{len(basement_ceiling_s04.beams)} nosníků, {basement_ceiling_s04.structure.count('wide')} širokých řad až k uliční stěně. "

@@ -101,7 +101,7 @@ def calculate(*, landing_girder_streetward_shift=0., ceiling_heb_upward_shift=0.
             verts = ifcopenshell.util.shape.get_vertices(shape.geometry).copy()
             if (element.Name or '').startswith('Middle stair landing - Garden HEB'):
                 verts[:, 1] -= landing_girder_streetward_shift
-            if 'Basement ceiling - S.05 stair-opening HEB180' in (element.Name or ''):
+            if (element.Name or '').startswith('Basement ceiling - S.05 stair-opening HEB'):
                 verts[:, 2] += ceiling_heb_upward_shift
             if not within_headroom_region(verts,
                 (v['basement_stair_left_x'], v['basement_landing_start_y'],

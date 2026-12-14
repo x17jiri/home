@@ -90,3 +90,48 @@ materiálový registr `materials.py`;
 [Swedish Wood – C22 a tlak kolmo k vláknům](https://www.svenskttra.se/siteassets/5-publikationer/pdfer/sw-design-of-timber-structures-vol2-2022.pdf);
 [PORFIX P2-440 – výrobní údaje](https://www.porfix.cz/produkty/porobetonove-zdivo/tvarnice-porfix-p10/).
 Svislá deklarovaná pevnost Porfix zde není použita jako vodorovná únosnost.
+
+## Alternativa – dřevěná rozpěra nad stěnou, 14. 12. 2026
+
+Stejnou tlakovou funkci může předběžně převzít **dřevěný příčný trám
+160 × 160 mm, C22**, mezi vnitřními boky vaznic, délky **2,36 m**,
+v řadě jejich zděného uložení. Jde o možnou alternativu k vyzdění tlakového
+pásu, nikoli již provedenou změnu modelu.
+
+Při ose trámu ve výšce osy vaznic je spodní líc trámu **50 mm nad současným
+horním lícem stěny** (vaznice 260 mm, trám 160 mm). Stejný průřez a princip
+používají současné příčné trámy; prostorově zde tedy nejde o další sloupek
+nebo vzpěru zasahující do místnosti.
+
+Předběžná kontrola nezářezovaného trámu s plným čelním kontaktem, bez
+zkrácení vzpěrné délky podporou stěny:
+
+- A = 0,0256 m², i = 0,16/√12 m, Lcr = 2,36 m, C22 E005 = 6 700 MPa.
+- kmod = 0,8, γM = 1,3; fc,0,d = 12,308 MPa.
+- Relativní štíhlost 0,889; pro rostlé dřevo βc = 0,2, kc = 0,769.
+- **Návrhová vzpěrná únosnost v prostém tlaku ≈ 242 kN.** Při reprezentativní
+  síle 17 kN je využití přibližně **7 %**; při 26 kN přibližně **11 %**.
+- Na boku vaznice se kontroluje tlak **kolmo k vláknům**, ne podélná pevnost
+  rozpěry. Při plném kontaktu 160 × 160 mm dává 17 kN napětí **0,664 MPa**,
+  tedy přibližně **45 %** základní návrhové pevnosti C22 fc,90,d = 1,477 MPa.
+  Při 26 kN jde přibližně o **69 %**. Bez příznivého zvětšení kontaktní plochy
+  nebo koeficientu kc,90.
+
+Síla 17 kN je řádová obálka dosavadního bočního uložení do stěny; 26 kN je
+srovnávací hodnota nejvíce zatíženého současného příčného trámu. **Nejde o
+přesně stanovenou sílu nové rozpěry:** přidání trámu a případná změna
+bočního uložení vaznice přerozdělí reakce. Zatížení při větru není stanoveno
+těmito dvěma srovnávacími hodnotami.
+
+Pro tuto tlakovou nosnou cestu je podstatný těsný a rovný čelní kontakt,
+zachování účinné plochy při sesychání a zajištění trámu proti vypadnutí,
+posunu a přetočení. Vruty mohou udržovat polohu; nesmí být bez výpočtu
+považovány za náhradu chybějícího čelního opření. Potřebná vazba pro tah,
+vítr a nadzvednutí zůstává samostatnou funkcí spoje. Výše uvedená kontrola
+prostého tlaku není úplnou kontrolou současného ohybu, spojů a kotvení.
+
+**Závěr pro koncepci:** dřevěná rozpěra uvedeného průřezu má pro dosavadní
+vnitřní příčný tlak věrohodnou prostorovou i průřezovou rezervu. Umožňuje
+přenést vyrovnanou část tlaku mezi vaznicemi bez závislosti na vodorovné
+únosnosti nového pásu pórobetonu. Nevyrovnané zatížení celé dvojice musí
+nadále přejít do skutečně zajištěných stěn nebo pozednic.
