@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
+import base64
 from datetime import datetime
 from html import escape
 import json
@@ -32,10 +33,13 @@ def load_title_block(svg_path: Path) -> dict[str, str] | None:
         return None
     settings = json.loads(path.read_text(encoding="utf-8"))
     if not isinstance(settings, dict) or any(
-        key not in {"author", "chief_engineer", "responsible_designer", "investor", "project", "stage", "date"}
+        key not in {"author", "chief_engineer", "responsible_designer", "investor", "project", "stage", "date", "logo"}
         or not isinstance(value, str) for key, value in settings.items()
     ):
-        raise ValueError(f"{path}: use text fields author, chief_engineer, responsible_designer, investor, project, stage and optional date")
+        raise ValueError(f"{path}: use text fields author, chief_engineer, responsible_designer, investor, project, stage, optional date and logo")
+    if settings.get("logo"):
+        logo = Path(settings["logo"])
+        settings["logo"] = str((path.parent / logo).resolve())
     return settings
 
 
@@ -54,7 +58,8 @@ def drawing_scale(svg: str) -> str:
 
 
 def title_block_svg(settings: Mapping[str, str], *, filename: str, scale: str,
-                    paper: str, x: float, y: float) -> str:
+                    paper: str, x: float, y: float,
+                    generated_at: datetime | None = None) -> str:
     """Render a Czech title block in mm; all text remains selectable."""
     match = re.fullmatch(r"([A-Za-z][A-Za-z0-9.-]*\d)\.\s+(.+)", Path(filename).stem)
     number, title = match.groups() if match else ("—", Path(filename).stem)
@@ -69,6 +74,23 @@ def title_block_svg(settings: Mapping[str, str], *, filename: str, scale: str,
         'style="fill:none;stroke:black;stroke-width:.18"/>',
         '<g class="title-block-logo" data-x="55" data-y="6" data-width="30" data-height="30"/>',
     ]
+    if settings.get("logo"):
+        logo = Path(settings["logo"])
+        mime = {".svg": "image/svg+xml", ".png": "image/png",
+                ".jpg": "image/jpeg", ".jpeg": "image/jpeg"}.get(logo.suffix.lower())
+        if mime is None:
+            raise ValueError(f"Unsupported title-block logo type: {logo.suffix}")
+        encoded = base64.b64encode(logo.read_bytes()).decode("ascii")
+        parts[-1] = (
+            '<g class="title-block-logo" data-x="55" data-y="6" data-width="30" data-height="30">'
+            '<image xmlns:xlink="http://www.w3.org/1999/xlink" x="57" y="8" '
+            'width="26" height="26" preserveAspectRatio="xMidYMid meet" '
+            f'xlink:href="data:{mime};base64,{encoded}"/></g>'
+        )
+    generated_at = generated_at or datetime.now(ZoneInfo("Europe/Prague"))
+    if generated_at.tzinfo is None:
+        raise ValueError("The drawing generation time must include a timezone")
+    generated_at = generated_at.astimezone(ZoneInfo("Europe/Prague"))
 
     def text(x, y, value, size=2.5, *, bold=False, anchor="start"):
         parts.append(
@@ -92,12 +114,20 @@ def title_block_svg(settings: Mapping[str, str], *, filename: str, scale: str,
     for index, line in enumerate(wrap(title, width=27, max_lines=5, placeholder="…")):
         text(2, 44+4*index, line, 3, bold=True)
     for row, label, value in (
-        (0, "DATUM:", settings.get("date") or datetime.now(ZoneInfo("Europe/Prague")).strftime("%m/%Y")),
+        (0, "DATUM:", settings.get("date") or generated_at.strftime("%m/%Y")),
         (1, "FORMÁT:", paper),
         (2, "MĚŘÍTKO:", scale),
         (3, "Č. VÝKRESU:", number),
     ):
         text(57, 38.5+7*row, label, 1.6)
         text(57, 41.9+7*row, value, 3 if row == 3 else 2.5, bold=row == 3)
+    parts.append(
+        '<text class="drawing-generation-time" x="0" y="0" '
+        'transform="translate(86.5, 35) rotate(-90)" '
+        f'data-generated-at="{generated_at.isoformat(timespec="seconds")}" '
+        'style="font-family:DejaVu Sans,sans-serif;font-size:1.3px;'
+        'font-weight:normal;text-anchor:middle;fill:black;stroke:none">'
+        f'{generated_at.strftime("%d.%m.%Y %H:%M:%S")}</text>'
+    )
     parts.append("</g>")
     return "".join(parts)

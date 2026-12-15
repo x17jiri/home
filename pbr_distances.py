@@ -697,7 +697,7 @@ def render_drawing(result, site, house, envelope, openings):
     print('Drawing:',pdf)
 
 
-def main():
+def main(*, write_reports=True):
     openings, width, depth = read_openings()
     print('Calculating simultaneous radiation from', len(openings), 'openings', flush=True)
     coarse = calculate(openings, width, depth, step=.10, z_step=.10)
@@ -741,16 +741,17 @@ def main():
     work = ROOT/WORK_DIR
     work.mkdir(parents=True, exist_ok=True)
     (work/'pbr_odstupy.json').write_text(json.dumps(result, ensure_ascii=False, indent=2)+'\n')
-    write_report(result, openings)
-    update_main_report(result, openings)
-    render_drawing(result, site, local_house, local_envelope, openings)
+    if write_reports:
+        write_report(result, openings)
+        update_main_report(result, openings)
+        render_drawing(result, site, local_house, local_envelope, openings)
     for face, distance in result['facade_distances_m'].items():
         print(LABELS[face]+': '+fmt(rounded_up(distance))+' m (including 0.10 m allowance)')
     print('Neighbours:', neighbours)
     # Complete the situation with exposed timber rather than leaving a later
     # run of this entry point to overwrite the combined envelope with windows.
     from pbr_overhangs import main as overhang_main
-    overhang_main()
+    overhang_main(write_reports=write_reports)
 
 
 if __name__ == '__main__':

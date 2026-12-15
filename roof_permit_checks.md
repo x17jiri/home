@@ -33,6 +33,17 @@ poloh podpor nebo dispozice, vyřeší se už nyní. Pokud je doloženo běžně
 proveditelné řešení s rezervou ve stávající geometrii, jeho výrobní a montážní
 podrobnosti mohou navázat v prováděcí dokumentaci.
 
+## Upřesnění rozsahu 15. 12. 2026
+
+Stavebník nyní požaduje především doložit, že zbývající návrh lze provést
+bez zásahu do obytného prostoru; nízká táhla v úrovni pozednice nejsou
+přípustnou zálohou. [Koncepční kontrola](roof_stability_concept.md) vymezuje
+X-diagonály ve střešních rovinách, vysoké stávající spojovací trámy/kleštiny,
+kotvení do ŽB a případná lokální vyztužená uložení v tloušťce stěn.
+Koncepce je prostorově věrohodná; není to hotové větrné posouzení domu.
+Výztuž základových pasů je nyní doplněna v D.2.2-01 a D.2.3-01 jako
+konstrukční rezerva, ne jako průkaz všech podélných/zemních účinků.
+
 ## Co ponecháváme do provádění
 
 - Přesný výrobce a typ každého vrutu, hřebíku, svorníku, úhelníku a kotvy,
@@ -54,8 +65,9 @@ podrobnosti mohou navázat v prováděcí dokumentaci.
 | Vaznice | Průřezová kontrola pro tíhu a 64 sněhových vzorů hotova; obálka obou variant vodorovného uložení krokví. Ohyb 78,3 %, doplňková interakce smyk–kroucení 91,8 %. Konečný průhyb nejvýše 6,31 mm. |
 | Sloupky, sedla a otlačení | Otlačení dřeva ve všech hlavních stycích je uvedeno v D.2.2-03 s minimálními kontaktními plochami. Zbývá průřezová kontrola sloupků/sedel a posouzení zdiva, podkladů a překladů. |
 | Delší HEB pod sloupkem | D.2.2-03, kap. 6: HEB160 S235, světlost 3,48 m, uložení 100 mm, rozpětí 3,58 m. PEd 43,90 kN; ohyb 38,7 %, klopení 59,6 %, smyk 18,3 %, místní tlak do stojiny a pata dřevěného sloupku vyhovují. Průhyb 4,55 mm vůči L/300 11,93 mm. Reakce do stěn 16,31 / 43,78 kN; zdivo a roznášecí podklady nejsou zatím posouzeny, tlak pod pásnicí až 2,74 MPa. Kratší HEB a oba okrajové HEB schodiště jsou nyní také HEB160, jejich změna není samostatným statickým posouzením. |
+| Garážový překlad | D.2.2-05, kap. 1: plný souvislý ŽB průřez 200 ×460 mm, C25/30, B500B, 3Ø20 dole +2Ø16 nahoře, Ø10/125, cnom35 mm, Dmax16 mm. Světlost2275 mm, předběžně uložení250 mm, rozpětí2525 mm. Konzervativní obálka včetně koncentrace sil u ostění okna: MEd96,91 / MRd145,98 kNm, VEd175,97 / VRd199,15 kN, dodatečný tah od smyku zahrnut. Dílčí MSÚ vyhovuje. MSP, kotvení, uložení a požár nejsou uzavřeny. D.2.2-05 nyní obsahuje také ŽB200 ×500 mm pod vaznicí při100 kN a oba ŽB200 ×250 mm nad1675mm otvory; uvedeny dílčí MSÚ, podporové detaily zůstávají otevřené. [Podklady](lintel_report_sources.md). Model nebyl změněn. |
 | Vítr, prostorové ztužení a kotvení | Zbývá ověřit koncepci a reprezentativní proveditelné řešení. Nejsou uzavřeny samotným gravitačním modelem. |
-| Vodorovné zatížení věnců od krovu | [ring_beam_roof_forces.md](ring_beam_roof_forces.md): 64 sněhových vzorů, pevná příčná osedlání; boční podpory potvrzené stavebníkem u uliční, příčné zahradních pokojů a zahradní stěny. Rozpětí 5,25 +3,50 m, průběžný věnec: MSÚ M+ 21,41 /15,90 kNm, M− nad středem 26,34 kNm, V 25,01 /28,54 kN. Reakce do podpor nejvýše17,22 /52,03 /14,41 kN na jednu stranu domu. Bez momentové kontinuity uliční pole MEd31,28 kNm. Únosnost, zakotvení, trhliny a deformace věnce ani vítr nejsou uzavřeny tímto výpočtem zatížení. |
+| Vodorovné zatížení věnců od krovu | [ring_beam_roof_forces.md](ring_beam_roof_forces.md): 64 sněhových vzorů, pevná příčná osedlání; boční podpory potvrzené stavebníkem u uliční, příčné zahradních pokojů a zahradní stěny. Rozpětí 5,25 +3,50 m, průběžný věnec: MSÚ M+ 21,41 /15,90 kNm, M− nad středem 26,34 kNm, V 25,01 /28,54 kN. Reakce do podpor nejvýše17,22 /52,03 /14,41 kN na jednu stranu domu. Bez momentové kontinuity uliční pole MEd31,28 kNm. D.2.2-04 doplňuje věnec 320 × 330 mm, 4 Ø20, Ø8/150: zaokrouhlená a proti bodovým silám ověřená obálka 20 kN/m, ohyb 83,2 % a smyk 90,2 %, vyhovuje. Při skutečných reakcích ohyb 40,9 %. [Podklady a regenerace](ring_beam_report_sources.md). Kroucení, zakotvení, podpory, trhliny, deformace a vítr tím nejsou uzavřeny. |
 
 Příčný pohyb vaznic kolem sloupků je prověřen samostatně v
 [purlin_lateral_check.md](purlin_lateral_check.md): v gravitačních/sněhových

@@ -1,5 +1,13 @@
 """Alternative house: export with `python3 house2.py`; plans plus `pohledy` for all four exterior views."""
 
+# Dispatch whole-project publication before constructing the IFC. The worker
+# invocation receives individual drawing keys, so it constructs the house once.
+if __name__ == "__main__":
+    import sys as _build_sys
+    from project_build import dispatch as _dispatch_project_build
+    if _build_sys.argv[1:2] in (["all"], ["--all"], ["reports"]):
+        raise SystemExit(_dispatch_project_build(_build_sys.argv[1:]))
+
 from pathlib import Path
 from math import floor
 import math
@@ -26,6 +34,7 @@ from ifc_utils import CutDefinition, DrawingSheet, House, RailingPath, offset_pl
 from stair_components import (ellipse_winder_layout, reshape_stair_landing, add_winder_supports,
                               add_steel_stair_frame, add_split_basement_stairs)
 from foundations import FoundationHeightMap, step_strip_footings, strip_footing_footprint
+from foundation_reinforcement import PLAN_NOTES as FOUNDATION_REINFORCEMENT_NOTES
 from materials import resolve_timber_grade
 from pdf_utils import PDFFolder
 from steel_profiles import add_heb_concrete_infill, heb_profile, heb_section
@@ -279,6 +288,10 @@ UPPER_MASONRY_COURSE_HEIGHT = 0.125
 UPPER_FLOOR_START = ground_floor_height+CEILING_THICKNESS
 UPPER_FINISHED_FLOOR_HEIGHT = UPPER_FLOOR_START+UPPER_FLOOR_THICKNESS
 UPPER_RING_BEAM_HEIGHT = 0.33
+UPPER_SIDE_RING_BEAM_OVERHANG = 0.04  # Each side of the east/west masonry.
+UPPER_SIDE_RING_BEAM_WIDTH = BWT+2*UPPER_SIDE_RING_BEAM_OVERHANG
+UPPER_SIDE_RING_BEAM_BAR_DIAMETER = 0.020  # Four corner bars, two per side face.
+UPPER_SIDE_RING_BEAM_STIRRUP_SPACING = 0.15
 ROOF_BOARDING_THICKNESS = 0.024
 UNDERLAY_THICKNESS = 0.00045  # SOLITEX MENTO 3000, manufacturer thickness.
 ROOF_REFERENCE_KNEE_WALL_HEIGHT = ZAKLADACI_MALTA+1.125+UPPER_RING_BEAM_HEIGHT
@@ -684,8 +697,6 @@ SEWER_LINE_WIDTH = 0.30  # Printed millimetres.
 SECTION_OUTLINE_WIDTH = 0.3
 HYDROIZOLACE_LINE_WIDTH = 0.4  # Printed millimetres; drawing-only waterproofing.
 
-RAFTERS_MIDPOINT = CHIMNEY_CENTER[1]-0.04
-4.79
 RAFTER_Y_POSITIONS = (
 	-0.11,
 	0.89,
@@ -699,18 +710,6 @@ RAFTER_Y_POSITIONS = (
 	8.1,
 	9.1,
 )
-found_chimney_space = False
-for i in range(1, len(RAFTER_Y_POSITIONS)):
-	dist = abs(RAFTER_Y_POSITIONS[i]-RAFTER_Y_POSITIONS[i-1])
-	if dist > 1.0701:
-		print("**** WARNING: rafter dist =", dist)
-	if i == 5:
-		found_chimney_space = found_chimney_space or (
-			dist >= 0.99 and
-			abs((RAFTER_Y_POSITIONS[i]+RAFTER_Y_POSITIONS[i-1]) / 2.0 - RAFTERS_MIDPOINT) <= 0.05
-		)
-		#if not found_chimney_space:
-#assert(found_chimney_space)
 
 aa_cut = CutDefinition(
     start=(-2.0, CHIMNEY_CENTER[1]-0.18),
@@ -2571,7 +2570,7 @@ room3_ceiling_east_face_x = wall_east_g.start[0]+wall_east_g.body_offset+wall_ea
 room3_ceiling_middle_face_x = wall_third_room_g.start[0]-(wall_third_room_g.body_offset+wall_third_room_g.thickness)
 bathroom_ceiling_middle_face_x = wall_third_room_g.start[0]-wall_third_room_g.body_offset
 bathroom_ceiling_stairway_face_x = wall_stairway_g.start[0]-(wall_stairway_g.body_offset+wall_stairway_g.thickness)
-ROOM3_CEILING_BEAM_LENGTH = 3.50
+ROOM3_CEILING_BEAM_LENGTH = 3.75  # 135 mm bearing each side across the 3480 mm clear room.
 ROOM3_CEILING_EAST_BEARING = (
     ROOM3_CEILING_BEAM_LENGTH
     -(room3_ceiling_middle_face_x-room3_ceiling_east_face_x)
@@ -4298,17 +4297,26 @@ ground_ring_beams = tuple(
 upper_ring_beam_walls = (*upper_exterior_walls, wall_kitchen_stairway_u)
 upper_ring_beams = tuple(
     beam
-    for source_type in dict.fromkeys(
-        ifcopenshell.util.element.get_type(wall)
-        for wall in upper_ring_beam_walls
-    )
+    for wall in upper_ring_beam_walls
     for beam in upper.add_ring_beams_from(
-        upper, source_wall_type=source_type,
+        upper, source_walls=(wall,),
+        structural_width=(UPPER_SIDE_RING_BEAM_WIDTH
+                          if wall in (wall_east_u, wall_west_u) else None),
+        bar_diameter=(UPPER_SIDE_RING_BEAM_BAR_DIAMETER
+                      if wall in (wall_east_u, wall_west_u) else 0.016),
         height=UPPER_RING_BEAM_HEIGHT,
         start_height=NADEZDIVKA-UPPER_RING_BEAM_HEIGHT,
         replace_wall_band=True,
     )
 )
+for beam in upper_ring_beams:
+    if beam.source_wall in (wall_east_u, wall_west_u):
+        properties = ifcopenshell.util.element.get_pset(beam, "BBIM_RingBeam", should_inherit=False)
+        ifcopenshell.api.pset.edit_pset(
+            house.model, pset=house.model.by_id(properties["id"]),
+            properties={"ConcreteGrade": "C25/30", "ReinforcementGrade": "B500B",
+                        "StirrupSpacing": UPPER_SIDE_RING_BEAM_STIRRUP_SPACING},
+        )
 
 perimeter_facades, wall_facades = add_house_facades()
 roof_edge_facades = add_roof_edge_facades()
@@ -6095,6 +6103,7 @@ if "found" in sys.argv or "foundation" in sys.argv:
             f"{height*1000:g}" for height in sorted({p["Height"] for p in foundation_footing_properties})
         )+" mm",
     ])
+    drawing1.add_notes(FOUNDATION_REINFORCEMENT_NOTES, title="Výztuž základových pasů")
     footing_plan_min = np.array(footing_region.bounds[:2])
     footing_plan_max = np.array(footing_region.bounds[2:])
     drawing1.add_dimension(

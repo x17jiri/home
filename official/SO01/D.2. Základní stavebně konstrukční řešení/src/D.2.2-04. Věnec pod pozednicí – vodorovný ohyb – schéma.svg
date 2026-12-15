@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="174mm" height="42mm" viewBox="0 0 870 210">
+<defs><marker id="a" refX="6" refY="3" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L6 3L0 6Z"/></marker></defs>
+<g font-family="DejaVu Sans" font-size="17" fill="#111" stroke="#111" stroke-width="2">
+<path d="M45 95H805" stroke-width="4"/>
+<path d="M45 95l-12 22h24Z M501 95l-12 22h24Z M805 95l-12 22h24Z" fill="white"/>
+<path d="M27 123h36 M483 123h36 M787 123h36"/>
+<g marker-end="url(#a)"><path d="M65 45V87 M115 45V87 M165 45V87 M215 45V87 M265 45V87 M315 45V87 M365 45V87 M415 45V87 M465 45V87 M535 45V87 M585 45V87 M635 45V87 M685 45V87 M735 45V87 M785 45V87"/></g>
+<g stroke="none" text-anchor="middle"><text x="435" y="27">Půdorysný ohyb · qEd = 20,00 kN/m směrem ven</text>
+<text x="273" y="155">5,25 m</text><text x="653" y="155">3,50 m</text>
+<text x="65" y="190" font-size="14">Uliční stěna</text><text x="501" y="190" font-size="14">Stěna zahradních pokojů</text><text x="785" y="190" font-size="14">Zahradní stěna</text></g></g></svg>

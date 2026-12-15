@@ -16312,6 +16312,36 @@ class HouseTests(unittest.TestCase):
                 _postprocess_ring_beam_stirrups(path, house.model, scoped.element)
                 self.assertNotIn('ring-beam-stirrup', path.read_text())
 
+    def test_selected_ring_beam_widens_symmetrically_without_changing_shared_type_walls(self) -> None:
+        house = House("Wide side ring beam")
+        storey = house.storey("Upper", elevation=3)
+        wall_type = house.wall_type("Brick", layers=[("Brick", .24), "axis"])
+        selected = storey.wall((0, 0), (5, 0), wall_type=wall_type, height=2)
+        untouched = storey.wall((0, 2), (5, 2), wall_type=wall_type, height=2)
+        settings = ifcopenshell.geom.settings()
+        def volume(element):
+            shape = ifcopenshell.geom.create_shape(settings, element)
+            return ifcopenshell.util.shape.get_volume(shape.geometry)
+        original_volume = volume(untouched)
+        beams = storey.add_ring_beams_from(
+            storey, source_walls=(selected,), structural_width=.32,
+            height=.33, start_height=1.5, replace_wall_band=True, bar_diameter=.020,
+        )
+        self.assertEqual(len(beams), 1)
+        beam = beams[0]
+        self.assertAlmostEqual(beam.width, .32)
+        self.assertAlmostEqual(beam.start[1], .12)
+        self.assertAlmostEqual(volume(untouched), original_volume)
+        self.assertAlmostEqual(volume(selected), 5*.24*(2-.33))
+        self.assertAlmostEqual(volume(beam), 5*.32*.33)
+        for bar in beam.reinforcement:
+            self.assertAlmostEqual(bar.NominalDiameter, .020)
+        for walls in ((selected, selected), (untouched, selected, object())):
+            count = len(list(house.model))
+            with self.assertRaises(ValueError):
+                storey.add_ring_beams_from(storey, source_walls=walls, height=.33, start_height=0)
+            self.assertEqual(count, len(list(house.model)))
+
     def test_ring_beam_band_replaces_masonry_and_splits_at_openings(self) -> None:
         house = House("Ring beam band")
         source = house.storey("Source", elevation=2)

@@ -424,7 +424,7 @@ def write_notes(result):
     (ROOT/'pbr_overhangs.md').write_text('\n'.join(lines))
 
 
-def publish(result):
+def publish(result, *, write_reports=True):
     """Append the timber check and publish its combined situation, preserving prose.
 
     The opening-only tables remain labelled as such; they are useful controls.
@@ -503,7 +503,8 @@ def publish(result):
         doc,flags=re.M)
     doc = doc.replace('revize 11. 12. 2026','revize 12. 12. 2026').replace(
         '| Datum podkladu | 11. 12. 2026 |','| Datum podkladu | 12. 12. 2026 |')
-    main_source.write_text(doc)
+    if write_reports:
+        main_source.write_text(doc)
 
     calc_source = FOLDER/'src'/f'{CALC_TITLE}.md'
     doc = calc_source.read_text()
@@ -549,9 +550,10 @@ def publish(result):
     doc = doc.replace('odhalené okraje a přesahy, případné další zdroje a dopad hořících částí,',
         'výpočet přesahů v kapitole 7, případné další zdroje a dopad hořících částí,')
     doc = re.sub(r'^Datum: .*$', 'Datum: 12. 12. 2026',doc,count=1,flags=re.M)
-    calc_source.write_text(doc)
-    markdown_to_pdf(main_source,FOLDER/'D.3-01. Požárně bezpečnostní řešení.pdf')
-    markdown_to_pdf(calc_source,FOLDER/f'{CALC_TITLE}.pdf')
+    if write_reports:
+        calc_source.write_text(doc)
+        markdown_to_pdf(main_source,FOLDER/'D.3-01. Požárně bezpečnostní řešení.pdf')
+        markdown_to_pdf(calc_source,FOLDER/f'{CALC_TITLE}.pdf')
 
     f = result['geometry']['facade_thickness']
     house = box(-f,-f,w+f,d+f)
@@ -576,7 +578,7 @@ def publish(result):
                    shape(combined['geometry_map']),openings)
 
 
-def main():
+def main(*, write_reports=True):
     source,ifc = ROOT/'house2.py',ROOT/'house2.ifc'
     openings,width,depth = read_openings(ifc,source)
     edges,geometry = read_edge_sources(ifc,source,width,depth)
@@ -612,7 +614,8 @@ def main():
                                          for k,v in cases.items()}
     OUTPUT.parent.mkdir(parents=True,exist_ok=True)
     OUTPUT.with_suffix('.json').write_text(json.dumps(result,ensure_ascii=False,indent=2)+'\n')
-    write_notes(result)
+    if write_reports:
+        write_notes(result)
     x,y,values,heights = raster
     np.savez_compressed(OUTPUT.with_suffix('.npz'),x=x,y=y,**values,maximizing_height=heights['combined'])
     plot_results(result,house,roof,site,output=OUTPUT,
@@ -627,9 +630,10 @@ def main():
     print('Mesh changes:',changes,flush=True)
     print('Parcel impacts:',result['outside_area_by_parcel_m2'],flush=True)
     print('Outputs:',OUTPUT,flush=True)
-    publish(result)
-    from pbr_review import main as publish_review
-    publish_review()
+    publish(result, write_reports=write_reports)
+    if write_reports:
+        from pbr_review import main as publish_review
+        publish_review()
 
 
 if __name__ == '__main__':

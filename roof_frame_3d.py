@@ -80,13 +80,14 @@ class RafterEntry:
 
 
 class HouseInputs:
-    """Restricted AST data reader: arithmetic, math.floor and rafter wrappers, not eval."""
+    """Restricted AST data reader for model constants; never execute house code."""
 
     def __init__(self, path):
         self.path = Path(path)
         self.tree = ast.parse(self.path.read_text(encoding="utf-8"))
         self.expressions = {}
         self.cache = {}
+        self.local_values = {}
         for statement in self.tree.body:
             if isinstance(statement, ast.Assign):
                 for target in statement.targets:
@@ -102,10 +103,24 @@ class HouseInputs:
             self.cache[name] = self.evaluate(self.expressions[name], visiting | {name})
         return self.cache[name]
 
+    def bind_comprehension_target(self, target, value):
+        if isinstance(target, ast.Name):
+            self.local_values[target.id] = value
+        elif isinstance(target, (ast.Tuple, ast.List)):
+            values = tuple(value)
+            if len(values) != len(target.elts):
+                raise ValueError('house comprehension unpacking length mismatch')
+            for item, element in zip(target.elts, values):
+                self.bind_comprehension_target(item, element)
+        else:
+            raise ValueError('unsupported house comprehension target')
+
     def evaluate(self, node, visiting=frozenset()):
         if isinstance(node, ast.Constant) and type(node.value) in (int, float, str, bool):
             return node.value
         if isinstance(node, ast.Name):
+            if node.id in self.local_values:
+                return self.local_values[node.id]
             return self.get(node.id, visiting)
         if isinstance(node, (ast.Tuple, ast.List)):
             return tuple(self.evaluate(item, visiting) for item in node.elts)
@@ -114,6 +129,32 @@ class HouseInputs:
                     for key, value in zip(node.keys, node.values)}
         if isinstance(node, ast.Subscript):
             return self.evaluate(node.value, visiting)[self.evaluate(node.slice, visiting)]
+        if isinstance(node, (ast.DictComp, ast.GeneratorExp, ast.ListComp, ast.SetComp)):
+            if any(generator.is_async or generator.ifs for generator in node.generators):
+                raise ValueError('only unfiltered synchronous house comprehensions are supported')
+            previous = self.local_values.copy()
+            try:
+                result = []
+
+                def collect(index):
+                    if index == len(node.generators):
+                        if isinstance(node, ast.DictComp):
+                            result.append((self.evaluate(node.key, visiting),
+                                           self.evaluate(node.value, visiting)))
+                        else:
+                            result.append(self.evaluate(node.elt, visiting))
+                        return
+                    generator = node.generators[index]
+                    for value in self.evaluate(generator.iter, visiting):
+                        self.bind_comprehension_target(generator.target, value)
+                        collect(index+1)
+
+                collect(0)
+                if isinstance(node, ast.DictComp):
+                    return dict(result)
+                return set(result) if isinstance(node, ast.SetComp) else tuple(result)
+            finally:
+                self.local_values = previous
         if isinstance(node, ast.UnaryOp) and isinstance(node.op, (ast.UAdd, ast.USub)):
             value = self.evaluate(node.operand, visiting)
             return value if isinstance(node.op, ast.UAdd) else -value
@@ -129,6 +170,14 @@ class HouseInputs:
                 return a / b
         # Whitelist numeric helpers for rafter spacing and roof normal offsets.
         # Match its exact syntax; never resolve attributes or run house code.
+        if isinstance(node, ast.Call) and not node.keywords:
+            if isinstance(node.func, ast.Name) and node.func.id == 'sum' and len(node.args) == 1:
+                return sum(self.evaluate(node.args[0], visiting))
+            if isinstance(node.func, ast.Attribute) and node.func.attr == 'items' and not node.args:
+                value = self.evaluate(node.func.value, visiting)
+                if type(value) is not dict:
+                    raise ValueError('items() requires a house dictionary')
+                return tuple(value.items())
         if (isinstance(node, ast.Call) and isinstance(node.func, ast.Attribute)
                 and isinstance(node.func.value, ast.Name) and node.func.value.id == "math"
                 and node.func.attr in {"floor", "sqrt"} and len(node.args) == 1 and not node.keywords):

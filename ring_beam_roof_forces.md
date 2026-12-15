@@ -11,7 +11,7 @@ Interní podklad, 14. 12. 2026. Žádné změny geometrie nebo výztuže domu,
 - Osy podpor y = 0,12, 5,37, 8,87 m: skutečná rozpětí
   **5,25 + 3,50 m**. Koncové rotace jsou volné; nad prostřední podporou
   zůstává momentová kontinuita věnce.
-- Průřez věnce 240 mm napříč stěnou ×330 mm na výšku. Vodorovný ohyb
+- Průřez věnce 320 mm napříč stěnou ×330 mm na výšku. Vodorovný ohyb
   se počítá v rovině půdorysu. Konstantní tuhost po délce; pro srovnání
   je navíc vyčísleno nezávislé prosté uložení obou polí.
 - Krov podle současného `house2.py`: C22, vaznice 180×260 mm, skutečné

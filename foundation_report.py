@@ -12,6 +12,7 @@ import json
 from pathlib import Path
 
 from pdf_utils import markdown_to_pdf
+from foundation_reinforcement import REPORT_TEXT as FOOTING_REINFORCEMENT_TEXT
 
 ROOT = Path(__file__).resolve().parent
 FOLDER = ROOT / 'official/SO01/D.2. Základní stavebně konstrukční řešení'
@@ -30,6 +31,8 @@ LABELS = {
 RDT = 150.
 WEIGHT_TABLE_CSS = """
 h3 { break-before: page; }
+h3:first-of-type, h3:nth-of-type(2) { break-before: auto; }
+h2:nth-of-type(4) { break-before: page; }
 table:has(th:nth-child(4)):not(:has(th:nth-child(5))) {
     table-layout: fixed; font-size: 9pt; line-height: 1.25;
 }
@@ -172,6 +175,7 @@ def report_text(data):
         'Používá se provozní součet tíhy konstrukcí a plného uvažovaného užitného zatížení bez zvětšení dílčími součiniteli, '
         've vazbě na tradiční předpoklad Rdt. V tabulkách je hmotnostní ekvivalent **m = n × 1000 / 9,81**; u užitného zatížení '
         'nejde o skutečnou hmotnost stavební konstrukce. Hodnoty jsou zaokrouhleny, součty se počítají z nezaokrouhlených údajů.', '',
+        FOOTING_REINFORCEMENT_TEXT, '',
         '## 4. Posouzení jednotlivých základových pasů', '',
     ]
     for i, row in enumerate(rows, 1):

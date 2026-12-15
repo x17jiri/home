@@ -1,6 +1,6 @@
 # Vaznice bez sloupků – požární situace
 
-Interní početní podklad, 11. 12. 2026. **Průřezy obou chráněných vaznic vyhovují při výpočtovém odstranění všech sloupků a nosného působení sedel.** Výsledek platí při zachování ochrany vaznic a jejich stávajících zděných podpor. Nejde o samostatný průkaz R15 celé střechy, podhledu ani překladu pod podporou.
+Interní početní podklad, přepočteno 14. 12. 2026 pro aktuální polohy krokví. **Průřezy obou chráněných vaznic vyhovují při výpočtovém odstranění všech sloupků a nosného působení sedel.** Výsledek platí při zachování ochrany vaznic a jejich stávajících zděných podpor. Nejde o samostatný průkaz R15 celé střechy, podhledu ani překladu pod podporou.
 
 Výpočet: `.venv-roof3d/bin/python pbr_purlin_post_loss.py`. Podrobná data, reakce, kombinace a otisk zdroje jsou v `build/house2/pbr_purlin_post_loss.json`. Běžný model, IFC ani výkresy tento skript nemění. Kontroly: `.venv-roof3d/bin/python -m unittest test_pbr_purlin_post_loss`.
 
@@ -26,21 +26,21 @@ Přepočet je proveden dvakrát: s příčně posuvnými uloženími krokví na 
 
 | Kontrola, obálka obou vaznic a sněhových stavů | Posuvné pozednice | Pevné pozednice |
 |---|---:|---:|
-| Ohyb kolem hlavní osy | 19,202 kNm | 3,829 kNm |
-| Ohyb kolem vedlejší osy | 1,624 kNm | 0,947 kNm |
-| Využití při kombinaci ohybů a osové síly, včetně stability | **38,64 %** | **9,32 %** |
-| Využití při kombinaci smyku a kroucení | **34,07 %** | **16,60 %** |
-| Největší průhyb vzhledem ke spojnici skutečných podpor | **17,23 mm** | **1,55 mm** |
-| Největší svislá reakce na vnitřní nosné stěně, pro jednu vaznici | **40,41 kN** | **13,59 kN** |
-| Největší svislá reakce na jednom štítovém uložení | **18,08 kN** | **6,53 kN** |
+| Ohyb kolem hlavní osy | 18,278 kNm | 3,859 kNm |
+| Ohyb kolem vedlejší osy | 1,471 kNm | 0,949 kNm |
+| Využití při kombinaci ohybů a osové síly, včetně stability | **36,58 %** | **9,38 %** |
+| Využití při kombinaci smyku a kroucení | **32,98 %** | **14,28 %** |
+| Největší průhyb vzhledem ke spojnici skutečných podpor | **16,54 mm** | **1,59 mm** |
+| Největší svislá reakce na vnitřní nosné stěně, pro jednu vaznici | **39,23 kN** | **13,98 kN** |
+| Největší svislá reakce na jednom štítovém uložení | **18,83 kN** | **9,36 kN** |
 
 Samotná únosnost plného průřezu při ohybu kolem hlavní osy je **55,77 kNm**. Nejde o porovnání pouze této jediné osy: v uvedeném využití jsou současně zahrnuty oba ohyby a konzervativní osová tlaková síla. Součinitel km je záměrně 1,0. Klopení je kontrolováno bez příznivého mezilehlého zajištění, na celé délce 9,39 m, s přídavkem 2h pro zatížení na horním okraji; vychází kcrit = 1,0. Osový vzpěr je obdobně kontrolován na celé délce a v obou osách; osová síla je zde zanedbatelná.
 
 Smyk je posouzen s kcr = 0,67. Konzervativně se lineárně sčítají obálky obou smyků a kroucení, i když jejich extrémy nemusí nastat současně. Pro kroucení je použit dolní odhad průřezového modulu 0,20b²h, bez příznivého součinitele kshape. Využití je tedy přísnější než izolovaná kontrola samotné svislé posouvající síly.
 
-Průhyb 17,23 mm nastává při sněhu na uliční polovině a odlehčené zahradní části. Pro rozpětí 5,25 m je L/300 = 17,50 mm, ale tato provozní mez sama o sobě není kritériem R15. Při dodatečné citlivostní kombinaci G + plný sníh dosahuje využití chráněných průřezů nejvýše **58,1 %** a průhyb až **27,18 mm** (s požární tuhostí). To není posouzení možnosti odstranit sloupky za běžného provozu: zde nebyla použita běžná ULS kombinace, její pevnostní součinitele ani dlouhodobý průhyb.
+Průhyb 16,54 mm nastává při sněhu na uliční polovině a odlehčené zahradní části. Pro rozpětí 5,25 m je L/300 = 17,50 mm, ale tato provozní mez sama o sobě není kritériem R15. Při dodatečné citlivostní kombinaci G + plný sníh dosahuje využití chráněných průřezů nejvýše **55,0 %** a průhyb až **26,08 mm** (s požární tuhostí). To není posouzení možnosti odstranit sloupky za běžného provozu: zde nebyla použita běžná ULS kombinace, její pevnostní součinitele ani dlouhodobý průhyb.
 
-Relativní odchylka globální rovnováhy sil a momentů je nejvýše **3,2 × 10⁻¹⁰**. Samostatný test porovnává solver, orientaci průřezu, reakce, ohyb a průhyb se známým analytickým řešením dvoupolového spojitého nosníku.
+Relativní odchylka globální rovnováhy sil a momentů je nejvýše **3,6 × 10⁻¹⁰**. Samostatný test porovnává solver, orientaci průřezu, reakce, ohyb a průhyb se známým analytickým řešením dvoupolového spojitého nosníku.
 
 ## Rozsah závěru a podpora nad otvorem
 

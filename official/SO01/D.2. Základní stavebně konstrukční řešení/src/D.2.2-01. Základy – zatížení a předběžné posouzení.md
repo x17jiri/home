@@ -37,6 +37,25 @@ Pro každý pas se znovu vyhledá nejvíce zatížený kontrolní metr. Všechny
 
 Používá se provozní součet tíhy konstrukcí a plného uvažovaného užitného zatížení bez zvětšení dílčími součiniteli, ve vazbě na tradiční předpoklad Rdt. V tabulkách je hmotnostní ekvivalent **m = n × 1000 / 9,81**; u užitného zatížení nejde o skutečnou hmotnost stavební konstrukce. Hodnoty jsou zaokrouhleny, součty se počítají z nezaokrouhlených údajů.
 
+### 3.1 Konstrukční výztuž základových pasů
+
+Základové pasy se navrhují z betonu **C20/25** s doplňkovou konstrukční
+výztuží **B500B při spodním líci**:
+
+- **příčně Ø12 po 150 mm**;
+- **podélně 3Ø12**, rovnoměrně rozložené přes šířku každého pasu;
+- jmenovité krytí při betonáži přímo proti zemině **nejméně 75 mm**;
+  polohu výztuže zajistí vhodné betonové distanční podložky.
+
+Příčná výztuž leží nejníže, podélná nad ní. V rozích a kříženích se výztuž
+prováže zakotvenými příložkami; v místech výškového odskoku se zachová
+zakotvená návaznost obou úrovní. Kotevní délky, přesahy a místní výztuž
+odskoků a prostupů se upřesní v konstrukčním detailu podle ČSN EN 1992-1-1.
+Podélné pruty nejsou náhradou za svislé startovací pruty suterénních stěn.
+
+Výztuž je konstrukční rezervou; výpočet této zprávy nadále ověřuje pouze
+svislé tlaky v základové spáře v rozsahu kapitoly 7.
+
 ## 4. Posouzení jednotlivých základových pasů
 
 ### 4.1 K1 – Východní obvodová stěna

@@ -107,27 +107,6 @@ class House2Inputs(HouseInputs):
                 return a < b
         if isinstance(node, ast.IfExp):
             return self.evaluate(node.body if self.evaluate(node.test, visiting) else node.orelse, visiting)
-        if isinstance(node, (ast.GeneratorExp, ast.ListComp, ast.SetComp)):
-            if any(not isinstance(generator.target, ast.Name) or generator.is_async or generator.ifs
-                   for generator in node.generators):
-                raise ValueError("only simple numeric house comprehensions are supported")
-            previous = self.local_values.copy()
-            try:
-                result = []
-
-                def collect(index):
-                    if index == len(node.generators):
-                        result.append(self.evaluate(node.elt, visiting))
-                        return
-                    generator = node.generators[index]
-                    for value in self.evaluate(generator.iter, visiting):
-                        self.local_values[generator.target.id] = value
-                        collect(index+1)
-
-                collect(0)
-                return set(result) if isinstance(node, ast.SetComp) else tuple(result)
-            finally:
-                self.local_values = previous
         if isinstance(node, ast.Call) and not node.keywords:
             allowed = {"tuple": tuple, "list": tuple, "set": set, "sorted": sorted,
                        "range": range, "max": max, "min": min}

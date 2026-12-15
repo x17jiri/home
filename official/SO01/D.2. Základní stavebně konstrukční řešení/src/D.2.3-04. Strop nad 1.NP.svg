@@ -1562,7 +1562,7 @@ tspan.door-dimension {
     <use ns0:href="#stone-wall-outlines" opacity="0.2" />
 </pattern>
 </defs>    <g ifc:name="Elevation ceiling" class="section target-view-PLANVIEW scale-100" ifc:plane="[[1.000000,0.000000,0.000000,0.000000],[0.000000,1.000000,0.000000,0.000000],[0.000000,0.000000,1.000000,3.155000],[0.000000,0.000000,0.000000,1.000000]]" ifc:matrix3="[[10.000000,0.000000,26.300000],[0.000000,10.000000,114.949998],[0.000000,0.000000,1.000000]]">
-        <g id="product-2ea288c0-ecf6-4432-9328-4f0f32bef8c5" class="IfcChimney material-Chimney projection" ifc:name="Main chimney" ifc:guid="0keeZ0xFP4CfCeJmyollZ5">
+        <g id="product-d0c4ef95-2702-4dcd-911a-6bfcf2debdb2" class="IfcChimney material-Chimney projection" ifc:name="Main chimney" ifc:guid="3GnE_L9m9DpP4QQ$pothso">
             <path d="M70.970941231101861,65.010683882610408 L70.999999413026316,65.249999541548846"/>
             <path d="M70.885455441239785,64.785276379892451 L70.970941231101861,65.010683882610408"/>
             <path d="M70.748510166818633,64.586876898129987 L70.885455441239785,64.785276379892451"/>
@@ -1594,7 +1594,7 @@ tspan.door-dimension {
             <path d="M72.499999379498703,63.249999586252322 L67.499999491257412,63.249999586252322"/>
             <path d="M67.499999491257412,63.249999586252322 L67.499999491257412,67.249999496845362"/>
         </g>
-    <g ifc:guid="0keeZ0xFP4CfCeJmyollZ5" ifc:name="Main chimney" class="IfcChimney material-Chimney cut"><path/><path d="M67.5,63.25000286102295 L67.5,65.3343677520752 L67.5,67.24999904632568 L70.1054573059082,67.24999904632568 L72.5,67.24999904632568 L72.5,65.16563415527344 L72.5,63.25000286102295 L69.8945426940918,63.25000286102295 Z M70.99999904632568,65.25000095367432 L70.96033573150635,65.44941425323486 L70.92388153076172,65.63268661499023 L70.8109188079834,65.80173969268799 L70.707106590271,65.95710754394531 L70.53805351257324,66.07006549835205 L70.38268566131592,66.17388248443604 L70.18327236175537,66.21354579925537 L70.0,66.25 L69.80058670043945,66.21033668518066 L69.61731433868408,66.17388248443604 L69.44826126098633,66.06091976165771 L69.292893409729,65.95710754394531 L69.17993545532227,65.78805446624756 L69.07611846923828,65.63268661499023 L69.03645515441895,65.43327331542969 L69.00000095367432,65.25000095367432 L69.03966426849365,65.05058765411377 L69.07611846923828,64.8673152923584 L69.1890811920166,64.69826221466064 L69.292893409729,64.54289436340332 L69.46194648742676,64.42993640899658 L69.61731433868408,64.3261194229126 L69.81672763824463,64.28645610809326 L70.0,64.25000190734863 L70.19941329956055,64.28966522216797 L70.38268566131592,64.3261194229126 L70.55173873901367,64.43908214569092 L70.707106590271,64.54289436340332 L70.82006454467773,64.71194744110107 L70.92388153076172,64.8673152923584 L70.96354484558105,65.06672859191895 Z"/></g></g>
+    <g ifc:guid="3GnE_L9m9DpP4QQ$pothso" ifc:name="Main chimney" class="IfcChimney material-Chimney cut"><path/><path d="M67.5,63.25000286102295 L67.5,65.3343677520752 L67.5,67.24999904632568 L70.1054573059082,67.24999904632568 L72.5,67.24999904632568 L72.5,65.16563415527344 L72.5,63.25000286102295 L69.8945426940918,63.25000286102295 Z M70.99999904632568,65.25000095367432 L70.96033573150635,65.44941425323486 L70.92388153076172,65.63268661499023 L70.8109188079834,65.80173969268799 L70.707106590271,65.95710754394531 L70.53805351257324,66.07006549835205 L70.38268566131592,66.17388248443604 L70.18327236175537,66.21354579925537 L70.0,66.25 L69.80058670043945,66.21033668518066 L69.61731433868408,66.17388248443604 L69.44826126098633,66.06091976165771 L69.292893409729,65.95710754394531 L69.17993545532227,65.78805446624756 L69.07611846923828,65.63268661499023 L69.03645515441895,65.43327331542969 L69.00000095367432,65.25000095367432 L69.03966426849365,65.05058765411377 L69.07611846923828,64.8673152923584 L69.1890811920166,64.69826221466064 L69.292893409729,64.54289436340332 L69.46194648742676,64.42993640899658 L69.61731433868408,64.3261194229126 L69.81672763824463,64.28645610809326 L70.0,64.25000190734863 L70.19941329956055,64.28966522216797 L70.38268566131592,64.3261194229126 L70.55173873901367,64.43908214569092 L70.707106590271,64.54289436340332 L70.82006454467773,64.71194744110107 L70.92388153076172,64.8673152923584 L70.96354484558105,65.06672859191895 Z"/></g></g>
   <defs/>
   
   
@@ -1604,67 +1604,82 @@ tspan.door-dimension {
   
   
   
+  <line class="GlobalId-1shOP8eNb9EBU6e3Mow7NU IfcAnnotation PredefinedType-LINEWORK chimney-flue" x1="71.0" x2="70.98078918457031" y1="65.25" y2="65.05491638183594"/>
+  <line class="GlobalId-1shOP8eNb9EBU6e3Mow7NU IfcAnnotation PredefinedType-LINEWORK chimney-flue" x1="70.98078918457031" x2="70.92388153076172" y1="65.05491638183594" y2="64.86731719970703"/>
+  <line class="GlobalId-1shOP8eNb9EBU6e3Mow7NU IfcAnnotation PredefinedType-LINEWORK chimney-flue" x1="70.92388153076172" x2="70.83146667480469" y1="64.86731719970703" y2="64.69442749023438"/>
+  <line class="GlobalId-1shOP8eNb9EBU6e3Mow7NU IfcAnnotation PredefinedType-LINEWORK chimney-flue" x1="70.83146667480469" x2="70.70710754394531" y1="64.69442749023438" y2="64.54289245605469"/>
+  <line class="GlobalId-1shOP8eNb9EBU6e3Mow7NU IfcAnnotation PredefinedType-LINEWORK chimney-flue" x1="70.70710754394531" x2="70.55557250976562" y1="64.54289245605469" y2="64.41853332519531"/>
+  <line class="GlobalId-1shOP8eNb9EBU6e3Mow7NU IfcAnnotation PredefinedType-LINEWORK chimney-flue" x1="70.55557250976562" x2="70.38268280029297" y1="64.41853332519531" y2="64.32611846923828"/>
+  <line class="GlobalId-1shOP8eNb9EBU6e3Mow7NU IfcAnnotation PredefinedType-LINEWORK chimney-flue" x1="70.38268280029297" x2="70.1950912475586" y1="64.32611846923828" y2="64.26921081542969"/>
+  <line class="GlobalId-1shOP8eNb9EBU6e3Mow7NU IfcAnnotation PredefinedType-LINEWORK chimney-flue" x1="70.1950912475586" x2="70.0" y1="64.26921081542969" y2="64.25"/>
+  <line class="GlobalId-1shOP8eNb9EBU6e3Mow7NU IfcAnnotation PredefinedType-LINEWORK chimney-flue" x1="70.0" x2="69.8049087524414" y1="64.25" y2="64.26921081542969"/>
+  <line class="GlobalId-1shOP8eNb9EBU6e3Mow7NU IfcAnnotation PredefinedType-LINEWORK chimney-flue" x1="69.8049087524414" x2="69.61731719970703" y1="64.26921081542969" y2="64.32611846923828"/>
+  <line class="GlobalId-1shOP8eNb9EBU6e3Mow7NU IfcAnnotation PredefinedType-LINEWORK chimney-flue" x1="69.61731719970703" x2="69.44442749023438" y1="64.32611846923828" y2="64.41853332519531"/>
+  <line class="GlobalId-1shOP8eNb9EBU6e3Mow7NU IfcAnnotation PredefinedType-LINEWORK chimney-flue" x1="69.44442749023438" x2="69.29289245605469" y1="64.41853332519531" y2="64.54289245605469"/>
+  <line class="GlobalId-1shOP8eNb9EBU6e3Mow7NU IfcAnnotation PredefinedType-LINEWORK chimney-flue" x1="69.29289245605469" x2="69.16853332519531" y1="64.54289245605469" y2="64.69442749023438"/>
+  <line class="GlobalId-1shOP8eNb9EBU6e3Mow7NU IfcAnnotation PredefinedType-LINEWORK chimney-flue" x1="69.16853332519531" x2="69.07611846923828" y1="64.69442749023438" y2="64.86731719970703"/>
+  <line class="GlobalId-1shOP8eNb9EBU6e3Mow7NU IfcAnnotation PredefinedType-LINEWORK chimney-flue" x1="69.07611846923828" x2="69.01921081542969" y1="64.86731719970703" y2="65.05491638183594"/>
+  <line class="GlobalId-1shOP8eNb9EBU6e3Mow7NU IfcAnnotation PredefinedType-LINEWORK chimney-flue" x1="69.01921081542969" x2="69.0" y1="65.05491638183594" y2="65.25"/>
+  <line class="GlobalId-1shOP8eNb9EBU6e3Mow7NU IfcAnnotation PredefinedType-LINEWORK chimney-flue" x1="69.0" x2="69.01921081542969" y1="65.25" y2="65.4450912475586"/>
+  <line class="GlobalId-1shOP8eNb9EBU6e3Mow7NU IfcAnnotation PredefinedType-LINEWORK chimney-flue" x1="69.01921081542969" x2="69.07611846923828" y1="65.4450912475586" y2="65.6326904296875"/>
+  <line class="GlobalId-1shOP8eNb9EBU6e3Mow7NU IfcAnnotation PredefinedType-LINEWORK chimney-flue" x1="69.07611846923828" x2="69.16853332519531" y1="65.6326904296875" y2="65.80557250976562"/>
+  <line class="GlobalId-1shOP8eNb9EBU6e3Mow7NU IfcAnnotation PredefinedType-LINEWORK chimney-flue" x1="69.16853332519531" x2="69.29289245605469" y1="65.80557250976562" y2="65.95710754394531"/>
+  <line class="GlobalId-1shOP8eNb9EBU6e3Mow7NU IfcAnnotation PredefinedType-LINEWORK chimney-flue" x1="69.29289245605469" x2="69.44442749023438" y1="65.95710754394531" y2="66.08147430419922"/>
+  <line class="GlobalId-1shOP8eNb9EBU6e3Mow7NU IfcAnnotation PredefinedType-LINEWORK chimney-flue" x1="69.44442749023438" x2="69.61731719970703" y1="66.08147430419922" y2="66.17388153076172"/>
+  <line class="GlobalId-1shOP8eNb9EBU6e3Mow7NU IfcAnnotation PredefinedType-LINEWORK chimney-flue" x1="69.61731719970703" x2="69.8049087524414" y1="66.17388153076172" y2="66.23078918457031"/>
+  <line class="GlobalId-1shOP8eNb9EBU6e3Mow7NU IfcAnnotation PredefinedType-LINEWORK chimney-flue" x1="69.8049087524414" x2="70.0" y1="66.23078918457031" y2="66.25"/>
+  <line class="GlobalId-1shOP8eNb9EBU6e3Mow7NU IfcAnnotation PredefinedType-LINEWORK chimney-flue" x1="70.0" x2="70.1950912475586" y1="66.25" y2="66.23078918457031"/>
+  <line class="GlobalId-1shOP8eNb9EBU6e3Mow7NU IfcAnnotation PredefinedType-LINEWORK chimney-flue" x1="70.1950912475586" x2="70.38268280029297" y1="66.23078918457031" y2="66.17388153076172"/>
+  <line class="GlobalId-1shOP8eNb9EBU6e3Mow7NU IfcAnnotation PredefinedType-LINEWORK chimney-flue" x1="70.38268280029297" x2="70.55557250976562" y1="66.17388153076172" y2="66.08147430419922"/>
+  <line class="GlobalId-1shOP8eNb9EBU6e3Mow7NU IfcAnnotation PredefinedType-LINEWORK chimney-flue" x1="70.55557250976562" x2="70.70710754394531" y1="66.08147430419922" y2="65.95710754394531"/>
+  <line class="GlobalId-1shOP8eNb9EBU6e3Mow7NU IfcAnnotation PredefinedType-LINEWORK chimney-flue" x1="70.70710754394531" x2="70.83146667480469" y1="65.95710754394531" y2="65.80557250976562"/>
+  <line class="GlobalId-1shOP8eNb9EBU6e3Mow7NU IfcAnnotation PredefinedType-LINEWORK chimney-flue" x1="70.83146667480469" x2="70.92388153076172" y1="65.80557250976562" y2="65.6326904296875"/>
+  <line class="GlobalId-1shOP8eNb9EBU6e3Mow7NU IfcAnnotation PredefinedType-LINEWORK chimney-flue" x1="70.92388153076172" x2="70.98078918457031" y1="65.6326904296875" y2="65.4450912475586"/>
+  <line class="GlobalId-1shOP8eNb9EBU6e3Mow7NU IfcAnnotation PredefinedType-LINEWORK chimney-flue" x1="70.98078918457031" x2="71.0" y1="65.4450912475586" y2="65.25"/>
   
   
   
   
+  <path class="GlobalId-0FplZJdfv5fA_5CZRWPFtn IfcAnnotation PredefinedType-LINEWORK drawing-line dash-dot drawing-line-color-ff0000 drawing-line-width-0p08 ceiling-beam-axis" d="M 87.6500015,63.1999969 L 112.650002,63.1999969"/>
+  <path class="GlobalId-0MdbhAfo11ZugT$_sJ6g9V IfcAnnotation PredefinedType-LINEWORK drawing-line dash-dot drawing-line-color-ff0000 drawing-line-width-0p08 ceiling-beam-axis" d="M 65,73.3999939 L 87.5,73.3999939"/>
+  <path class="GlobalId-0FOR3g1ifAxPz2fquYiswn IfcAnnotation PredefinedType-LINEWORK drawing-line dash-dot drawing-line-color-ff0000 drawing-line-width-0p08 ceiling-beam-axis" d="M 27.3500023,74.0999985 L 64.8499985,74.0999985"/>
+  <line class="GlobalId-10fZsgGKD16eHkmNFRWGX4 IfcAnnotation PredefinedType-LINEWORK room-annotation-separator" x1="69.75" x2="77.25" y1="99.04999542236328" y2="99.04999542236328"/>
+  <path class="GlobalId-0EV$VdEOj2iwnnagzgJzvX IfcAnnotation PredefinedType-LINEWORK drawing-line dash-dot drawing-line-color-ff0000 drawing-line-width-0p08 ceiling-beam-axis" d="M 65,106 L 87.5,106"/>
   
   
+  <line class="GlobalId-1CQSkkzeb8ew_hKhgJ6usD IfcAnnotation PredefinedType-LINEWORK drawing-line solid drawing-line-color-000000" x1="65.5" x2="87.00000762939453" y1="88.3499984741211" y2="88.3499984741211"/>
+  <line class="GlobalId-1CQSkkzeb8ew_hKhgJ6usD IfcAnnotation PredefinedType-LINEWORK drawing-line solid drawing-line-color-000000" x1="87.00000762939453" x2="87.00000762939453" y1="88.3499984741211" y2="86.74999237060547"/>
+  <line class="GlobalId-1CQSkkzeb8ew_hKhgJ6usD IfcAnnotation PredefinedType-LINEWORK drawing-line solid drawing-line-color-000000" x1="87.00000762939453" x2="65.5" y1="86.74999237060547" y2="86.74999237060547"/>
+  <line class="GlobalId-1CQSkkzeb8ew_hKhgJ6usD IfcAnnotation PredefinedType-LINEWORK drawing-line solid drawing-line-color-000000" x1="65.5" x2="65.5" y1="86.74999237060547" y2="88.3499984741211"/>
+  <path class="GlobalId-0Bu_quiq9EEO9LLk5kMYm3 IfcAnnotation PredefinedType-LINEWORK drawing-line dash-dot drawing-line-color-ff0000 drawing-line-width-0p08 ceiling-beam-axis" d="M 61.25,62.5 L 61.25,25"/>
   
   
   
   
   
   
-  <path class="GlobalId-1JR6T1d_T5PggxyK0V9lTv IfcAnnotation PredefinedType-LINEWORK drawing-line dash-dot drawing-line-color-ff0000 drawing-line-width-0p08 ceiling-beam-axis" d="M 87.6500015,74.4499969 L 112.650002,74.4499969"/>
   
   
   
   
+  <path class="GlobalId-2Egb6WXsn6qfg0Z6ia6lAV IfcAnnotation PredefinedType-LINEWORK drawing-line dash-dot drawing-line-color-ff0000 drawing-line-width-0p08 ceiling-beam-axis" d="M 27.3500023,79.0999985 L 64.8499985,79.0999985"/>
   
   
+  <path class="GlobalId-3vODh_QwTF7wmPSZF2ZExR IfcAnnotation PredefinedType-LINEWORK drawing-line dash-dot drawing-line-color-ff0000 drawing-line-width-0p08 ceiling-beam-axis" d="M 65,112.25 L 87.5,112.25"/>
+  <path class="GlobalId-3dHubdjY1BZQp_2y1T$4Kd IfcAnnotation PredefinedType-LINEWORK drawing-line dash-dot drawing-line-color-ff0000 drawing-line-width-0p08 ceiling-beam-axis" d="M 27.3500023,112.25 L 64.8499985,112.25"/>
   
   
-  <path class="GlobalId-2kEID3aKL5$QojcTPFR9ES IfcAnnotation PredefinedType-LINEWORK drawing-line dash-dot drawing-line-color-ff0000 drawing-line-width-0p08 ceiling-beam-axis" d="M 28.6000023,69.0999985 L 63.6000023,69.0999985"/>
   
   
-  <line class="GlobalId-25l$NcPQT9NwuZLuduevGW IfcAnnotation PredefinedType-LINEWORK drawing-line solid drawing-line-color-2e7d32 drawing-line-width-0p1" x1="56.5" x2="58.100006103515625" y1="88.3499984741211" y2="86.74999237060547"/>
-  <path class="GlobalId-3f7dJ4S_vEYxocSMDhi30K IfcAnnotation PredefinedType-LINEWORK drawing-line dash-dot drawing-line-color-ff0000 drawing-line-width-0p08 ceiling-beam-axis" d="M 65,101 L 87.5,101"/>
   
   
   
   
-  <line class="GlobalId-2Ygz0GDy19FeA2Zf2BvCvM IfcAnnotation PredefinedType-LINEWORK load-bearing-wall-outline solid drawing-line-color-000000" x1="113.69999694824219" x2="26.30000114440918" y1="114.94999694824219" y2="114.94999694824219"/>
-  <line class="GlobalId-2Ygz0GDy19FeA2Zf2BvCvM IfcAnnotation PredefinedType-LINEWORK load-bearing-wall-outline solid drawing-line-color-000000" x1="26.30000114440918" x2="26.30000114440918" y1="114.94999694824219" y2="25.05000114440918"/>
-  <line class="GlobalId-2Ygz0GDy19FeA2Zf2BvCvM IfcAnnotation PredefinedType-LINEWORK load-bearing-wall-outline solid drawing-line-color-000000" x1="26.30000114440918" x2="28.69999885559082" y1="25.05000114440918" y2="25.05000114440918"/>
-  <line class="GlobalId-2Ygz0GDy19FeA2Zf2BvCvM IfcAnnotation PredefinedType-LINEWORK load-bearing-wall-outline solid drawing-line-color-000000" x1="28.69999885559082" x2="28.69999885559082" y1="25.05000114440918" y2="59.75"/>
-  <line class="GlobalId-2Ygz0GDy19FeA2Zf2BvCvM IfcAnnotation PredefinedType-LINEWORK load-bearing-wall-outline solid drawing-line-color-000000" x1="28.69999885559082" x2="68.5" y1="59.75" y2="59.75"/>
-  <line class="GlobalId-2Ygz0GDy19FeA2Zf2BvCvM IfcAnnotation PredefinedType-LINEWORK load-bearing-wall-outline solid drawing-line-color-000000" x1="68.5" x2="68.5" y1="59.75" y2="27.44999885559082"/>
-  <line class="GlobalId-2Ygz0GDy19FeA2Zf2BvCvM IfcAnnotation PredefinedType-LINEWORK load-bearing-wall-outline solid drawing-line-color-000000" x1="68.5" x2="28.69999885559082" y1="27.44999885559082" y2="27.44999885559082"/>
-  <line class="GlobalId-2Ygz0GDy19FeA2Zf2BvCvM IfcAnnotation PredefinedType-LINEWORK load-bearing-wall-outline solid drawing-line-color-000000" x1="28.69999885559082" x2="28.69999885559082" y1="27.44999885559082" y2="25.05000114440918"/>
-  <line class="GlobalId-2Ygz0GDy19FeA2Zf2BvCvM IfcAnnotation PredefinedType-LINEWORK load-bearing-wall-outline solid drawing-line-color-000000" x1="28.69999885559082" x2="113.69999694824219" y1="25.05000114440918" y2="25.05000114440918"/>
-  <line class="GlobalId-2Ygz0GDy19FeA2Zf2BvCvM IfcAnnotation PredefinedType-LINEWORK load-bearing-wall-outline solid drawing-line-color-000000" x1="113.69999694824219" x2="113.69999694824219" y1="25.05000114440918" y2="114.94999694824219"/>
-  <line class="GlobalId-2Ygz0GDy19FeA2Zf2BvCvM IfcAnnotation PredefinedType-LINEWORK load-bearing-wall-outline solid drawing-line-color-000000" x1="28.69999885559082" x2="63.500003814697266" y1="112.55000305175781" y2="112.55000305175781"/>
-  <line class="GlobalId-2Ygz0GDy19FeA2Zf2BvCvM IfcAnnotation PredefinedType-LINEWORK load-bearing-wall-outline solid drawing-line-color-000000" x1="63.500003814697266" x2="63.500003814697266" y1="112.55000305175781" y2="62.75"/>
-  <line class="GlobalId-2Ygz0GDy19FeA2Zf2BvCvM IfcAnnotation PredefinedType-LINEWORK load-bearing-wall-outline solid drawing-line-color-000000" x1="63.500003814697266" x2="28.69999885559082" y1="62.75" y2="62.75"/>
-  <line class="GlobalId-2Ygz0GDy19FeA2Zf2BvCvM IfcAnnotation PredefinedType-LINEWORK load-bearing-wall-outline solid drawing-line-color-000000" x1="28.69999885559082" x2="28.69999885559082" y1="62.75" y2="112.55000305175781"/>
-  <line class="GlobalId-2Ygz0GDy19FeA2Zf2BvCvM IfcAnnotation PredefinedType-LINEWORK load-bearing-wall-outline solid drawing-line-color-000000" x1="66.5" x2="86.0" y1="112.55000305175781" y2="112.55000305175781"/>
-  <line class="GlobalId-2Ygz0GDy19FeA2Zf2BvCvM IfcAnnotation PredefinedType-LINEWORK load-bearing-wall-outline solid drawing-line-color-000000" x1="86.0" x2="86.0" y1="112.55000305175781" y2="62.75"/>
-  <line class="GlobalId-2Ygz0GDy19FeA2Zf2BvCvM IfcAnnotation PredefinedType-LINEWORK load-bearing-wall-outline solid drawing-line-color-000000" x1="86.0" x2="66.5" y1="62.75" y2="62.75"/>
-  <line class="GlobalId-2Ygz0GDy19FeA2Zf2BvCvM IfcAnnotation PredefinedType-LINEWORK load-bearing-wall-outline solid drawing-line-color-000000" x1="66.5" x2="66.5" y1="62.75" y2="112.55000305175781"/>
-  <line class="GlobalId-2Ygz0GDy19FeA2Zf2BvCvM IfcAnnotation PredefinedType-LINEWORK load-bearing-wall-outline solid drawing-line-color-000000" x1="89.0" x2="111.30000305175781" y1="112.55000305175781" y2="112.55000305175781"/>
-  <line class="GlobalId-2Ygz0GDy19FeA2Zf2BvCvM IfcAnnotation PredefinedType-LINEWORK load-bearing-wall-outline solid drawing-line-color-000000" x1="111.30000305175781" x2="111.30000305175781" y1="112.55000305175781" y2="62.75"/>
-  <line class="GlobalId-2Ygz0GDy19FeA2Zf2BvCvM IfcAnnotation PredefinedType-LINEWORK load-bearing-wall-outline solid drawing-line-color-000000" x1="111.30000305175781" x2="89.0" y1="62.75" y2="62.75"/>
-  <line class="GlobalId-2Ygz0GDy19FeA2Zf2BvCvM IfcAnnotation PredefinedType-LINEWORK load-bearing-wall-outline solid drawing-line-color-000000" x1="89.0" x2="89.0" y1="62.75" y2="112.55000305175781"/>
-  <line class="GlobalId-2Ygz0GDy19FeA2Zf2BvCvM IfcAnnotation PredefinedType-LINEWORK load-bearing-wall-outline solid drawing-line-color-000000" x1="111.30000305175781" x2="71.5" y1="27.44999885559082" y2="27.44999885559082"/>
-  <line class="GlobalId-2Ygz0GDy19FeA2Zf2BvCvM IfcAnnotation PredefinedType-LINEWORK load-bearing-wall-outline solid drawing-line-color-000000" x1="71.5" x2="71.5" y1="27.44999885559082" y2="59.75"/>
-  <line class="GlobalId-2Ygz0GDy19FeA2Zf2BvCvM IfcAnnotation PredefinedType-LINEWORK load-bearing-wall-outline solid drawing-line-color-000000" x1="71.5" x2="111.30000305175781" y1="59.75" y2="59.75"/>
-  <line class="GlobalId-2Ygz0GDy19FeA2Zf2BvCvM IfcAnnotation PredefinedType-LINEWORK load-bearing-wall-outline solid drawing-line-color-000000" x1="111.30000305175781" x2="111.30000305175781" y1="59.75" y2="27.44999885559082"/>
   
   
+  <path class="GlobalId-15MgJ5rnz83QJtWgRgUydn IfcAnnotation PredefinedType-LINEWORK drawing-line dash-dot drawing-line-color-ff0000 drawing-line-width-0p08 ceiling-beam-axis" d="M 97.5,62.5 L 97.5,25"/>
   
   
-  <line class="GlobalId-2tCDVEdyTDaQS8ulMWCDLq IfcAnnotation PredefinedType-LINEWORK room-annotation-separator" x1="44.85000228881836" x2="52.35000228881836" y1="43.599998474121094" y2="43.599998474121094"/>
   
   
   
@@ -1677,9 +1692,9 @@ tspan.door-dimension {
   
   
   
+  <path class="GlobalId-1i9kYUYHX12v1iglyFHl37 IfcAnnotation PredefinedType-LINEWORK drawing-line dash-dot drawing-line-color-ff0000 drawing-line-width-0p08 ceiling-beam-axis" d="M 36.25,62.5 L 36.25,25"/>
   
   
-  <path class="GlobalId-3RQeBuggL1292MzFyA_D7L IfcAnnotation PredefinedType-LINEWORK drawing-line dash-dot drawing-line-color-ff0000 drawing-line-width-0p08 ceiling-beam-axis" d="M 28.6000023,85.3499985 L 63.6000023,85.3499985"/>
   
   
   
@@ -1688,222 +1703,213 @@ tspan.door-dimension {
   
   
   
-  <path class="GlobalId-2OErTZgF91VBuDnIWUd60Q IfcAnnotation PredefinedType-LINEWORK drawing-line dash-dot drawing-line-color-ff0000 drawing-line-width-0p08 ceiling-beam-axis" d="M 65,79.6500015 L 87.5,79.6500015"/>
-  <path class="GlobalId-08eP9o31r8WBeA$hRjlI8K IfcAnnotation PredefinedType-LINEWORK drawing-line dash-dot drawing-line-color-ff0000 drawing-line-width-0p08 ceiling-beam-axis" d="M 103.75,62.5 L 103.75,25"/>
-  <path class="GlobalId-0bsapB6ALFdhsf4F9ep5UP IfcAnnotation PredefinedType-LINEWORK drawing-line dash-dot drawing-line-color-ff0000 drawing-line-width-0p08 ceiling-beam-axis" d="M 65,96 L 87.5,96"/>
   
   
   
   
-  <path class="GlobalId-32RV4IX5v41w9YZFOkUgW4 IfcAnnotation PredefinedType-LINEWORK drawing-line dash-dot drawing-line-color-ff0000 drawing-line-width-0p08 ceiling-beam-axis" d="M 78.75,62.5 L 78.75,25"/>
+  <line class="GlobalId-3ObZdDfQb9YQT9RnZJrCdw IfcAnnotation PredefinedType-LINEWORK drawing-line solid drawing-line-color-2e7d32 drawing-line-width-0p1" x1="81.90000915527344" x2="83.5" y1="86.75" y2="88.3499984741211"/>
   
   
+  <path class="GlobalId-05YDXtCKD2kw3GVS1LW2Sf IfcAnnotation PredefinedType-LINEWORK drawing-line dash-dot drawing-line-color-ff0000 drawing-line-width-0p08 ceiling-beam-axis" d="M 27.3500023,89.75 L 64.8499985,89.75"/>
   
   
   
   
   
   
-  <path class="GlobalId-2iKx4raiz81ATZz1BT$TlX IfcAnnotation PredefinedType-LINEWORK drawing-line dash-dot drawing-line-color-ff0000 drawing-line-width-0p08 ceiling-beam-axis" d="M 42.5,62.5 L 42.5,25"/>
+  <line class="GlobalId-3HYLTSajH7gRx_8GM7U$92 IfcAnnotation PredefinedType-LINEWORK drawing-line solid drawing-line-color-2e7d32" x1="81.90000915527344" x2="83.5" y1="88.3499984741211" y2="88.3499984741211"/>
+  <line class="GlobalId-3HYLTSajH7gRx_8GM7U$92 IfcAnnotation PredefinedType-LINEWORK drawing-line solid drawing-line-color-2e7d32" x1="83.5" x2="83.5" y1="88.3499984741211" y2="86.74999237060547"/>
+  <line class="GlobalId-3HYLTSajH7gRx_8GM7U$92 IfcAnnotation PredefinedType-LINEWORK drawing-line solid drawing-line-color-2e7d32" x1="83.5" x2="81.90000915527344" y1="86.74999237060547" y2="86.74999237060547"/>
+  <line class="GlobalId-3HYLTSajH7gRx_8GM7U$92 IfcAnnotation PredefinedType-LINEWORK drawing-line solid drawing-line-color-2e7d32" x1="81.90000915527344" x2="81.90000915527344" y1="86.74999237060547" y2="88.3499984741211"/>
   
   
-  <path class="GlobalId-2r8QZXUHz29eFgU1jXRV7B IfcAnnotation PredefinedType-LINEWORK drawing-line dash-dot drawing-line-color-ff0000 drawing-line-width-0p08 ceiling-beam-axis" d="M 87.6500015,69.4499969 L 112.650002,69.4499969"/>
   
   
   
   
-  <line class="GlobalId-00llssZjr5C8$IvTseIahr IfcAnnotation PredefinedType-LINEWORK chimney-flue" x1="71.0" x2="70.98078918457031" y1="65.25" y2="65.05491638183594"/>
-  <line class="GlobalId-00llssZjr5C8$IvTseIahr IfcAnnotation PredefinedType-LINEWORK chimney-flue" x1="70.98078918457031" x2="70.92388153076172" y1="65.05491638183594" y2="64.86731719970703"/>
-  <line class="GlobalId-00llssZjr5C8$IvTseIahr IfcAnnotation PredefinedType-LINEWORK chimney-flue" x1="70.92388153076172" x2="70.83146667480469" y1="64.86731719970703" y2="64.69442749023438"/>
-  <line class="GlobalId-00llssZjr5C8$IvTseIahr IfcAnnotation PredefinedType-LINEWORK chimney-flue" x1="70.83146667480469" x2="70.70710754394531" y1="64.69442749023438" y2="64.54289245605469"/>
-  <line class="GlobalId-00llssZjr5C8$IvTseIahr IfcAnnotation PredefinedType-LINEWORK chimney-flue" x1="70.70710754394531" x2="70.55557250976562" y1="64.54289245605469" y2="64.41853332519531"/>
-  <line class="GlobalId-00llssZjr5C8$IvTseIahr IfcAnnotation PredefinedType-LINEWORK chimney-flue" x1="70.55557250976562" x2="70.38268280029297" y1="64.41853332519531" y2="64.32611846923828"/>
-  <line class="GlobalId-00llssZjr5C8$IvTseIahr IfcAnnotation PredefinedType-LINEWORK chimney-flue" x1="70.38268280029297" x2="70.1950912475586" y1="64.32611846923828" y2="64.26921081542969"/>
-  <line class="GlobalId-00llssZjr5C8$IvTseIahr IfcAnnotation PredefinedType-LINEWORK chimney-flue" x1="70.1950912475586" x2="70.0" y1="64.26921081542969" y2="64.25"/>
-  <line class="GlobalId-00llssZjr5C8$IvTseIahr IfcAnnotation PredefinedType-LINEWORK chimney-flue" x1="70.0" x2="69.8049087524414" y1="64.25" y2="64.26921081542969"/>
-  <line class="GlobalId-00llssZjr5C8$IvTseIahr IfcAnnotation PredefinedType-LINEWORK chimney-flue" x1="69.8049087524414" x2="69.61731719970703" y1="64.26921081542969" y2="64.32611846923828"/>
-  <line class="GlobalId-00llssZjr5C8$IvTseIahr IfcAnnotation PredefinedType-LINEWORK chimney-flue" x1="69.61731719970703" x2="69.44442749023438" y1="64.32611846923828" y2="64.41853332519531"/>
-  <line class="GlobalId-00llssZjr5C8$IvTseIahr IfcAnnotation PredefinedType-LINEWORK chimney-flue" x1="69.44442749023438" x2="69.29289245605469" y1="64.41853332519531" y2="64.54289245605469"/>
-  <line class="GlobalId-00llssZjr5C8$IvTseIahr IfcAnnotation PredefinedType-LINEWORK chimney-flue" x1="69.29289245605469" x2="69.16853332519531" y1="64.54289245605469" y2="64.69442749023438"/>
-  <line class="GlobalId-00llssZjr5C8$IvTseIahr IfcAnnotation PredefinedType-LINEWORK chimney-flue" x1="69.16853332519531" x2="69.07611846923828" y1="64.69442749023438" y2="64.86731719970703"/>
-  <line class="GlobalId-00llssZjr5C8$IvTseIahr IfcAnnotation PredefinedType-LINEWORK chimney-flue" x1="69.07611846923828" x2="69.01921081542969" y1="64.86731719970703" y2="65.05491638183594"/>
-  <line class="GlobalId-00llssZjr5C8$IvTseIahr IfcAnnotation PredefinedType-LINEWORK chimney-flue" x1="69.01921081542969" x2="69.0" y1="65.05491638183594" y2="65.25"/>
-  <line class="GlobalId-00llssZjr5C8$IvTseIahr IfcAnnotation PredefinedType-LINEWORK chimney-flue" x1="69.0" x2="69.01921081542969" y1="65.25" y2="65.4450912475586"/>
-  <line class="GlobalId-00llssZjr5C8$IvTseIahr IfcAnnotation PredefinedType-LINEWORK chimney-flue" x1="69.01921081542969" x2="69.07611846923828" y1="65.4450912475586" y2="65.6326904296875"/>
-  <line class="GlobalId-00llssZjr5C8$IvTseIahr IfcAnnotation PredefinedType-LINEWORK chimney-flue" x1="69.07611846923828" x2="69.16853332519531" y1="65.6326904296875" y2="65.80557250976562"/>
-  <line class="GlobalId-00llssZjr5C8$IvTseIahr IfcAnnotation PredefinedType-LINEWORK chimney-flue" x1="69.16853332519531" x2="69.29289245605469" y1="65.80557250976562" y2="65.95710754394531"/>
-  <line class="GlobalId-00llssZjr5C8$IvTseIahr IfcAnnotation PredefinedType-LINEWORK chimney-flue" x1="69.29289245605469" x2="69.44442749023438" y1="65.95710754394531" y2="66.08147430419922"/>
-  <line class="GlobalId-00llssZjr5C8$IvTseIahr IfcAnnotation PredefinedType-LINEWORK chimney-flue" x1="69.44442749023438" x2="69.61731719970703" y1="66.08147430419922" y2="66.17388153076172"/>
-  <line class="GlobalId-00llssZjr5C8$IvTseIahr IfcAnnotation PredefinedType-LINEWORK chimney-flue" x1="69.61731719970703" x2="69.8049087524414" y1="66.17388153076172" y2="66.23078918457031"/>
-  <line class="GlobalId-00llssZjr5C8$IvTseIahr IfcAnnotation PredefinedType-LINEWORK chimney-flue" x1="69.8049087524414" x2="70.0" y1="66.23078918457031" y2="66.25"/>
-  <line class="GlobalId-00llssZjr5C8$IvTseIahr IfcAnnotation PredefinedType-LINEWORK chimney-flue" x1="70.0" x2="70.1950912475586" y1="66.25" y2="66.23078918457031"/>
-  <line class="GlobalId-00llssZjr5C8$IvTseIahr IfcAnnotation PredefinedType-LINEWORK chimney-flue" x1="70.1950912475586" x2="70.38268280029297" y1="66.23078918457031" y2="66.17388153076172"/>
-  <line class="GlobalId-00llssZjr5C8$IvTseIahr IfcAnnotation PredefinedType-LINEWORK chimney-flue" x1="70.38268280029297" x2="70.55557250976562" y1="66.17388153076172" y2="66.08147430419922"/>
-  <line class="GlobalId-00llssZjr5C8$IvTseIahr IfcAnnotation PredefinedType-LINEWORK chimney-flue" x1="70.55557250976562" x2="70.70710754394531" y1="66.08147430419922" y2="65.95710754394531"/>
-  <line class="GlobalId-00llssZjr5C8$IvTseIahr IfcAnnotation PredefinedType-LINEWORK chimney-flue" x1="70.70710754394531" x2="70.83146667480469" y1="65.95710754394531" y2="65.80557250976562"/>
-  <line class="GlobalId-00llssZjr5C8$IvTseIahr IfcAnnotation PredefinedType-LINEWORK chimney-flue" x1="70.83146667480469" x2="70.92388153076172" y1="65.80557250976562" y2="65.6326904296875"/>
-  <line class="GlobalId-00llssZjr5C8$IvTseIahr IfcAnnotation PredefinedType-LINEWORK chimney-flue" x1="70.92388153076172" x2="70.98078918457031" y1="65.6326904296875" y2="65.4450912475586"/>
-  <line class="GlobalId-00llssZjr5C8$IvTseIahr IfcAnnotation PredefinedType-LINEWORK chimney-flue" x1="70.98078918457031" x2="71.0" y1="65.4450912475586" y2="65.25"/>
   
   
   
   
   
   
-  <path class="GlobalId-19i_N3ChL2xBeMUkqG7n3t IfcAnnotation PredefinedType-LINEWORK drawing-line dash-dot drawing-line-color-ff0000 drawing-line-width-0p08 ceiling-beam-axis" d="M 28.6000023,101 L 63.6000023,101"/>
   
   
-  <path class="GlobalId-22hZTSIvbEbfruUff4rnwX IfcAnnotation PredefinedType-LINEWORK drawing-line dash-dot drawing-line-color-ff0000 drawing-line-width-0p08 ceiling-beam-axis" d="M 65,73.3999939 L 87.5,73.3999939"/>
   
   
-  <line class="GlobalId-0KY0uMfGzCHhdVhVz1NoFn IfcAnnotation PredefinedType-LINEWORK room-annotation-separator" x1="69.75" x2="77.25" y1="99.04999542236328" y2="99.04999542236328"/>
-  <path class="GlobalId-23eFJ$JOb3Bx7xOz_BbmjX IfcAnnotation PredefinedType-LINEWORK drawing-line dash-dot drawing-line-color-ff0000 drawing-line-width-0p08 ceiling-beam-axis" d="M 28.6000023,62.8499985 L 63.6000023,62.8499985"/>
-  <line class="GlobalId-13uWm5SFz1_OKtBSBQaUz$ IfcAnnotation PredefinedType-LINEWORK room-annotation-separator" x1="87.6500015258789" x2="95.1500015258789" y1="43.599998474121094" y2="43.599998474121094"/>
   
   
   
   
-  <path class="GlobalId-2GUdqnyB5Cxxj$ag6LO8Gy IfcAnnotation PredefinedType-LINEWORK drawing-line dash-dot drawing-line-color-ff0000 drawing-line-width-0p08 ceiling-beam-axis" d="M 61.25,62.5 L 61.25,25"/>
   
   
+  <path class="GlobalId-0riz4HwCT65B9RDM766ATQ IfcAnnotation PredefinedType-LINEWORK drawing-line dash-dot drawing-line-color-ff0000 drawing-line-width-0p08 ceiling-beam-axis" d="M 87.6500015,74.4499969 L 112.650002,74.4499969"/>
+  <path class="GlobalId-1AE36S6i9DwA0x8HCn0I$U IfcAnnotation PredefinedType-LINEWORK drawing-line dash-dot drawing-line-color-ff0000 drawing-line-width-0p08 ceiling-beam-axis" d="M 27.3500023,85.3499985 L 64.8499985,85.3499985"/>
   
   
-  <path class="GlobalId-00EWoRyiH8SOScLisHCr6c IfcAnnotation PredefinedType-LINEWORK drawing-line dash-dot drawing-line-color-ff0000 drawing-line-width-0p08 ceiling-beam-axis" d="M 28.6000023,79.0999985 L 63.6000023,79.0999985"/>
   
   
+  <path class="GlobalId-2U3JhGjHb60QT$DUgs8yss IfcAnnotation PredefinedType-LINEWORK drawing-line dash-dot drawing-line-color-ff0000 drawing-line-width-0p08 ceiling-beam-axis" d="M 65,68.3999939 L 87.5,68.3999939"/>
+  <path class="GlobalId-3WNJ8WiLv6PeIVHclvaQAW IfcAnnotation PredefinedType-LINEWORK drawing-line dash-dot drawing-line-color-ff0000 drawing-line-width-0p08 ceiling-beam-axis" d="M 27.3500023,69.0999985 L 64.8499985,69.0999985"/>
+  <path class="GlobalId-0xSrE1$kf39xRVJhqyxE45 IfcAnnotation PredefinedType-LINEWORK drawing-line dash-dot drawing-line-color-ff0000 drawing-line-width-0p08 ceiling-beam-axis" d="M 91.25,62.5 L 91.25,25"/>
+  <path class="GlobalId-1ykVr_qBf2bgImY3$HcAJR IfcAnnotation PredefinedType-LINEWORK drawing-line dash-dot drawing-line-color-ff0000 drawing-line-width-0p08 ceiling-beam-axis" d="M 27.3500023,106 L 64.8499985,106"/>
+  <path class="GlobalId-0S0WuFTE13zAsXf2EjWTwT IfcAnnotation PredefinedType-LINEWORK drawing-line dash-dot drawing-line-color-ff0000 drawing-line-width-0p08 ceiling-beam-axis" d="M 65,101 L 87.5,101"/>
   
   
-  <path class="GlobalId-2e4sgme9z2ohps33E4B_kl IfcAnnotation PredefinedType-LINEWORK drawing-line dash-dot drawing-line-color-ff0000 drawing-line-width-0p08 ceiling-beam-axis" d="M 65,112.25 L 87.5,112.25"/>
+  <line class="GlobalId-0sYYVUMof3nB$y4EQ$dwHc IfcAnnotation PredefinedType-LINEWORK load-bearing-wall-outline solid drawing-line-color-000000" x1="113.69999694824219" x2="26.30000114440918" y1="114.94999694824219" y2="114.94999694824219"/>
+  <line class="GlobalId-0sYYVUMof3nB$y4EQ$dwHc IfcAnnotation PredefinedType-LINEWORK load-bearing-wall-outline solid drawing-line-color-000000" x1="26.30000114440918" x2="26.30000114440918" y1="114.94999694824219" y2="25.05000114440918"/>
+  <line class="GlobalId-0sYYVUMof3nB$y4EQ$dwHc IfcAnnotation PredefinedType-LINEWORK load-bearing-wall-outline solid drawing-line-color-000000" x1="26.30000114440918" x2="28.69999885559082" y1="25.05000114440918" y2="25.05000114440918"/>
+  <line class="GlobalId-0sYYVUMof3nB$y4EQ$dwHc IfcAnnotation PredefinedType-LINEWORK load-bearing-wall-outline solid drawing-line-color-000000" x1="28.69999885559082" x2="28.69999885559082" y1="25.05000114440918" y2="59.75"/>
+  <line class="GlobalId-0sYYVUMof3nB$y4EQ$dwHc IfcAnnotation PredefinedType-LINEWORK load-bearing-wall-outline solid drawing-line-color-000000" x1="28.69999885559082" x2="68.5" y1="59.75" y2="59.75"/>
+  <line class="GlobalId-0sYYVUMof3nB$y4EQ$dwHc IfcAnnotation PredefinedType-LINEWORK load-bearing-wall-outline solid drawing-line-color-000000" x1="68.5" x2="68.5" y1="59.75" y2="27.44999885559082"/>
+  <line class="GlobalId-0sYYVUMof3nB$y4EQ$dwHc IfcAnnotation PredefinedType-LINEWORK load-bearing-wall-outline solid drawing-line-color-000000" x1="68.5" x2="28.69999885559082" y1="27.44999885559082" y2="27.44999885559082"/>
+  <line class="GlobalId-0sYYVUMof3nB$y4EQ$dwHc IfcAnnotation PredefinedType-LINEWORK load-bearing-wall-outline solid drawing-line-color-000000" x1="28.69999885559082" x2="28.69999885559082" y1="27.44999885559082" y2="25.05000114440918"/>
+  <line class="GlobalId-0sYYVUMof3nB$y4EQ$dwHc IfcAnnotation PredefinedType-LINEWORK load-bearing-wall-outline solid drawing-line-color-000000" x1="28.69999885559082" x2="113.69999694824219" y1="25.05000114440918" y2="25.05000114440918"/>
+  <line class="GlobalId-0sYYVUMof3nB$y4EQ$dwHc IfcAnnotation PredefinedType-LINEWORK load-bearing-wall-outline solid drawing-line-color-000000" x1="113.69999694824219" x2="113.69999694824219" y1="25.05000114440918" y2="114.94999694824219"/>
+  <line class="GlobalId-0sYYVUMof3nB$y4EQ$dwHc IfcAnnotation PredefinedType-LINEWORK load-bearing-wall-outline solid drawing-line-color-000000" x1="28.69999885559082" x2="63.500003814697266" y1="112.55000305175781" y2="112.55000305175781"/>
+  <line class="GlobalId-0sYYVUMof3nB$y4EQ$dwHc IfcAnnotation PredefinedType-LINEWORK load-bearing-wall-outline solid drawing-line-color-000000" x1="63.500003814697266" x2="63.500003814697266" y1="112.55000305175781" y2="62.75"/>
+  <line class="GlobalId-0sYYVUMof3nB$y4EQ$dwHc IfcAnnotation PredefinedType-LINEWORK load-bearing-wall-outline solid drawing-line-color-000000" x1="63.500003814697266" x2="28.69999885559082" y1="62.75" y2="62.75"/>
+  <line class="GlobalId-0sYYVUMof3nB$y4EQ$dwHc IfcAnnotation PredefinedType-LINEWORK load-bearing-wall-outline solid drawing-line-color-000000" x1="28.69999885559082" x2="28.69999885559082" y1="62.75" y2="112.55000305175781"/>
+  <line class="GlobalId-0sYYVUMof3nB$y4EQ$dwHc IfcAnnotation PredefinedType-LINEWORK load-bearing-wall-outline solid drawing-line-color-000000" x1="66.5" x2="86.0" y1="112.55000305175781" y2="112.55000305175781"/>
+  <line class="GlobalId-0sYYVUMof3nB$y4EQ$dwHc IfcAnnotation PredefinedType-LINEWORK load-bearing-wall-outline solid drawing-line-color-000000" x1="86.0" x2="86.0" y1="112.55000305175781" y2="62.75"/>
+  <line class="GlobalId-0sYYVUMof3nB$y4EQ$dwHc IfcAnnotation PredefinedType-LINEWORK load-bearing-wall-outline solid drawing-line-color-000000" x1="86.0" x2="66.5" y1="62.75" y2="62.75"/>
+  <line class="GlobalId-0sYYVUMof3nB$y4EQ$dwHc IfcAnnotation PredefinedType-LINEWORK load-bearing-wall-outline solid drawing-line-color-000000" x1="66.5" x2="66.5" y1="62.75" y2="112.55000305175781"/>
+  <line class="GlobalId-0sYYVUMof3nB$y4EQ$dwHc IfcAnnotation PredefinedType-LINEWORK load-bearing-wall-outline solid drawing-line-color-000000" x1="89.0" x2="111.30000305175781" y1="112.55000305175781" y2="112.55000305175781"/>
+  <line class="GlobalId-0sYYVUMof3nB$y4EQ$dwHc IfcAnnotation PredefinedType-LINEWORK load-bearing-wall-outline solid drawing-line-color-000000" x1="111.30000305175781" x2="111.30000305175781" y1="112.55000305175781" y2="62.75"/>
+  <line class="GlobalId-0sYYVUMof3nB$y4EQ$dwHc IfcAnnotation PredefinedType-LINEWORK load-bearing-wall-outline solid drawing-line-color-000000" x1="111.30000305175781" x2="89.0" y1="62.75" y2="62.75"/>
+  <line class="GlobalId-0sYYVUMof3nB$y4EQ$dwHc IfcAnnotation PredefinedType-LINEWORK load-bearing-wall-outline solid drawing-line-color-000000" x1="89.0" x2="89.0" y1="62.75" y2="112.55000305175781"/>
+  <line class="GlobalId-0sYYVUMof3nB$y4EQ$dwHc IfcAnnotation PredefinedType-LINEWORK load-bearing-wall-outline solid drawing-line-color-000000" x1="111.30000305175781" x2="71.5" y1="27.44999885559082" y2="27.44999885559082"/>
+  <line class="GlobalId-0sYYVUMof3nB$y4EQ$dwHc IfcAnnotation PredefinedType-LINEWORK load-bearing-wall-outline solid drawing-line-color-000000" x1="71.5" x2="71.5" y1="27.44999885559082" y2="59.75"/>
+  <line class="GlobalId-0sYYVUMof3nB$y4EQ$dwHc IfcAnnotation PredefinedType-LINEWORK load-bearing-wall-outline solid drawing-line-color-000000" x1="71.5" x2="111.30000305175781" y1="59.75" y2="59.75"/>
+  <line class="GlobalId-0sYYVUMof3nB$y4EQ$dwHc IfcAnnotation PredefinedType-LINEWORK load-bearing-wall-outline solid drawing-line-color-000000" x1="111.30000305175781" x2="111.30000305175781" y1="59.75" y2="27.44999885559082"/>
   
   
   
   
-  <line class="GlobalId-3wBc$2DjX5NvbGryLRkCDu IfcAnnotation PredefinedType-LINEWORK drawing-line solid drawing-line-color-000000" x1="88.0" x2="112.30000305175781" y1="82.55000305175781" y2="82.55000305175781"/>
-  <line class="GlobalId-3wBc$2DjX5NvbGryLRkCDu IfcAnnotation PredefinedType-LINEWORK drawing-line solid drawing-line-color-000000" x1="112.30000305175781" x2="112.30000305175781" y1="82.55000305175781" y2="80.94999694824219"/>
-  <line class="GlobalId-3wBc$2DjX5NvbGryLRkCDu IfcAnnotation PredefinedType-LINEWORK drawing-line solid drawing-line-color-000000" x1="112.30000305175781" x2="88.0" y1="80.94999694824219" y2="80.94999694824219"/>
-  <line class="GlobalId-3wBc$2DjX5NvbGryLRkCDu IfcAnnotation PredefinedType-LINEWORK drawing-line solid drawing-line-color-000000" x1="88.0" x2="88.0" y1="80.94999694824219" y2="82.55000305175781"/>
-  <line class="GlobalId-2EpNe9h7D0TR5oL1IsWB1d IfcAnnotation PredefinedType-LINEWORK room-annotation-separator" x1="93.4000015258789" x2="100.9000015258789" y1="72.44999694824219" y2="72.44999694824219"/>
   
   
-  <path class="GlobalId-1nsiIVRCvApRRuXsRQusYA IfcAnnotation PredefinedType-LINEWORK drawing-line dash-dot drawing-line-color-ff0000 drawing-line-width-0p08 ceiling-beam-axis" d="M 97.5,62.5 L 97.5,25"/>
   
   
+  <path class="GlobalId-3W1f_LPLfF3AlLq5CAvi4U IfcAnnotation PredefinedType-LINEWORK drawing-line dash-dot drawing-line-color-ff0000 drawing-line-width-0p08 ceiling-beam-axis" d="M 55,62.5 L 55,25"/>
   
   
-  <path class="GlobalId-11IjanlCH54hu5bUYMfMPM IfcAnnotation PredefinedType-LINEWORK drawing-line dash-dot drawing-line-color-ff0000 drawing-line-width-0p08 ceiling-beam-axis" d="M 67.5,62.5 L 67.5,25"/>
   
   
-  <line class="GlobalId-1TPCwozdz3LOku4qlVkXGF IfcAnnotation PredefinedType-LINEWORK room-annotation-separator" x1="37.35000228881836" x2="44.85000228881836" y1="96.5250015258789" y2="96.5250015258789"/>
   
   
+  <line class="GlobalId-21tmdCKsT0kBOCn2Kkk3IW IfcAnnotation PredefinedType-LINEWORK drawing-line solid drawing-line-color-2e7d32 drawing-line-width-0p1" x1="56.5" x2="58.100006103515625" y1="86.75" y2="88.3499984741211"/>
+  <path class="GlobalId-07dZD1XPT2TviGd3ZFPj62 IfcAnnotation PredefinedType-LINEWORK drawing-line dash-dot drawing-line-color-ff0000 drawing-line-width-0p08 ceiling-beam-axis" d="M 65,85.9000015 L 87.5,85.9000015"/>
   
   
   
   
   
   
+  <path class="GlobalId-1CV0l8BnT0Cv73bXviJFzQ IfcAnnotation PredefinedType-LINEWORK drawing-line dash-dot drawing-line-color-ff0000 drawing-line-width-0p08 ceiling-beam-axis" d="M 110,62.5 L 110,25"/>
   
   
   
   
-  <path class="GlobalId-1tdWCMxJ53$gauWkBen7vA IfcAnnotation PredefinedType-LINEWORK drawing-line dash-dot drawing-line-color-ff0000 drawing-line-width-0p08 ceiling-beam-axis" d="M 36.25,62.5 L 36.25,25"/>
   
   
   
   
+  <line class="GlobalId-1vjZikEbDBZvFHcJ2UW$pL IfcAnnotation PredefinedType-LINEWORK drawing-line solid drawing-line-color-2e7d32" x1="56.5" x2="58.100006103515625" y1="88.3499984741211" y2="88.3499984741211"/>
+  <line class="GlobalId-1vjZikEbDBZvFHcJ2UW$pL IfcAnnotation PredefinedType-LINEWORK drawing-line solid drawing-line-color-2e7d32" x1="58.100006103515625" x2="58.100006103515625" y1="88.3499984741211" y2="86.74999237060547"/>
+  <line class="GlobalId-1vjZikEbDBZvFHcJ2UW$pL IfcAnnotation PredefinedType-LINEWORK drawing-line solid drawing-line-color-2e7d32" x1="58.100006103515625" x2="56.5" y1="86.74999237060547" y2="86.74999237060547"/>
+  <line class="GlobalId-1vjZikEbDBZvFHcJ2UW$pL IfcAnnotation PredefinedType-LINEWORK drawing-line solid drawing-line-color-2e7d32" x1="56.5" x2="56.5" y1="86.74999237060547" y2="88.3499984741211"/>
+  <path class="GlobalId-2sPxTij6nATxyq7pKyXZWN IfcAnnotation PredefinedType-LINEWORK drawing-line dash-dot drawing-line-color-ff0000 drawing-line-width-0p08 ceiling-beam-axis" d="M 65,96 L 87.5,96"/>
+  <line class="GlobalId-2PWoGmji16$vnmVPkzUcZb IfcAnnotation PredefinedType-LINEWORK drawing-line solid drawing-line-color-2e7d32 drawing-line-width-0p1" x1="81.90000915527344" x2="83.5" y1="88.3499984741211" y2="86.74999237060547"/>
   
   
   
   
   
   
-  <path class="GlobalId-2r05w_TnzFXw9Z3sfn8Iob IfcAnnotation PredefinedType-LINEWORK drawing-line dash-dot drawing-line-color-ff0000 drawing-line-width-0p08 ceiling-beam-axis" d="M 28.6000023,96 L 63.6000023,96"/>
+  <path class="GlobalId-08rxJBXeHEbPtWfgWX9_Rq IfcAnnotation PredefinedType-LINEWORK drawing-line dash-dot drawing-line-color-ff0000 drawing-line-width-0p08 ceiling-beam-axis" d="M 78.75,62.5 L 78.75,25"/>
   
   
+  <path class="GlobalId-1$a9XubvT5dOUPnLc3p8oE IfcAnnotation PredefinedType-LINEWORK drawing-line dash-dot drawing-line-color-ff0000 drawing-line-width-0p08 ceiling-beam-axis" d="M 48.75,62.5 L 48.75,25"/>
   
   
   
   
-  <path class="GlobalId-3LCvzMb11Cxex2Eop5pSiV IfcAnnotation PredefinedType-LINEWORK drawing-line dash-dot drawing-line-color-ff0000 drawing-line-width-0p08 ceiling-beam-axis" d="M 65,89.75 L 87.5,89.75"/>
   
   
   
   
+  <path class="GlobalId-3kskWAMWn5CfFaxqkSNR2i IfcAnnotation PredefinedType-LINEWORK drawing-line dash-dot drawing-line-color-ff0000 drawing-line-width-0p08 ceiling-beam-axis" d="M 30,62.5 L 30,25"/>
   
   
-  <line class="GlobalId-16dSTZDdf46fEphIZuuWuf IfcAnnotation PredefinedType-LINEWORK drawing-line solid drawing-line-color-000000" x1="27.700000762939453" x2="64.5" y1="88.3499984741211" y2="88.3499984741211"/>
-  <line class="GlobalId-16dSTZDdf46fEphIZuuWuf IfcAnnotation PredefinedType-LINEWORK drawing-line solid drawing-line-color-000000" x1="64.5" x2="64.5" y1="88.3499984741211" y2="86.74999237060547"/>
-  <line class="GlobalId-16dSTZDdf46fEphIZuuWuf IfcAnnotation PredefinedType-LINEWORK drawing-line solid drawing-line-color-000000" x1="64.5" x2="27.700000762939453" y1="86.74999237060547" y2="86.74999237060547"/>
-  <line class="GlobalId-16dSTZDdf46fEphIZuuWuf IfcAnnotation PredefinedType-LINEWORK drawing-line solid drawing-line-color-000000" x1="27.700000762939453" x2="27.700000762939453" y1="86.74999237060547" y2="88.3499984741211"/>
   
   
+  <path class="GlobalId-0EWiL0crf5VA7eCn2NKWeE IfcAnnotation PredefinedType-LINEWORK drawing-line dash-dot drawing-line-color-ff0000 drawing-line-width-0p08 ceiling-beam-axis" d="M 87.6500015,69.4499969 L 112.650002,69.4499969"/>
+  <line class="GlobalId-34QOGkYUP3gfGoqAiR3eiW IfcAnnotation PredefinedType-LINEWORK drawing-line solid drawing-line-color-2e7d32 drawing-line-width-0p1" x1="56.5" x2="58.100006103515625" y1="88.3499984741211" y2="86.74999237060547"/>
   
   
-  <path class="GlobalId-2f8phNJNLASQ3_SByx2i9c IfcAnnotation PredefinedType-LINEWORK drawing-line dash-dot drawing-line-color-ff0000 drawing-line-width-0p08 ceiling-beam-axis" d="M 72.5,62.5 L 72.5,25"/>
   
   
-  <path class="GlobalId-1AZkLzPgn9puc12btL8zPS IfcAnnotation PredefinedType-LINEWORK drawing-line dash-dot drawing-line-color-ff0000 drawing-line-width-0p08 ceiling-beam-axis" d="M 87.6500015,79.4499969 L 112.650002,79.4499969"/>
   
   
+  <path class="GlobalId-2X3puxx2X07POM8M3LENWE IfcAnnotation PredefinedType-LINEWORK drawing-line dash-dot drawing-line-color-ff0000 drawing-line-width-0p08 ceiling-beam-axis" d="M 27.3500023,101 L 64.8499985,101"/>
   
   
   
   
   
   
+  <path class="GlobalId-3lXO3lHM163hDzvYbt8Jqg IfcAnnotation PredefinedType-FILLAREA chimney-flue-fill" d="M 69.16852951049805 64.69442844390869 L 69.07611846923828 64.8673152923584 L 69.01921272277832 65.05491256713867 L 69.00000095367432 65.25000095367432 L 69.01921272277832 65.44508934020996 L 69.07611846923828 65.63268661499023 L 69.16852951049805 65.80557346343994 L 69.292893409729 65.95710754394531 L 70.707106590271 64.54289436340332 L 70.55557250976562 64.41853046417236 L 70.38268566131592 64.3261194229126 L 70.19508838653564 64.26921367645264 L 70.0 64.25000190734863 L 69.80491161346436 64.26921367645264 L 69.61731433868408 64.3261194229126 L 69.44442749023438 64.41853046417236 L 69.292893409729 64.54289436340332 L 69.16852951049805 64.69442844390869"/>
+  <path class="GlobalId-1rzBVciNX1jRv_79Y2gazG IfcAnnotation PredefinedType-LINEWORK drawing-line dash-dot drawing-line-color-ff0000 drawing-line-width-0p08 ceiling-beam-axis" d="M 65,62.1499977 L 87.5,62.1499977"/>
+  <path class="GlobalId-28Xwnjid9BfvYw_8nIzOlc IfcAnnotation PredefinedType-LINEWORK drawing-line dash-dot drawing-line-color-ff0000 drawing-line-width-0p08 ceiling-beam-axis" d="M 27.3500023,62.8499985 L 64.8499985,62.8499985"/>
+  <path class="GlobalId-3Aow9CVqL5xAYd6MGItdCE IfcAnnotation PredefinedType-LINEWORK drawing-line dash-dot drawing-line-color-ff0000 drawing-line-width-0p08 ceiling-beam-axis" d="M 85,62.5 L 85,25"/>
   
   
   
   
+  <line class="GlobalId-0cuQlwvYLBMwPci85DVVmX IfcAnnotation PredefinedType-LINEWORK room-annotation-separator" x1="87.6500015258789" x2="95.1500015258789" y1="43.599998474121094" y2="43.599998474121094"/>
   
   
   
   
-  <path class="GlobalId-3IqdgboJXA2fOKT0aPOx0H IfcAnnotation PredefinedType-LINEWORK drawing-line dash-dot drawing-line-color-ff0000 drawing-line-width-0p08 ceiling-beam-axis" d="M 87.6500015,63.1999969 L 112.650002,63.1999969"/>
   
   
-  <path class="GlobalId-2Nz0_2DRLBXfgGQYdW6pyl IfcAnnotation PredefinedType-LINEWORK drawing-line dash-dot drawing-line-color-ff0000 drawing-line-width-0p08 ceiling-beam-axis" d="M 28.6000023,74.0999985 L 63.6000023,74.0999985"/>
-  <path class="GlobalId-0ziVBunmz7v8rQIimfu2gT IfcAnnotation PredefinedType-LINEWORK drawing-line dash-dot drawing-line-color-ff0000 drawing-line-width-0p08 ceiling-beam-axis" d="M 65,68.3999939 L 87.5,68.3999939"/>
-  <path class="GlobalId-2GJ3_ur416ix$nLU1JdPUP IfcAnnotation PredefinedType-LINEWORK drawing-line dash-dot drawing-line-color-ff0000 drawing-line-width-0p08 ceiling-beam-axis" d="M 91.25,62.5 L 91.25,25"/>
-  <path class="GlobalId-1xPUVxfyPBH8qxZTr_HLFn IfcAnnotation PredefinedType-LINEWORK drawing-line dash-dot drawing-line-color-ff0000 drawing-line-width-0p08 ceiling-beam-axis" d="M 65,106 L 87.5,106"/>
-  <path class="GlobalId-2CGPmo5L9FAvZuBH4dsBPv IfcAnnotation PredefinedType-LINEWORK drawing-line dash-dot drawing-line-color-ff0000 drawing-line-width-0p08 ceiling-beam-axis" d="M 28.6000023,106 L 63.6000023,106"/>
   
   
+  <path class="GlobalId-2q5LU8DCH8LPkRvxowIPck IfcAnnotation PredefinedType-LINEWORK drawing-line dash-dot drawing-line-color-ff0000 drawing-line-width-0p08 ceiling-beam-axis" d="M 65,79.6500015 L 87.5,79.6500015"/>
   
   
   
   
-  <line class="GlobalId-3uoAePE4bBlu03paWCNuJv IfcAnnotation PredefinedType-LINEWORK drawing-line solid drawing-line-color-000000" x1="65.5" x2="87.00000762939453" y1="88.3499984741211" y2="88.3499984741211"/>
-  <line class="GlobalId-3uoAePE4bBlu03paWCNuJv IfcAnnotation PredefinedType-LINEWORK drawing-line solid drawing-line-color-000000" x1="87.00000762939453" x2="87.00000762939453" y1="88.3499984741211" y2="86.74999237060547"/>
-  <line class="GlobalId-3uoAePE4bBlu03paWCNuJv IfcAnnotation PredefinedType-LINEWORK drawing-line solid drawing-line-color-000000" x1="87.00000762939453" x2="65.5" y1="86.74999237060547" y2="86.74999237060547"/>
-  <line class="GlobalId-3uoAePE4bBlu03paWCNuJv IfcAnnotation PredefinedType-LINEWORK drawing-line solid drawing-line-color-000000" x1="65.5" x2="65.5" y1="86.74999237060547" y2="88.3499984741211"/>
   
   
   
   
   
   
-  <path class="GlobalId-3w_Gzy2zX3i85gf4lH4dPg IfcAnnotation PredefinedType-LINEWORK drawing-line dash-dot drawing-line-color-ff0000 drawing-line-width-0p08 ceiling-beam-axis" d="M 55,62.5 L 55,25"/>
   
   
   
   
+  <line class="GlobalId-3FOQ29$tTAZx4$qXGyxEBc IfcAnnotation PredefinedType-LINEWORK drawing-line solid drawing-line-color-000000" x1="88.0" x2="112.30000305175781" y1="82.55000305175781" y2="82.55000305175781"/>
+  <line class="GlobalId-3FOQ29$tTAZx4$qXGyxEBc IfcAnnotation PredefinedType-LINEWORK drawing-line solid drawing-line-color-000000" x1="112.30000305175781" x2="112.30000305175781" y1="82.55000305175781" y2="80.94999694824219"/>
+  <line class="GlobalId-3FOQ29$tTAZx4$qXGyxEBc IfcAnnotation PredefinedType-LINEWORK drawing-line solid drawing-line-color-000000" x1="112.30000305175781" x2="88.0" y1="80.94999694824219" y2="80.94999694824219"/>
+  <line class="GlobalId-3FOQ29$tTAZx4$qXGyxEBc IfcAnnotation PredefinedType-LINEWORK drawing-line solid drawing-line-color-000000" x1="88.0" x2="88.0" y1="80.94999694824219" y2="82.55000305175781"/>
   
   
+  <line class="GlobalId-05zc9hacr3O8jfjeJm7pfC IfcAnnotation PredefinedType-LINEWORK room-annotation-separator" x1="93.4000015258789" x2="100.9000015258789" y1="72.44999694824219" y2="72.44999694824219"/>
   
   
   
   
-  <line class="GlobalId-3kLTcq5C9DCOHYxIifvuS0 IfcAnnotation PredefinedType-LINEWORK drawing-line solid drawing-line-color-2e7d32 drawing-line-width-0p1" x1="56.5" x2="58.100006103515625" y1="86.75" y2="88.3499984741211"/>
-  <path class="GlobalId-1Q86AYUfTAsxlaPOT76bpS IfcAnnotation PredefinedType-LINEWORK drawing-line dash-dot drawing-line-color-ff0000 drawing-line-width-0p08 ceiling-beam-axis" d="M 28.6000023,112.25 L 63.6000023,112.25"/>
-  <path class="GlobalId-1LBG0n5XL2puLvgbPfqPy1 IfcAnnotation PredefinedType-LINEWORK drawing-line dash-dot drawing-line-color-ff0000 drawing-line-width-0p08 ceiling-beam-axis" d="M 65,85.9000015 L 87.5,85.9000015"/>
+  <path class="GlobalId-2FHU1Cuav9URQkVWslVAYr IfcAnnotation PredefinedType-LINEWORK drawing-line dash-dot drawing-line-color-ff0000 drawing-line-width-0p08 ceiling-beam-axis" d="M 67.5,62.5 L 67.5,25"/>
   
   
+  <line class="GlobalId-1T1OyMJPzE692PQUXeCpD6 IfcAnnotation PredefinedType-LINEWORK room-annotation-separator" x1="37.35000228881836" x2="44.85000228881836" y1="96.5250015258789" y2="96.5250015258789"/>
   
   
-  <path class="GlobalId-2DmcD9GhP5twk_H6ehDDBR IfcAnnotation PredefinedType-LINEWORK drawing-line dash-dot drawing-line-color-ff0000 drawing-line-width-0p08 ceiling-beam-axis" d="M 110,62.5 L 110,25"/>
   
   
+  <line class="GlobalId-0QNdWeO7zCAed3399kAgMW IfcAnnotation PredefinedType-LINEWORK room-annotation-separator" x1="44.85000228881836" x2="52.35000228881836" y1="43.599998474121094" y2="43.599998474121094"/>
   
   
   
@@ -1914,15 +1920,10 @@ tspan.door-dimension {
   
   
   
-  <line class="GlobalId-1Vd1PjgWb6me6GECBDB0Kj IfcAnnotation PredefinedType-LINEWORK drawing-line solid drawing-line-color-2e7d32" x1="56.5" x2="58.100006103515625" y1="88.3499984741211" y2="88.3499984741211"/>
-  <line class="GlobalId-1Vd1PjgWb6me6GECBDB0Kj IfcAnnotation PredefinedType-LINEWORK drawing-line solid drawing-line-color-2e7d32" x1="58.100006103515625" x2="58.100006103515625" y1="88.3499984741211" y2="86.74999237060547"/>
-  <line class="GlobalId-1Vd1PjgWb6me6GECBDB0Kj IfcAnnotation PredefinedType-LINEWORK drawing-line solid drawing-line-color-2e7d32" x1="58.100006103515625" x2="56.5" y1="86.74999237060547" y2="86.74999237060547"/>
-  <line class="GlobalId-1Vd1PjgWb6me6GECBDB0Kj IfcAnnotation PredefinedType-LINEWORK drawing-line solid drawing-line-color-2e7d32" x1="56.5" x2="56.5" y1="86.74999237060547" y2="88.3499984741211"/>
   
   
   
   
-  <line class="GlobalId-02TKpIU3X2Fwfjabcizvw6 IfcAnnotation PredefinedType-LINEWORK drawing-line solid drawing-line-color-2e7d32 drawing-line-width-0p1" x1="81.90000915527344" x2="83.5" y1="88.3499984741211" y2="86.74999237060547"/>
   
   
   
@@ -1931,77 +1932,76 @@ tspan.door-dimension {
   
   
   
-  <path class="GlobalId-3BLFIrkiv4Q8gXmVQJI4Pe IfcAnnotation PredefinedType-LINEWORK drawing-line dash-dot drawing-line-color-ff0000 drawing-line-width-0p08 ceiling-beam-axis" d="M 48.75,62.5 L 48.75,25"/>
+  <path class="GlobalId-1g6d77mS5AFAmPgzTCqFL8 IfcAnnotation PredefinedType-LINEWORK drawing-line dash-dot drawing-line-color-ff0000 drawing-line-width-0p08 ceiling-beam-axis" d="M 103.75,62.5 L 103.75,25"/>
   
   
   
   
+  <path class="GlobalId-2ZqHbGpm563f7bsLsjbLIx IfcAnnotation PredefinedType-LINEWORK drawing-line dash-dot drawing-line-color-ff0000 drawing-line-width-0p08 ceiling-beam-axis" d="M 27.3500023,96 L 64.8499985,96"/>
   
   
-  <path class="GlobalId-2QuI3ME1T3RA0gS0J84ApN IfcAnnotation PredefinedType-LINEWORK drawing-line dash-dot drawing-line-color-ff0000 drawing-line-width-0p08 ceiling-beam-axis" d="M 30,62.5 L 30,25"/>
   
   
   
   
+  <path class="GlobalId-1vK9p14Lb8q9So0WIBOGTs IfcAnnotation PredefinedType-LINEWORK drawing-line dash-dot drawing-line-color-ff0000 drawing-line-width-0p08 ceiling-beam-axis" d="M 65,89.75 L 87.5,89.75"/>
   
   
   
   
+  <line class="GlobalId-2OxmGCkZ91MeNNTNzTE0zh IfcAnnotation PredefinedType-LINEWORK drawing-line solid drawing-line-color-000000" x1="27.700000762939453" x2="64.5" y1="88.3499984741211" y2="88.3499984741211"/>
+  <line class="GlobalId-2OxmGCkZ91MeNNTNzTE0zh IfcAnnotation PredefinedType-LINEWORK drawing-line solid drawing-line-color-000000" x1="64.5" x2="64.5" y1="88.3499984741211" y2="86.74999237060547"/>
+  <line class="GlobalId-2OxmGCkZ91MeNNTNzTE0zh IfcAnnotation PredefinedType-LINEWORK drawing-line solid drawing-line-color-000000" x1="64.5" x2="27.700000762939453" y1="86.74999237060547" y2="86.74999237060547"/>
+  <line class="GlobalId-2OxmGCkZ91MeNNTNzTE0zh IfcAnnotation PredefinedType-LINEWORK drawing-line solid drawing-line-color-000000" x1="27.700000762939453" x2="27.700000762939453" y1="86.74999237060547" y2="88.3499984741211"/>
   
   
-  <line class="GlobalId-3052HjjJ19vg18YUg8R_yP IfcAnnotation PredefinedType-LINEWORK drawing-line solid drawing-line-color-2e7d32 drawing-line-width-0p1" x1="81.90000915527344" x2="83.5" y1="86.75" y2="88.3499984741211"/>
   
   
   
   
-  <path class="GlobalId-3oamXmmhj0fuBCKZ$9Neyi IfcAnnotation PredefinedType-FILLAREA chimney-flue-fill" d="M 69.16852951049805 64.69442844390869 L 69.07611846923828 64.8673152923584 L 69.01921272277832 65.05491256713867 L 69.00000095367432 65.25000095367432 L 69.01921272277832 65.44508934020996 L 69.07611846923828 65.63268661499023 L 69.16852951049805 65.80557346343994 L 69.292893409729 65.95710754394531 L 70.707106590271 64.54289436340332 L 70.55557250976562 64.41853046417236 L 70.38268566131592 64.3261194229126 L 70.19508838653564 64.26921367645264 L 70.0 64.25000190734863 L 69.80491161346436 64.26921367645264 L 69.61731433868408 64.3261194229126 L 69.44442749023438 64.41853046417236 L 69.292893409729 64.54289436340332 L 69.16852951049805 64.69442844390869"/>
-  <path class="GlobalId-3gufYLyEL2LAcuNNpsegR_ IfcAnnotation PredefinedType-LINEWORK drawing-line dash-dot drawing-line-color-ff0000 drawing-line-width-0p08 ceiling-beam-axis" d="M 28.6000023,89.75 L 63.6000023,89.75"/>
-  <path class="GlobalId-0qIFkHZ9PAHwdwgXYoKWEy IfcAnnotation PredefinedType-LINEWORK drawing-line dash-dot drawing-line-color-ff0000 drawing-line-width-0p08 ceiling-beam-axis" d="M 65,62.1499977 L 87.5,62.1499977"/>
   
   
-  <path class="GlobalId-0bLQ417YnA3ue81ozoSYAt IfcAnnotation PredefinedType-LINEWORK drawing-line dash-dot drawing-line-color-ff0000 drawing-line-width-0p08 ceiling-beam-axis" d="M 85,62.5 L 85,25"/>
-  <line class="GlobalId-2WdWYApD19WAJBJvFUo3gu IfcAnnotation PredefinedType-LINEWORK drawing-line solid drawing-line-color-2e7d32" x1="81.90000915527344" x2="83.5" y1="88.3499984741211" y2="88.3499984741211"/>
-  <line class="GlobalId-2WdWYApD19WAJBJvFUo3gu IfcAnnotation PredefinedType-LINEWORK drawing-line solid drawing-line-color-2e7d32" x1="83.5" x2="83.5" y1="88.3499984741211" y2="86.74999237060547"/>
-  <line class="GlobalId-2WdWYApD19WAJBJvFUo3gu IfcAnnotation PredefinedType-LINEWORK drawing-line solid drawing-line-color-2e7d32" x1="83.5" x2="81.90000915527344" y1="86.74999237060547" y2="86.74999237060547"/>
-  <line class="GlobalId-2WdWYApD19WAJBJvFUo3gu IfcAnnotation PredefinedType-LINEWORK drawing-line solid drawing-line-color-2e7d32" x1="81.90000915527344" x2="81.90000915527344" y1="86.74999237060547" y2="88.3499984741211"/>
-  <text dominant-baseline="middle" style="font-size: 0;" text-anchor="middle" transform="translate(41.10000228881836, 94.7249984741211) rotate(-0.0)">
-    <tspan class="GlobalId-3IBvp2dTf0Xg0Xl0dlxKQ1 IfcAnnotation PredefinedType-TEXT room-annotation room-identifier" dy="0em" x="0" y="0">0.03</tspan>
-  </text>
-  <text dominant-baseline="middle" style="font-size: 0;" text-anchor="middle" transform="translate(97.1500015258789, 70.6500015258789) rotate(-0.0)">
-    <tspan class="GlobalId-2hapS1xMX8qfKeLI$sX8Op IfcAnnotation PredefinedType-TEXT room-annotation room-identifier" dy="0em" x="0" y="0">0.04</tspan>
-  </text>
-  <text dominant-baseline="middle" style="font-size: 0;" text-anchor="middle" transform="translate(100.1500015258789, 81.75) rotate(-0.0)">
-    <tspan class="GlobalId-10EJ7oCfvAiRO1B_TxOInL IfcAnnotation PredefinedType-TEXT drawing-text drawing-text-size-1p5 drawing-text-color-000000" dy="0em" x="0" y="0">HEB160</tspan>
-  </text>
-  <text dominant-baseline="middle" style="font-size: 0;" text-anchor="middle" transform="translate(34.32400131225586, 87.55000305175781) rotate(-0.0)">
-    <tspan class="GlobalId-1vnR4avznBzRVxbO4W3A8n IfcAnnotation PredefinedType-TEXT drawing-text drawing-text-size-1p5 drawing-text-color-000000" dy="0em" x="0" y="0">HEB160</tspan>
-  </text>
-  <text dominant-baseline="middle" style="font-size: 0;" text-anchor="middle" transform="translate(69.37000274658203, 87.55000305175781) rotate(-0.0)">
-    <tspan class="GlobalId-1JSfxMhiP9a9PN$IP3p1e1 IfcAnnotation PredefinedType-TEXT drawing-text drawing-text-size-1p5 drawing-text-color-000000" dy="0em" x="0" y="0">HEB160</tspan>
-  </text>
-  <text dominant-baseline="middle" style="font-size: 0;" text-anchor="middle" transform="translate(48.60000228881836, 45.099998474121094) rotate(-0.0)">
-    <tspan class="GlobalId-1BfYl7sq1ClhrDayCVghA1 IfcAnnotation PredefinedType-TEXT room-annotation room-area" dy="0em" x="0" y="0">12,86 m²</tspan>
-  </text>
-  <text dominant-baseline="middle" style="font-size: 0;" text-anchor="middle" transform="translate(91.4000015258789, 41.79999923706055) rotate(-0.0)">
-    <tspan class="GlobalId-3i7IpV_u16tBJEvhZy7qVn IfcAnnotation PredefinedType-TEXT room-annotation room-identifier" dy="0em" x="0" y="0">0.02</tspan>
+  <path class="GlobalId-0KeKLXRbTELRHuWx_FxsYq IfcAnnotation PredefinedType-LINEWORK drawing-line dash-dot drawing-line-color-ff0000 drawing-line-width-0p08 ceiling-beam-axis" d="M 72.5,62.5 L 72.5,25"/>
+  <path class="GlobalId-3LoWUGm_nCzeMZtxnzM_Q$ IfcAnnotation PredefinedType-LINEWORK drawing-line dash-dot drawing-line-color-ff0000 drawing-line-width-0p08 ceiling-beam-axis" d="M 42.5,62.5 L 42.5,25"/>
+  <path class="GlobalId-2yg6h1N3DARwDTplkPalaj IfcAnnotation PredefinedType-LINEWORK drawing-line dash-dot drawing-line-color-ff0000 drawing-line-width-0p08 ceiling-beam-axis" d="M 87.6500015,79.4499969 L 112.650002,79.4499969"/>
+  <text dominant-baseline="middle" style="font-size: 0;" text-anchor="middle" transform="translate(97.1500015258789, 73.94999694824219) rotate(-0.0)">
+    <tspan class="GlobalId-1kK09vP6T3gv3LtT5kgfUx IfcAnnotation PredefinedType-TEXT room-annotation room-area" dy="0em" x="0" y="0">12,47 m²</tspan>
   </text>
   <text dominant-baseline="middle" style="font-size: 0;" text-anchor="middle" transform="translate(91.4000015258789, 45.099998474121094) rotate(-0.0)">
-    <tspan class="GlobalId-3SdkKOsD16A8pMSlmD9cbQ IfcAnnotation PredefinedType-TEXT room-annotation room-area" dy="0em" x="0" y="0">12,86 m²</tspan>
-  </text>
-  <text dominant-baseline="middle" style="font-size: 0;" text-anchor="middle" transform="translate(48.60000228881836, 41.79999923706055) rotate(-0.0)">
-    <tspan class="GlobalId-0rLa9Lezj8zQtV7ZcD$Dv1 IfcAnnotation PredefinedType-TEXT room-annotation room-identifier" dy="0em" x="0" y="0">0.01</tspan>
-  </text>
-  <text dominant-baseline="middle" style="font-size: 0;" text-anchor="middle" transform="translate(73.5, 100.55000305175781) rotate(-0.0)">
-    <tspan class="GlobalId-0zcUzDqlLAmeCVptfT2t6e IfcAnnotation PredefinedType-TEXT room-annotation room-area" dy="0em" x="0" y="0">3,41 m²</tspan>
-  </text>
-  <text dominant-baseline="middle" style="font-size: 0;" text-anchor="middle" transform="translate(97.1500015258789, 73.94999694824219) rotate(-0.0)">
-    <tspan class="GlobalId-1D9TONqdfBLQf2$GFyEe2F IfcAnnotation PredefinedType-TEXT room-annotation room-area" dy="0em" x="0" y="0">12,47 m²</tspan>
+    <tspan class="GlobalId-0v05Z7I8j2UwAxfKmhN06I IfcAnnotation PredefinedType-TEXT room-annotation room-area" dy="0em" x="0" y="0">12,86 m²</tspan>
   </text>
   <text dominant-baseline="middle" style="font-size: 0;" text-anchor="middle" transform="translate(41.10000228881836, 98.02499389648438) rotate(-0.0)">
-    <tspan class="GlobalId-3kFqs9mbH7KfY0YqbsuW2a IfcAnnotation PredefinedType-TEXT room-annotation room-area" dy="0em" x="0" y="0">15,78 m²</tspan>
+    <tspan class="GlobalId-3tQwfntaH4i9wz14VXw_ua IfcAnnotation PredefinedType-TEXT room-annotation room-area" dy="0em" x="0" y="0">15,78 m²</tspan>
+  </text>
+  <text dominant-baseline="middle" style="font-size: 0;" text-anchor="middle" transform="translate(48.60000228881836, 45.099998474121094) rotate(-0.0)">
+    <tspan class="GlobalId-0dwlrcOPP0gxE7_I7wFo59 IfcAnnotation PredefinedType-TEXT room-annotation room-area" dy="0em" x="0" y="0">12,86 m²</tspan>
   </text>
   <text dominant-baseline="middle" style="font-size: 0;" text-anchor="middle" transform="translate(73.5, 97.25) rotate(-0.0)">
-    <tspan class="GlobalId-2GJ7pLNyjA8Qgyw8qXa3as IfcAnnotation PredefinedType-TEXT room-annotation room-identifier" dy="0em" x="0" y="0">0.05</tspan>
+    <tspan class="GlobalId-0J6Us_hRzFfeE3$AHb6Wa8 IfcAnnotation PredefinedType-TEXT room-annotation room-identifier" dy="0em" x="0" y="0">0.05</tspan>
+  </text>
+  <text dominant-baseline="middle" style="font-size: 0;" text-anchor="middle" transform="translate(41.10000228881836, 94.7249984741211) rotate(-0.0)">
+    <tspan class="GlobalId-0cT_D1jPvDwO1sjApi2gTV IfcAnnotation PredefinedType-TEXT room-annotation room-identifier" dy="0em" x="0" y="0">0.03</tspan>
+  </text>
+  <text dominant-baseline="middle" style="font-size: 0;" text-anchor="middle" transform="translate(91.4000015258789, 41.79999923706055) rotate(-0.0)">
+    <tspan class="GlobalId-2KLH7SkNL4fxhvguaNj9N0 IfcAnnotation PredefinedType-TEXT room-annotation room-identifier" dy="0em" x="0" y="0">0.02</tspan>
+  </text>
+  <text dominant-baseline="middle" style="font-size: 0;" text-anchor="middle" transform="translate(97.1500015258789, 70.6500015258789) rotate(-0.0)">
+    <tspan class="GlobalId-1nfqOjcbf72ObyzoaAFHFD IfcAnnotation PredefinedType-TEXT room-annotation room-identifier" dy="0em" x="0" y="0">0.04</tspan>
+  </text>
+  <text dominant-baseline="middle" style="font-size: 0;" text-anchor="middle" transform="translate(48.60000228881836, 41.79999923706055) rotate(-0.0)">
+    <tspan class="GlobalId-0qTP0N8vL9AAOELpW5byvs IfcAnnotation PredefinedType-TEXT room-annotation room-identifier" dy="0em" x="0" y="0">0.01</tspan>
+  </text>
+  <text dominant-baseline="middle" style="font-size: 0;" text-anchor="middle" transform="translate(73.5, 100.55000305175781) rotate(-0.0)">
+    <tspan class="GlobalId-2G5aZXo3PAEw1R9UTDk$Z8 IfcAnnotation PredefinedType-TEXT room-annotation room-area" dy="0em" x="0" y="0">3,41 m²</tspan>
+  </text>
+  <text dominant-baseline="middle" style="font-size: 0;" text-anchor="middle" transform="translate(34.32400131225586, 87.55000305175781) rotate(-0.0)">
+    <tspan class="GlobalId-2cEmt7XN999hHqNBl9_gG5 IfcAnnotation PredefinedType-TEXT drawing-text drawing-text-size-1p5 drawing-text-color-000000" dy="0em" x="0" y="0">HEB160</tspan>
+  </text>
+  <text dominant-baseline="middle" style="font-size: 0;" text-anchor="middle" transform="translate(69.37000274658203, 87.55000305175781) rotate(-0.0)">
+    <tspan class="GlobalId-3kHbYPGnXE2flYJ5ynmmst IfcAnnotation PredefinedType-TEXT drawing-text drawing-text-size-1p5 drawing-text-color-000000" dy="0em" x="0" y="0">HEB160</tspan>
+  </text>
+  <text dominant-baseline="middle" style="font-size: 0;" text-anchor="middle" transform="translate(100.1500015258789, 81.75) rotate(-0.0)">
+    <tspan class="GlobalId-3pSF4teoH8zfHeqwqeT2hT IfcAnnotation PredefinedType-TEXT drawing-text drawing-text-size-1p5 drawing-text-color-000000" dy="0em" x="0" y="0">HEB160</tspan>
   </text>
   <g class="right-side-panel">
     <rect class="right-side-panel-background" x="140" y="0" width="60" height="140"/>
@@ -2027,410 +2027,406 @@ tspan.door-dimension {
     <text class="material-legend-description" style="font-size:2.44444px"><tspan x="153.111" y="34.0833" style="font-size:2.44444px">Nosník MIAKO</tspan></text>
     </g>
     <g class="right-panel-table miako-beam-schedule">
-    <rect class="right-panel-table-outline" x="142" y="41.6667" width="56" height="28.3333"/>
+    <rect class="right-panel-table-outline" x="142" y="41.6667" width="56" height="23.8889"/>
     <text class="right-panel-table-title" x="170" y="44.7222" text-anchor="middle" dominant-baseline="middle" style="font-size:2.77778px">SPECIFIKACE MIAKO NOSNÍKŮ</text>
     <line class="right-panel-table-grid" x1="142" y1="47.7778" x2="198" y2="47.7778"/>
     <line class="right-panel-table-grid" x1="142" y1="52.2222" x2="198" y2="52.2222"/>
-    <line class="right-panel-table-grid" x1="172.8" y1="47.7778" x2="172.8" y2="70"/>
-    <line class="right-panel-table-grid" x1="186.8" y1="47.7778" x2="186.8" y2="70"/>
+    <line class="right-panel-table-grid" x1="172.8" y1="47.7778" x2="172.8" y2="65.5556"/>
+    <line class="right-panel-table-grid" x1="186.8" y1="47.7778" x2="186.8" y2="65.5556"/>
     <text class="miako-beam-schedule-heading" x="157.4" y="50" text-anchor="middle" dominant-baseline="middle" style="font-size:1.55556px">UMÍSTĚNÍ</text>
     <text class="miako-beam-schedule-heading" x="179.8" y="50" text-anchor="middle" dominant-baseline="middle" style="font-size:1.55556px">DÉLKA</text>
     <text class="miako-beam-schedule-heading" x="192.4" y="50" text-anchor="middle" dominant-baseline="middle" style="font-size:1.55556px">POČET</text>
-    <text class="miako-beam-schedule-text" x="142.833" y="54.4444" text-anchor="start" dominant-baseline="middle" style="font-size:1.88889px">0.01, 0.02</text>
+    <text class="miako-beam-schedule-text" x="142.833" y="54.4444" text-anchor="start" dominant-baseline="middle" style="font-size:1.88889px">0.01, 0.02, 0.03</text>
     <text class="miako-beam-schedule-text" x="179.8" y="54.4444" text-anchor="middle" dominant-baseline="middle" style="font-size:1.88889px">3750</text>
-    <text class="miako-beam-schedule-text" x="192.4" y="54.4444" text-anchor="middle" dominant-baseline="middle" style="font-size:1.88889px">14</text>
+    <text class="miako-beam-schedule-text" x="192.4" y="54.4444" text-anchor="middle" dominant-baseline="middle" style="font-size:1.88889px">24</text>
     <line class="right-panel-table-grid" x1="142" y1="56.6667" x2="198" y2="56.6667"/>
-    <text class="miako-beam-schedule-text" x="142.833" y="58.8889" text-anchor="start" dominant-baseline="middle" style="font-size:1.88889px">0.03</text>
-    <text class="miako-beam-schedule-text" x="179.8" y="58.8889" text-anchor="middle" dominant-baseline="middle" style="font-size:1.88889px">3500</text>
-    <text class="miako-beam-schedule-text" x="192.4" y="58.8889" text-anchor="middle" dominant-baseline="middle" style="font-size:1.88889px">10</text>
+    <text class="miako-beam-schedule-text" x="142.833" y="58.8889" text-anchor="start" dominant-baseline="middle" style="font-size:1.88889px">0.04</text>
+    <text class="miako-beam-schedule-text" x="179.8" y="58.8889" text-anchor="middle" dominant-baseline="middle" style="font-size:1.88889px">2500</text>
+    <text class="miako-beam-schedule-text" x="192.4" y="58.8889" text-anchor="middle" dominant-baseline="middle" style="font-size:1.88889px">4</text>
     <line class="right-panel-table-grid" x1="142" y1="61.1111" x2="198" y2="61.1111"/>
-    <text class="miako-beam-schedule-text" x="142.833" y="63.3333" text-anchor="start" dominant-baseline="middle" style="font-size:1.88889px">0.04</text>
-    <text class="miako-beam-schedule-text" x="179.8" y="63.3333" text-anchor="middle" dominant-baseline="middle" style="font-size:1.88889px">2500</text>
-    <text class="miako-beam-schedule-text" x="192.4" y="63.3333" text-anchor="middle" dominant-baseline="middle" style="font-size:1.88889px">4</text>
-    <line class="right-panel-table-grid" x1="142" y1="65.5556" x2="198" y2="65.5556"/>
-    <text class="miako-beam-schedule-text" x="142.833" y="67.7778" text-anchor="start" dominant-baseline="middle" style="font-size:1.88889px">0.05</text>
-    <text class="miako-beam-schedule-text" x="179.8" y="67.7778" text-anchor="middle" dominant-baseline="middle" style="font-size:1.88889px">2250</text>
-    <text class="miako-beam-schedule-text" x="192.4" y="67.7778" text-anchor="middle" dominant-baseline="middle" style="font-size:1.88889px">10</text>
+    <text class="miako-beam-schedule-text" x="142.833" y="63.3333" text-anchor="start" dominant-baseline="middle" style="font-size:1.88889px">0.05</text>
+    <text class="miako-beam-schedule-text" x="179.8" y="63.3333" text-anchor="middle" dominant-baseline="middle" style="font-size:1.88889px">2250</text>
+    <text class="miako-beam-schedule-text" x="192.4" y="63.3333" text-anchor="middle" dominant-baseline="middle" style="font-size:1.88889px">10</text>
     </g>
   </g>
   <g class="dimension-overlays">
-<line class="GlobalId-255PXXnbX0V97JP1fonBl3 IfcAnnotation PredefinedType-DIMENSION dimension-label-outside" x1="39.599998474121094" x2="39.599998474121094" y1="86.75" y2="86.14999389648438"/>
-<text dominant-baseline="baseline" style="font-size: 0;" text-anchor="middle" transform="translate(38.5999984741, 83.1499938965) rotate(-90)">
-    <tspan class="DIMENSION" dy="0em" x="0" y="0">60</tspan>
-  </text>
-<line class="GlobalId-2a9qg5lOLFJvILMI$NQ$yT IfcAnnotation PredefinedType-LINEWORK dimension-extension fine" x1="27.700000762939453" x2="27.700000762939453" y1="87.55000305175781" y2="83.05000305175781"/>
-<line class="GlobalId-2a9qg5lOLFJvILMI$NQ$yT IfcAnnotation PredefinedType-LINEWORK dimension-extension fine" x1="28.69999885559082" x2="28.69999885559082" y1="87.55000305175781" y2="83.05000305175781"/>
-<line class="GlobalId-2IRkRxdhT6avpEwGslP$t1 IfcAnnotation PredefinedType-LINEWORK dimension-extension fine" x1="86.0" x2="86.0" y1="62.14999771118164" y2="69.64999389648438"/>
-<line class="GlobalId-2IRkRxdhT6avpEwGslP$t1 IfcAnnotation PredefinedType-LINEWORK dimension-extension fine" x1="87.5" x2="87.5" y1="62.14999771118164" y2="69.64999389648438"/>
-<line class="GlobalId-2z6_dwvWTAbh15WLGT68o3 IfcAnnotation PredefinedType-DIMENSION" x1="110.0" x2="111.30000305175781" y1="36.25" y2="36.25"/>
-<text dominant-baseline="baseline" style="font-size: 0;" text-anchor="middle" transform="translate(110.650001526, 35.25) rotate(0.0)">
-    <tspan class="DIMENSION" dy="0em" x="0" y="0">130</tspan>
-  </text>
-<line class="GlobalId-0hEdxrcPT6P9l9Pfx46U60 IfcAnnotation PredefinedType-LINEWORK dimension-extension fine" x1="63.500003814697266" x2="63.500003814697266" y1="89.75" y2="93.75"/>
-<line class="GlobalId-0hEdxrcPT6P9l9Pfx46U60 IfcAnnotation PredefinedType-LINEWORK dimension-extension fine" x1="63.60000228881836" x2="63.60000228881836" y1="89.75" y2="93.75"/>
-<line class="GlobalId-0ai73eMGz6qhJRwQbvlulK IfcAnnotation PredefinedType-LINEWORK dimension-extension fine" x1="28.60000228881836" x2="10.300002098083496" y1="79.0999984741211" y2="79.0999984741211"/>
-<line class="GlobalId-0ai73eMGz6qhJRwQbvlulK IfcAnnotation PredefinedType-LINEWORK dimension-extension fine" x1="28.60000228881836" x2="10.300002098083496" y1="85.3499984741211" y2="85.3499984741211"/>
-<line class="GlobalId-3DGChxMMP75PtWMhUiZLMR IfcAnnotation PredefinedType-LINEWORK dimension-extension fine" x1="103.75" x2="103.75" y1="25.0" y2="9.049997329711914"/>
-<line class="GlobalId-3DGChxMMP75PtWMhUiZLMR IfcAnnotation PredefinedType-LINEWORK dimension-extension fine" x1="110.0" x2="110.0" y1="25.0" y2="9.049997329711914"/>
-<line class="GlobalId-371JRkkqf4PPdYzXTlitkp IfcAnnotation PredefinedType-LINEWORK dimension-extension fine" x1="65.5" x2="65.5" y1="87.55000305175781" y2="80.05000305175781"/>
-<line class="GlobalId-371JRkkqf4PPdYzXTlitkp IfcAnnotation PredefinedType-LINEWORK dimension-extension fine" x1="66.5" x2="66.5" y1="87.55000305175781" y2="80.05000305175781"/>
-<line class="GlobalId-1GPJG8JNP0JOtMUatv__ld IfcAnnotation PredefinedType-DIMENSION" x1="63.500003814697266" x2="63.60000228881836" y1="65.8499984741211" y2="65.8499984741211"/>
-<text dominant-baseline="baseline" style="font-size: 0;" text-anchor="middle" transform="translate(63.5500030518, 64.8499984741) rotate(0.0)">
-    <tspan class="DIMENSION" dy="0em" x="0" y="0">10</tspan>
-  </text>
-<line class="GlobalId-0lmu9Z9bX2peAWqv3B3$6Q IfcAnnotation PredefinedType-LINEWORK dimension-extension fine" x1="30.0" x2="20.500001907348633" y1="27.44999885559082" y2="27.44999885559082"/>
-<line class="GlobalId-0lmu9Z9bX2peAWqv3B3$6Q IfcAnnotation PredefinedType-LINEWORK dimension-extension fine" x1="30.0" x2="20.500001907348633" y1="25.0" y2="25.0"/>
-<line class="GlobalId-2UUqOBLaz5Zwa0MGhR01gU IfcAnnotation PredefinedType-LINEWORK dimension-extension fine" x1="76.25" x2="83.75" y1="88.95000457763672" y2="88.95000457763672"/>
-<line class="GlobalId-2UUqOBLaz5Zwa0MGhR01gU IfcAnnotation PredefinedType-LINEWORK dimension-extension fine" x1="76.25" x2="83.75" y1="88.3499984741211" y2="88.3499984741211"/>
-<line class="GlobalId-1huG$tdRP2SOWF_LC8zEh6 IfcAnnotation PredefinedType-LINEWORK dimension-extension fine" x1="63.500003814697266" x2="63.500003814697266" y1="87.55000305175781" y2="83.05000305175781"/>
-<line class="GlobalId-1huG$tdRP2SOWF_LC8zEh6 IfcAnnotation PredefinedType-LINEWORK dimension-extension fine" x1="64.5" x2="64.5" y1="87.55000305175781" y2="83.05000305175781"/>
-<line class="GlobalId-1uoI8rRErElApvrzqqftPi IfcAnnotation PredefinedType-DIMENSION" x1="65.0" x2="66.5" y1="96.25" y2="96.25"/>
-<text dominant-baseline="baseline" style="font-size: 0;" text-anchor="middle" transform="translate(65.75, 95.25) rotate(0.0)">
-    <tspan class="DIMENSION" dy="0em" x="0" y="0">150</tspan>
-  </text>
-<line class="GlobalId-180Vt3sCn9M9G_XOFVdAa3 IfcAnnotation PredefinedType-DIMENSION" x1="11.30000114440918" x2="11.30000114440918" y1="106.0" y2="112.25"/>
-<text dominant-baseline="baseline" style="font-size: 0;" text-anchor="middle" transform="translate(10.3000011444, 109.125) rotate(-90)">
-    <tspan class="DIMENSION" dy="0em" x="0" y="0">625</tspan>
-  </text>
-<line class="GlobalId-21zWFc9ff2584Lmw9S9qex IfcAnnotation PredefinedType-DIMENSION" x1="11.30000114440918" x2="11.30000114440918" y1="69.0999984741211" y2="74.0999984741211"/>
-<text dominant-baseline="baseline" style="font-size: 0;" text-anchor="middle" transform="translate(10.3000011444, 71.5999984741) rotate(-90)">
-    <tspan class="DIMENSION" dy="0em" x="0" y="0">500</tspan>
-  </text>
-<line class="GlobalId-06rl2pdc99C9DxTDDSZZPW IfcAnnotation PredefinedType-LINEWORK dimension-extension fine" x1="112.6500015258789" x2="124.70000457763672" y1="74.44999694824219" y2="74.44999694824219"/>
-<line class="GlobalId-06rl2pdc99C9DxTDDSZZPW IfcAnnotation PredefinedType-LINEWORK dimension-extension fine" x1="112.6500015258789" x2="124.70000457763672" y1="79.44999694824219" y2="79.44999694824219"/>
-<line class="GlobalId-12JH066Tz7ExPhUrmtjreu IfcAnnotation PredefinedType-DIMENSION" x1="30.0" x2="36.25" y1="15.05000114440918" y2="15.05000114440918"/>
-<text dominant-baseline="baseline" style="font-size: 0;" text-anchor="middle" transform="translate(33.125, 14.05000114440918) rotate(0.0)">
-    <tspan class="DIMENSION" dy="0em" x="0" y="0">625</tspan>
-  </text>
-<line class="GlobalId-3dHAFNwx5D7veexdBjYC4E IfcAnnotation PredefinedType-DIMENSION dimension-label-outside" x1="69.75" x2="69.75" y1="86.75" y2="86.69999694824219"/>
-<text dominant-baseline="baseline" style="font-size: 0;" text-anchor="middle" transform="translate(68.75, 83.6999969482) rotate(-90)">
-    <tspan class="DIMENSION" dy="0em" x="0" y="0">5</tspan>
-  </text>
-<line class="GlobalId-2$nlr2LZ56xQApghgVWQhr IfcAnnotation PredefinedType-DIMENSION" x1="28.60000228881836" x2="28.69999885559082" y1="92.75" y2="92.75"/>
-<text dominant-baseline="baseline" style="font-size: 0;" text-anchor="middle" transform="translate(28.6500005722, 91.75) rotate(0.0)">
-    <tspan class="DIMENSION" dy="0em" x="0" y="0">10</tspan>
-  </text>
-<line class="GlobalId-2ryge6Ftb0NR2lmcn6SgUS IfcAnnotation PredefinedType-DIMENSION" x1="73.75" x2="73.75" y1="73.39999389648438" y2="79.6500015258789"/>
-<text dominant-baseline="baseline" style="font-size: 0;" text-anchor="middle" transform="translate(72.75, 76.5249977112) rotate(-90)">
-    <tspan class="DIMENSION" dy="0em" x="0" y="0">625</tspan>
-  </text>
-<line class="GlobalId-3PfPsTNiXC0PvycKldxS7l IfcAnnotation PredefinedType-DIMENSION" x1="16.30000114440918" x2="16.30000114440918" y1="74.0999984741211" y2="79.0999984741211"/>
-<text dominant-baseline="baseline" style="font-size: 0;" text-anchor="middle" transform="translate(15.3000011444, 76.5999984741) rotate(-90)">
-    <tspan class="DIMENSION" dy="0em" x="0" y="0">500</tspan>
-  </text>
-<line class="GlobalId-0O6rvpbkTECf8Khsqs2mhM IfcAnnotation PredefinedType-DIMENSION" x1="118.5" x2="118.5" y1="27.44999885559082" y2="25.0"/>
-<text dominant-baseline="baseline" style="font-size: 0;" text-anchor="middle" transform="translate(117.5, 26.2249994278) rotate(-90)">
-    <tspan class="DIMENSION" dy="0em" x="0" y="0">245</tspan>
-  </text>
-<line class="GlobalId-0aLbx6R69DA9qaO3dFlGoT IfcAnnotation PredefinedType-LINEWORK dimension-extension fine" x1="55.0" x2="55.0" y1="25.0" y2="14.049997329711914"/>
-<line class="GlobalId-0aLbx6R69DA9qaO3dFlGoT IfcAnnotation PredefinedType-LINEWORK dimension-extension fine" x1="61.25" x2="61.25" y1="25.0" y2="14.049997329711914"/>
-<line class="GlobalId-2_V6jaLPb0uBWKSvo8Szvz IfcAnnotation PredefinedType-DIMENSION dimension-label-outside" x1="82.75" x2="82.75" y1="88.95000457763672" y2="88.3499984741211"/>
-<text dominant-baseline="baseline" style="font-size: 0;" text-anchor="middle" transform="translate(81.75, 85.3499984741) rotate(-90)">
-    <tspan class="DIMENSION" dy="0em" x="0" y="0">60</tspan>
-  </text>
-<line class="GlobalId-0w6Jg5vDT6jgjH_4Fs3XHy IfcAnnotation PredefinedType-DIMENSION" x1="50.10000228881836" x2="50.10000228881836" y1="112.25" y2="112.55000305175781"/>
-<text dominant-baseline="baseline" style="font-size: 0;" text-anchor="middle" transform="translate(49.1000022888, 112.400001526) rotate(-90)">
-    <tspan class="DIMENSION" dy="0em" x="0" y="0">30</tspan>
-  </text>
-<line class="GlobalId-1xcW06Xif0Yx8JX6dRF6hM IfcAnnotation PredefinedType-DIMENSION" x1="80.25" x2="80.25" y1="85.9000015258789" y2="86.75"/>
-<text dominant-baseline="baseline" style="font-size: 0;" text-anchor="middle" transform="translate(79.25, 86.3250007629) rotate(-90)">
-    <tspan class="DIMENSION" dy="0em" x="0" y="0">85</tspan>
-  </text>
-<line class="GlobalId-1mnTonV1jBDAQbfQPC$Ald IfcAnnotation PredefinedType-LINEWORK dimension-extension fine" x1="86.0" x2="86.0" y1="87.55000305175781" y2="80.05000305175781"/>
-<line class="GlobalId-1mnTonV1jBDAQbfQPC$Ald IfcAnnotation PredefinedType-LINEWORK dimension-extension fine" x1="87.00000762939453" x2="87.00000762939453" y1="87.55000305175781" y2="80.05000305175781"/>
-<line class="GlobalId-0xITu7JcH3LfH9v4A29ovg IfcAnnotation PredefinedType-DIMENSION" x1="67.5" x2="68.5" y1="39.75" y2="39.75"/>
-<text dominant-baseline="baseline" style="font-size: 0;" text-anchor="middle" transform="translate(68, 38.75) rotate(0.0)">
-    <tspan class="DIMENSION" dy="0em" x="0" y="0">100</tspan>
-  </text>
-<line class="GlobalId-0ejJyBYa15kfhcQHhQreuo IfcAnnotation PredefinedType-DIMENSION" x1="50.10000228881836" x2="50.10000228881836" y1="62.75" y2="62.849998474121094"/>
-<text dominant-baseline="baseline" style="font-size: 0;" text-anchor="middle" transform="translate(49.1000022888, 62.7999992371) rotate(-90)">
-    <tspan class="DIMENSION" dy="0em" x="0" y="0">10</tspan>
-  </text>
-<line class="GlobalId-037zW2w3LDYR5gFmmicPQa IfcAnnotation PredefinedType-DIMENSION" x1="71.5" x2="72.5" y1="36.25" y2="36.25"/>
-<text dominant-baseline="baseline" style="font-size: 0;" text-anchor="middle" transform="translate(72, 35.25) rotate(0.0)">
-    <tspan class="DIMENSION" dy="0em" x="0" y="0">100</tspan>
-  </text>
-<line class="GlobalId-0beP0Fj$H5owbEn5LKYUKu IfcAnnotation PredefinedType-DIMENSION" x1="86.0" x2="87.5" y1="96.25" y2="96.25"/>
-<text dominant-baseline="baseline" style="font-size: 0;" text-anchor="middle" transform="translate(86.75, 95.25) rotate(0.0)">
-    <tspan class="DIMENSION" dy="0em" x="0" y="0">150</tspan>
-  </text>
-<line class="GlobalId-0b$j0La01EtP6wNLfEbaRz IfcAnnotation PredefinedType-LINEWORK dimension-extension fine" x1="28.60000228881836" x2="15.300002098083496" y1="101.0" y2="101.0"/>
-<line class="GlobalId-0b$j0La01EtP6wNLfEbaRz IfcAnnotation PredefinedType-LINEWORK dimension-extension fine" x1="28.60000228881836" x2="15.300002098083496" y1="106.0" y2="106.0"/>
-<line class="GlobalId-2AnIJfXtH2hv0E7GSWtdCP IfcAnnotation PredefinedType-LINEWORK dimension-extension fine" x1="76.25" x2="72.75" y1="62.14999771118164" y2="62.14999771118164"/>
-<line class="GlobalId-2AnIJfXtH2hv0E7GSWtdCP IfcAnnotation PredefinedType-LINEWORK dimension-extension fine" x1="76.25" x2="72.75" y1="68.39999389648438" y2="68.39999389648438"/>
-<line class="GlobalId-0l1S7xmwn0qv8BOYdvSxSR IfcAnnotation PredefinedType-LINEWORK dimension-extension fine" x1="28.60000228881836" x2="15.300002098083496" y1="62.849998474121094" y2="62.849998474121094"/>
-<line class="GlobalId-0l1S7xmwn0qv8BOYdvSxSR IfcAnnotation PredefinedType-LINEWORK dimension-extension fine" x1="28.60000228881836" x2="15.300002098083496" y1="69.0999984741211" y2="69.0999984741211"/>
-<line class="GlobalId-2f_kvSiX5D_A2F9X_k_QvV IfcAnnotation PredefinedType-DIMENSION" x1="36.25" x2="42.5" y1="10.05000114440918" y2="10.05000114440918"/>
-<text dominant-baseline="baseline" style="font-size: 0;" text-anchor="middle" transform="translate(39.375, 9.05000114440918) rotate(0.0)">
-    <tspan class="DIMENSION" dy="0em" x="0" y="0">625</tspan>
-  </text>
-<line class="GlobalId-1amE7r$on508$989gR2H3j IfcAnnotation PredefinedType-LINEWORK dimension-extension fine" x1="72.5" x2="72.5" y1="25.0" y2="14.049997329711914"/>
-<line class="GlobalId-1amE7r$on508$989gR2H3j IfcAnnotation PredefinedType-LINEWORK dimension-extension fine" x1="78.75" x2="78.75" y1="25.0" y2="14.049997329711914"/>
-<line class="GlobalId-39PMfvJMj9APLb7fewc7J1 IfcAnnotation PredefinedType-DIMENSION" x1="85.0" x2="91.25" y1="15.05000114440918" y2="15.05000114440918"/>
-<text dominant-baseline="baseline" style="font-size: 0;" text-anchor="middle" transform="translate(88.125, 14.05000114440918) rotate(0.0)">
-    <tspan class="DIMENSION" dy="0em" x="0" y="0">625</tspan>
-  </text>
-<line class="GlobalId-1z1eHClcvFTvJ6f4N53S6q IfcAnnotation PredefinedType-LINEWORK dimension-extension fine" x1="28.60000228881836" x2="10.300002098083496" y1="106.0" y2="106.0"/>
-<line class="GlobalId-1z1eHClcvFTvJ6f4N53S6q IfcAnnotation PredefinedType-LINEWORK dimension-extension fine" x1="28.60000228881836" x2="10.300002098083496" y1="112.25" y2="112.25"/>
-<line class="GlobalId-3N_9ZnZHT9mRLU_CDqDNb8 IfcAnnotation PredefinedType-LINEWORK dimension-extension fine" x1="112.6500015258789" x2="119.1500015258789" y1="80.94999694824219" y2="80.94999694824219"/>
-<line class="GlobalId-3N_9ZnZHT9mRLU_CDqDNb8 IfcAnnotation PredefinedType-LINEWORK dimension-extension fine" x1="112.6500015258789" x2="119.1500015258789" y1="80.25" y2="80.25"/>
-<line class="GlobalId-0pDDaDk_fAZwGHhJvmEa3c IfcAnnotation PredefinedType-LINEWORK dimension-extension fine" x1="76.25" x2="79.75" y1="68.39999389648438" y2="68.39999389648438"/>
-<line class="GlobalId-0pDDaDk_fAZwGHhJvmEa3c IfcAnnotation PredefinedType-LINEWORK dimension-extension fine" x1="76.25" x2="79.75" y1="73.39999389648438" y2="73.39999389648438"/>
-<line class="GlobalId-13NErjP$506PQJW0exJcm3 IfcAnnotation PredefinedType-LINEWORK dimension-extension fine" x1="28.60000228881836" x2="10.300002098083496" y1="69.0999984741211" y2="69.0999984741211"/>
-<line class="GlobalId-13NErjP$506PQJW0exJcm3 IfcAnnotation PredefinedType-LINEWORK dimension-extension fine" x1="28.60000228881836" x2="10.300002098083496" y1="74.0999984741211" y2="74.0999984741211"/>
-<line class="GlobalId-3fdZ6T50j9quXmVynuWUj6 IfcAnnotation PredefinedType-DIMENSION" x1="21.5" x2="21.5" y1="27.44999885559082" y2="25.0"/>
-<text dominant-baseline="baseline" style="font-size: 0;" text-anchor="middle" transform="translate(20.5, 26.2249994278) rotate(-90)">
-    <tspan class="DIMENSION" dy="0em" x="0" y="0">245</tspan>
-  </text>
-<line class="GlobalId-0goh3Ebgr38e57eLaeq0wN IfcAnnotation PredefinedType-LINEWORK dimension-extension fine" x1="78.75" x2="78.75" y1="25.0" y2="9.049997329711914"/>
-<line class="GlobalId-0goh3Ebgr38e57eLaeq0wN IfcAnnotation PredefinedType-LINEWORK dimension-extension fine" x1="85.0" x2="85.0" y1="25.0" y2="9.049997329711914"/>
-<line class="GlobalId-1A$nV_XBT66fyEgLB8Ja5l IfcAnnotation PredefinedType-DIMENSION" x1="91.5" x2="91.5" y1="112.55000305175781" y2="82.55000305175781"/>
-<text dominant-baseline="baseline" style="font-size: 0;" text-anchor="middle" transform="translate(90.5, 97.5500030518) rotate(-90)">
-    <tspan class="DIMENSION" dy="0em" x="0" y="0">3000</tspan>
-  </text>
-<line class="GlobalId-0xljRGGp5FZB6j8th9$Hbk IfcAnnotation PredefinedType-LINEWORK dimension-extension fine" x1="63.500003814697266" x2="63.500003814697266" y1="62.849998474121094" y2="66.8499984741211"/>
-<line class="GlobalId-0xljRGGp5FZB6j8th9$Hbk IfcAnnotation PredefinedType-LINEWORK dimension-extension fine" x1="63.60000228881836" x2="63.60000228881836" y1="62.849998474121094" y2="66.8499984741211"/>
-<line class="GlobalId-3c7wsVSDXAq8$egL5UaqZI IfcAnnotation PredefinedType-LINEWORK dimension-extension fine" x1="110.0" x2="119.5" y1="27.44999885559082" y2="27.44999885559082"/>
-<line class="GlobalId-3c7wsVSDXAq8$egL5UaqZI IfcAnnotation PredefinedType-LINEWORK dimension-extension fine" x1="110.0" x2="119.5" y1="25.0" y2="25.0"/>
-<line class="GlobalId-04XNJdJNL1M9GetrWR7Q0v IfcAnnotation PredefinedType-DIMENSION dimension-label-outside" x1="52.60000228881836" x2="52.60000228881836" y1="88.95000457763672" y2="88.3499984741211"/>
-<text dominant-baseline="baseline" style="font-size: 0;" text-anchor="middle" transform="translate(51.6000022888, 85.3499984741) rotate(-90)">
-    <tspan class="DIMENSION" dy="0em" x="0" y="0">60</tspan>
-  </text>
-<line class="GlobalId-2gRtL6lCn8wAsv9$gImbWs IfcAnnotation PredefinedType-LINEWORK dimension-extension fine" x1="65.0" x2="65.0" y1="89.75" y2="97.25"/>
-<line class="GlobalId-2gRtL6lCn8wAsv9$gImbWs IfcAnnotation PredefinedType-LINEWORK dimension-extension fine" x1="66.5" x2="66.5" y1="89.75" y2="97.25"/>
-<line class="GlobalId-3WGoGoUfn1_wWWZMqUwzGj IfcAnnotation PredefinedType-DIMENSION" x1="78.75" x2="78.75" y1="79.6500015258789" y2="85.9000015258789"/>
+<line class="GlobalId-16x03Kmwr8leXLRGIdjUIH IfcAnnotation PredefinedType-DIMENSION" x1="78.75" x2="78.75" y1="79.6500015258789" y2="85.9000015258789"/>
 <text dominant-baseline="baseline" style="font-size: 0;" text-anchor="middle" transform="translate(77.75, 82.7750015259) rotate(-90)">
     <tspan class="DIMENSION" dy="0em" x="0" y="0">625</tspan>
   </text>
-<line class="GlobalId-13l6ja$K5C$x5kK7XuLqip IfcAnnotation PredefinedType-DIMENSION" x1="111.30000305175781" x2="112.6500015258789" y1="66.19999694824219" y2="66.19999694824219"/>
-<text dominant-baseline="baseline" style="font-size: 0;" text-anchor="middle" transform="translate(111.975002289, 65.1999969482) rotate(0.0)">
-    <tspan class="DIMENSION" dy="0em" x="0" y="0">135</tspan>
-  </text>
-<line class="GlobalId-2_dMlwcnTCmugD42R1Z2X8 IfcAnnotation PredefinedType-DIMENSION" x1="91.25" x2="97.5" y1="10.05000114440918" y2="10.05000114440918"/>
-<text dominant-baseline="baseline" style="font-size: 0;" text-anchor="middle" transform="translate(94.375, 9.05000114440918) rotate(0.0)">
-    <tspan class="DIMENSION" dy="0em" x="0" y="0">625</tspan>
-  </text>
-<line class="GlobalId-17se5N76zDhRIEDeyXtNSn IfcAnnotation PredefinedType-LINEWORK dimension-extension fine" x1="30.0" x2="30.0" y1="25.0" y2="14.049997329711914"/>
-<line class="GlobalId-17se5N76zDhRIEDeyXtNSn IfcAnnotation PredefinedType-LINEWORK dimension-extension fine" x1="36.25" x2="36.25" y1="25.0" y2="14.049997329711914"/>
-<line class="GlobalId-2deCh_Iw95AQt40xu83Li4 IfcAnnotation PredefinedType-LINEWORK dimension-extension fine" x1="28.60000228881836" x2="28.60000228881836" y1="89.75" y2="93.75"/>
-<line class="GlobalId-2deCh_Iw95AQt40xu83Li4 IfcAnnotation PredefinedType-LINEWORK dimension-extension fine" x1="28.69999885559082" x2="28.69999885559082" y1="89.75" y2="93.75"/>
-<line class="GlobalId-2u0wVi5dLFv8XodKSHV2ne IfcAnnotation PredefinedType-LINEWORK dimension-extension fine" x1="76.25" x2="72.75" y1="73.39999389648438" y2="73.39999389648438"/>
-<line class="GlobalId-2u0wVi5dLFv8XodKSHV2ne IfcAnnotation PredefinedType-LINEWORK dimension-extension fine" x1="76.25" x2="72.75" y1="79.6500015258789" y2="79.6500015258789"/>
-<line class="GlobalId-3SaSveeU12cuaTA1MobEZO IfcAnnotation PredefinedType-LINEWORK dimension-extension fine" x1="28.60000228881836" x2="15.300002098083496" y1="74.0999984741211" y2="74.0999984741211"/>
-<line class="GlobalId-3SaSveeU12cuaTA1MobEZO IfcAnnotation PredefinedType-LINEWORK dimension-extension fine" x1="28.60000228881836" x2="15.300002098083496" y1="79.0999984741211" y2="79.0999984741211"/>
-<line class="GlobalId-0Ez0ENT319AfdQ4dlLpFap IfcAnnotation PredefinedType-DIMENSION" x1="21.5" x2="21.5" y1="62.5" y2="59.75"/>
-<text dominant-baseline="baseline" style="font-size: 0;" text-anchor="middle" transform="translate(20.5, 61.125) rotate(-90)">
-    <tspan class="DIMENSION" dy="0em" x="0" y="0">275</tspan>
-  </text>
-<line class="GlobalId-1ifiUJW$r1oRXYxpzc0mW8 IfcAnnotation PredefinedType-DIMENSION" x1="27.700000762939453" x2="64.5" y1="94.55000305175781" y2="94.55000305175781"/>
-<text dominant-baseline="baseline" style="font-size: 0;" text-anchor="middle" transform="translate(46.1000003815, 93.5500030518) rotate(0.0)">
-    <tspan class="DIMENSION" dy="0em" x="0" y="0">3680</tspan>
-  </text>
-<line class="GlobalId-3CGjv3lrfFxfnfiCjdPms5 IfcAnnotation PredefinedType-DIMENSION" x1="104.1500015258789" x2="104.1500015258789" y1="62.75" y2="63.19999694824219"/>
-<text dominant-baseline="baseline" style="font-size: 0;" text-anchor="middle" transform="translate(103.150001526, 62.9749984741) rotate(-90)">
-    <tspan class="DIMENSION" dy="0em" x="0" y="0">45</tspan>
-  </text>
-<line class="GlobalId-31AtPrxevFWwh2cOe0tiUe IfcAnnotation PredefinedType-DIMENSION" x1="123.69999694824219" x2="123.69999694824219" y1="63.19999694824219" y2="69.44999694824219"/>
-<text dominant-baseline="baseline" style="font-size: 0;" text-anchor="middle" transform="translate(122.699996948, 66.3249969482) rotate(-90)">
-    <tspan class="DIMENSION" dy="0em" x="0" y="0">625</tspan>
-  </text>
-<line class="GlobalId-2oDuxl4319EvuKuV7SXDAv IfcAnnotation PredefinedType-DIMENSION" x1="80.25" x2="80.25" y1="88.3499984741211" y2="89.75"/>
-<text dominant-baseline="baseline" style="font-size: 0;" text-anchor="middle" transform="translate(79.25, 89.0499992371) rotate(-90)">
-    <tspan class="DIMENSION" dy="0em" x="0" y="0">140</tspan>
-  </text>
-<line class="GlobalId-3JmGDK3uXEyPVaerjlcz8V IfcAnnotation PredefinedType-DIMENSION" x1="16.30000114440918" x2="16.30000114440918" y1="89.75" y2="96.0"/>
-<text dominant-baseline="baseline" style="font-size: 0;" text-anchor="middle" transform="translate(15.3000011444, 92.875) rotate(-90)">
-    <tspan class="DIMENSION" dy="0em" x="0" y="0">625</tspan>
-  </text>
-<line class="GlobalId-2fZtqYVrj9pwmkg_U1VWUP IfcAnnotation PredefinedType-DIMENSION" x1="73.75" x2="73.75" y1="62.14999771118164" y2="68.39999389648438"/>
-<text dominant-baseline="baseline" style="font-size: 0;" text-anchor="middle" transform="translate(72.75, 65.2749958038) rotate(-90)">
-    <tspan class="DIMENSION" dy="0em" x="0" y="0">625</tspan>
-  </text>
-<line class="GlobalId-0cGecT5Or4Ze8K9Mrq25LD IfcAnnotation PredefinedType-LINEWORK dimension-extension fine" x1="110.0" x2="119.5" y1="62.5" y2="62.5"/>
-<line class="GlobalId-0cGecT5Or4Ze8K9Mrq25LD IfcAnnotation PredefinedType-LINEWORK dimension-extension fine" x1="110.0" x2="119.5" y1="59.75" y2="59.75"/>
-<line class="GlobalId-2hXTTbV_fB7h9OwsoYJZhV IfcAnnotation PredefinedType-DIMENSION" x1="72.5" x2="78.75" y1="15.05000114440918" y2="15.05000114440918"/>
-<text dominant-baseline="baseline" style="font-size: 0;" text-anchor="middle" transform="translate(75.625, 14.05000114440918) rotate(0.0)">
-    <tspan class="DIMENSION" dy="0em" x="0" y="0">625</tspan>
-  </text>
-<line class="GlobalId-0WwMGubt1ARh_Uz_JyXcaU IfcAnnotation PredefinedType-LINEWORK dimension-extension fine" x1="76.25" x2="68.75" y1="86.75" y2="86.75"/>
-<line class="GlobalId-0WwMGubt1ARh_Uz_JyXcaU IfcAnnotation PredefinedType-LINEWORK dimension-extension fine" x1="76.25" x2="68.75" y1="86.69999694824219" y2="86.69999694824219"/>
-<line class="GlobalId-2q2oj2xj565h4sFUoGdbng IfcAnnotation PredefinedType-DIMENSION" x1="42.5" x2="48.75" y1="15.05000114440918" y2="15.05000114440918"/>
-<text dominant-baseline="baseline" style="font-size: 0;" text-anchor="middle" transform="translate(45.625, 14.05000114440918) rotate(0.0)">
-    <tspan class="DIMENSION" dy="0em" x="0" y="0">625</tspan>
-  </text>
-<line class="GlobalId-3thL_Wt8XFpBcXTq1RTN_f IfcAnnotation PredefinedType-LINEWORK dimension-extension fine" x1="28.69999885559082" x2="34.70000076293945" y1="112.55000305175781" y2="112.55000305175781"/>
-<line class="GlobalId-3thL_Wt8XFpBcXTq1RTN_f IfcAnnotation PredefinedType-LINEWORK dimension-extension fine" x1="28.69999885559082" x2="34.70000076293945" y1="87.55000305175781" y2="87.55000305175781"/>
-<line class="GlobalId-2QpFSTQ11A0fUtjWRa1NF6 IfcAnnotation PredefinedType-DIMENSION" x1="11.30000114440918" x2="11.30000114440918" y1="96.0" y2="101.0"/>
-<text dominant-baseline="baseline" style="font-size: 0;" text-anchor="middle" transform="translate(10.3000011444, 98.5) rotate(-90)">
-    <tspan class="DIMENSION" dy="0em" x="0" y="0">500</tspan>
-  </text>
-<line class="GlobalId-1RYQm9o3P4Mx$6ExeEBwkj IfcAnnotation PredefinedType-DIMENSION" x1="78.75" x2="78.75" y1="68.39999389648438" y2="73.39999389648438"/>
-<text dominant-baseline="baseline" style="font-size: 0;" text-anchor="middle" transform="translate(77.75, 70.8999938965) rotate(-90)">
-    <tspan class="DIMENSION" dy="0em" x="0" y="0">500</tspan>
-  </text>
-<line class="GlobalId-19xNa9gDjDCuxQqB3XEvP0 IfcAnnotation PredefinedType-DIMENSION" x1="65.0" x2="66.5" y1="68.64999389648438" y2="68.64999389648438"/>
-<text dominant-baseline="baseline" style="font-size: 0;" text-anchor="middle" transform="translate(65.75, 67.6499938965) rotate(0.0)">
-    <tspan class="DIMENSION" dy="0em" x="0" y="0">150</tspan>
-  </text>
-<line class="GlobalId-0ElzrJBYfBJuYwkiSKeYLd IfcAnnotation PredefinedType-DIMENSION" x1="78.75" x2="85.0" y1="10.05000114440918" y2="10.05000114440918"/>
-<text dominant-baseline="baseline" style="font-size: 0;" text-anchor="middle" transform="translate(81.875, 9.05000114440918) rotate(0.0)">
-    <tspan class="DIMENSION" dy="0em" x="0" y="0">625</tspan>
-  </text>
-<line class="GlobalId-17RASVuJv7zBH3BYOTEG8E IfcAnnotation PredefinedType-DIMENSION" x1="97.5" x2="103.75" y1="15.05000114440918" y2="15.05000114440918"/>
-<text dominant-baseline="baseline" style="font-size: 0;" text-anchor="middle" transform="translate(100.625, 14.05000114440918) rotate(0.0)">
-    <tspan class="DIMENSION" dy="0em" x="0" y="0">625</tspan>
-  </text>
-<line class="GlobalId-1PAdE5TAT2muy1NI1yCCRT IfcAnnotation PredefinedType-DIMENSION" x1="65.5" x2="87.00000762939453" y1="94.55000305175781" y2="94.55000305175781"/>
-<text dominant-baseline="baseline" style="font-size: 0;" text-anchor="middle" transform="translate(76.2500038147, 93.5500030518) rotate(0.0)">
-    <tspan class="DIMENSION" dy="0em" x="0" y="0">2150</tspan>
-  </text>
-<line class="GlobalId-3h9Ls1uaH34R930B9CvFAo IfcAnnotation PredefinedType-LINEWORK dimension-extension fine" x1="87.6500015258789" x2="87.6500015258789" y1="63.19999694824219" y2="67.19999694824219"/>
-<line class="GlobalId-3h9Ls1uaH34R930B9CvFAo IfcAnnotation PredefinedType-LINEWORK dimension-extension fine" x1="89.0" x2="89.0" y1="63.19999694824219" y2="67.19999694824219"/>
-<line class="GlobalId-23O7BdrUrBlvX_Gf_eKJLs IfcAnnotation PredefinedType-LINEWORK dimension-extension fine" x1="85.0" x2="85.0" y1="25.0" y2="14.049997329711914"/>
-<line class="GlobalId-23O7BdrUrBlvX_Gf_eKJLs IfcAnnotation PredefinedType-LINEWORK dimension-extension fine" x1="91.25" x2="91.25" y1="25.0" y2="14.049997329711914"/>
-<line class="GlobalId-2foX9Q2oL2qvhJ9Rfp04Kj IfcAnnotation PredefinedType-DIMENSION" x1="50.10000228881836" x2="50.10000228881836" y1="85.3499984741211" y2="86.75"/>
-<text dominant-baseline="baseline" style="font-size: 0;" text-anchor="middle" transform="translate(49.1000022888, 86.0499992371) rotate(-90)">
-    <tspan class="DIMENSION" dy="0em" x="0" y="0">140</tspan>
-  </text>
-<line class="GlobalId-0urvdZALPDJOhUhQTILOpp IfcAnnotation PredefinedType-DIMENSION" x1="86.0" x2="87.5" y1="68.64999389648438" y2="68.64999389648438"/>
-<text dominant-baseline="baseline" style="font-size: 0;" text-anchor="middle" transform="translate(86.75, 67.6499938965) rotate(0.0)">
-    <tspan class="DIMENSION" dy="0em" x="0" y="0">150</tspan>
-  </text>
-<line class="GlobalId-2GmW2_JIn3LQgl0mEvcNJp IfcAnnotation PredefinedType-DIMENSION" x1="27.700000762939453" x2="28.69999885559082" y1="84.04999542236328" y2="84.04999542236328"/>
-<text dominant-baseline="baseline" style="font-size: 0;" text-anchor="middle" transform="translate(28.1999998093, 83.0499954224) rotate(0.0)">
-    <tspan class="DIMENSION" dy="0em" x="0" y="0">100</tspan>
-  </text>
-<line class="GlobalId-2aS9k41vH2dh2Phc8sl_TK IfcAnnotation PredefinedType-DIMENSION" x1="63.500003814697266" x2="63.60000228881836" y1="92.75" y2="92.75"/>
-<text dominant-baseline="baseline" style="font-size: 0;" text-anchor="middle" transform="translate(63.5500030518, 91.75) rotate(0.0)">
-    <tspan class="DIMENSION" dy="0em" x="0" y="0">10</tspan>
-  </text>
-<line class="GlobalId-1Yjztz_Z17MxpoDKalw30G IfcAnnotation PredefinedType-DIMENSION" x1="11.30000114440918" x2="11.30000114440918" y1="79.0999984741211" y2="85.3499984741211"/>
+<line class="GlobalId-0ZGW98yF152wMBm5CMx2Gp IfcAnnotation PredefinedType-DIMENSION" x1="11.30000114440918" x2="11.30000114440918" y1="79.0999984741211" y2="85.3499984741211"/>
 <text dominant-baseline="baseline" style="font-size: 0;" text-anchor="middle" transform="translate(10.3000011444, 82.2249984741) rotate(-90)">
     <tspan class="DIMENSION" dy="0em" x="0" y="0">625</tspan>
   </text>
-<line class="GlobalId-10xM1TKFH4celVP3Dzwoln IfcAnnotation PredefinedType-DIMENSION" x1="103.75" x2="110.0" y1="10.05000114440918" y2="10.05000114440918"/>
-<text dominant-baseline="baseline" style="font-size: 0;" text-anchor="middle" transform="translate(106.875, 9.05000114440918) rotate(0.0)">
+<line class="GlobalId-1fAo506fzEFh9SrqpN_dyv IfcAnnotation PredefinedType-LINEWORK dimension-extension fine" x1="61.25" x2="61.25" y1="25.0" y2="9.049997329711914"/>
+<line class="GlobalId-1fAo506fzEFh9SrqpN_dyv IfcAnnotation PredefinedType-LINEWORK dimension-extension fine" x1="67.5" x2="67.5" y1="25.0" y2="9.049997329711914"/>
+<line class="GlobalId-1KGMI$Wyn2zRdGpWpEHNag IfcAnnotation PredefinedType-LINEWORK dimension-extension fine" x1="27.35000228881836" x2="10.300002098083496" y1="106.0" y2="106.0"/>
+<line class="GlobalId-1KGMI$Wyn2zRdGpWpEHNag IfcAnnotation PredefinedType-LINEWORK dimension-extension fine" x1="27.35000228881836" x2="10.300002098083496" y1="112.25" y2="112.25"/>
+<line class="GlobalId-2$NjAGpIb2gwnzkoxTx0xW IfcAnnotation PredefinedType-LINEWORK dimension-extension fine" x1="111.30000305175781" x2="111.30000305175781" y1="63.19999694824219" y2="67.19999694824219"/>
+<line class="GlobalId-2$NjAGpIb2gwnzkoxTx0xW IfcAnnotation PredefinedType-LINEWORK dimension-extension fine" x1="112.6500015258789" x2="112.6500015258789" y1="63.19999694824219" y2="67.19999694824219"/>
+<line class="GlobalId-2rbpuijMfCVvjrHdgPwMUc IfcAnnotation PredefinedType-LINEWORK dimension-extension fine" x1="27.35000228881836" x2="10.300002098083496" y1="69.0999984741211" y2="69.0999984741211"/>
+<line class="GlobalId-2rbpuijMfCVvjrHdgPwMUc IfcAnnotation PredefinedType-LINEWORK dimension-extension fine" x1="27.35000228881836" x2="10.300002098083496" y1="74.0999984741211" y2="74.0999984741211"/>
+<line class="GlobalId-1DnQfd27j41QimhlQAdZLf IfcAnnotation PredefinedType-LINEWORK dimension-extension fine" x1="30.0" x2="20.500001907348633" y1="62.5" y2="62.5"/>
+<line class="GlobalId-1DnQfd27j41QimhlQAdZLf IfcAnnotation PredefinedType-LINEWORK dimension-extension fine" x1="30.0" x2="20.500001907348633" y1="59.75" y2="59.75"/>
+<line class="GlobalId-1s23z6StX6PBKq0jMo$aP$ IfcAnnotation PredefinedType-DIMENSION" x1="123.69999694824219" x2="123.69999694824219" y1="63.19999694824219" y2="69.44999694824219"/>
+<text dominant-baseline="baseline" style="font-size: 0;" text-anchor="middle" transform="translate(122.699996948, 66.3249969482) rotate(-90)">
     <tspan class="DIMENSION" dy="0em" x="0" y="0">625</tspan>
   </text>
-<line class="GlobalId-3fg1Vrw15EP97uedwzrzxZ IfcAnnotation PredefinedType-LINEWORK dimension-extension fine" x1="61.25" x2="61.25" y1="25.0" y2="9.049997329711914"/>
-<line class="GlobalId-3fg1Vrw15EP97uedwzrzxZ IfcAnnotation PredefinedType-LINEWORK dimension-extension fine" x1="67.5" x2="67.5" y1="25.0" y2="9.049997329711914"/>
-<line class="GlobalId-0QggIzZE9AAPAo71XOgxVD IfcAnnotation PredefinedType-LINEWORK dimension-extension fine" x1="111.30000305175781" x2="111.30000305175781" y1="63.19999694824219" y2="67.19999694824219"/>
-<line class="GlobalId-0QggIzZE9AAPAo71XOgxVD IfcAnnotation PredefinedType-LINEWORK dimension-extension fine" x1="112.6500015258789" x2="112.6500015258789" y1="63.19999694824219" y2="67.19999694824219"/>
-<line class="GlobalId-3yLdykqy52cvwGDP0snUEg IfcAnnotation PredefinedType-LINEWORK dimension-extension fine" x1="46.10000228881836" x2="38.60000228881836" y1="86.75" y2="86.75"/>
-<line class="GlobalId-3yLdykqy52cvwGDP0snUEg IfcAnnotation PredefinedType-LINEWORK dimension-extension fine" x1="46.10000228881836" x2="38.60000228881836" y1="86.14999389648438" y2="86.14999389648438"/>
-<line class="GlobalId-0ZK6GFhA15d8rimrhGEbFU IfcAnnotation PredefinedType-DIMENSION" x1="128.6999969482422" x2="128.6999969482422" y1="69.44999694824219" y2="74.44999694824219"/>
-<text dominant-baseline="baseline" style="font-size: 0;" text-anchor="middle" transform="translate(127.699996948, 71.9499969482) rotate(-90)">
-    <tspan class="DIMENSION" dy="0em" x="0" y="0">500</tspan>
+<line class="GlobalId-0W0M1$alv2B8YTVVwwSbJK IfcAnnotation PredefinedType-DIMENSION dimension-label-outside" x1="52.60000228881836" x2="52.60000228881836" y1="88.95000457763672" y2="88.3499984741211"/>
+<text dominant-baseline="baseline" style="font-size: 0;" text-anchor="middle" transform="translate(51.6000022888, 85.3499984741) rotate(-90)">
+    <tspan class="DIMENSION" dy="0em" x="0" y="0">60</tspan>
   </text>
-<line class="GlobalId-0SKVOQTOHCshz0sdBBJFCl IfcAnnotation PredefinedType-LINEWORK dimension-extension fine" x1="86.0" x2="86.0" y1="89.75" y2="97.25"/>
-<line class="GlobalId-0SKVOQTOHCshz0sdBBJFCl IfcAnnotation PredefinedType-LINEWORK dimension-extension fine" x1="87.5" x2="87.5" y1="89.75" y2="97.25"/>
-<line class="GlobalId-3X1FjUJzn18w0d2rixrEbc IfcAnnotation PredefinedType-LINEWORK dimension-extension fine" x1="30.0" x2="20.500001907348633" y1="62.5" y2="62.5"/>
-<line class="GlobalId-3X1FjUJzn18w0d2rixrEbc IfcAnnotation PredefinedType-LINEWORK dimension-extension fine" x1="30.0" x2="20.500001907348633" y1="59.75" y2="59.75"/>
-<line class="GlobalId-06G1FQEp13AuS5xUzFdUBZ IfcAnnotation PredefinedType-DIMENSION" x1="48.75" x2="55.0" y1="10.05000114440918" y2="10.05000114440918"/>
-<text dominant-baseline="baseline" style="font-size: 0;" text-anchor="middle" transform="translate(51.875, 9.05000114440918) rotate(0.0)">
-    <tspan class="DIMENSION" dy="0em" x="0" y="0">625</tspan>
-  </text>
-<line class="GlobalId-0nMCxORlnFJhYcMWKx_gOv IfcAnnotation PredefinedType-DIMENSION" x1="123.69999694824219" x2="123.69999694824219" y1="74.44999694824219" y2="79.44999694824219"/>
-<text dominant-baseline="baseline" style="font-size: 0;" text-anchor="middle" transform="translate(122.699996948, 76.9499969482) rotate(-90)">
-    <tspan class="DIMENSION" dy="0em" x="0" y="0">500</tspan>
-  </text>
-<line class="GlobalId-0rEzZ0SZj3LQVkM9ncntx1 IfcAnnotation PredefinedType-LINEWORK dimension-extension fine" x1="36.25" x2="36.25" y1="25.0" y2="9.049997329711914"/>
-<line class="GlobalId-0rEzZ0SZj3LQVkM9ncntx1 IfcAnnotation PredefinedType-LINEWORK dimension-extension fine" x1="42.5" x2="42.5" y1="25.0" y2="9.049997329711914"/>
-<line class="GlobalId-3Oknvjw0b8A8s72mBa$8$F IfcAnnotation PredefinedType-DIMENSION" x1="16.30000114440918" x2="16.30000114440918" y1="101.0" y2="106.0"/>
-<text dominant-baseline="baseline" style="font-size: 0;" text-anchor="middle" transform="translate(15.3000011444, 103.5) rotate(-90)">
-    <tspan class="DIMENSION" dy="0em" x="0" y="0">500</tspan>
-  </text>
-<line class="GlobalId-0KB5NEeRT1T8UY5klGgLea IfcAnnotation PredefinedType-DIMENSION" x1="65.5" x2="66.5" y1="81.04999542236328" y2="81.04999542236328"/>
+<line class="GlobalId-3y2aHjQAjCtQyX8vwOi8zI IfcAnnotation PredefinedType-LINEWORK dimension-extension fine" x1="65.0" x2="65.0" y1="89.75" y2="97.25"/>
+<line class="GlobalId-3y2aHjQAjCtQyX8vwOi8zI IfcAnnotation PredefinedType-LINEWORK dimension-extension fine" x1="66.5" x2="66.5" y1="89.75" y2="97.25"/>
+<line class="GlobalId-0y$QgkkRn1hw3Y1HpJ5R5L IfcAnnotation PredefinedType-LINEWORK dimension-extension fine" x1="27.35000228881836" x2="15.300002098083496" y1="89.75" y2="89.75"/>
+<line class="GlobalId-0y$QgkkRn1hw3Y1HpJ5R5L IfcAnnotation PredefinedType-LINEWORK dimension-extension fine" x1="27.35000228881836" x2="15.300002098083496" y1="96.0" y2="96.0"/>
+<line class="GlobalId-23jaOyND93Qx9MQjEkemvC IfcAnnotation PredefinedType-DIMENSION" x1="65.5" x2="66.5" y1="81.04999542236328" y2="81.04999542236328"/>
 <text dominant-baseline="baseline" style="font-size: 0;" text-anchor="middle" transform="translate(66, 80.0499954224) rotate(0.0)">
     <tspan class="DIMENSION" dy="0em" x="0" y="0">100</tspan>
   </text>
-<line class="GlobalId-124TKdybzCX9sdZfF2tqXd IfcAnnotation PredefinedType-LINEWORK dimension-extension fine" x1="28.60000228881836" x2="15.300002098083496" y1="89.75" y2="89.75"/>
-<line class="GlobalId-124TKdybzCX9sdZfF2tqXd IfcAnnotation PredefinedType-LINEWORK dimension-extension fine" x1="28.60000228881836" x2="15.300002098083496" y1="96.0" y2="96.0"/>
-<line class="GlobalId-2gAyxqaqXADf9HNKIr6pGD IfcAnnotation PredefinedType-LINEWORK dimension-extension fine" x1="76.25" x2="79.75" y1="79.6500015258789" y2="79.6500015258789"/>
-<line class="GlobalId-2gAyxqaqXADf9HNKIr6pGD IfcAnnotation PredefinedType-LINEWORK dimension-extension fine" x1="76.25" x2="79.75" y1="85.9000015258789" y2="85.9000015258789"/>
-<line class="GlobalId-2zSmYA5xvFReMx8ZcQL5Lo IfcAnnotation PredefinedType-DIMENSION" x1="55.0" x2="61.25" y1="15.05000114440918" y2="15.05000114440918"/>
-<text dominant-baseline="baseline" style="font-size: 0;" text-anchor="middle" transform="translate(58.125, 14.05000114440918) rotate(0.0)">
-    <tspan class="DIMENSION" dy="0em" x="0" y="0">625</tspan>
-  </text>
-<line class="GlobalId-1LQLDEx9514fS5JVqvlyTQ IfcAnnotation PredefinedType-LINEWORK dimension-extension fine" x1="91.25" x2="91.25" y1="25.0" y2="9.049997329711914"/>
-<line class="GlobalId-1LQLDEx9514fS5JVqvlyTQ IfcAnnotation PredefinedType-LINEWORK dimension-extension fine" x1="97.5" x2="97.5" y1="25.0" y2="9.049997329711914"/>
-<line class="GlobalId-0hDfw3VxDA8xEflpGcM_jh IfcAnnotation PredefinedType-DIMENSION" x1="50.10000228881836" x2="50.10000228881836" y1="88.3499984741211" y2="89.75"/>
+<line class="GlobalId-1BZNzXMjnE6uxtmQApr6pO IfcAnnotation PredefinedType-LINEWORK dimension-extension fine" x1="91.25" x2="91.25" y1="25.0" y2="9.049997329711914"/>
+<line class="GlobalId-1BZNzXMjnE6uxtmQApr6pO IfcAnnotation PredefinedType-LINEWORK dimension-extension fine" x1="97.5" x2="97.5" y1="25.0" y2="9.049997329711914"/>
+<line class="GlobalId-0MZCL5FQn2nA91Wn3fknMo IfcAnnotation PredefinedType-DIMENSION" x1="50.10000228881836" x2="50.10000228881836" y1="88.3499984741211" y2="89.75"/>
 <text dominant-baseline="baseline" style="font-size: 0;" text-anchor="middle" transform="translate(49.1000022888, 89.0499992371) rotate(-90)">
     <tspan class="DIMENSION" dy="0em" x="0" y="0">140</tspan>
   </text>
-<line class="GlobalId-2bHYYYnCjEbQHdjlNEOwgN IfcAnnotation PredefinedType-DIMENSION" x1="80.25" x2="80.25" y1="62.75" y2="62.14999771118164"/>
-<text dominant-baseline="baseline" style="font-size: 0;" text-anchor="middle" transform="translate(79.25, 62.4499988556) rotate(-90)">
-    <tspan class="DIMENSION" dy="0em" x="0" y="0">60</tspan>
+<line class="GlobalId-3NCRrq5lHCAf8glykwsJ9e IfcAnnotation PredefinedType-DIMENSION" x1="27.35000228881836" x2="28.69999885559082" y1="65.8499984741211" y2="65.8499984741211"/>
+<text dominant-baseline="baseline" style="font-size: 0;" text-anchor="middle" transform="translate(28.0250005722, 64.8499984741) rotate(0.0)">
+    <tspan class="DIMENSION" dy="0em" x="0" y="0">135</tspan>
   </text>
-<line class="GlobalId-18NX1QiZHDkO5Eph$y9qjT IfcAnnotation PredefinedType-DIMENSION" x1="63.500003814697266" x2="64.5" y1="84.04999542236328" y2="84.04999542236328"/>
-<text dominant-baseline="baseline" style="font-size: 0;" text-anchor="middle" transform="translate(64.0000019073, 83.0499954224) rotate(0.0)">
-    <tspan class="DIMENSION" dy="0em" x="0" y="0">100</tspan>
-  </text>
-<line class="GlobalId-1luA5IRFnDbxbAIAueeRzb IfcAnnotation PredefinedType-DIMENSION" x1="118.5" x2="118.5" y1="62.5" y2="59.75"/>
-<text dominant-baseline="baseline" style="font-size: 0;" text-anchor="middle" transform="translate(117.5, 61.125) rotate(-90)">
-    <tspan class="DIMENSION" dy="0em" x="0" y="0">275</tspan>
-  </text>
-<line class="GlobalId-1_r5eedZr9HPoLaxnojk61 IfcAnnotation PredefinedType-DIMENSION" x1="86.0" x2="87.00000762939453" y1="81.04999542236328" y2="81.04999542236328"/>
+<line class="GlobalId-1oNkX5pSX7aguSKECk$7T1 IfcAnnotation PredefinedType-DIMENSION" x1="86.0" x2="87.00000762939453" y1="81.04999542236328" y2="81.04999542236328"/>
 <text dominant-baseline="baseline" style="font-size: 0;" text-anchor="middle" transform="translate(86.5000038147, 80.0499954224) rotate(0.0)">
     <tspan class="DIMENSION" dy="0em" x="0" y="0">100</tspan>
   </text>
-<line class="GlobalId-176RU5F25BkhJPB1hOSvU7 IfcAnnotation PredefinedType-LINEWORK dimension-extension fine" x1="27.700000762939453" x2="27.700000762939453" y1="87.55000305175781" y2="95.55000305175781"/>
-<line class="GlobalId-176RU5F25BkhJPB1hOSvU7 IfcAnnotation PredefinedType-LINEWORK dimension-extension fine" x1="64.5" x2="64.5" y1="87.55000305175781" y2="95.55000305175781"/>
-<line class="GlobalId-1WQt7AC2v59Og13SnZSVV$ IfcAnnotation PredefinedType-LINEWORK dimension-extension fine" x1="65.0" x2="65.0" y1="62.14999771118164" y2="69.64999389648438"/>
-<line class="GlobalId-1WQt7AC2v59Og13SnZSVV$ IfcAnnotation PredefinedType-LINEWORK dimension-extension fine" x1="66.5" x2="66.5" y1="62.14999771118164" y2="69.64999389648438"/>
-<line class="GlobalId-2htM1HrhDFruykLdU2BdeW IfcAnnotation PredefinedType-LINEWORK dimension-extension fine" x1="28.60000228881836" x2="28.60000228881836" y1="62.849998474121094" y2="66.8499984741211"/>
-<line class="GlobalId-2htM1HrhDFruykLdU2BdeW IfcAnnotation PredefinedType-LINEWORK dimension-extension fine" x1="28.69999885559082" x2="28.69999885559082" y1="62.849998474121094" y2="66.8499984741211"/>
-<line class="GlobalId-2OZt98NFz01QV_65K1NJHx IfcAnnotation PredefinedType-DIMENSION" x1="28.69999885559082" x2="30.0" y1="39.75" y2="39.75"/>
+<line class="GlobalId-0PCiPneiz1UxiUoQmQn2kl IfcAnnotation PredefinedType-LINEWORK dimension-extension fine" x1="27.35000228881836" x2="27.35000228881836" y1="89.75" y2="93.75"/>
+<line class="GlobalId-0PCiPneiz1UxiUoQmQn2kl IfcAnnotation PredefinedType-LINEWORK dimension-extension fine" x1="28.69999885559082" x2="28.69999885559082" y1="89.75" y2="93.75"/>
+<line class="GlobalId-0Ydrk5h9LCqB5PvqFf2LrY IfcAnnotation PredefinedType-LINEWORK dimension-extension fine" x1="65.0" x2="65.0" y1="62.14999771118164" y2="69.64999389648438"/>
+<line class="GlobalId-0Ydrk5h9LCqB5PvqFf2LrY IfcAnnotation PredefinedType-LINEWORK dimension-extension fine" x1="66.5" x2="66.5" y1="62.14999771118164" y2="69.64999389648438"/>
+<line class="GlobalId-0uE1H82Vf0MefoI1em7Mto IfcAnnotation PredefinedType-LINEWORK dimension-extension fine" x1="27.35000228881836" x2="15.300002098083496" y1="74.0999984741211" y2="74.0999984741211"/>
+<line class="GlobalId-0uE1H82Vf0MefoI1em7Mto IfcAnnotation PredefinedType-LINEWORK dimension-extension fine" x1="27.35000228881836" x2="15.300002098083496" y1="79.0999984741211" y2="79.0999984741211"/>
+<line class="GlobalId-3rjPU_lv1ASOkzNKfF4cQi IfcAnnotation PredefinedType-LINEWORK dimension-extension fine" x1="97.5" x2="97.5" y1="25.0" y2="14.049997329711914"/>
+<line class="GlobalId-3rjPU_lv1ASOkzNKfF4cQi IfcAnnotation PredefinedType-LINEWORK dimension-extension fine" x1="103.75" x2="103.75" y1="25.0" y2="14.049997329711914"/>
+<line class="GlobalId-2qGrZHXpP0l85PHFrYeGOq IfcAnnotation PredefinedType-DIMENSION" x1="28.69999885559082" x2="30.0" y1="39.75" y2="39.75"/>
 <text dominant-baseline="baseline" style="font-size: 0;" text-anchor="middle" transform="translate(29.3499994278, 38.75) rotate(0.0)">
     <tspan class="DIMENSION" dy="0em" x="0" y="0">130</tspan>
   </text>
-<line class="GlobalId-2olTXebhvDcxw8uvJmzFXj IfcAnnotation PredefinedType-LINEWORK dimension-extension fine" x1="97.5" x2="97.5" y1="25.0" y2="14.049997329711914"/>
-<line class="GlobalId-2olTXebhvDcxw8uvJmzFXj IfcAnnotation PredefinedType-LINEWORK dimension-extension fine" x1="103.75" x2="103.75" y1="25.0" y2="14.049997329711914"/>
-<line class="GlobalId-2M0dYdxXv4XBzCBmpJ1SUk IfcAnnotation PredefinedType-DIMENSION" x1="80.25" x2="80.25" y1="112.25" y2="112.55000305175781"/>
-<text dominant-baseline="baseline" style="font-size: 0;" text-anchor="middle" transform="translate(79.25, 112.400001526) rotate(-90)">
-    <tspan class="DIMENSION" dy="0em" x="0" y="0">30</tspan>
-  </text>
-<line class="GlobalId-0e04FMp5952O$v23606wTD IfcAnnotation PredefinedType-DIMENSION dimension-label-outside" x1="118.15000915527344" x2="118.15000915527344" y1="80.94999694824219" y2="80.25"/>
+<line class="GlobalId-071_XUFYT66xDDHGeFPzAm IfcAnnotation PredefinedType-DIMENSION dimension-label-outside" x1="118.15000915527344" x2="118.15000915527344" y1="80.94999694824219" y2="80.25"/>
 <text dominant-baseline="baseline" style="font-size: 0;" text-anchor="middle" transform="translate(117.150009155, 77.25) rotate(-90)">
     <tspan class="DIMENSION" dy="0em" x="0" y="0">70</tspan>
   </text>
-<line class="GlobalId-01k9ImUar92QOlwX4FIReq IfcAnnotation PredefinedType-LINEWORK dimension-extension fine" x1="112.6500015258789" x2="124.70000457763672" y1="63.19999694824219" y2="63.19999694824219"/>
-<line class="GlobalId-01k9ImUar92QOlwX4FIReq IfcAnnotation PredefinedType-LINEWORK dimension-extension fine" x1="112.6500015258789" x2="124.70000457763672" y1="69.44999694824219" y2="69.44999694824219"/>
-<line class="GlobalId-3LWShk7qvFgf3psi75_6LO IfcAnnotation PredefinedType-DIMENSION" x1="33.70000076293945" x2="33.70000076293945" y1="112.55000305175781" y2="87.55000305175781"/>
-<text dominant-baseline="baseline" style="font-size: 0;" text-anchor="middle" transform="translate(32.7000007629, 100.050003052) rotate(-90)">
-    <tspan class="DIMENSION" dy="0em" x="0" y="0">2500</tspan>
+<line class="GlobalId-2c8tcvKVzCkAfaDtCddzWx IfcAnnotation PredefinedType-DIMENSION" x1="80.25" x2="80.25" y1="88.3499984741211" y2="89.75"/>
+<text dominant-baseline="baseline" style="font-size: 0;" text-anchor="middle" transform="translate(79.25, 89.0499992371) rotate(-90)">
+    <tspan class="DIMENSION" dy="0em" x="0" y="0">140</tspan>
   </text>
-<line class="GlobalId-2g23R10uX8o9Hd3YopQ9x7 IfcAnnotation PredefinedType-DIMENSION" x1="87.6500015258789" x2="89.0" y1="66.19999694824219" y2="66.19999694824219"/>
-<text dominant-baseline="baseline" style="font-size: 0;" text-anchor="middle" transform="translate(88.3250007629, 65.1999969482) rotate(0.0)">
-    <tspan class="DIMENSION" dy="0em" x="0" y="0">135</tspan>
+<line class="GlobalId-3wftxjf4H1_8z_9pY8RBtd IfcAnnotation PredefinedType-DIMENSION" x1="73.75" x2="73.75" y1="62.14999771118164" y2="68.39999389648438"/>
+<text dominant-baseline="baseline" style="font-size: 0;" text-anchor="middle" transform="translate(72.75, 65.2749958038) rotate(-90)">
+    <tspan class="DIMENSION" dy="0em" x="0" y="0">625</tspan>
   </text>
-<line class="GlobalId-3Kl1suXhH0oh$x75gyJj1G IfcAnnotation PredefinedType-DIMENSION" x1="16.30000114440918" x2="16.30000114440918" y1="62.849998474121094" y2="69.0999984741211"/>
+<line class="GlobalId-28p8i4rC5BQ87F7NF5Z3nv IfcAnnotation PredefinedType-DIMENSION" x1="16.30000114440918" x2="16.30000114440918" y1="62.849998474121094" y2="69.0999984741211"/>
 <text dominant-baseline="baseline" style="font-size: 0;" text-anchor="middle" transform="translate(15.3000011444, 65.9749984741) rotate(-90)">
     <tspan class="DIMENSION" dy="0em" x="0" y="0">625</tspan>
   </text>
-<line class="GlobalId-0HrO8FS1HEEe_6bTDJ3Us5 IfcAnnotation PredefinedType-LINEWORK dimension-extension fine" x1="42.5" x2="42.5" y1="25.0" y2="14.049997329711914"/>
-<line class="GlobalId-0HrO8FS1HEEe_6bTDJ3Us5 IfcAnnotation PredefinedType-LINEWORK dimension-extension fine" x1="48.75" x2="48.75" y1="25.0" y2="14.049997329711914"/>
-<line class="GlobalId-2yh$3qmOLD9xF60Xci2DEX IfcAnnotation PredefinedType-LINEWORK dimension-extension fine" x1="112.6500015258789" x2="129.6999969482422" y1="69.44999694824219" y2="69.44999694824219"/>
-<line class="GlobalId-2yh$3qmOLD9xF60Xci2DEX IfcAnnotation PredefinedType-LINEWORK dimension-extension fine" x1="112.6500015258789" x2="129.6999969482422" y1="74.44999694824219" y2="74.44999694824219"/>
-<line class="GlobalId-32YDQzKej7qQSGHH39rALb IfcAnnotation PredefinedType-LINEWORK dimension-extension fine" x1="46.10000228881836" x2="53.60000228881836" y1="88.95000457763672" y2="88.95000457763672"/>
-<line class="GlobalId-32YDQzKej7qQSGHH39rALb IfcAnnotation PredefinedType-LINEWORK dimension-extension fine" x1="46.10000228881836" x2="53.60000228881836" y1="88.3499984741211" y2="88.3499984741211"/>
-<line class="GlobalId-1wfKoc72HFChsHqWPD$71L IfcAnnotation PredefinedType-DIMENSION" x1="104.1500015258789" x2="104.1500015258789" y1="79.44999694824219" y2="80.94999694824219"/>
+<line class="GlobalId-2LywdKIJ9CSxUxXhLO1P8V IfcAnnotation PredefinedType-LINEWORK dimension-extension fine" x1="46.10000228881836" x2="38.60000228881836" y1="86.75" y2="86.75"/>
+<line class="GlobalId-2LywdKIJ9CSxUxXhLO1P8V IfcAnnotation PredefinedType-LINEWORK dimension-extension fine" x1="46.10000228881836" x2="38.60000228881836" y1="86.14999389648438" y2="86.14999389648438"/>
+<line class="GlobalId-0qPGHDXKf9SRkMf8ns3afm IfcAnnotation PredefinedType-DIMENSION" x1="72.5" x2="78.75" y1="15.05000114440918" y2="15.05000114440918"/>
+<text dominant-baseline="baseline" style="font-size: 0;" text-anchor="middle" transform="translate(75.625, 14.05000114440918) rotate(0.0)">
+    <tspan class="DIMENSION" dy="0em" x="0" y="0">625</tspan>
+  </text>
+<line class="GlobalId-0fiksOcgD1UwRmTLQa6xZo IfcAnnotation PredefinedType-LINEWORK dimension-extension fine" x1="42.5" x2="42.5" y1="25.0" y2="14.049997329711914"/>
+<line class="GlobalId-0fiksOcgD1UwRmTLQa6xZo IfcAnnotation PredefinedType-LINEWORK dimension-extension fine" x1="48.75" x2="48.75" y1="25.0" y2="14.049997329711914"/>
+<line class="GlobalId-0Y0UfzAdnD29d2wJ3WFhzq IfcAnnotation PredefinedType-DIMENSION" x1="104.1500015258789" x2="104.1500015258789" y1="79.44999694824219" y2="80.94999694824219"/>
 <text dominant-baseline="baseline" style="font-size: 0;" text-anchor="middle" transform="translate(103.150001526, 80.1999969482) rotate(-90)">
     <tspan class="DIMENSION" dy="0em" x="0" y="0">150</tspan>
   </text>
-<line class="GlobalId-27wFVO55HEfv0x1tF9zYq4 IfcAnnotation PredefinedType-LINEWORK dimension-extension fine" x1="28.60000228881836" x2="10.300002098083496" y1="96.0" y2="96.0"/>
-<line class="GlobalId-27wFVO55HEfv0x1tF9zYq4 IfcAnnotation PredefinedType-LINEWORK dimension-extension fine" x1="28.60000228881836" x2="10.300002098083496" y1="101.0" y2="101.0"/>
-<line class="GlobalId-33F2dUhhv76PdkQCCpko$p IfcAnnotation PredefinedType-DIMENSION" x1="61.25" x2="67.5" y1="10.05000114440918" y2="10.05000114440918"/>
+<line class="GlobalId-2E02_6o051f9z0B0pHIBfk IfcAnnotation PredefinedType-LINEWORK dimension-extension fine" x1="86.0" x2="86.0" y1="89.75" y2="97.25"/>
+<line class="GlobalId-2E02_6o051f9z0B0pHIBfk IfcAnnotation PredefinedType-LINEWORK dimension-extension fine" x1="87.5" x2="87.5" y1="89.75" y2="97.25"/>
+<line class="GlobalId-0fnIFPc$jCTOvQ0sN$jzMq IfcAnnotation PredefinedType-LINEWORK dimension-extension fine" x1="65.5" x2="65.5" y1="87.55000305175781" y2="95.55000305175781"/>
+<line class="GlobalId-0fnIFPc$jCTOvQ0sN$jzMq IfcAnnotation PredefinedType-LINEWORK dimension-extension fine" x1="87.00000762939453" x2="87.00000762939453" y1="87.55000305175781" y2="95.55000305175781"/>
+<line class="GlobalId-1vfDYH4ZD31g6lVzNz1mBJ IfcAnnotation PredefinedType-DIMENSION" x1="78.75" x2="78.75" y1="68.39999389648438" y2="73.39999389648438"/>
+<text dominant-baseline="baseline" style="font-size: 0;" text-anchor="middle" transform="translate(77.75, 70.8999938965) rotate(-90)">
+    <tspan class="DIMENSION" dy="0em" x="0" y="0">500</tspan>
+  </text>
+<line class="GlobalId-1Sgkty4gTDQ9YQ0qsSGnJt IfcAnnotation PredefinedType-DIMENSION" x1="65.0" x2="66.5" y1="68.64999389648438" y2="68.64999389648438"/>
+<text dominant-baseline="baseline" style="font-size: 0;" text-anchor="middle" transform="translate(65.75, 67.6499938965) rotate(0.0)">
+    <tspan class="DIMENSION" dy="0em" x="0" y="0">150</tspan>
+  </text>
+<line class="GlobalId-0XhMWp5HzDSQSZHkKhTxcO IfcAnnotation PredefinedType-DIMENSION" x1="78.75" x2="85.0" y1="10.05000114440918" y2="10.05000114440918"/>
+<text dominant-baseline="baseline" style="font-size: 0;" text-anchor="middle" transform="translate(81.875, 9.05000114440918) rotate(0.0)">
+    <tspan class="DIMENSION" dy="0em" x="0" y="0">625</tspan>
+  </text>
+<line class="GlobalId-0tP7Mc7zPFSwnFi_yOLaEV IfcAnnotation PredefinedType-LINEWORK dimension-extension fine" x1="48.75" x2="48.75" y1="25.0" y2="9.049997329711914"/>
+<line class="GlobalId-0tP7Mc7zPFSwnFi_yOLaEV IfcAnnotation PredefinedType-LINEWORK dimension-extension fine" x1="55.0" x2="55.0" y1="25.0" y2="9.049997329711914"/>
+<line class="GlobalId-2NHd$AHhT0Qgj$cTgalWR2 IfcAnnotation PredefinedType-DIMENSION" x1="97.5" x2="103.75" y1="15.05000114440918" y2="15.05000114440918"/>
+<text dominant-baseline="baseline" style="font-size: 0;" text-anchor="middle" transform="translate(100.625, 14.05000114440918) rotate(0.0)">
+    <tspan class="DIMENSION" dy="0em" x="0" y="0">625</tspan>
+  </text>
+<line class="GlobalId-21yr2jfs97QBhSEOVYpbDO IfcAnnotation PredefinedType-DIMENSION" x1="50.10000228881836" x2="50.10000228881836" y1="85.3499984741211" y2="86.75"/>
+<text dominant-baseline="baseline" style="font-size: 0;" text-anchor="middle" transform="translate(49.1000022888, 86.0499992371) rotate(-90)">
+    <tspan class="DIMENSION" dy="0em" x="0" y="0">140</tspan>
+  </text>
+<line class="GlobalId-1ybsoU5wHF7wQN_ibaZti0 IfcAnnotation PredefinedType-DIMENSION" x1="110.0" x2="111.30000305175781" y1="36.25" y2="36.25"/>
+<text dominant-baseline="baseline" style="font-size: 0;" text-anchor="middle" transform="translate(110.650001526, 35.25) rotate(0.0)">
+    <tspan class="DIMENSION" dy="0em" x="0" y="0">130</tspan>
+  </text>
+<line class="GlobalId-0Kx_HZ2pX9$fU3YL_7fV6Y IfcAnnotation PredefinedType-LINEWORK dimension-extension fine" x1="63.500003814697266" x2="63.500003814697266" y1="89.75" y2="93.75"/>
+<line class="GlobalId-0Kx_HZ2pX9$fU3YL_7fV6Y IfcAnnotation PredefinedType-LINEWORK dimension-extension fine" x1="64.8499984741211" x2="64.8499984741211" y1="89.75" y2="93.75"/>
+<line class="GlobalId-1frecrL0vF$9DjhncnSZ2Y IfcAnnotation PredefinedType-LINEWORK dimension-extension fine" x1="76.25" x2="79.75" y1="79.6500015258789" y2="79.6500015258789"/>
+<line class="GlobalId-1frecrL0vF$9DjhncnSZ2Y IfcAnnotation PredefinedType-LINEWORK dimension-extension fine" x1="76.25" x2="79.75" y1="85.9000015258789" y2="85.9000015258789"/>
+<line class="GlobalId-2WuokhmgL5hfUxVguRag3X IfcAnnotation PredefinedType-LINEWORK dimension-extension fine" x1="27.35000228881836" x2="10.300002098083496" y1="79.0999984741211" y2="79.0999984741211"/>
+<line class="GlobalId-2WuokhmgL5hfUxVguRag3X IfcAnnotation PredefinedType-LINEWORK dimension-extension fine" x1="27.35000228881836" x2="10.300002098083496" y1="85.3499984741211" y2="85.3499984741211"/>
+<line class="GlobalId-0YZpF9Hwb6WeQeb3yyxKHF IfcAnnotation PredefinedType-LINEWORK dimension-extension fine" x1="65.5" x2="65.5" y1="87.55000305175781" y2="80.05000305175781"/>
+<line class="GlobalId-0YZpF9Hwb6WeQeb3yyxKHF IfcAnnotation PredefinedType-LINEWORK dimension-extension fine" x1="66.5" x2="66.5" y1="87.55000305175781" y2="80.05000305175781"/>
+<line class="GlobalId-1Tvgy6455B1BK1ZezGob1Q IfcAnnotation PredefinedType-DIMENSION" x1="27.700000762939453" x2="28.69999885559082" y1="84.04999542236328" y2="84.04999542236328"/>
+<text dominant-baseline="baseline" style="font-size: 0;" text-anchor="middle" transform="translate(28.1999998093, 83.0499954224) rotate(0.0)">
+    <tspan class="DIMENSION" dy="0em" x="0" y="0">100</tspan>
+  </text>
+<line class="GlobalId-1lx_QBT3j8YfmPGh34N1wz IfcAnnotation PredefinedType-DIMENSION" x1="86.0" x2="87.5" y1="68.64999389648438" y2="68.64999389648438"/>
+<text dominant-baseline="baseline" style="font-size: 0;" text-anchor="middle" transform="translate(86.75, 67.6499938965) rotate(0.0)">
+    <tspan class="DIMENSION" dy="0em" x="0" y="0">150</tspan>
+  </text>
+<line class="GlobalId-06nt7zklP5Qx5BKmusaTFX IfcAnnotation PredefinedType-DIMENSION" x1="63.500003814697266" x2="64.8499984741211" y1="65.8499984741211" y2="65.8499984741211"/>
+<text dominant-baseline="baseline" style="font-size: 0;" text-anchor="middle" transform="translate(64.1750011444, 64.8499984741) rotate(0.0)">
+    <tspan class="DIMENSION" dy="0em" x="0" y="0">135</tspan>
+  </text>
+<line class="GlobalId-0Y39UUv8zCLQ9CmhPoO8w5 IfcAnnotation PredefinedType-DIMENSION" x1="103.75" x2="110.0" y1="10.05000114440918" y2="10.05000114440918"/>
+<text dominant-baseline="baseline" style="font-size: 0;" text-anchor="middle" transform="translate(106.875, 9.05000114440918) rotate(0.0)">
+    <tspan class="DIMENSION" dy="0em" x="0" y="0">625</tspan>
+  </text>
+<line class="GlobalId-3uEv8C76v3wxGHk1HE5m4a IfcAnnotation PredefinedType-LINEWORK dimension-extension fine" x1="30.0" x2="20.500001907348633" y1="27.44999885559082" y2="27.44999885559082"/>
+<line class="GlobalId-3uEv8C76v3wxGHk1HE5m4a IfcAnnotation PredefinedType-LINEWORK dimension-extension fine" x1="30.0" x2="20.500001907348633" y1="25.0" y2="25.0"/>
+<line class="GlobalId-1$QiiuGtXDqQ0ivJb2MiqA IfcAnnotation PredefinedType-LINEWORK dimension-extension fine" x1="76.25" x2="83.75" y1="88.95000457763672" y2="88.95000457763672"/>
+<line class="GlobalId-1$QiiuGtXDqQ0ivJb2MiqA IfcAnnotation PredefinedType-LINEWORK dimension-extension fine" x1="76.25" x2="83.75" y1="88.3499984741211" y2="88.3499984741211"/>
+<line class="GlobalId-0$VPnB7i9Cm9uNxfCwmUhI IfcAnnotation PredefinedType-DIMENSION" x1="128.6999969482422" x2="128.6999969482422" y1="69.44999694824219" y2="74.44999694824219"/>
+<text dominant-baseline="baseline" style="font-size: 0;" text-anchor="middle" transform="translate(127.699996948, 71.9499969482) rotate(-90)">
+    <tspan class="DIMENSION" dy="0em" x="0" y="0">500</tspan>
+  </text>
+<line class="GlobalId-3XQgle0Hb0Nfqa3AxoFv5t IfcAnnotation PredefinedType-DIMENSION" x1="48.75" x2="55.0" y1="10.05000114440918" y2="10.05000114440918"/>
+<text dominant-baseline="baseline" style="font-size: 0;" text-anchor="middle" transform="translate(51.875, 9.05000114440918) rotate(0.0)">
+    <tspan class="DIMENSION" dy="0em" x="0" y="0">625</tspan>
+  </text>
+<line class="GlobalId-3Bam8eJtPA4xA5$DuqTQ_i IfcAnnotation PredefinedType-DIMENSION" x1="123.69999694824219" x2="123.69999694824219" y1="74.44999694824219" y2="79.44999694824219"/>
+<text dominant-baseline="baseline" style="font-size: 0;" text-anchor="middle" transform="translate(122.699996948, 76.9499969482) rotate(-90)">
+    <tspan class="DIMENSION" dy="0em" x="0" y="0">500</tspan>
+  </text>
+<line class="GlobalId-1NUIzQlkn5uu44VotvbiVD IfcAnnotation PredefinedType-DIMENSION dimension-label-outside" x1="69.75" x2="69.75" y1="86.75" y2="86.69999694824219"/>
+<text dominant-baseline="baseline" style="font-size: 0;" text-anchor="middle" transform="translate(68.75, 83.6999969482) rotate(-90)">
+    <tspan class="DIMENSION" dy="0em" x="0" y="0">5</tspan>
+  </text>
+<line class="GlobalId-2x5Qte5hvA2PlUhAxB5cBM IfcAnnotation PredefinedType-DIMENSION" x1="16.30000114440918" x2="16.30000114440918" y1="101.0" y2="106.0"/>
+<text dominant-baseline="baseline" style="font-size: 0;" text-anchor="middle" transform="translate(15.3000011444, 103.5) rotate(-90)">
+    <tspan class="DIMENSION" dy="0em" x="0" y="0">500</tspan>
+  </text>
+<line class="GlobalId-0HnDYOCtDAHx6WMauCJB9H IfcAnnotation PredefinedType-DIMENSION" x1="73.75" x2="73.75" y1="73.39999389648438" y2="79.6500015258789"/>
+<text dominant-baseline="baseline" style="font-size: 0;" text-anchor="middle" transform="translate(72.75, 76.5249977112) rotate(-90)">
+    <tspan class="DIMENSION" dy="0em" x="0" y="0">625</tspan>
+  </text>
+<line class="GlobalId-3LvtWZmxn0sP1Olae3ODof IfcAnnotation PredefinedType-DIMENSION" x1="50.10000228881836" x2="50.10000228881836" y1="112.25" y2="112.55000305175781"/>
+<text dominant-baseline="baseline" style="font-size: 0;" text-anchor="middle" transform="translate(49.1000022888, 112.400001526) rotate(-90)">
+    <tspan class="DIMENSION" dy="0em" x="0" y="0">30</tspan>
+  </text>
+<line class="GlobalId-0PcawFBRjBQQTGL80zMCh6 IfcAnnotation PredefinedType-DIMENSION" x1="55.0" x2="61.25" y1="15.05000114440918" y2="15.05000114440918"/>
+<text dominant-baseline="baseline" style="font-size: 0;" text-anchor="middle" transform="translate(58.125, 14.05000114440918) rotate(0.0)">
+    <tspan class="DIMENSION" dy="0em" x="0" y="0">625</tspan>
+  </text>
+<line class="GlobalId-1nTfrYai1EIQtV$1EpG9xn IfcAnnotation PredefinedType-LINEWORK dimension-extension fine" x1="27.35000228881836" x2="27.35000228881836" y1="62.849998474121094" y2="66.8499984741211"/>
+<line class="GlobalId-1nTfrYai1EIQtV$1EpG9xn IfcAnnotation PredefinedType-LINEWORK dimension-extension fine" x1="28.69999885559082" x2="28.69999885559082" y1="62.849998474121094" y2="66.8499984741211"/>
+<line class="GlobalId-2YbyvdXKr3Vewv5axCK986 IfcAnnotation PredefinedType-DIMENSION" x1="67.5" x2="68.5" y1="39.75" y2="39.75"/>
+<text dominant-baseline="baseline" style="font-size: 0;" text-anchor="middle" transform="translate(68, 38.75) rotate(0.0)">
+    <tspan class="DIMENSION" dy="0em" x="0" y="0">100</tspan>
+  </text>
+<line class="GlobalId-0B2OfOXNHDaOWoj84MPZHF IfcAnnotation PredefinedType-DIMENSION" x1="63.500003814697266" x2="64.5" y1="84.04999542236328" y2="84.04999542236328"/>
+<text dominant-baseline="baseline" style="font-size: 0;" text-anchor="middle" transform="translate(64.0000019073, 83.0499954224) rotate(0.0)">
+    <tspan class="DIMENSION" dy="0em" x="0" y="0">100</tspan>
+  </text>
+<line class="GlobalId-0atoqr_S158wrGmX4TDr$7 IfcAnnotation PredefinedType-DIMENSION" x1="80.25" x2="80.25" y1="62.75" y2="62.14999771118164"/>
+<text dominant-baseline="baseline" style="font-size: 0;" text-anchor="middle" transform="translate(79.25, 62.4499988556) rotate(-90)">
+    <tspan class="DIMENSION" dy="0em" x="0" y="0">60</tspan>
+  </text>
+<line class="GlobalId-3WtgcDJ558Zhf2ef8J50qG IfcAnnotation PredefinedType-DIMENSION" x1="50.10000228881836" x2="50.10000228881836" y1="62.75" y2="62.849998474121094"/>
+<text dominant-baseline="baseline" style="font-size: 0;" text-anchor="middle" transform="translate(49.1000022888, 62.7999992371) rotate(-90)">
+    <tspan class="DIMENSION" dy="0em" x="0" y="0">10</tspan>
+  </text>
+<line class="GlobalId-1RBCdEmqL1tP68_Vq1pTwx IfcAnnotation PredefinedType-DIMENSION" x1="118.5" x2="118.5" y1="62.5" y2="59.75"/>
+<text dominant-baseline="baseline" style="font-size: 0;" text-anchor="middle" transform="translate(117.5, 61.125) rotate(-90)">
+    <tspan class="DIMENSION" dy="0em" x="0" y="0">275</tspan>
+  </text>
+<line class="GlobalId-0iQJ5avA1BxArMElus9Cd_ IfcAnnotation PredefinedType-LINEWORK dimension-extension fine" x1="27.700000762939453" x2="27.700000762939453" y1="87.55000305175781" y2="95.55000305175781"/>
+<line class="GlobalId-0iQJ5avA1BxArMElus9Cd_ IfcAnnotation PredefinedType-LINEWORK dimension-extension fine" x1="64.5" x2="64.5" y1="87.55000305175781" y2="95.55000305175781"/>
+<line class="GlobalId-1Ns26PT4nEtvFz$k1tPfu4 IfcAnnotation PredefinedType-DIMENSION" x1="30.0" x2="36.25" y1="15.05000114440918" y2="15.05000114440918"/>
+<text dominant-baseline="baseline" style="font-size: 0;" text-anchor="middle" transform="translate(33.125, 14.05000114440918) rotate(0.0)">
+    <tspan class="DIMENSION" dy="0em" x="0" y="0">625</tspan>
+  </text>
+<line class="GlobalId-2q9kYHZkP4puxLopRP6iFt IfcAnnotation PredefinedType-DIMENSION" x1="80.25" x2="80.25" y1="112.25" y2="112.55000305175781"/>
+<text dominant-baseline="baseline" style="font-size: 0;" text-anchor="middle" transform="translate(79.25, 112.400001526) rotate(-90)">
+    <tspan class="DIMENSION" dy="0em" x="0" y="0">30</tspan>
+  </text>
+<line class="GlobalId-0ZspdsBrv26xs8MUecCX0n IfcAnnotation PredefinedType-DIMENSION" x1="33.70000076293945" x2="33.70000076293945" y1="112.55000305175781" y2="87.55000305175781"/>
+<text dominant-baseline="baseline" style="font-size: 0;" text-anchor="middle" transform="translate(32.7000007629, 100.050003052) rotate(-90)">
+    <tspan class="DIMENSION" dy="0em" x="0" y="0">2500</tspan>
+  </text>
+<line class="GlobalId-1PURqtAST9mRDpq94ZCnx8 IfcAnnotation PredefinedType-LINEWORK dimension-extension fine" x1="112.6500015258789" x2="124.70000457763672" y1="63.19999694824219" y2="63.19999694824219"/>
+<line class="GlobalId-1PURqtAST9mRDpq94ZCnx8 IfcAnnotation PredefinedType-LINEWORK dimension-extension fine" x1="112.6500015258789" x2="124.70000457763672" y1="69.44999694824219" y2="69.44999694824219"/>
+<line class="GlobalId-1QCnPj8Vv9XOiUVN0nbeQj IfcAnnotation PredefinedType-LINEWORK dimension-extension fine" x1="76.25" x2="72.75" y1="62.14999771118164" y2="62.14999771118164"/>
+<line class="GlobalId-1QCnPj8Vv9XOiUVN0nbeQj IfcAnnotation PredefinedType-LINEWORK dimension-extension fine" x1="76.25" x2="72.75" y1="68.39999389648438" y2="68.39999389648438"/>
+<line class="GlobalId-2sql5F$TP2IQkZDAOXiBYH IfcAnnotation PredefinedType-DIMENSION" x1="36.25" x2="42.5" y1="10.05000114440918" y2="10.05000114440918"/>
+<text dominant-baseline="baseline" style="font-size: 0;" text-anchor="middle" transform="translate(39.375, 9.05000114440918) rotate(0.0)">
+    <tspan class="DIMENSION" dy="0em" x="0" y="0">625</tspan>
+  </text>
+<line class="GlobalId-24qXWo2wL3MOyc3Pcuz93L IfcAnnotation PredefinedType-LINEWORK dimension-extension fine" x1="72.5" x2="72.5" y1="25.0" y2="14.049997329711914"/>
+<line class="GlobalId-24qXWo2wL3MOyc3Pcuz93L IfcAnnotation PredefinedType-LINEWORK dimension-extension fine" x1="78.75" x2="78.75" y1="25.0" y2="14.049997329711914"/>
+<line class="GlobalId-03s3oCyTLFCPEJgdfv50EL IfcAnnotation PredefinedType-DIMENSION" x1="87.6500015258789" x2="89.0" y1="66.19999694824219" y2="66.19999694824219"/>
+<text dominant-baseline="baseline" style="font-size: 0;" text-anchor="middle" transform="translate(88.3250007629, 65.1999969482) rotate(0.0)">
+    <tspan class="DIMENSION" dy="0em" x="0" y="0">135</tspan>
+  </text>
+<line class="GlobalId-2rRwpFlBv5Iu99sgThpi6v IfcAnnotation PredefinedType-DIMENSION" x1="85.0" x2="91.25" y1="15.05000114440918" y2="15.05000114440918"/>
+<text dominant-baseline="baseline" style="font-size: 0;" text-anchor="middle" transform="translate(88.125, 14.05000114440918) rotate(0.0)">
+    <tspan class="DIMENSION" dy="0em" x="0" y="0">625</tspan>
+  </text>
+<line class="GlobalId-1cp7CLpr1F687juEH8I0SG IfcAnnotation PredefinedType-LINEWORK dimension-extension fine" x1="112.6500015258789" x2="129.6999969482422" y1="69.44999694824219" y2="69.44999694824219"/>
+<line class="GlobalId-1cp7CLpr1F687juEH8I0SG IfcAnnotation PredefinedType-LINEWORK dimension-extension fine" x1="112.6500015258789" x2="129.6999969482422" y1="74.44999694824219" y2="74.44999694824219"/>
+<line class="GlobalId-3pm4WV6nPA6efCbrpzUvcb IfcAnnotation PredefinedType-LINEWORK dimension-extension fine" x1="46.10000228881836" x2="53.60000228881836" y1="88.95000457763672" y2="88.95000457763672"/>
+<line class="GlobalId-3pm4WV6nPA6efCbrpzUvcb IfcAnnotation PredefinedType-LINEWORK dimension-extension fine" x1="46.10000228881836" x2="53.60000228881836" y1="88.3499984741211" y2="88.3499984741211"/>
+<line class="GlobalId-20C2Iyd557TR1EzLT2Ttn3 IfcAnnotation PredefinedType-LINEWORK dimension-extension fine" x1="112.6500015258789" x2="119.1500015258789" y1="80.94999694824219" y2="80.94999694824219"/>
+<line class="GlobalId-20C2Iyd557TR1EzLT2Ttn3 IfcAnnotation PredefinedType-LINEWORK dimension-extension fine" x1="112.6500015258789" x2="119.1500015258789" y1="80.25" y2="80.25"/>
+<line class="GlobalId-3rbyae4KLAcePmu5_DxcbN IfcAnnotation PredefinedType-LINEWORK dimension-extension fine" x1="27.35000228881836" x2="10.300002098083496" y1="96.0" y2="96.0"/>
+<line class="GlobalId-3rbyae4KLAcePmu5_DxcbN IfcAnnotation PredefinedType-LINEWORK dimension-extension fine" x1="27.35000228881836" x2="10.300002098083496" y1="101.0" y2="101.0"/>
+<line class="GlobalId-20TFR8YHzDtx$qesiC1e0z IfcAnnotation PredefinedType-LINEWORK dimension-extension fine" x1="76.25" x2="79.75" y1="68.39999389648438" y2="68.39999389648438"/>
+<line class="GlobalId-20TFR8YHzDtx$qesiC1e0z IfcAnnotation PredefinedType-LINEWORK dimension-extension fine" x1="76.25" x2="79.75" y1="73.39999389648438" y2="73.39999389648438"/>
+<line class="GlobalId-39QobgvCjDWgRrvr1I1nWh IfcAnnotation PredefinedType-DIMENSION" x1="61.25" x2="67.5" y1="10.05000114440918" y2="10.05000114440918"/>
 <text dominant-baseline="baseline" style="font-size: 0;" text-anchor="middle" transform="translate(64.375, 9.05000114440918) rotate(0.0)">
     <tspan class="DIMENSION" dy="0em" x="0" y="0">625</tspan>
   </text>
-<line class="GlobalId-2ZwD3RbO9AVfiex$oRBeX1 IfcAnnotation PredefinedType-LINEWORK dimension-extension fine" x1="65.5" x2="65.5" y1="87.55000305175781" y2="95.55000305175781"/>
-<line class="GlobalId-2ZwD3RbO9AVfiex$oRBeX1 IfcAnnotation PredefinedType-LINEWORK dimension-extension fine" x1="87.00000762939453" x2="87.00000762939453" y1="87.55000305175781" y2="95.55000305175781"/>
-<line class="GlobalId-1WVzIhQmf5cRQp6engRvii IfcAnnotation PredefinedType-DIMENSION" x1="28.60000228881836" x2="28.69999885559082" y1="65.8499984741211" y2="65.8499984741211"/>
-<text dominant-baseline="baseline" style="font-size: 0;" text-anchor="middle" transform="translate(28.6500005722, 64.8499984741) rotate(0.0)">
-    <tspan class="DIMENSION" dy="0em" x="0" y="0">10</tspan>
+<line class="GlobalId-30LjZVI9973wghSeC9Mf9_ IfcAnnotation PredefinedType-LINEWORK dimension-extension fine" x1="78.75" x2="78.75" y1="25.0" y2="9.049997329711914"/>
+<line class="GlobalId-30LjZVI9973wghSeC9Mf9_ IfcAnnotation PredefinedType-LINEWORK dimension-extension fine" x1="85.0" x2="85.0" y1="25.0" y2="9.049997329711914"/>
+<line class="GlobalId-2LXpOD$UbC09zRoKIB61zl IfcAnnotation PredefinedType-DIMENSION" x1="91.5" x2="91.5" y1="112.55000305175781" y2="82.55000305175781"/>
+<text dominant-baseline="baseline" style="font-size: 0;" text-anchor="middle" transform="translate(90.5, 97.5500030518) rotate(-90)">
+    <tspan class="DIMENSION" dy="0em" x="0" y="0">3000</tspan>
   </text>
-<line class="GlobalId-1_Di4N_hPCsgKbzUOY6dpa IfcAnnotation PredefinedType-LINEWORK dimension-extension fine" x1="48.75" x2="48.75" y1="25.0" y2="9.049997329711914"/>
-<line class="GlobalId-1_Di4N_hPCsgKbzUOY6dpa IfcAnnotation PredefinedType-LINEWORK dimension-extension fine" x1="55.0" x2="55.0" y1="25.0" y2="9.049997329711914"/>
+<line class="GlobalId-03BchZ8l98kQonyrAuPBge IfcAnnotation PredefinedType-DIMENSION" x1="118.5" x2="118.5" y1="27.44999885559082" y2="25.0"/>
+<text dominant-baseline="baseline" style="font-size: 0;" text-anchor="middle" transform="translate(117.5, 26.2249994278) rotate(-90)">
+    <tspan class="DIMENSION" dy="0em" x="0" y="0">245</tspan>
+  </text>
+<line class="GlobalId-1r1pUZdH90EwzD_QEsKY6S IfcAnnotation PredefinedType-DIMENSION dimension-label-outside" x1="39.599998474121094" x2="39.599998474121094" y1="86.75" y2="86.14999389648438"/>
+<text dominant-baseline="baseline" style="font-size: 0;" text-anchor="middle" transform="translate(38.5999984741, 83.1499938965) rotate(-90)">
+    <tspan class="DIMENSION" dy="0em" x="0" y="0">60</tspan>
+  </text>
+<line class="GlobalId-2eA6ECRN54WQLFir2q4JCE IfcAnnotation PredefinedType-LINEWORK dimension-extension fine" x1="27.700000762939453" x2="27.700000762939453" y1="87.55000305175781" y2="83.05000305175781"/>
+<line class="GlobalId-2eA6ECRN54WQLFir2q4JCE IfcAnnotation PredefinedType-LINEWORK dimension-extension fine" x1="28.69999885559082" x2="28.69999885559082" y1="87.55000305175781" y2="83.05000305175781"/>
+<line class="GlobalId-2gE5gVmhzC3QKabaynTDIm IfcAnnotation PredefinedType-LINEWORK dimension-extension fine" x1="86.0" x2="86.0" y1="62.14999771118164" y2="69.64999389648438"/>
+<line class="GlobalId-2gE5gVmhzC3QKabaynTDIm IfcAnnotation PredefinedType-LINEWORK dimension-extension fine" x1="87.5" x2="87.5" y1="62.14999771118164" y2="69.64999389648438"/>
+<line class="GlobalId-01g6pvmm98p8izbIALpvGs IfcAnnotation PredefinedType-LINEWORK dimension-extension fine" x1="63.500003814697266" x2="63.500003814697266" y1="62.849998474121094" y2="66.8499984741211"/>
+<line class="GlobalId-01g6pvmm98p8izbIALpvGs IfcAnnotation PredefinedType-LINEWORK dimension-extension fine" x1="64.8499984741211" x2="64.8499984741211" y1="62.849998474121094" y2="66.8499984741211"/>
+<line class="GlobalId-1yvcEu62vAWuBWgE$8IyQU IfcAnnotation PredefinedType-LINEWORK dimension-extension fine" x1="103.75" x2="103.75" y1="25.0" y2="9.049997329711914"/>
+<line class="GlobalId-1yvcEu62vAWuBWgE$8IyQU IfcAnnotation PredefinedType-LINEWORK dimension-extension fine" x1="110.0" x2="110.0" y1="25.0" y2="9.049997329711914"/>
+<line class="GlobalId-1DML8GE0X2UhNxtVQhv8cp IfcAnnotation PredefinedType-LINEWORK dimension-extension fine" x1="63.500003814697266" x2="63.500003814697266" y1="87.55000305175781" y2="83.05000305175781"/>
+<line class="GlobalId-1DML8GE0X2UhNxtVQhv8cp IfcAnnotation PredefinedType-LINEWORK dimension-extension fine" x1="64.5" x2="64.5" y1="87.55000305175781" y2="83.05000305175781"/>
+<line class="GlobalId-3eALNwa$97Ux1zrP__oJop IfcAnnotation PredefinedType-DIMENSION" x1="65.0" x2="66.5" y1="96.25" y2="96.25"/>
+<text dominant-baseline="baseline" style="font-size: 0;" text-anchor="middle" transform="translate(65.75, 95.25) rotate(0.0)">
+    <tspan class="DIMENSION" dy="0em" x="0" y="0">150</tspan>
+  </text>
+<line class="GlobalId-0Rdx5rD2n8UBNYKVOqvWaX IfcAnnotation PredefinedType-DIMENSION" x1="11.30000114440918" x2="11.30000114440918" y1="106.0" y2="112.25"/>
+<text dominant-baseline="baseline" style="font-size: 0;" text-anchor="middle" transform="translate(10.3000011444, 109.125) rotate(-90)">
+    <tspan class="DIMENSION" dy="0em" x="0" y="0">625</tspan>
+  </text>
+<line class="GlobalId-09ln4WbdvB4OjifLcTXEPg IfcAnnotation PredefinedType-DIMENSION" x1="111.30000305175781" x2="112.6500015258789" y1="66.19999694824219" y2="66.19999694824219"/>
+<text dominant-baseline="baseline" style="font-size: 0;" text-anchor="middle" transform="translate(111.975002289, 65.1999969482) rotate(0.0)">
+    <tspan class="DIMENSION" dy="0em" x="0" y="0">135</tspan>
+  </text>
+<line class="GlobalId-0BZRQSp2X2oBBF2XKK0CW8 IfcAnnotation PredefinedType-DIMENSION" x1="11.30000114440918" x2="11.30000114440918" y1="69.0999984741211" y2="74.0999984741211"/>
+<text dominant-baseline="baseline" style="font-size: 0;" text-anchor="middle" transform="translate(10.3000011444, 71.5999984741) rotate(-90)">
+    <tspan class="DIMENSION" dy="0em" x="0" y="0">500</tspan>
+  </text>
+<line class="GlobalId-11jo6amOLAu8umD7np_UI2 IfcAnnotation PredefinedType-DIMENSION" x1="91.25" x2="97.5" y1="10.05000114440918" y2="10.05000114440918"/>
+<text dominant-baseline="baseline" style="font-size: 0;" text-anchor="middle" transform="translate(94.375, 9.05000114440918) rotate(0.0)">
+    <tspan class="DIMENSION" dy="0em" x="0" y="0">625</tspan>
+  </text>
+<line class="GlobalId-2cz3Lchur05wn1mHKyCtmi IfcAnnotation PredefinedType-LINEWORK dimension-extension fine" x1="30.0" x2="30.0" y1="25.0" y2="14.049997329711914"/>
+<line class="GlobalId-2cz3Lchur05wn1mHKyCtmi IfcAnnotation PredefinedType-LINEWORK dimension-extension fine" x1="36.25" x2="36.25" y1="25.0" y2="14.049997329711914"/>
+<line class="GlobalId-1EHPWsU1L7afJpC_CEbInw IfcAnnotation PredefinedType-LINEWORK dimension-extension fine" x1="112.6500015258789" x2="124.70000457763672" y1="74.44999694824219" y2="74.44999694824219"/>
+<line class="GlobalId-1EHPWsU1L7afJpC_CEbInw IfcAnnotation PredefinedType-LINEWORK dimension-extension fine" x1="112.6500015258789" x2="124.70000457763672" y1="79.44999694824219" y2="79.44999694824219"/>
+<line class="GlobalId-3pC3Ommmb7FeLBsJILx9w5 IfcAnnotation PredefinedType-LINEWORK dimension-extension fine" x1="27.35000228881836" x2="15.300002098083496" y1="101.0" y2="101.0"/>
+<line class="GlobalId-3pC3Ommmb7FeLBsJILx9w5 IfcAnnotation PredefinedType-LINEWORK dimension-extension fine" x1="27.35000228881836" x2="15.300002098083496" y1="106.0" y2="106.0"/>
+<line class="GlobalId-1ayEyHSYXEQOqwthZdQxsi IfcAnnotation PredefinedType-LINEWORK dimension-extension fine" x1="76.25" x2="72.75" y1="73.39999389648438" y2="73.39999389648438"/>
+<line class="GlobalId-1ayEyHSYXEQOqwthZdQxsi IfcAnnotation PredefinedType-LINEWORK dimension-extension fine" x1="76.25" x2="72.75" y1="79.6500015258789" y2="79.6500015258789"/>
+<line class="GlobalId-3IAkuKBKz93RFGAvI4YxyJ IfcAnnotation PredefinedType-DIMENSION" x1="21.5" x2="21.5" y1="62.5" y2="59.75"/>
+<text dominant-baseline="baseline" style="font-size: 0;" text-anchor="middle" transform="translate(20.5, 61.125) rotate(-90)">
+    <tspan class="DIMENSION" dy="0em" x="0" y="0">275</tspan>
+  </text>
+<line class="GlobalId-3H296vBJv04OKcWYm$HWzu IfcAnnotation PredefinedType-DIMENSION" x1="27.700000762939453" x2="64.5" y1="94.55000305175781" y2="94.55000305175781"/>
+<text dominant-baseline="baseline" style="font-size: 0;" text-anchor="middle" transform="translate(46.1000003815, 93.5500030518) rotate(0.0)">
+    <tspan class="DIMENSION" dy="0em" x="0" y="0">3680</tspan>
+  </text>
+<line class="GlobalId-3XmG5PbhrBNeQ6x67Hs_rd IfcAnnotation PredefinedType-DIMENSION" x1="27.35000228881836" x2="28.69999885559082" y1="92.75" y2="92.75"/>
+<text dominant-baseline="baseline" style="font-size: 0;" text-anchor="middle" transform="translate(28.0250005722, 91.75) rotate(0.0)">
+    <tspan class="DIMENSION" dy="0em" x="0" y="0">135</tspan>
+  </text>
+<line class="GlobalId-3vUiuF9VvFHvz$sxkQIwKW IfcAnnotation PredefinedType-DIMENSION" x1="104.1500015258789" x2="104.1500015258789" y1="62.75" y2="63.19999694824219"/>
+<text dominant-baseline="baseline" style="font-size: 0;" text-anchor="middle" transform="translate(103.150001526, 62.9749984741) rotate(-90)">
+    <tspan class="DIMENSION" dy="0em" x="0" y="0">45</tspan>
+  </text>
+<line class="GlobalId-3FKX84pB1Eq9WsjBW$KkuF IfcAnnotation PredefinedType-DIMENSION" x1="16.30000114440918" x2="16.30000114440918" y1="74.0999984741211" y2="79.0999984741211"/>
+<text dominant-baseline="baseline" style="font-size: 0;" text-anchor="middle" transform="translate(15.3000011444, 76.5999984741) rotate(-90)">
+    <tspan class="DIMENSION" dy="0em" x="0" y="0">500</tspan>
+  </text>
+<line class="GlobalId-37DQXGizzFVQVi6fapbMul IfcAnnotation PredefinedType-LINEWORK dimension-extension fine" x1="55.0" x2="55.0" y1="25.0" y2="14.049997329711914"/>
+<line class="GlobalId-37DQXGizzFVQVi6fapbMul IfcAnnotation PredefinedType-LINEWORK dimension-extension fine" x1="61.25" x2="61.25" y1="25.0" y2="14.049997329711914"/>
+<line class="GlobalId-1nx155dZ53EOiWs0ZG5lBA IfcAnnotation PredefinedType-DIMENSION dimension-label-outside" x1="82.75" x2="82.75" y1="88.95000457763672" y2="88.3499984741211"/>
+<text dominant-baseline="baseline" style="font-size: 0;" text-anchor="middle" transform="translate(81.75, 85.3499984741) rotate(-90)">
+    <tspan class="DIMENSION" dy="0em" x="0" y="0">60</tspan>
+  </text>
+<line class="GlobalId-28t7iJF1L2EAO42ACuYRcn IfcAnnotation PredefinedType-DIMENSION" x1="80.25" x2="80.25" y1="85.9000015258789" y2="86.75"/>
+<text dominant-baseline="baseline" style="font-size: 0;" text-anchor="middle" transform="translate(79.25, 86.3250007629) rotate(-90)">
+    <tspan class="DIMENSION" dy="0em" x="0" y="0">85</tspan>
+  </text>
+<line class="GlobalId-2$sVIZoUb4hP2MRCBVekHL IfcAnnotation PredefinedType-DIMENSION" x1="16.30000114440918" x2="16.30000114440918" y1="89.75" y2="96.0"/>
+<text dominant-baseline="baseline" style="font-size: 0;" text-anchor="middle" transform="translate(15.3000011444, 92.875) rotate(-90)">
+    <tspan class="DIMENSION" dy="0em" x="0" y="0">625</tspan>
+  </text>
+<line class="GlobalId-01Le4pSDf6TPwKx0YLaYkk IfcAnnotation PredefinedType-DIMENSION" x1="21.5" x2="21.5" y1="27.44999885559082" y2="25.0"/>
+<text dominant-baseline="baseline" style="font-size: 0;" text-anchor="middle" transform="translate(20.5, 26.2249994278) rotate(-90)">
+    <tspan class="DIMENSION" dy="0em" x="0" y="0">245</tspan>
+  </text>
+<line class="GlobalId-2iMB331gP6xggrTADy7b60 IfcAnnotation PredefinedType-LINEWORK dimension-extension fine" x1="110.0" x2="119.5" y1="62.5" y2="62.5"/>
+<line class="GlobalId-2iMB331gP6xggrTADy7b60 IfcAnnotation PredefinedType-LINEWORK dimension-extension fine" x1="110.0" x2="119.5" y1="59.75" y2="59.75"/>
+<line class="GlobalId-2CXHdcCPH8HREZyemh6RGW IfcAnnotation PredefinedType-LINEWORK dimension-extension fine" x1="86.0" x2="86.0" y1="87.55000305175781" y2="80.05000305175781"/>
+<line class="GlobalId-2CXHdcCPH8HREZyemh6RGW IfcAnnotation PredefinedType-LINEWORK dimension-extension fine" x1="87.00000762939453" x2="87.00000762939453" y1="87.55000305175781" y2="80.05000305175781"/>
+<line class="GlobalId-3XdQrbZVX038wEMgEIzZJz IfcAnnotation PredefinedType-LINEWORK dimension-extension fine" x1="76.25" x2="68.75" y1="86.75" y2="86.75"/>
+<line class="GlobalId-3XdQrbZVX038wEMgEIzZJz IfcAnnotation PredefinedType-LINEWORK dimension-extension fine" x1="76.25" x2="68.75" y1="86.69999694824219" y2="86.69999694824219"/>
+<line class="GlobalId-27973tVtrAIfmWHGSkJ_40 IfcAnnotation PredefinedType-DIMENSION" x1="71.5" x2="72.5" y1="36.25" y2="36.25"/>
+<text dominant-baseline="baseline" style="font-size: 0;" text-anchor="middle" transform="translate(72, 35.25) rotate(0.0)">
+    <tspan class="DIMENSION" dy="0em" x="0" y="0">100</tspan>
+  </text>
+<line class="GlobalId-0UxmYWJGj45uOuzDK7oxIO IfcAnnotation PredefinedType-DIMENSION" x1="42.5" x2="48.75" y1="15.05000114440918" y2="15.05000114440918"/>
+<text dominant-baseline="baseline" style="font-size: 0;" text-anchor="middle" transform="translate(45.625, 14.05000114440918) rotate(0.0)">
+    <tspan class="DIMENSION" dy="0em" x="0" y="0">625</tspan>
+  </text>
+<line class="GlobalId-2MMsvcX4DEWPBQEkSZ73nv IfcAnnotation PredefinedType-LINEWORK dimension-extension fine" x1="28.69999885559082" x2="34.70000076293945" y1="112.55000305175781" y2="112.55000305175781"/>
+<line class="GlobalId-2MMsvcX4DEWPBQEkSZ73nv IfcAnnotation PredefinedType-LINEWORK dimension-extension fine" x1="28.69999885559082" x2="34.70000076293945" y1="87.55000305175781" y2="87.55000305175781"/>
+<line class="GlobalId-0LK5b82ND9WgbA1JP3leVD IfcAnnotation PredefinedType-DIMENSION" x1="86.0" x2="87.5" y1="96.25" y2="96.25"/>
+<text dominant-baseline="baseline" style="font-size: 0;" text-anchor="middle" transform="translate(86.75, 95.25) rotate(0.0)">
+    <tspan class="DIMENSION" dy="0em" x="0" y="0">150</tspan>
+  </text>
+<line class="GlobalId-1jAFzjwFf9mgKK2VUeOeg0 IfcAnnotation PredefinedType-DIMENSION" x1="11.30000114440918" x2="11.30000114440918" y1="96.0" y2="101.0"/>
+<text dominant-baseline="baseline" style="font-size: 0;" text-anchor="middle" transform="translate(10.3000011444, 98.5) rotate(-90)">
+    <tspan class="DIMENSION" dy="0em" x="0" y="0">500</tspan>
+  </text>
+<line class="GlobalId-2uOKEKjpDASgRl2UMaNixd IfcAnnotation PredefinedType-LINEWORK dimension-extension fine" x1="110.0" x2="119.5" y1="27.44999885559082" y2="27.44999885559082"/>
+<line class="GlobalId-2uOKEKjpDASgRl2UMaNixd IfcAnnotation PredefinedType-LINEWORK dimension-extension fine" x1="110.0" x2="119.5" y1="25.0" y2="25.0"/>
+<line class="GlobalId-3N0r7R9xL0mAORkHkH82gr IfcAnnotation PredefinedType-LINEWORK dimension-extension fine" x1="36.25" x2="36.25" y1="25.0" y2="9.049997329711914"/>
+<line class="GlobalId-3N0r7R9xL0mAORkHkH82gr IfcAnnotation PredefinedType-LINEWORK dimension-extension fine" x1="42.5" x2="42.5" y1="25.0" y2="9.049997329711914"/>
+<line class="GlobalId-3sj7TQLAHBnxCgsQO8mRWj IfcAnnotation PredefinedType-DIMENSION" x1="65.5" x2="87.00000762939453" y1="94.55000305175781" y2="94.55000305175781"/>
+<text dominant-baseline="baseline" style="font-size: 0;" text-anchor="middle" transform="translate(76.2500038147, 93.5500030518) rotate(0.0)">
+    <tspan class="DIMENSION" dy="0em" x="0" y="0">2150</tspan>
+  </text>
+<line class="GlobalId-27bfDWkSD3MxFh37m0IRJU IfcAnnotation PredefinedType-DIMENSION" x1="63.500003814697266" x2="64.8499984741211" y1="92.75" y2="92.75"/>
+<text dominant-baseline="baseline" style="font-size: 0;" text-anchor="middle" transform="translate(64.1750011444, 91.75) rotate(0.0)">
+    <tspan class="DIMENSION" dy="0em" x="0" y="0">135</tspan>
+  </text>
+<line class="GlobalId-3JOIIu1x5DgwUHSTSPHoVz IfcAnnotation PredefinedType-LINEWORK dimension-extension fine" x1="87.6500015258789" x2="87.6500015258789" y1="63.19999694824219" y2="67.19999694824219"/>
+<line class="GlobalId-3JOIIu1x5DgwUHSTSPHoVz IfcAnnotation PredefinedType-LINEWORK dimension-extension fine" x1="89.0" x2="89.0" y1="63.19999694824219" y2="67.19999694824219"/>
+<line class="GlobalId-2v21ekmFf4hvFPQ$mpSk_J IfcAnnotation PredefinedType-LINEWORK dimension-extension fine" x1="27.35000228881836" x2="15.300002098083496" y1="62.849998474121094" y2="62.849998474121094"/>
+<line class="GlobalId-2v21ekmFf4hvFPQ$mpSk_J IfcAnnotation PredefinedType-LINEWORK dimension-extension fine" x1="27.35000228881836" x2="15.300002098083496" y1="69.0999984741211" y2="69.0999984741211"/>
+<line class="GlobalId-0N_qR$Tcv5CP_JsEIFHEBu IfcAnnotation PredefinedType-LINEWORK dimension-extension fine" x1="85.0" x2="85.0" y1="25.0" y2="14.049997329711914"/>
+<line class="GlobalId-0N_qR$Tcv5CP_JsEIFHEBu IfcAnnotation PredefinedType-LINEWORK dimension-extension fine" x1="91.25" x2="91.25" y1="25.0" y2="14.049997329711914"/>
   </g>
-</g></svg><g class="drawing-title-block" transform="translate(207, 141)" data-width="85" data-height="64"><rect x="0" y="0" width="85" height="64" style="fill:white;stroke:none"/><rect x="0" y="6" width="85" height="58" style="fill:white;stroke:black;stroke-width:.35"/><path d="M0 11H55 M0 16H55 M0 21H55 M0 26H55 M55 6V36 M0 36H85 M55 36V64 M55 43H85 M55 50H85 M55 57H85" style="fill:none;stroke:black;stroke-width:.18"/><g class="title-block-logo" data-x="55" data-y="6" data-width="30" data-height="30"/><text x="42.5" y="4.6" style="font-family:DejaVu Sans,sans-serif;font-size:4.5px;font-weight:bold;text-anchor:middle;fill:black;stroke:none">DSP</text><text x="2" y="9.4" style="font-family:DejaVu Sans,sans-serif;font-size:1.7px;font-weight:bold;text-anchor:start;fill:black;stroke:none">AUTOR NÁVRHU:</text><text x="25" y="9.4" style="font-family:DejaVu Sans,sans-serif;font-size:2.7px;font-weight:normal;text-anchor:start;fill:black;stroke:none">Ing. Jiří Bobek</text><text x="2" y="14.4" style="font-family:DejaVu Sans,sans-serif;font-size:1.7px;font-weight:bold;text-anchor:start;fill:black;stroke:none">HL. ING. PROJEKTU:</text><text x="25" y="14.4" style="font-family:DejaVu Sans,sans-serif;font-size:2.7px;font-weight:normal;text-anchor:start;fill:black;stroke:none">Ing. Josef Chovan</text><text x="2" y="19.4" style="font-family:DejaVu Sans,sans-serif;font-size:1.7px;font-weight:bold;text-anchor:start;fill:black;stroke:none">ZOD. PROJEKTANT:</text><text x="25" y="19.4" style="font-family:DejaVu Sans,sans-serif;font-size:2.7px;font-weight:normal;text-anchor:start;fill:black;stroke:none">Ing. Josef Chovan</text><text x="2" y="24.4" style="font-family:DejaVu Sans,sans-serif;font-size:1.7px;font-weight:bold;text-anchor:start;fill:black;stroke:none">INVESTOR:</text><text x="25" y="24.4" style="font-family:DejaVu Sans,sans-serif;font-size:2.7px;font-weight:normal;text-anchor:start;fill:black;stroke:none">Ing. Jiří Bobek</text><text x="2" y="29" style="font-family:DejaVu Sans,sans-serif;font-size:1.7px;font-weight:normal;text-anchor:start;fill:black;stroke:none">AKCE:</text><text x="2" y="34" style="font-family:DejaVu Sans,sans-serif;font-size:3.8px;font-weight:bold;text-anchor:start;fill:black;stroke:none">RD Lažánky</text><text x="2" y="39" style="font-family:DejaVu Sans,sans-serif;font-size:1.7px;font-weight:normal;text-anchor:start;fill:black;stroke:none">VÝKRES:</text><text x="2" y="44" style="font-family:DejaVu Sans,sans-serif;font-size:3px;font-weight:bold;text-anchor:start;fill:black;stroke:none">Strop nad 1.NP</text><text x="57" y="38.5" style="font-family:DejaVu Sans,sans-serif;font-size:1.6px;font-weight:normal;text-anchor:start;fill:black;stroke:none">DATUM:</text><text x="57" y="41.9" style="font-family:DejaVu Sans,sans-serif;font-size:2.5px;font-weight:normal;text-anchor:start;fill:black;stroke:none">12/2026</text><text x="57" y="45.5" style="font-family:DejaVu Sans,sans-serif;font-size:1.6px;font-weight:normal;text-anchor:start;fill:black;stroke:none">FORMÁT:</text><text x="57" y="48.9" style="font-family:DejaVu Sans,sans-serif;font-size:2.5px;font-weight:normal;text-anchor:start;fill:black;stroke:none">A4</text><text x="57" y="52.5" style="font-family:DejaVu Sans,sans-serif;font-size:1.6px;font-weight:normal;text-anchor:start;fill:black;stroke:none">MĚŘÍTKO:</text><text x="57" y="55.9" style="font-family:DejaVu Sans,sans-serif;font-size:2.5px;font-weight:normal;text-anchor:start;fill:black;stroke:none">1:100</text><text x="57" y="59.5" style="font-family:DejaVu Sans,sans-serif;font-size:1.6px;font-weight:normal;text-anchor:start;fill:black;stroke:none">Č. VÝKRESU:</text><text x="57" y="62.9" style="font-family:DejaVu Sans,sans-serif;font-size:3px;font-weight:bold;text-anchor:start;fill:black;stroke:none">D.2.3-04</text></g></svg>
+</g></svg><g class="drawing-title-block" transform="translate(207, 141)" data-width="85" data-height="64"><rect x="0" y="0" width="85" height="64" style="fill:white;stroke:none"/><rect x="0" y="6" width="85" height="58" style="fill:white;stroke:black;stroke-width:.35"/><path d="M0 11H55 M0 16H55 M0 21H55 M0 26H55 M55 6V36 M0 36H85 M55 36V64 M55 43H85 M55 50H85 M55 57H85" style="fill:none;stroke:black;stroke-width:.18"/><g class="title-block-logo" data-x="55" data-y="6" data-width="30" data-height="30"><image xmlns:xlink="http://www.w3.org/1999/xlink" x="57" y="8" width="26" height="26" preserveAspectRatio="xMidYMid meet" xlink:href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHhtbG5zOnhsaW5rPSJodHRwOi8vd3d3LnczLm9yZy8xOTk5L3hsaW5rIiB3aWR0aD0iMjU2IiBoZWlnaHQ9IjM1NCIgdmlld0JveD0iNjkgODUgMjU2IDM1NCI+Cjx0aXRsZT5QUk9KRUNUIEZBQ1RPUlk8L3RpdGxlPgo8aW1hZ2UgeD0iMCIgeT0iMCIgd2lkdGg9IjM5MiIgaGVpZ2h0PSI0OTkiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDAgNDk5KSBzY2FsZSgxIC0xKSIgeGxpbms6aHJlZj0iZGF0YTppbWFnZS9qcGVnO2Jhc2U2NCwvOWovN2dBT1FXUnZZbVVBWkFBQUFBQUIvOXNBUXdBT0Nnc05Dd2tPRFF3TkVBOE9FUllrRnhZVUZCWXNJQ0VhSkRRdU56WXpMakl5T2tGVFJqbzlUajR5TWtoaVNVNVdXRjFlWFRoRlptMWxXbXhUVzExWi85c0FRd0VQRUJBV0V4WXFGeGNxV1RzeU8xbFpXVmxaV1ZsWldWbFpXVmxaV1ZsWldWbFpXVmxaV1ZsWldWbFpXVmxaV1ZsWldWbFpXVmxaV1ZsWldWbFpXVmxaLzhBQUVRZ0I4d0dJQXdFaUFBSVJBUU1SQWYvRUFCOEFBQUVGQVFFQkFRRUJBQUFBQUFBQUFBQUJBZ01FQlFZSENBa0tDLy9FQUxVUUFBSUJBd01DQkFNRkJRUUVBQUFCZlFFQ0F3QUVFUVVTSVRGQkJoTlJZUWNpY1JReWdaR2hDQ05Dc2NFVlV0SHdKRE5pY29JSkNoWVhHQmthSlNZbktDa3FORFUyTnpnNU9rTkVSVVpIU0VsS1UxUlZWbGRZV1ZwalpHVm1aMmhwYW5OMGRYWjNlSGw2ZzRTRmhvZUlpWXFTazVTVmxwZVltWnFpbzZTbHBxZW9xYXF5czdTMXRyZTR1YnJDdzhURnhzZkl5Y3JTMDlUVjF0ZlkyZHJoNHVQazVlYm42T25xOGZMejlQWDI5L2o1K3YvRUFCOEJBQU1CQVFFQkFRRUJBUUVBQUFBQUFBQUJBZ01FQlFZSENBa0tDLy9FQUxVUkFBSUJBZ1FFQXdRSEJRUUVBQUVDZHdBQkFnTVJCQVVoTVFZU1FWRUhZWEVUSWpLQkNCUkNrYUd4d1Frak0xTHdGV0p5MFFvV0pEVGhKZkVYR0JrYUppY29LU28xTmpjNE9UcERSRVZHUjBoSlNsTlVWVlpYV0ZsYVkyUmxabWRvYVdwemRIVjJkM2g1ZW9LRGhJV0doNGlKaXBLVGxKV1dsNWlabXFLanBLV21wNmlwcXJLenRMVzJ0N2k1dXNMRHhNWEd4OGpKeXRMVDFOWFcxOWpaMnVMajVPWG01K2pwNnZMejlQWDI5L2o1K3YvYUFBd0RBUUFDRVFNUkFEOEE5Sm9vb29BS0tLS0FDaWlpZ0Fvb29vQUtLS0tBQ2lpaWdBb29vb0FLS0tLQUNpaWlnQW9vb29BS0tLS0FDaWlpZ0Fvb29vQUtLS0tBQ2lpaWdBb29vb0FLS0tLQUNpaWlnQW9vb29BS0tLS0FDaWlpZ0Fvb29vQUtLS0tBQ2lpaWdBb29vb0FLS0tLQUNpaWlnQW9vb29BS0tLS0FDaWlpZ0Fvb29vQUtLS0tBQ2lpaWdBb29vb0FLS0tLQUNpaWlnQW9vb29BS0tLS0FDaWlpZ0Fvb29vQUtLS0tBQ2lpaWdBb29vb0FLS0tLQUNpaWlnQW9vb29BS0tLS0FDaWlpZ0Fvb29vQUtLS0tBQ2lpaWdBb29vb0FLS0tLQUNpaWlnQW9vb29BS0tLS0FDaWlpZ0Fvb29vQUtLS0tBQ2lpaWdBb29vb0FLS0tLQUNpaWlnQW9vb29BS0tLS0FDaWlpZ0Fvb29vQUtLS0tBQ2lpaWdBb29vb0FLS0tLQUNpaWlnQW9vb29BS0tLS0FDaWlpZ0Fvb29vQUtLS0tBQ2lpaWdBb29vb0FLS0tLQUNpaWlnQW9vb29BS0tLS0FDaWlpZ0Fvb29vQUtLS0tBQ2lpaWdBb29vb0FLS0tLQUNpaWlnQW9vb29BS0tLS0FDaWlpZ0Fvb29vQUtLS0tBQ2lpaWdBb29vb0FLS0tLQUNpaWlnQW9vb29BS0tLS0FDaWlpZ0Fvb29vQUtLS0tBQ2lpaWdDaytxV0Vic2tsOWFveW5CRFNxQ0Q3ODFOYjNVTjBoZTNtam1VSEJaR0REUDRWNVhyU2orMk5RL3dDdmlULzBJMTJYZ0lmOFNXZi9BSytHL3dEUVZvQTZtcVIxYlRnY0cvdEFmK3V5L3dDTlhhOHM4VDJJc2RhdUZVWVNRK1luMFA4QTllZ0QwMkM1aHVVMzI4c2N5QTQzSXdZWi9DcHE4MThQK0lHMGFDV0g3UDhBYUVkZ3dHL2J0T01Ic2ZRVnJueDF3ZjhBaVhZUC9YZi9BT3hvQTZlVFZMQ0oyU1M5dGtkVGhsYVZRUWZRODFKYjNsdmRCamJUd3pCZXBqY05qOHE4aWxacFpYa2NrdTVMRSs1T1RYb1hoMkNQUnZEZjJtZjVTeW1aL1hIWWZsajg2QU4yZTVpdG96SlBJa1NEakx0Z2ZyV2EvaWZSMGJCdlZQOEF1b3gva0s4OTFiVXA5VnVtbW5ZaGM0Uk04SVBURlBnMERWTG0zRThWbkkwWkdSa2dFL2dUbjlLQVBTTFBXTEMrYmJiWFVVamRsemduOERWN05lTk1qd3lZYmVqcWVjOEVHdlJQQ1dyeWFsWlBGY051dUlNQXQvZVU5RFFCMFZWSnRTc29KR2ptdkxlSjE2cThxZ2o4elZ1dk1mRjZqL2hJcnovZ0gvb0MwQWVqVzk1YlhXNzdOY1F6YmNidkxjTmo2NE5XSzRuNGVqL2tJLzhBYlA4QTltcnRxQUV6V2RjNjdwbHEyMmE5aURkd3AzRWZsWE1lTWRja003YWZheUZFVGlabFBMSDAvd0EvMHJsN0t3dWIrVXgyc0x5dDFPM3Q3bk5BSHBVWGlYU0pXQ3JleGduKytDdjh3SzA0NVVsakR4c3Jxd3lDcHlEWGxOOW8yb2FlZ2U2dG5qVHB1eUdBL0kxWTBIV0p0SnVRUXpOYk1SNWtlY2o2ajBOQUhxVlVmN1gwNy9vSVduL2Y1ZjhBR3JhU0xJaXVoQlZoa0VkeFhqV3dVQWV4d3p4enhDU0NSSlkyNk1qQmdmeEZFMXhGYnhHU2VSSW94MVoyQ2o4eldSNFIvd0NSYnRQK0IvOEFvYlZ6bmpYVlB0RjBMS0p2M2NCeStQNG45UHcvbm1nRHNmN1gwNy9vSVduL0FIK1gvR3JhT0hVTWhES2VRUWVEWG1YaGpTZjdVMUpSSXViZUhEeWVoNTRGZW5CUU9uVDBvQWdudjdTMmNKY1hVRUxFWkFra0NuSDQwUVg5cGN1VXQ3cUNaZ01rUnlCamo4SzRieDhQK0p4RC93QmU0LzhBUW1vOEFqL2ljVGY5ZTUvOUNXZ0QwS2lpaWdBb29vb0FLS0tLQUNpaWlnQW9vb29BS0tLS0FDaWlpZ0Fvb29vQUtLS0tBQ2lpaWdBb29vb0E4bDFyL2tNYWgvMThTZjhBb1JxM3BIaUM3MGkxZTN0NDRHUm5Ma3lLU2NrQWRpUFNxbXRmOGhqVVArdmlULzBJMXQrR3ZEOXBxK255VDNFazZ1c3BRQkdBR01EMUI5YUFFLzRUYlV2K2VGcC8zdzMvQU1WV2o0OXM5OXBCZUlPWTIyTjlEMC9YK2RXUCtFSzAzL252ZC84QWZhLy9BQk5iV3FXcTMrblhGcWYrV2lFRFBZOXYxeFFCNWJZVzYzZDdCYnZKNVlsY0p1eG5ibmpwV3JyL0FJZlhSYmFLWDdaNXpTTnRDZVh0NDduT2ZwV0tOMFQ1KzY2SDhqLzlhdGp4UnFhNnBkVzdJZmtTRlRnZjNtR1QvUWZoUUJSMGV6T282bmIyMlBsWi9tLzNSeWYwRmRyNDNsTU9naEU0RWtxb1FQVEJQODFyUDhCV1IyM0Y2dy82Wkp4OUNmNlZwZU5vR20wSXN2UGxTSy84eC9XZ0RoTk9pRnhxRnJFLzNaSlZRKytTTTE2NkZBR0FPT2xlUVdVMzJhOHQ1KzBVaXY4QWtjMTYzRFBIUENrc1RoNDNHVllkRFFCaDZsNFh0ZFIxQnJxV1Y0MWNEY3FBREpIZkpxL3BtaVdPbGt0YVJGWFlZTEZpU1JWZTg4U2FkWTNyVzA4akIxQTNNb3lCN2V1YXQyT3JXV29sbHRMaFpXVVpJd1FRUG9SUUJmcnpMeGgveU1ONS93QUEvd0RRRnIwek5lWitMK2ZFTjUvd0QvMEJhQU5qNGVkTlIrc2YvczFkclhGZkQ3QS90RG5yNWY4QTdOWFo1L09nRHgrNWtOeGNTeXNjdEk1Y244YzE2QjRMdDFqMEpKUW8zenV6TWU1d2NEK1ZjRGV3TmEzazhEREJqY3IrdUs3bndUZXh5NlFMVU1QTWdac3IzSUp6bjlUUUJ2M2x1bDFhVFFPQXl5SVZ3YThocjFuVXI2T3dzWmJpVmdOcW5hUDd4eHdCWGsxQUhwM2hpVXplSDdKaWNrSVYvd0MrU1IvU3ZNYTlROE53TmI2Qlpvd3dkbTc4eVQvV3ZMNkFPZ3N2RTgxaG84ZGpiMjRFaUJnSldiUFVrOExqM3JCQTgyVDUzeHVQek8yVGozT0s2UFNQQ2cxUFRZYnY3YjVmbVorWHlzNHdjZGMrMmZ4ck4xM1NQN0htalEzTWMrOEhwd1Z4Nmp0UUIzUGhtMXRMWFNrRmxNazRjNWVSZjRtOVB3SEdLMk0xNTM0SXVuaDFsWUFUc25VaGg3Z0VnMTFmaVhXQnBOZ1NoSDJtWDVZeDZlcC9DZ0RsUEcxeEhjYTBGamJkNU1ZamJIWnNra2ZxS1BCTnhIYjZ5VmtiYVpvekd1ZTdaQkEvUTFnZk5LMmVXWmo5U2Y4QTlkSHpSdnhsV1UvUWovOEFWUUI3Sm1sckU4TmF3TlZzQVhJKzB4ZkxJUFgwUDQxdDBBRkZGRkFCUlJSUUFVVVVVQUZGRkZBQlJSUlFBVVVVVUFGRkZGQUJSUlJRQVVVVVVBRkZGRkFIa210YnY3WXZ6MiswU2Y4QW9ScWtBdzdjZWxlejRvb0E4WDJ0NlY2YjRSLzVGeTAvNEgvNkczLzFxMjZNVUFlWmVMTE0yZXR6N1I4azM3MWVQWHIrdWF4bFYyWUFBa25qQUZlellveFFCUzBpeUduNlpiMnc0S0o4M3UzVS9ybXJNOEVkeEJKREt1Nk9SU3JEMUJxVEZMUUI1ZHJlaFhlbFRNZGpTVzJmbGxVWkg0NDZHcytHN3U3ZENrRjFORWg2cWprQS9rYTlmS2dqSGFxejZiWXlOdWtzcloyOVdpVW4rVkFIazBOdlBkU2lPRkhsa1k1d2d5VFhvM2hqUmY3SXNpWnNHNW1JTDQvaEg5MytkYk1VRU1DN1lZa2pYMFJRUDVWSmlnRHhmYTNwUzRiMHIyZWlnRHhnQmgyclo4SUtmK0VpczhnNCtiLzBCdjhBNjFlblVZb0E1SHhaNGZsdTMrMjJTQnBjWWtqSFZzZHg3MXhTK2ZhemZLWGhsVHZ5ckwvaFhzZUJVVTlyYjNJQW5naWxBNmIwRGZ6b0E4anVMaTV1aURjenl6WTZlWXhiK2RiZmg3dzVjWDh5VFhjVFJXaWtFN2hneWV3SHA3MTNzT24yVURib2JTM2liMVNOUi9JVlp4UUFCUUFBT0FPZ3J4bjV2U3ZaNlNnRHhqRGVtZnJtbnBITEljUnhzemY3SVA4QVN2WktNVUFjUDRYMHVUVHZNMVRVVk52RkVoMmh4aHVSeVNQcFhQYXhxRTJxMzBseElDQjBSZjdpOWhYck9LTVVBY0g0TDBnenkvMmhjTCs3ak9JaGo3emR6K0grZWxMNDAwZ3dTLzJoYnIrN2xiRW9BNk42L2ovbnJYZDRveFFCNU5vK29UYVZmUjNFWUpBNGRmNzY5eFhxZHRjeDNWdkhQQ3dhTjFEQS9XcHNVWW9BV2lpaWdBb29vb0FLS0tLQUNpaWlnQW9vb29BS0tLS0FDaWlpZ0Fvb29vQUtLS0tBQ2twYVE5RFFCUmsxalRvblpKTCswUmxKREsweWdnKy9OVDIxM0Jkb1h0cG9wa0J3V2pZTU0vaFhqK3RBZjJ6cUgvWHhKLzZFYTdqNGRqR2kzSC9YeWVQK0FyV1VhbDNZN2EyRlZPbXAzM092elJTWjRvclU0aW5QcTFoYlNOSFBlMjBVaTlWZVZRUitacVMxdjdXODNmWmJtR2ZaOTd5M0RZK3VLOHc4WkFmOEpQZSsrei8wQmEzUGhzUG0xSS85Yy84QTJhc2xPOHVVN1o0VlJvKzF1ZDBXeGtuQUFxai9BRzVwZi9RUnMvOEF2OHYrTlluampXUHNXbi9ZNFd4UGNnZzRQS3AzL1BwK2RlZTJObkpmM2tWdENNeVNOdEh0Ny9nT2FKVkxPeUNoaFBhUTU1T3lQWnJlNmh1by9NdDVvNWt6amRHd1lmcFVkNXFkcFlLRGQzRVVPZW05Z00vU3NYVmJ1SHdyNGVqaHRsSG1ZOHVJSHUzVXNmNS9Xdk5wcFpyeTRhV1ozbG1rSXlTY2ttaVZTd1VNSjdXOHIrNmoxRStMdEZEN2Z0b3ovdU4vaFdsWjZuWjN5bHJTNWlteDFDdGtqNmp0WGxmL0FBak9zbUR6ZnNFbXpHY1pHZnl6bXFFVWsxbmNDU0puaG1qSndSd1FmU3A5cTF1amY2alRtdjNjcnM5dHpVTnpkdzJrUmx1WlVpakg4VG5BL1dzcnd4clg5c2FiNWttQmNSSFpLUGZzZnAvOWV1QThUYXBMcWVxek16L3VJbUtSS0R4Z2NaL0dybFVTVnpsbzRXVTZqZzlMSGZ0NHQwVlgybTlVbi9aUmovSVZvV09wMm1vSVd0TGlPWURydFBJK283VjVKYmFSZjNkcEpkUVd6dmJ4NXk0eDI5QjMvQ29yTzVtc2JsTGkyY3BJblFqK1gwclAyclc2T3Q0Q0VrK1NXcVBhODFUbjFhd3RwV2ludmJhS1Jmdks4cWdqOHpTNmJlQy8wKzN1bEdCS2dZajBKN1Y1bjR5VWY4SlBlKyt6L3dCQVd0WlQ1VmM0OFBoL2F6Y0c3SHBIOXVhWC93QkJLei83L0wvalIvYmVsZjhBUVNzLysveS80MTVGYldWemQ3dnN0dk5QdHh1OHBDMlByaXBmN0gxVC9vSFhuL2ZodjhLejlxK3gxdkEwMDdPZjVIcnR0cVZuZHVVdHJ1M21jRE8yT1FNY2V2RldTMks4KzhDV0Y1YTYxTEpjV2s4S0dCaHVraktnbmN2SE5YL0crdlNXZ1hUN1J5a3JqTWpnOHF2cDlUMStuMXErZlM3T1I0ZTlYMmNIYzZHODEvVExKaXR4ZVJLdzZxRHVJK29HY1ZYajhXYUxLd1ZiMVFUL0FIa1pmNWl2THJPeHVMK2Z5YldKcHBUeVFPMzE5S212OUh2OU5DdGVXenhLM0FZa0VaK280clAycjdIWjlScHA4cmxxZXd3M0VkeEVKSVpFa1J1UXluSVA0MUxtdkl2RHVzVGFQZXF3WmpidVFKWSsyUFg2MTYwamgwREtRUVJrRVZyQ2ZNY1dKdzhxTXJkQnM5eEhiUk5MUElrVVM5WGNnQWZpYXFmMjVwZi9BRUVyUC92OHYrTlovalFmOFV2ZWY4QS85RFd2TE5vcVp6Y1hZMXcyRVZhRGszc2U1NXBhYXYzUjlLZFdweEJSUlJRQVVVVVVBRkZGRkFCUlJSUUFVVVVVQUZGRkZBQlJSUlFBVVVVVUFGRkZGQUJTSG9hV2tQUTBBZU02MS95R2RRLzYrSlAvQUVJMUZiWDE1YktVdHJxYUZDY2xZNUNvSjljQ3BkYi9BT1F6cUgvWHpKLzZFYTYzd1JZMk4zcE03M2R2Qkt3bVlCcEVCSUcxZld1UlJia3o2Q2RXTk9qRnRYMk9hdGZFT3JXY2dkYjJXUURxc3Jid2Z6cjByUWRYVFdkTlM1VUJIQjJ5TC9kWVY1aHJzVnJCcTkxSFpFR0JXK1hCeUJ3TWo4ODExUHczWml1b0tmdUFvUjlmbS93RlhUaythek9iR1VvU3BlMGlyR0Y0ei81R2E5LzRCLzZBdEo0ZDE1dERGejVkdjV4bjI0eStNWXo3SFBXbDhaLzhqUGUvOEEvOUFXbStIZEIvdHczR2JyeVBKMi93YnQyYys0OUtqWG05MDZGeWZWMTdUYlF6OVJ2WjlTdkpMbTRiTWorblFEMEh0WFkrQXJPeVVTWEszRWMxMlFCc0FJTVkvSDE5ZW5hc2JYUEMvd0RaRm1iajdkSEtBUU5oWGF4ejZjbk5ZMm5Ya2xoZlEzVUpJZU5nVGp1TzQvRVVLOFplOEZSS3RSYXBPeU9sK0lreE9wMnNPZUVpM0Q4U2YvaWFwK0JyZExuWGxNaTVFTVprQTk4Z2YxcTk4UklHVytzN25IeXZHVXo3ZzUvcldiNE52WXJEWEl6TXdWSlZNWlluQUJPRC9NWS9HcWZ4Nm1VTHZDKzcyUFV4anJYbVBqaTNTMzE4bEJqem94SWZyeVA2VjZkdUdNNTRyeTN4bGV4WDJ1TzBMQmtpUVI3Z2VDUVNmNW5GYVZkamp5OVM5cVh2aDVNVjFPNmh6dzhXNGo2SEgvczFkSk40TjBlWE9JSGpKN3JJMzljMXp2dzdnWnRRdTdqSHlwR0V6OVRuK2xlaG1pQ1Rpcml4ZFNVS3pjSFlvNmZwMFdtNmV0cEJ2YU5NOHVjazVKUDlhOGNyM0E5RDlLOFBxSzJsanB5MXVUazJlcWVEQ1c4TVdaUFlPUDhBeDlxNGJ4bi9BTWpOZS84QUFQOEEwQmE3andWL3lLOW4vd0FEL3dEUTJyaC9HZjhBeU0xNy93QUEvd0RRRnB6K0JFNFQvZVpmTVBEdXZuUXpjRVczMmp6dHY4ZTNHTSt4ejFyYy93Q0ZnTi8wRFIvMy93RC9BTEdzSHc3b0kxdzNBKzFlUjVPMytEZG5PZmNlbGJoOEFqL29Lai92ei84QVpWTWVlMmhyWCtyYzc1NzNPazhPNjEvYmRsSmNHMzhncElVMjd0M1lIT2NEMXJ6ZnhGTVo5ZXYzWTVJbVpmOEF2bjVmNlY2UDRjMFlhSlpTVzR1UFBMeUdUTzNiamdER01uMHJ6cnhOYnRiNjlmSXdQelNseDc3dWY2MVZTL0xxWllMbDl0TGwyT3MrSFVDLzJmZHo0K1pwZkx6N0FBLyt6R3VrMVhUNDlUMCtXMWtPQkl2RFl6dFBZMXl2dzh2WWxodWJObUFrTCthb0orOE1BSEgwd1B6cnJOUjFDRFRyS1M1dUd3aWVuSlkrZzk2dUZ1VTVjVHpLdSs1aDJuZ2ZUSU1HY3kzSi93Qm80SDVDdWxpaVdHSkk0eHRSQUZVZWdIU3NLMzhYNlBOak53WWllem9SK3ZTdDFKVWtqV1JXQlZ4dVUrbzlhY2VWYkdkVjFXLzNoaWVOUCtSWHZQOEFnSC9vYTE1WlhxUGpObFBoaThHUm41UC9BRU5hOHVyR3I4U1BVeSsvc3BIdUsvZEgwcGMxR3JydEh6Q25aejBycFBGYWFIMFVVVUFGRkZGQUJSUlJRQVVVVVVBRkZGRkFCUlJSUUFVVVVVQUZGRkZBQlJSUlFBVWg2VXRKUUI0enJPZjdaMURJL3dDWGlULzBJMVN3ZlExN2dVVTloUnRYMEZZdWxyYzlHT1lXaW91T3g0cmIydHhkdUV0b0pKVy8yRkovUEZlbitGTkhmUjlNMlRZOCtWdDc0N2Vnelc0RlVkQlJpcWpUVVRMRVl5VlpjdHREeXJ4bG4vaEpyM0lQOEhiL0FHRnJEeDZqUDFGZTRiVko1QXpRVVU5aFV1bGQzTllZL2tpb1cyUEVBQ1Q4cWs1OUJXNzRlOFBYV29Yc1R5d1BGYUt3Wm5kY2JoNkQxelhxUVJSMEZPQ2dVS2trOVFuajVPTGpGV016WGRKajFqVFd0bk9ISHpJLzkxdXhyeXUvMDI4MDJZeFhjTEoyREFaVnZvYTlueFRIaGprVXE2aGxQVU1NMVU2YWtZWWZGeW82Ym84WSszWG5rK1Q5c244ckdObm1OdHg5S2ZZYWJlYWxNSXJTQm5PZVd3UXEvVTE2ei9ZK203dDMyQzEzZXZsTC9oVnRJbzRsQ3hvRlVkbEdCVWV5ZlZuVkxNRWw3a2JHZG9Ha1I2TnB5MjZuZElUdWtmOEF2TWExYVRGTFd5Vmp6SlNjM2RqVys2Y2RjVjRkejZmcFh1ZE0yTG5wVVRoekhSaHNTNkY5TnpDOEZaLzRSZXovQU9CLytodFhEK01zL3dEQ1RYdVFmNE8zK3d0ZXJCUUtUWXBPU0tKUXZGSUtXSmRPbzZsdHp3L0I3alAxRkpnK244Njl5Mkw2Q2pZdm9LbjJYbWRUekJQZUI1dDhQUi94UEpzREErenQyNCs4dGRENHc4UFBxaUpkV2dCdW94Z3IwM3I2WjlhNmdJbzVBd2FYRldvYVdaeVN4RDlwN1NPaDRreVhGblBoMWtnbVE5Q0NyQ2x1THE0dWl2Mm00bG4yOVBNY3RqODY5bm10YmU0WEU4TWNvOUhVR29JOUswK0Z0MFZsYm8zcXNZSDlLejlrKzUyLzJqSGVVZFR6ZnczNGRuMVc1amttalpMSUVNek1NZVlQUWV2MXJYK0k2Z2YyWUFCdEhtREhwOTJ1OENnRGdZb0txZW96VnFGbFpITExGdVZSVkd0anczQjlEUzgrbjZWN2hzWCs2S05pL3dCMFZIc2pwV1kyMmllSGJmWTE2bjRLQi80UmkwOVBuLzhBUTJyZTh0ZlFVb0dLdUVPVm5OaU1WN1pKV3NQb29vclE1QW9vb29BS0tLS0FDaWlpZ0Fvb29vQUtLS0tBQ2lpaWdBb29vb0FLS0tLQUNpaWlnQ00waGtRZFdGREx1Qkdlb3J6VFhSZTJHb3l4L2FaUWhPVk9lb3FYS3hwU3BlMGRqMHNTSi9lRkc5UDd3cnlMN2JkLzgvTXYvZlZJYjY3L0FPZnFYL3Zxcy9hblo5UWtldmIwL3ZqODZQTVQrOEs4Z045ZC93RFAxTCtkTk45ZC93RFAxTC8zMVI3VVA3UGtldytZbjk0VWVhbjk5ZnpyeHo3ZmVmOEFQMUwvQU45VW4yKzgvd0NmcVg4NlBhb1A3UGtleStZbjk4Zm5TZWFuOTlmenJ4bjdmZWY4L1V2L0FIMVFiNjgvNSs1ZnpwZTJRLzdQbWV6ZWFuOThmblI1cWYzeFhqQnZyei9uN2wvNzZvKzMzbi9QMUwvMzFUOXNnL3M2UjdSNXFmMzEvT2p6VS92citkZUwvd0JvWHY4QXo5Uy9uU2ZiNzMvbjdsL09qMnFEK3o1bnRQbXAvZkZIbUovZkZlTGZiNzMvQUorcGYrK3FQdDk3L3dBL1V2OEEzMVM5cUg5bnpQYVBNai92ajg2UE1UKyt2NTE0eDl2dlArZnFYL3ZxayszM3YvUDNMLzMxVDlzZy9zK1o3VDVpZjMxL09qZW45NFY0di9hRjcvejl5L25TL3dCb1h2OEF6OXkvOTlVZTJRZjJmTTluM3IvZUZMdlgrOFB6cnhrYWxlLzgvY3YvQUgxUy93QnAzMy9QM0wrZEh0a0wrejVuc201Zjd3bzNyL2VGZU9qVTc3L242bC83Nm8vdEc5UC9BQzlTL3dEZlZIdFVIOW56UFl2TVQrOEtQTVQrK0s4ZCszM24vUDFML3dCOVU0WHQzL3o5Uy84QWZWSHRRK29TUFgvTVQrOEtQTlQrOEs4aEY5ZC84L012L2ZWV3RPZSt2YnlLQkxpVWx6Z25QUWV0TlZMa1R3VGlyczlXQnlNOXFkVU50R1lvVVFzV0tqR2FtclU0bUxSUlJRQVVVVVVBRkZGRkFCUlJSUUFVVVVVQUZGRkZBQlJSUlFBVVVVVUFGRkZGQUJTVXRSVE1ValpoMUZBRHE1cnhqcHB1Ykw3UWcrZUxuNml1Z3Q1Uk5FSEg0aW5Tb0pZMlJ3Q0NNR2xKWFJkT2JoSk04ZUlwdk5hV3QyTGFkcU1zV1BsSkpUNlZuR3VTU3NmUVVxaWxHNkdHbW1ubGFqSXFUVzQwMGhweHBDS1JTRzBsS2FLUXhLU2xwTVV3dUxTVVVVRHVKUmlsb29GY1B4b29vb0M0Z3AxSUJTMEFLS0tCUUtCaWluQ2tBcFJRVGNjS1VjMGdGUFdnbTRvRmRwNEcwNGhIdkpWNWJoTStsY3BwOW85OWV4VzZqSmNqUEhRVjZ0WjI2V3R0SENnd3FERmIwbzlUek1kV3N1VkU2MDd0VWNyaUtNc2UxSmJ5R1dJT2U5ZEI1Sk5SUlJRTUtLS0tBQ2lpaWdBb29vb0FLS0tLQUNpaWlnQW9vb29BS0tLS0FDaWlpZ0FxRzQvMUwvU3BxaHVQOVEvME5BR1pwczJ5UW9Ud3hyV3hrWnJubEpYQkhZMXVXc29saFZoNmMwQWMzNDRzdk5zVXVVVGM4UjYrZzk2NFFpdlg3bUZiaUI0cEJsV1hCRmVWNm5hUFlYMDBERDdwNFBxS3dxeFBVd0ZWZkN5a2FhZWxTR21FVmdlb21Sa1VocDVGTklvR21OSXBEVGpTRVVoM0dta3ArS2JpZ0FwTVV0SE5BQ1VVdEhOQXhLS1hGQW9BU2xGTGlnQ2dBQXBRS1hGQUZBcmlpbEFvQXB3cGlGWGluQ2tGUzJzRDNNOGNLQWxuSUZOSzdNNXlVVmM2endMWkErYmN1bnNwTmRxS3BhWFpyWTJjVUtBRGFPYXR5dUk0eXg2Q3V1S3NqNSt0UG5uY29hbE55STFQMXEzWmY4ZXlWanlzWkhaaWVwcllzZjhBajJXcU1pelJSUlFBVVVVVUFGRkZGQUJSUlJRQVVVVVVBRkZGRkFCUlJSUUFVVVVVQUZGRkZBQlVOeC9xSCtocWFvTGovVVA5RFFCZ2ordFh0Tm0yUHNKNE5VUi9XbFVsV0JHZURRQjBCRmNuNDIwM3pJVnZJMUc1T0crbGRSYlNDV0VOUmN3TGNRUEU0QlZoakZUSlhSZEtmSks1NUNhYWF1YW5adFlYc2tERG9UZyt0VkNLNUpLelBvSVM1bzNRekZKaXBNVW1LUnBjakk5cVFpcEN0SVJRTzVIaWt4VWhGSmlrTWp4UzRwMktNVUJjWmlnQ25ZTkxpZ0xqY1VnRk94UmlnTGlZcFFLY0JTaGFkZ3VOeFNnVS9GS0JRSVlCU2dVdTAwdUtCWEFDdXM4RTZkNWtyM2NxL0t2M1RYTTJrRDNOd2tTRExNY1Y2bnBsb3RsWlJ3b01ZRmEwNDZublkyclpjcUxtS3o5U202UmcrNXE5SzRqakxIdFdISXhrY3NUeWE2RHlCaDZWdFdIL0FCN0xXS1J4VzFZZjhlcVV4bHFpaWlnQW9vb29BS0tLS0FDaWlpZ0Fvb29vQUtLS0tBQ2lpaWdBb29vb0FLS0tLQUNvYm4vVVA5RFUxUTNQL0h1LzBOQUhQTDAvR25pbUR2OEFXbkNnQzlwMDIyVFlUdzNUMnJVcm4xTzBnZzF0MjBvbWlEZCs5QWptUEdtbmViRXQxR3Z6Sjk3RmNWaXZXN3FBWEVFa2JEaGhpdk1kUnMzc2J5V0ZsNkhnMWhVajFQVndWYlRsWlN4U0VWTGlrSXJHeDZGeU1pa0lxVEZJYVEwUkVVaEZTa1UwclRIY2l4UmcxSVJSaWtNandhS2ZSaWdMak1VNENuQVVvRkFYR2dVb0ZPeFNoYUJYRzRwUUtkaWxBb0VOd2FRaXBLa3RvR3VKMGpRZk14eFZKWEpsSlJWem92QmVtK1pLMTNJdVF2QzhWM0FITlU5TXRGc3JPT0ZSamF2TldaWkJGR1dQYXVxQ3Nqd2ExVG5sY3BhbE4wakI2Y21zNDArVnQ3N2llYVlhb3lFSjRyYnNQK1BWS3d6ME5ibW4vd0RIb2xBRnFpaWlnQW9vb29BS0tLS0FDaWlpZ0Fvb29vQUtLS0tBQ2lpaWdBb29vb0FLS0tLQUNvYm4vajNmNkdwcWd1ditQZVQvQUhUUUJ6b1BYNjA0R293ZXYxcFFhQUpRUnhWM1RaZ2ttMWp3M1NxQU5PRGJTQ09vTkFIUmQ2NVh4anA1ZU5icU1jcjk0aXVsdHBSTkNyRDA1b3VZVnVJSGpma01NVW1ybDBwOGtybzhxMjBoRlhkUnRIczd1U0ZoMFBIdlZYQnJsYXN6M1lUVWxkRVpGSVJVcEZJUlNMVElzVWhGU1lwQ0tWaDNJeVBha3hUOFVZb0hjajIwQVZKdG9LMEN1TXhUZ0tYRkxpZ0xpWXBjVTRDakZBWEdnVTRDbkFVb0ZNVnhtMnVtOEhhZDVrelhVaS9LdkM4Vno5dkEwOHlScjk1aml2U3ROdEZzck9PRkJqQTUrdGEwNDlUZ3hsV3k1VVd3TVZtYWpObDlpbnBWKzRrRU1MRStuRllMUHVKWmp5YTJQTEZKcHBOQk5NSnBnQk5iMm4vOGVpVmdFMXY2ZC94NkpRQmJvb29vQUtLS0tBQ2lpaWdBb29vb0FLS0tLQUNpaWlnQW9vb29BS0tLS0FDaWlpZ0FxQzcvQU9QYVQvZE5UMUJkL3dESHRKL3VtZ0RtQTNYNjA0R29nZXYxcDROQUVnTk9CcU1HbEJvQTBkTW4yU2VXVHdhMXp6WE1vNVJndzZpdWd0WmhQQ3JEOGFCSFArTHJEZEV0Mmk4cDk3RmNpUjZWNmZjd3JQQThiamhoWG5kL2F2YVhVa0xEN3ArVStvckdwRTlMQ1ZkT1ZsTWlrSXFVaW1rVmpZNzB5SWltNHFVclJ0b0hjaTIwdUtreFM3YWRndVJiYU52dFV1S1RGSWR5SXJSZzFLUjdVYmZhZ0xqQUtYRk8yMG9GQW14b0ZLQlRnS2x0NFd1Sm80azVaeUFLYVZ5WlNTVnpkOElXSG1TdmRTTDhxL2Ryc00xVzA2MVd6dEk0VkFHMFZMY3lpQ0ZtTmRNVlpIaVZwODhybWRxazRaeEdwNEhXcUJOSTdsMkxIcWFibXFNeHhOTkxVbElUUUFFOFYwT20vd0RIbW4wcm15ZURYU2FYL3dBZVNmU2dDNVJSUlFBVVVVVUFGRkZGQUJSUlJRQVVVVVVBRkZGRkFCUlJSUUFVVVVVQUZGRkZBQlZlNy80OVpQOEFkTldLcjNuL0FCNnkvd0M2YUFPVUI2L1duQTFFRHlmclRnYUFKUWFVR293YVVVQVNaclEwbTRDU21OanczU3MwR2xWaWhEQTlEbWdSMWZwWE4rS3JBeXhMZEl1V1RodnBXN1p6Q2UzVndhZlBFczBMUnVNaGhpcGF1WFRueXlUUE5kcFBTa0sxZHZiVnJTNmtpWWREa2U0cURhY1ZnMVk5aUV1YU55RGI3VVlxWEZHMnBOTGtXMmpiVXUyamJRRnlQYlNiYWwyMFlvQzVFVnBNVk1WcE50QVhJOXRHMnBRdEx0b0JzaUFycFBDMm5FdDlybEF3T0ZIOWF4ck8yTjFjeHdnWnllZmF1K3RvUkJDa2FEaFJXc0VjT0txMlhLaVVucGlzZlY3amM0aUI0WGsxcDNVb2doWnlmdS9yWE5zNWRtWnVTYTJQT0ROQk5OSnBNMERIRTAwbWtKcHBvQVVuZzEwdWxmOEFIbEg5SzVkanhYVDZWL3g0UjBBWHFLS0tBQ2lpaWdBb29vb0FLS0tLQUNpaWlnQW9vb29BS0tLS0FDaWlpZ0Fvb29vQUtyM24vSHBML3VtckZWNzMvajBsL3dCMDBBY2VEeWZyVGdhaEI1UDFwd05BRXdOS0dxTUdsQm9Ba0JwUWFpQnBRMUFHcm85eHNtTVRIaHVsYm5ZMXlDT1VJWUhrSElycWJLY1hOc2pqcVJ6UUl4dkUxbHZpVzRRREs5YTVyYlhvVTBZbGlhTmdDR0ZjVGVXelcxdzhaN2RLeW1qdnd0VG95bHRvMjFNVnBDdFpXT3k1RnRvMm1wTnRMdG9zRnlQRkp0cVVMU2JhTEJjaUswdTJwTnRMaWl3WElndnRTN2FrQU5UMmx1MXhPc1k2bnJUU3VUS1ZsYzJQRE5rVkRYRGpyMHJvOFZEYlJDQ0pVWG9vcDA4b2dpZDI2S0szU3NlVFVselN1Wkd0WEc2VVFnOEx5YXpDZnJta21sTTBqT3g1Ym1tNXFpUnhZVTBtbWswRTBBS1RTRTAwbWtKb0FHUEZkVnBQL0hoSDlLNUluaXVzMGY4QTVCOGYwb0F2MFVVVUFGRkZGQUJSUlJRQVVVVVVBRkZGRkFCUlJSUUFVVVVVQUZGRkZBQlJSUlFBVld2ditQT2IvZE5XYXEzL0FQeDVUZjdwb0E0b055ZnJUZ2FoQjVQMXB3TkFFb2FuQnFpQnBRYUFKUWFNMUdEUzVvQWtEZGMxcWFIZENPY3dzZmxmcG1zZk5DU0ZHQkJ3Vk9hQU81ckUxKzBMb0psSEs5YTByQzRGMWFvNFBPTUVWTE1na1JsWWNFVW1yb3FFdVYzT0pLNXBDdFc3cTNNRTdvZXg0cUVyaXNXckhwUmxkRU8wMGJhbnhTYmZhbFlxNUR0Tkp0UHBVKzAwYmFMQnpFTzJnTFUyejJvMjBCY2lDOFZ2ZUg3WGFET3c5bHJMdDREUE1pQWRhNjJDTllZVlJmNFJWd1J5MTZtbGlUR0t4TmV1dWtDdDdtdGU1bVdDQjVHN0N1Tm5tTXNyU01jN2pXcHhpNW8zVkh1elJtZ0IrYVFtbWJoU0UwQVBMVWhOTkxVMG1nQldQRmRmbzMvSU9pK2xjWXg0cnN0RS93Q1FiRjlLQU5HaWlpZ0Fvb29vQUtLS0tBQ2lpaWdBb29vb0FLS0tLQUNpaWlnQW9vb29BS0tLS0FDcXVvZjhlVTMrNmF0VlYxRC9BSThadjkwMEFjRUR5ZnFhY0RVUVBKK3BwUTFBRXdOS0RVWWFsQm9Ba0JvM1ZIbWpOQUVtYU05S2p6UnVvQTI5QXUvSnVEQzUrVituMXJwK2dyejVITWJLeW5sVGtWMittM1MzZG5ISUR6akJvRVU5YXR0eWlWUU9PdFlwWGpPSzYyUkJJaFVqcUs1eWVBd3pNbm9hemtqcm96Nk1xN2FYYlUyMGVsSnRxVGU1RHRwUXRUYlBhZ0w3VUJjaDIwaFFWUHRwOE1KbWtWQU9wcEpYQ1VySzVlMFMyd3BsWWRlbGEvUDYwa1VZampWUU9ncU83blcydDNsYzhLSzJTc2VmT1YzY3hmRVY1eXR1cFBxMVlXYVM0bU54TTBySGttbWJxWWgrYVhjS2l6UmtVQVM3aFRjMDNOSm1nQnhOSVdwcE5OSm9BVmp3YTdYUS93RGtHUmZTdUhZOFYyK2hmOGd1SDZVQWFkRkZGQUJSUlJRQVVVVVVBRkZGRkFCUlJSUUFVVVVVQUZGRkZBQlJSUlFBVVVVVUFGVmRSLzQ4Si84QWROV3FxYWwveDRUL0FPNGFBUFBBZVQ5VFNnMUZuay9VMDRHZ0NVR25BMUNEVGdhQUpOMUdhanpSbWdDVE5KbW1ab3pRQkptdG53MWVpRzQ4bHo4cjlNMWc1cDBjalJ1cnFjRlR4UUI2VFdkcWNCSUVpanAxcWJTN3NYdGxISUR6amtWYWRRNmxUMElwRGk3TTUwTG50Uzdhc1N4R09RcWZXbTdhenNkU2xkRU8yamI3Vk5zbzI4VUQ1aURiV2pwZHVWQmtidjBxdkhFWkpBbzcxc1JxRVRBSEZWRkdWU2VsaDFjMzRvdmg4dHNqZTdZcmV1NTF0cmVTVnVBb3pYbjkxY05jM0R5dGtsajFxekFUZFM1RlJab3pRQkxtak5SNW96UUJMdXBDMVI1cE0wQVBMVWhOTUpwTTBBUEo0cnV0QS81QlVQMHJnU2VLNzN3Ly93QWdtSDZVQWFsRkZGQUJSUlJRQVVVVVVBRkZGRkFCUlJSUUFVVVVVQUZGRkZBQlJSUlFBVVVVVUFGVk5ULzVCOXgvdUdyZFV0VS81QjF4L3VHZ0R6Y0hrL1UwQnFpTFl6OVRSbWdDY05TaHFoQnBkMUFFdTZqZFVlNmpkUUJKdW8zVkh1bzNVQVNicU4xUmJxWGRRQjBQaGEvRUYwWUpHT3lUcFhaRDByeTJPUXhPcm9jRlRtdlJ0SXZCZldNY28rOWpCSG9hQUhYa1c1UXdISXFudHJXWlFWd2FvdkZ0YkZTelNNdWhBVnBOdWFuMlVxcHVZQVVyRjNKTE9IR1hQNFZicHFqYU1WRGQzSzJsdEpNNUcxQVR6VkdFbmRuTytMYjdsYlNOdWVyL0FPRmN6dS9DaTZ1R3U3aVNaeVNYTlI1Rk1DVGRSdXFMZFM3cUFKTjFHNm84aWpkUUJKdW8zVkh1bzNVQVBMVWhhbVpwcE5BRHllRFhvUGgzL2tFUS9Tdk90M0JyMFR3NS93QWdlRDZVQWExRkZGQUJSUlJRQVVVVVVBRkZGRkFCUlJSUUFVVVVVQUZGRkZBQlJSUlFBVVVVVUFGVXRWLzVCMXgvdUdydFV0Vi81QnR4L3VHZ0R5MWo4eCtwcFZQTlJPZm1QMU5QUTBBVFpveUtpelJtZ0NUSW95S2p6Um1nQ1RJb3lLanpSbWdDWElveUtpelJtZ0NUTmRENFExQVc5MmJhUnNKTHlNbnZYTlpwVWthSjFrUWtPaHlEUUI2NVVVcVpHYXE2UGVycUdueFRxZVNNTVBRMWY2MG1DS3Uzak5Td3Bqa2luYk9hZUJ4UlliWVZ5SGpMVVFTbGxHM1Azbk9mMHJwNzY2U3p0SkpwQ0FFVW42MTVkZDNEWGR6Sk5JeExPMmMrMU1RWnBjMUZtak5BRXVSUmtWRm1qTkFFdWFUSXFQTkdhQUpNaWx6VVdhTTBBU1pwckdtNXBHSnhRQXVhOUk4TmY4Z1dENlY1bnVyMHp3ei9BTWdXQ2dEWG9vb29BS0tLS0FDaWlpZ0Fvb29vQUtLS0tBQ2lpaWdBb29vb0FLS0tLQUNpaWlnQXFscTMvSU11Zjl3MWRxanE1LzRsZHovdUdnRHlicTUrcHA0YW93ZVR6M05HNzNvQWszVXU2b3QzdlJ1OTZBSmQxRzZvdDN2UnU5NkFKZDFHNm90M3ZSdTk2QUpkMUc2b3QzdlJ1OTZBSk4xS0d6VVc3M28zVUFkUjRNMUw3TmV0YlNOaU9icG5zYTc2dkc0cEdpZFhRa01wQnIxUFJMOWRTMDZLY0g1c1lZZTlBR2xTR2dWV3Y3cExLMGtuYzhLdlQxb0E1WHh2cVFKU3lqYklIelBqK1ZjaHVwMTVjdmVYVXM3a2t1YzFEdW9BazNVdTZvdDFHNzNvQWwzVWJxaTNlOUc3M29BbDNVYnFpM2U5Rzczb0FsM1VicWkzZTlHNzNvQWwzVVpxTGQ3MGJxQUJqZzRyMC93dWM2SkI5Szh2Y2dpdlQvQ3YvSUN0L3BRQnRVVVVVQUZGRkZBQlJSUlFBVVVVVUFGRkZGQUJSUlJRQVVVVVVBRkZGRkFCUlJSUUFWQmRRTGMyOGtMSEFjWXFla29BNUgvaEJyWG45Ky9OSC9DRDJ2OEF6M2V1dXhSaWdEa2YrRUh0ZitlOGxIL0NEMnYvQUQza3Jyc1VZb0E1SC9oQjdYL252SlIvd2c5ci93QTk1SzY3RkdLQU9SLzRRZTEvNTd5VWY4SVBhLzhBUGVTdXV4UmlnRGtmK0VIdGYrZThsSC9DRDJ2L0FEM2tycnNVWW9BNUgvaEI3WC9udkpSL3dnMXIvd0E5M3Jyc1VZb0E1SC9oQnJYL0FKN3ZXdG9taHBvNnlMRkt6cS9PRDJyWXhSZ1VBSldkck9scnF0c0lIa2FOYzg0clNvb0E1QWVCN1gvbjRlbmY4SVBhL3dEUGQ2NjNGR0tBT1MvNFFlMS81N3ZTZjhJUGEvOEFQZVN1dXhSaWdEa2YrRUh0ZitlOGxIL0NEMnYvQUQza3Jyc1VZb0E1SC9oQjdYL252SlIvd2c5ci93QTk1SzY3RkdLQU9SLzRRZTEvNTd5VWY4SVBhLzhBUGVTdXV4UmlnRGtmK0VIdGYrZThsSC9DRDJ2L0FEM2tycnNVWW9BNUgvaEJyWC9udTlkSHBsa2xoWkpib3haVTcxYnhSUUF0RkZGQUJSUlJRQVVVVVVBRkZGRkFCUlJSUUFVVVVVQUZGRkZBQlJSUlFBVVVVVUFGRkZGQUJSUlJRQVVVVVVBRkZGRkFCUlJSUUFVVVVVQUZGRkZBQlJSUlFBVVVVVUFGRkZGQUJSUlJRQVVVVVVBRkZGRkFCUlJSUUFVVVVVQUZGRkZBQlJSUlFBVVVVVUFGRkZGQUJSUlJRQVVVVVVBRkZGRkFCUlJSUUFVVVVVQUZGRkZBQlJSUlFBVVVVVUFGRkZGQUJSUlJRQVVVVVVBRkZGRkFCUlJSUUFVVVVVQUZGRkZBQlJSUlFBVVVVVUFGRkZGQUJSUlJRQVVVVVVBRkZGRkFCUlJSUUFVVVVVQUZGRkZBQlJSUlFBVVVVVUFGRkZGQUJSUlJRQVVVVVVBRkZGRkFCUlJSUUFVVVVVQUZGRkZBQlJSUlFBVVVVVUFGRkZGQUJSUlJRQVVVVVVBRkZGRkFCUlJSUUFVVVVVQUZGRkZBQlJSUlFBVVVVVUFGRkZGQUJSUlJRQVVVVVVBRkZGRkFCUlJSUUFVVVVVQUZGRkZBQlJSUlFBVVVVVUFGRkZGQUJSUlJRQVVVVVVBRkZGRkFCUlJSUUFVVVVVQUZGRkZBQlJSUlFBVVVVVUFGRkZGQUJSUlJRQVVVVVVBRkZGRkFCUlJSUUFVVVVVQUZGRkZBQlJSUlFBVVVVVUFGRkZGQUJSUlJRQVVVVVVBRkZGRkFCUlJSUUFVVVVVQUZGRkZBQlJSUlFBVVVVVUFGRkZGQUJSUlJRQVVVVVVBRkZGRkFCUlJSUUFVVVVVQUZGRkZBQlJSUlFBVVVVVUFGRkZGQUJSUlJRQVVVVVVBRkZGRkFCUlJSUUFVVVVVQUZGRkZBQlJSUlFBVVVVVUFGRkZGQUJSUlJRQVVVVVVBRkZGRkFCUlJSUUFVVVVVQUZGRkZBQlJSUlFBVVVVVUFGRkZGQUJSUlJRQVVVVVVBRkZGRkFCUlJSUUFVVVVVQUZGRkZBQlJSUlFBVVVVVUFGRkZGQUJSUlJRQVVVVVVBRkZGRkFCUlJSUUFVVVVVQUZGRkZBQlJSUlFBVVVVVUFGRkZGQUJSUlJRQi8vMlE9PSIvPgo8L3N2Zz4K"/></g><text x="42.5" y="4.6" style="font-family:DejaVu Sans,sans-serif;font-size:4.5px;font-weight:bold;text-anchor:middle;fill:black;stroke:none">DSP</text><text x="2" y="9.4" style="font-family:DejaVu Sans,sans-serif;font-size:1.7px;font-weight:bold;text-anchor:start;fill:black;stroke:none">AUTOR NÁVRHU:</text><text x="25" y="9.4" style="font-family:DejaVu Sans,sans-serif;font-size:2.7px;font-weight:normal;text-anchor:start;fill:black;stroke:none">Ing. Jiří Bobek</text><text x="2" y="14.4" style="font-family:DejaVu Sans,sans-serif;font-size:1.7px;font-weight:bold;text-anchor:start;fill:black;stroke:none">HL. ING. PROJEKTU:</text><text x="25" y="14.4" style="font-family:DejaVu Sans,sans-serif;font-size:2.7px;font-weight:normal;text-anchor:start;fill:black;stroke:none">Ing. Josef Chovan</text><text x="2" y="19.4" style="font-family:DejaVu Sans,sans-serif;font-size:1.7px;font-weight:bold;text-anchor:start;fill:black;stroke:none">ZOD. PROJEKTANT:</text><text x="25" y="19.4" style="font-family:DejaVu Sans,sans-serif;font-size:2.7px;font-weight:normal;text-anchor:start;fill:black;stroke:none">Ing. Josef Chovan</text><text x="2" y="24.4" style="font-family:DejaVu Sans,sans-serif;font-size:1.7px;font-weight:bold;text-anchor:start;fill:black;stroke:none">INVESTOR:</text><text x="25" y="24.4" style="font-family:DejaVu Sans,sans-serif;font-size:2.7px;font-weight:normal;text-anchor:start;fill:black;stroke:none">Ing. Jiří Bobek</text><text x="2" y="29" style="font-family:DejaVu Sans,sans-serif;font-size:1.7px;font-weight:normal;text-anchor:start;fill:black;stroke:none">AKCE:</text><text x="2" y="34" style="font-family:DejaVu Sans,sans-serif;font-size:3.8px;font-weight:bold;text-anchor:start;fill:black;stroke:none">RD Lažánky</text><text x="2" y="39" style="font-family:DejaVu Sans,sans-serif;font-size:1.7px;font-weight:normal;text-anchor:start;fill:black;stroke:none">VÝKRES:</text><text x="2" y="44" style="font-family:DejaVu Sans,sans-serif;font-size:3px;font-weight:bold;text-anchor:start;fill:black;stroke:none">Strop nad 1.NP</text><text x="57" y="38.5" style="font-family:DejaVu Sans,sans-serif;font-size:1.6px;font-weight:normal;text-anchor:start;fill:black;stroke:none">DATUM:</text><text x="57" y="41.9" style="font-family:DejaVu Sans,sans-serif;font-size:2.5px;font-weight:normal;text-anchor:start;fill:black;stroke:none">12/2026</text><text x="57" y="45.5" style="font-family:DejaVu Sans,sans-serif;font-size:1.6px;font-weight:normal;text-anchor:start;fill:black;stroke:none">FORMÁT:</text><text x="57" y="48.9" style="font-family:DejaVu Sans,sans-serif;font-size:2.5px;font-weight:normal;text-anchor:start;fill:black;stroke:none">A4</text><text x="57" y="52.5" style="font-family:DejaVu Sans,sans-serif;font-size:1.6px;font-weight:normal;text-anchor:start;fill:black;stroke:none">MĚŘÍTKO:</text><text x="57" y="55.9" style="font-family:DejaVu Sans,sans-serif;font-size:2.5px;font-weight:normal;text-anchor:start;fill:black;stroke:none">1:100</text><text x="57" y="59.5" style="font-family:DejaVu Sans,sans-serif;font-size:1.6px;font-weight:normal;text-anchor:start;fill:black;stroke:none">Č. VÝKRESU:</text><text x="57" y="62.9" style="font-family:DejaVu Sans,sans-serif;font-size:3px;font-weight:bold;text-anchor:start;fill:black;stroke:none">D.2.3-04</text><text class="drawing-generation-time" x="0" y="0" transform="translate(86.5, 35) rotate(-90)" data-generated-at="2026-12-15T07:01:40+01:00" style="font-family:DejaVu Sans,sans-serif;font-size:1.3px;font-weight:normal;text-anchor:middle;fill:black;stroke:none">15.12.2026 07:01:40</text></g></svg>

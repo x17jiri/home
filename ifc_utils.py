@@ -19430,6 +19430,7 @@ class Storey:
         source_storey: Storey,
         *,
         source_wall_type: ifcopenshell.entity_instance | None = None,
+        source_walls: Sequence[Wall] | None = None,
         structural_width: Number | None = None,
         structural_center_offset: Number | None = None,
         height: Number,
@@ -19448,8 +19449,10 @@ class Storey:
 
         Every beam follows the centre of its source wall's structural body
         and inherits its width.  By default that means the whole physical
-        wall.  ``structural_width`` and ``structural_center_offset`` can
-        identify a structural core inside a composite wall; the offset is
+        wall. ``source_walls`` selects individual walls independently of their
+        shared wall type. ``structural_width`` and ``structural_center_offset``
+        override the concrete width and centre, e.g. for a composite wall's
+        structural core or a cap wider than the masonry. The offset is
         measured from the wall axis along local positive Y (left when looking
         from start to end).  Four longitudinal reinforcing bars are placed
         behind ``concrete_cover`` at the section corners.  Elevation sections
@@ -19471,6 +19474,14 @@ class Storey:
             raise TypeError("source_storey must be a Storey")
         if source_storey.house is not self.house:
             raise ValueError("source_storey must belong to this house")
+        if isinstance(source_walls, (str, bytes)):
+            raise TypeError("source_walls must be a sequence of walls")
+        selected_walls = source_storey.walls if source_walls is None else tuple(source_walls)
+        if any(not isinstance(wall, Wall) or wall not in source_storey.walls
+               for wall in selected_walls):
+            raise ValueError("source_walls must contain walls from source_storey")
+        if len(set(selected_walls)) != len(selected_walls):
+            raise ValueError("source_walls must not contain duplicate walls")
         if source_wall_type is not None:
             if not (
                 isinstance(source_wall_type, ifcopenshell.entity_instance)
@@ -19522,7 +19533,7 @@ class Storey:
         beam_runs = []
         band_walls = []
         tolerance = 1e-9
-        for source_wall in source_storey.walls:
+        for source_wall in selected_walls:
             if (
                 source_wall_type is not None
                 and ifcopenshell.util.element.get_type(source_wall)

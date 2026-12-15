@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="174mm" height="50mm" viewBox="0 0 1044 300">
+<defs><marker id="a" refX="6" refY="3" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L6 3L0 6Z"/></marker></defs>
+<g font-family="DejaVu Sans" font-size="17" fill="#111" stroke="#222" stroke-width="1.7">
+<g stroke="none" text-anchor="middle"><text x="318" y="23">Podélné schéma – prosté uložení</text><text x="868" y="23">Příčný řez</text></g>
+<path d="M40 104H595V196H40Z" fill="#ededed"/>
+<path d="M40 196V244H90V196 M545 196V244H595V196" fill="#fafafa"/>
+<path d="M42 146H593" stroke-dasharray="6 5"/>
+<g stroke="none" font-size="14"><text x="603" y="125">210</text><text x="603" y="180">250</text><text x="428" y="142">Spodek stropu</text></g>
+<g marker-end="url(#a)"><path d="M70 66V96 M120 66V96 M170 66V96 M220 66V96 M270 66V96 M320 66V96 M370 66V96 M420 66V96 M470 66V96 M520 66V96 M570 66V96"/></g>
+<text x="318" y="51" text-anchor="middle" stroke="none" font-size="15">qEd + samostatné bodové síly podle zatěžovacích případů</text>
+<path d="M40 261H595 M40 252V270 M90 252V270 M545 252V270 M595 252V270"/>
+<g stroke="none" text-anchor="middle" font-size="15"><text x="65" y="286">250</text><text x="318" y="286">2 275</text><text x="570" y="286">250</text></g>
+<path d="M814 57H894V241H814Z" fill="#ededed"/>
+<rect x="828" y="71" width="52" height="156" rx="4" fill="none" stroke-width="4"/>
+<g fill="#222"><circle cx="835.2" cy="78.2" r="3.2"/><circle cx="872.8" cy="78.2" r="3.2"/>
+<circle cx="836" cy="219" r="4"/><circle cx="854" cy="219" r="4"/><circle cx="872" cy="219" r="4"/></g>
+<path d="M814 42H894 M814 35V49 M894 35V49 M909 57V241 M902 57H916 M902 241H916"/>
+<g stroke="none" font-size="15"><text x="854" y="37" text-anchor="middle">200</text><text x="919" y="154">460</text>
+<text x="738" y="81">2Ø16</text><text x="738" y="222">3Ø20</text>
+<text x="854" y="270" text-anchor="middle">Třmínky Ø10/125</text><text x="854" y="290" text-anchor="middle">Krytí třmínků 35 mm</text></g>
+<path d="M783 77H830 M783 218H831"/></g></svg>

@@ -1,5 +1,51 @@
 # House drawing helpers
 
+## Regenerate published PDFs
+
+```bash
+python house2.py all
+```
+
+This builds the IFC once and regenerates all 39 drawing sheets, including
+the ČOV sections and both fire drawings. It then finds every Markdown file
+under `official/` and exports its PDF into the document folder, retaining
+the special formatting of the structural reports. Root-level working notes,
+TODOs and archives are excluded. Existing drawing targets and the capital
+`C` shortcut keep their meaning.
+
+For a quick output inventory without rendering or changing files:
+
+```bash
+python house2.py all --dry-run
+```
+
+To export only the existing report text without running Blender:
+
+```bash
+python house2.py reports
+```
+
+Install the full publication dependencies into the same Python environment:
+
+```bash
+python -m pip install -r requirements-all.txt
+```
+
+This includes the cadastral packages `pyproj`, `pyshp` and `ezdgn`. The `all`
+command checks drawing dependencies before building the IFC. Alternatively,
+use the configured project interpreter: `.venv-pdf/bin/python house2.py all`.
+
+**Publication does not recalculate report contents.** The current Markdown
+is rendered as-is, preserving manual edits. Separate generators exist for
+the foundations, roof, ring beam, lintels, heating calculations and parts of
+PBŘ; those can replace text or generated tables and must be run deliberately
+after checking their inputs. Rebuilding the PDFs alone does not make old
+calculated numbers current. PBŘ drawing generation recalculates its graphical
+radiation envelope, but in `all` mode does not rewrite either fire report.
+
+The command reports failures with a nonzero exit status. Publication summaries
+are saved in `build/house2/all-publication.json` or `report-publication.json`.
+
 ## Preliminary fire separation study
 
 Run `.venv-pdf/bin/python pbr_distances.py` to generate the preliminary

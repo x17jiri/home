@@ -1,6 +1,8 @@
 """Title-block metadata and sheet layout without rerendering CAD geometry."""
 
 import json
+import base64
+from datetime import datetime, timezone
 from pathlib import Path
 from tempfile import TemporaryDirectory
 import unittest
@@ -20,6 +22,43 @@ SVG = ('<svg xmlns="http://www.w3.org/2000/svg" width="200mm" height="150mm" '
 
 
 class DrawingTitleBlockTests(unittest.TestCase):
+    def test_logo_is_embedded_and_timestamp_uses_prague_time(self):
+        with TemporaryDirectory() as directory:
+            path = Path(directory)/"logo.svg"
+            content = b'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 10 20"/>'
+            path.write_bytes(content)
+            block = title_block_svg(SETTINGS | {"logo": str(path)}, filename="D.1.1.2-02. Plan.pdf",
+                                    scale="1:100", paper="A4", x=207, y=141,
+                                    generated_at=datetime(2026, 12, 15, 10, 34, 56, tzinfo=timezone.utc))
+            root = ET.fromstring(block)
+            image = root.find('g[@class="title-block-logo"]/image')
+            uri = image.get('{http://www.w3.org/1999/xlink}href')
+            self.assertEqual(base64.b64decode(uri.split(',', 1)[1]), content)
+            self.assertNotIn(str(path), block)
+            timestamp = root.find('text[@class="drawing-generation-time"]')
+            self.assertEqual(timestamp.text, '15.12.2026 11:34:56')
+            self.assertEqual(timestamp.get('data-generated-at'), '2026-12-15T11:34:56+01:00')
+            self.assertIn('rotate(-90)', timestamp.get('transform'))
+
+    def test_logo_path_is_relative_to_config_not_process_directory(self):
+        with TemporaryDirectory() as directory:
+            path = Path(directory)/"drawing.svg"
+            path.with_name('title_block.json').write_text(
+                json.dumps(SETTINGS | {"logo": "assets/logo.svg"}), encoding='utf-8')
+            settings = load_title_block(path)
+            self.assertEqual(settings['logo'], str(Path(directory)/'assets/logo.svg'))
+
+    def test_refresh_preserves_saved_geometry_and_is_idempotent(self):
+        from refresh_drawing_title_blocks import update
+        stamp = datetime(2026, 12, 15, 10, 34, 56, tzinfo=timezone.utc)
+        sheet = _drawing_pdf_sheet(SVG, width=297, height=210, margin=10,
+                                   title_block=SETTINGS, filename='D.2.3-01. Foundations.pdf')
+        refreshed = update(sheet, SETTINGS, 'D.2.3-01. Foundations.pdf', generated_at=stamp)
+        root = ET.fromstring(refreshed)
+        self.assertEqual(root.find('.//'+SVG_NS+'path[@id="geometry"]').get('d'), 'M10 20L20 40')
+        self.assertEqual(len(root.findall('.//'+SVG_NS+'text[@class="drawing-generation-time"]')), 1)
+        self.assertEqual(update(refreshed, SETTINGS, 'D.2.3-01. Foundations.pdf', generated_at=stamp), refreshed)
+
     def test_metadata_unicode_escaping_number_and_long_drawing_title(self):
         block = title_block_svg(SETTINGS | {"author": "Ing. <Jiří> & Bobek"},
                                 filename="D1.6.2. Řízené větrání - Půdorys podkroví.pdf",

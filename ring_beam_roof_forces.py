@@ -108,7 +108,7 @@ def analyse(forces):
     data=House2Inputs(ROOT/'house2.py')
     supports=[data.get('FRONT_WALL_THICKNESS')/2,data.get('GARDEN_ROOMS_WALL_CENTER_Y'),
               data.get('HOUSE_DEPTH')-data.get('BACK_WALL_THICKNESS')/2]
-    EI=31476000*data.get('UPPER_RING_BEAM_HEIGHT')*data.get('BWT')**3/12
+    EI=31476000*data.get('UPPER_RING_BEAM_HEIGHT')*data.get('UPPER_SIDE_RING_BEAM_WIDTH')**3/12
     widths=tributary_widths(data.get('RAFTER_Y_POSITIONS'),-data.get('ROOF_GABLE_OVERHANG'),
         data.get('HOUSE_DEPTH')+data.get('ROOF_GABLE_OVERHANG'))
     rows=forces['rows'];cases=[];spanrows=[];simplerows=[];supprows=[];rafters=[]
@@ -144,6 +144,8 @@ def analyse(forces):
             support_forces=[max([r for r in supprows if r['limit']==limit and r['support']==i],key=lambda r:abs(r['force_kN'])) for i in range(3)],
             total_one_wall=max([r for r in cases if r['limit']==limit],key=lambda r:abs(r['total_thrust_kN']))['total_thrust_kN'])
     return dict(source_hashes=forces['source_hashes'],supports_m=supports,
+        ring_width_mm=data.get('UPPER_SIDE_RING_BEAM_WIDTH')*1000,
+        verified_geometry_reuse=forces.get('verified_geometry_reuse'),
         methods=dict(roof='Fixed horizontal rafter seats; all 64 snow masks, concurrent reactions',
             ring='Continuous two-span constant-EI beam, translations fixed at three wall centrelines, rotations free',
             alternative='Independent simply supported spans; no middle-support moment transfer',
@@ -236,7 +238,7 @@ Interní podklad, 14. 12. 2026. Žádné změny geometrie nebo výztuže domu,
 - Osy podpor y = {', '.join(fmt(v) for v in supports)} m: skutečná rozpětí
   **5,25 + 3,50 m**. Koncové rotace jsou volné; nad prostřední podporou
   zůstává momentová kontinuita věnce.
-- Průřez věnce 240 mm napříč stěnou ×330 mm na výšku. Vodorovný ohyb
+- Průřez věnce {result['ring_width_mm']:.0f} mm napříč stěnou ×330 mm na výšku. Vodorovný ohyb
   se počítá v rovině půdorysu. Konstantní tuhost po délce; pro srovnání
   je navíc vyčísleno nezávislé prosté uložení obou polí.
 - Krov podle současného `house2.py`: C22, vaznice 180×260 mm, skutečné
@@ -329,13 +331,30 @@ Výsledky nejsou prezentovány jako autorizační statický posudek.
 
 def main():
     import argparse
-    p=argparse.ArgumentParser();p.add_argument('--reuse-roof',action='store_true');args=p.parse_args()
+    p=argparse.ArgumentParser();p.add_argument('--reuse-roof',action='store_true')
+    p.add_argument('--unchanged-roof-from',type=Path,
+                   help='Previous house source: prove the complete roof layout is unchanged before reusing its forces')
+    args=p.parse_args()
     OUT.mkdir(parents=True,exist_ok=True);path=OUT/'roof_reactions.json'
     if args.reuse_roof:
         forces=json.loads(path.read_text())
+        if args.unchanged_roof_from:
+            old=args.unchanged_roof_from
+            if sha(old)!=forces['source_hashes']['house2.py']:
+                raise ValueError('Previous house source does not match cached forces')
+            normal=lambda source:json.loads(json.dumps(asdict(Layout.from_house(source,rafter_connectors=False)),default=str))
+            before,after=normal(old),normal(ROOT/'house2.py')
+            before.pop('source');after.pop('source')
+            if before!=after:raise ValueError('Roof geometry changed; solve the roof again')
+            forces['verified_geometry_reuse']=dict(
+                previous_house_sha256=sha(old),new_house_sha256=sha(ROOT/'house2.py'),
+                identical_roof_layout_sha256=hashlib.sha256(json.dumps(after,sort_keys=True).encode()).hexdigest(),
+                reason='Only RC ring beam width/reinforcement changed; complete prescribed-support timber roof layout identical')
+            forces['source_hashes']['house2.py']=sha(ROOT/'house2.py')
         for name,digest in forces['source_hashes'].items():
             if name!=Path(__file__).name and sha(ROOT/name)!=digest:raise ValueError('Stale roof force cache: '+name)
         forces['source_hashes'][Path(__file__).name]=sha(__file__)
+        path.write_text(json.dumps(forces,indent=2)+'\n')
     else:
         forces=solve_roof();path.write_text(json.dumps(forces,indent=2)+'\n')
     publish(analyse(forces))

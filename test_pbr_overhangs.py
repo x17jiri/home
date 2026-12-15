@@ -42,7 +42,12 @@ class OverhangTests(unittest.TestCase):
             with patch('pbr_overhangs.ROOT',root),patch('pbr_overhangs.read_openings',return_value=([opening],8.,8.)),\
                  patch('pbr_overhangs.prepare_site',return_value=dict(placed=lambda x,y:(x,y))),\
                  patch('pbr_distances.FOLDER',folder),patch('pbr_distances.WORK_DIR','build'),\
-                 patch('pbr_distances.render_drawing'),patch('pdf_utils.markdown_to_pdf'):
+                 patch('pbr_distances.render_drawing') as drawing,patch('pdf_utils.markdown_to_pdf') as pdf:
+                original = main.read_bytes(), calc.read_bytes()
+                publish(result, write_reports=False)
+                self.assertEqual((main.read_bytes(),calc.read_bytes()),original)
+                drawing.assert_called_once()
+                pdf.assert_not_called()
                 publish(result)
                 first = main.read_text(),calc.read_text(),json.loads(cache.read_text())
                 publish(result)
