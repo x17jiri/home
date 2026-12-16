@@ -10,7 +10,7 @@
 
 ## 1. Všeobecně
 
-Projekt řeší vnitřní rozvody vody a kanalizace. Rodinný dům bude postaven na místě odstraněného rodinného domu. Splaškové vody budou odvedeny do lokální ČOV. Dešťové vody ze střechy a odvodňovaných zpevněných ploch budou po zachycení hrubých nečistot a splavenin svedeny do akumulační nádrže o užitném objemu 10 m³ a využívány k zálivce zahrady. Po naplnění nádrže bude přebytečná voda odváděna bezpečnostním přepadem do stávající dešťové kanalizace. Přípojka vody je stávající, měření vody bude přemístěno do místnosti S.04 v 1.PP u vstupních dveří.
+Projekt řeší vnitřní rozvody vody a kanalizace. Rodinný dům bude postaven na místě odstraněného rodinného domu. Splaškové vody budou odvedeny do lokální ČOV. Dešťové vody ze střechy a odvodňovaných zpevněných ploch budou po zachycení hrubých nečistot a splavenin svedeny do akumulační nádrže o užitném objemu 7 m³ a využívány k zálivce zahrady. Po naplnění nádrže bude přebytečná voda odváděna bezpečnostním přepadem do stávající dešťové kanalizace. Přípojka vody je stávající, měření vody bude přemístěno do místnosti S.04 v 1.PP u vstupních dveří.
 
 ## 2. Inženýrské sítě
 
@@ -78,6 +78,12 @@ Větrací jednotka **HERU 100 T EC-y2 v S.05** má rotační výměník bez stan
 #### 4.2.2 Dešťová kanalizace
 
 Venkovní dešťové odpady se napojují na svod přes lapač střešních splavenin z PE od firmy Hutterer + Lechner HL 600 osazený v úrovni terénu na štěrkovém zhutněném podkladu.
+
+Střešní svody **SV1 a SV2** u uličních rohů domu a odvodňované zpevněné plochy jsou napojeny přes zachycení splavenin a přístupnou filtraci do podzemní **akumulační nádrže RN o užitném objemu 7 m³**. Nádrž je před uličním průčelím, na straně směrem ke garáži od ČOV, podle C.3. Rozměrová obálka pro koordinaci je přibližně **2,70 × 2,15 m**, výška **2,35 m**; konkrétní výrobek se nepředepisuje. Voda se využije pro zahradní zálivku odděleným rozvodem nepitné vody.
+
+Sběrné potrubí povede vně domu se souvislým spádem do nádrže. Po naplnění bude přebytek odtékat samostatným gravitačním bezpečnostním přepadem do navazující dešťové kanalizace přes společnou přístupnou šachtu **RŠ1 za ČOV**. Dešťové vody se nepřivádějí do biologického čištění. Přepad a filtrace budou přístupné pro čištění; napojení bude chráněno proti zpětnému vzdutí a vnikání živočichů.
+
+Nádrž a celý způsob osazení budou vhodné pro **pojezd osobních vozidel do 3,5 t**, včetně požadovaného krytí, hutněného obsypu a nosných vrstev. Použije se pojezdový poklop s nástavcem založeným nezávisle na hrdle nádrže. Běžný dodávaný zákrytový poklop není pojezdovým poklopem. Osazení, výkop a ochrana proti vztlaku budou podle montážního předpisu dodaného systému, bez narušení základů domu, ČOV a sítí.
 
 #### 4.2.3 Provádění zkoušek těsnosti
 

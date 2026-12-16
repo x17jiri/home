@@ -91,7 +91,7 @@ Obytná podlaží mají centrální rovnotlaké větrání se zpětným získáv
 |---|---|
 | Vodovod | Využití stávajícího připojení na veřejný vodovod. Navazující vedení PE100 RC d32×3,0 mm bude upraveno pro novostavbu a přivedeno k přístupné vodoměrné sestavě v S.04 v 1.PP. Potrubí a vodoměrná sestava budou chráněny proti zamrznutí. |
 | Splaškové vody | Domovní ČOV pro 5 ekvivalentních obyvatel; odvod přečištěné vody stávající přípojkou do dešťové kanalizace podle koncepce B. |
-| Srážkové vody | Voda ze střechy a odvodňovaných zpevněných ploch do akumulační nádrže 10 m³ pro zálivku. Po naplnění nádrže přepad do stávající dešťové kanalizace. |
+| Srážkové vody | Voda ze střechy a odvodňovaných zpevněných ploch do akumulační nádrže 7 m³ pro zálivku. Po naplnění nádrže přepad do stávající dešťové kanalizace. |
 | Elektrická energie NN | Využití stávajícího elektroměrného pilíře na hranici pozemku, přívod do domovního rozvaděče v chodbě 0.04. Hlavní jistič **3×32 A**. |
 | Plyn | Plynová přípojka se nenavrhuje. |
 | Dopravní napojení | Dva stávající sjezdy z místní komunikace před pozemkem. Sjezdy budou zachovány beze změny. |

@@ -1266,7 +1266,7 @@ Přívod vzduchu). Both are supported by `Drawing.add_symbol_legend()`.
 Rooms 0.01 and 0.02 have blue supply terminals 400 mm from the inside faces
 of the garden wall and their shared partition, each labelled `+40`.
 `Drawing.add_ventilation_symbol()` reuses the legend geometry in the plan.
-Room 0.03 has a `+40` supply in its top-right (narrow-part) corner; the
+Room 0.03 has a `+40` supply in its top-left corner; the
 bathroom has a red `-60` extraction in its top-left corner, clear of the FCU.
 Run `python3 house2.py vetrani_upper` for `build/house2/vetrani_upper.svg` and
 `official/SO01/D.1.2. Technologické řešení/VZT. Vzduchotechnika/D.1.2.2-VZT-02. Řízené větrání – půdorys 2.NP.pdf`.
@@ -1275,7 +1275,22 @@ supplies on the garden side of the middle VPC wall, `-60` above the washing
 machine and `-40` in the bathroom. The combined design totals are 240 supply
 and 240 extraction (ground: 120/60; upper: 120/180).
 `vetrani_basement` generates D.1.2.2-VZT-03 with the HERU unit and its service
-space in S.04. `vetrani` generates all three ventilation plans.
+space in S.05. `vetrani` generates all three ventilation plans.
+
+`ventilation_schematic.py` adds drawing-only connections to all three plans:
+blue supply, red extract, separate DN200 risers S1/S2, floor distributors
+R1-P/O and R2-P/O, and dashed garden-side intake/exhaust ducts through the
+basement. Each pair of adjacent floors shares its penetration coordinates.
+The risers align vertically through all three floors, with no offset in
+the ground-floor hallway. The upper R2 distributors remain near the WC;
+R2-O sits directly below R2-P in plan. Garden-side
+intake is at S.01 and exhaust at S.02, retaining the unit connections. The 11 terminal
+connections represent 13 Ø90 pipes: one for each 40 m³/h outlet and two for
+each 60 m³/h outlet. Curves indicate connectivity and approximate corridors;
+they do not create physical ducts or holes in the IFC. Installation heights,
+local bulkheads, transitions, silencers and penetrations remain coordinated
+with the structure during detailed design. The VZT report describes the
+same distributors and flow split (240/240 below ground floor, 120/180 above).
 
 Check their supply flows against room volumes with
 `.venv-pdf/bin/python ventilation_airflow.py 0.01=40 0.02=40 0.03=40 1.01=120`.

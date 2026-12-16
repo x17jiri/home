@@ -107,7 +107,7 @@ Celková hodnota je zaokrouhlena ze součtu nezaokrouhlených ploch místností.
     \
     **Napojení na splaškovou stoku** - v městské části Lažánky není vybudována veřejná splašková kanalizační stoka. Stávající řešení bylo jímání v žumpě a pravidelné vyvážení. Pro účely novostavby rodinného domu je uvažováno s vybudováním domovní čistírny odpadních vod s kapacitou pro 5 ekvivalentních obyvatel s tím, že přečištěné vody budou odváděny stávajícící přípojkou do dešťové kanalizační stoky.\
     \
-    **Likvidace dešťových vod** – vody ze střechy a odvodňovaných zpevněných ploch budou svedeny do podzemní akumulační nádrže o užitném objemu 10 m³ a využívány k zálivce zahrady. Před vstupem do nádrže budou zachycovány hrubé nečistoty a splaveniny. Po naplnění nádrže bude přebytečná voda odváděna bezpečnostním přepadem do stávající dešťové kanalizace přípojkou před domem.\
+    **Likvidace dešťových vod** – vody ze střechy a odvodňovaných zpevněných ploch budou svedeny do podzemní akumulační nádrže o užitném objemu 7 m³ a využívány k zálivce zahrady. Před vstupem do nádrže budou zachycovány hrubé nečistoty a splaveniny. Po naplnění nádrže bude přebytečná voda odváděna bezpečnostním přepadem do stávající dešťové kanalizace přípojkou před domem.\
     \
     Pro pozemek je v tuto chvíli vytažena stávající přípojka dešťové kanalizace, která odvádí dešťové vody zejména od opěrné zdi a svahu na východní a jihovýchodní částí za domem. Předpokládáme napojení na stávající přípojku.\
     \
@@ -123,7 +123,7 @@ Roční bilance srážkových vod vychází z půdorysného průmětu střechy v
 | Zpevněné plochy mimo průmět střechy | 89,66 | 0,9 | 80,69 |
 | Celkem | 186,48 | | 167,83 |
 
-Roční přítok před využitím vody je **V = 0,602 × 167,8285 = 101,03 m³/rok**. Výpočet vychází z nezaokrouhlených ploch; bez odtokové redukce odpovídá srážkový objem 112,26 m³/rok. Voda bude akumulována v nádrži 10 m³ a využívána k zálivce. Do dešťové kanalizace odteče pouze přebytek po naplnění nádrže; skutečný roční přepad závisí na rozložení srážek a odběru vody. Roční bilance nenahrazuje výpočet návrhového dešťového průtoku.
+Roční přítok před využitím vody je **V = 0,602 × 167,8285 = 101,03 m³/rok**. Výpočet vychází z nezaokrouhlených ploch; bez odtokové redukce odpovídá srážkový objem 112,26 m³/rok. Voda bude akumulována v nádrži 7 m³ a využívána k zálivce. Do dešťové kanalizace odteče pouze přebytek po naplnění nádrže; skutečný roční přepad závisí na rozložení srážek a odběru vody. Roční bilance nenahrazuje výpočet návrhového dešťového průtoku.
 
 Produkované odpady:
 
@@ -314,7 +314,7 @@ Zásobování pitnou vodou bude zajištěno využitím stávajícího připojen�
 
 Pro splaškové vody je uvažováno s vybudováním domovní čistírny odpadních vod s kapacitou pro 5 ekvivalentních obyvatel (EO) s tím, že přečištěné vody budou odváděny stávajícící přípojkou do dešťové kanalizační stoky.
 
-Dešťové vody ze střechy a odvodňovaných zpevněných ploch budou po zachycení hrubých nečistot a splavenin svedeny do podzemní akumulační nádrže o užitném objemu 10 m³ pro zálivku zahrady. Po naplnění nádrže bude přebytek odváděn bezpečnostním přepadem do stávající dešťové kanalizace přípojkou před domem.
+Dešťové vody ze střechy a odvodňovaných zpevněných ploch budou po zachycení hrubých nečistot a splavenin svedeny do podzemní akumulační nádrže o užitném objemu 7 m³ pro zálivku zahrady. Po naplnění nádrže bude přebytek odváděn bezpečnostním přepadem do stávající dešťové kanalizace přípojkou před domem.
 
 Vytápění a chlazení objektu zajistí potvrzená splitová sestava **LG THERMA V Split HU071MR U44 + HN091MR NK5**, vzduch/voda. Vnitřní rozvod bude napojen na šest fan-coil jednotek. Návrhový teplotní spád vytápění je **40/35 °C** při požadavku 20 °C v místnostech, v koupelně 25 °C, a zimní návrhové venkovní teplotě −15 °C, s ekvitermním snižováním teploty vody; pro chlazení se uvažuje **7/12 °C**. Vytápěné jsou obytné místnosti a S.05; její SL600 pod schody slouží také chodbám 0.04 a 1.03 přirozeným prouděním otevřeným schodištěm. S.01–S.04 jsou mimo vytápěnou obálku. Výkonová bilance je uvedena v části VYT. Pro doplňkové lokální vytápění jsou navržena kamna **HAAS+SOHN PISA RLU na kusové dřevo**, bez teplovodního výměníku, o jmenovitém výkonu Pnom 5,0 kW, v obývacím pokoji v poloze podle půdorysu 2.NP. Spaliny budou odváděny systémovým komínem **Schiedel ABSOLUT**. Kamna budou mít samostatný těsný přívod spalovacího vzduchu z venkovního prostoru. Konečný průměr průduchu a napojení kouřovodu Ø 150 mm se ověří výpočtem spalinové cesty a podle výrobních podkladů; přesné osazení, ochrana podlahy a bezpečné odstupy se zkoordinují s PBŘ a větráním.
 
@@ -488,7 +488,9 @@ Nebylo vydáno.
 
 Splaškové vody budou čistěny domáci čistírnou odpadních vod a přečištěné vody budou odváděny stávajícící přípojkou do dešťové kanalizační stoky.
 
-Dešťové vody ze střechy a odvodňovaných zpevněných ploch budou po zachycení hrubých nečistot a splavenin jímány do podzemní akumulační nádrže o užitném objemu 10 m³ na parc. č. 105 a využívány k zálivce. Po naplnění nádrže bude přebytečná voda odváděna bezpečnostním přepadem stávající přípojkou do dešťové kanalizace. Roční přítok před využitím vody je 101,03 m³/rok podle bilance v kapitole B.1 bodu 12; nejde o roční množství přepadu do kanalizace.
+Dešťové vody ze střechy a odvodňovaných zpevněných ploch budou po zachycení hrubých nečistot a splavenin jímány do podzemní akumulační nádrže o užitném objemu 7 m³ na parc. č. 105 a využívány k zálivce. Po naplnění nádrže bude přebytečná voda odváděna bezpečnostním přepadem stávající přípojkou do dešťové kanalizace. Roční přítok před využitím vody je 101,03 m³/rok podle bilance v kapitole B.1 bodu 12; nejde o roční množství přepadu do kanalizace.
+
+Nádrž RN je umístěna pod pojížděnou plochou před uličním průčelím, směrem ke garáži od ČOV. Je navržena pro osobní vozidla do 3,5 t s odpovídajícím osazením a nezávisle založeným pojezdovým poklopem. Střešní svody, sběrné vedení a samostatný přepad do RŠ1 za ČOV jsou zakresleny v C.3; srážkové vody neprocházejí biologickým čištěním. Výrobce ani obchodní typ nádrže se nepředepisují.
 
 ## B.9 Ochrana obyvatelstva
 

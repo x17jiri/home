@@ -24,6 +24,8 @@ from pdf_utils import save_drawing_svg
 from cov_design import (DIAMETER as COV_DIAMETER, STREET_CLEARANCE as COV_STREET_CLEARANCE,
                         CENTRE_FROM_WEST_FACADE as COV_WEST_EDGE_INSET,
                         VARIANT as COV_VARIANT, model_position as cov_model_position_for_house)
+from rainwater_design import layout as rainwater_layout
+from roof_frame_3d import HouseInputs
 from project_documents import DRAWINGS, WORK_DIR, document_path
 from site_plan_annotations import (SITE_PARCELS, SETBACK_PARCELS, METER_SURVEY_POINT,
     SITE_BOUNDARY_COLOR, NN_CONNECTION_COLOR, house_site_data, boundary_setbacks, annotations_svg,
@@ -71,6 +73,7 @@ SEWER_LINE_COLOR = "#666666"
 SEWER_LINE_WIDTH = .45
 SEWER_DESCRIPTION = "Dešťová kanalizace, město Blansko"
 PROPOSED_SEWER_DESCRIPTION = "Splašková kanalizace – navržená"
+RAINWATER_COLOR = "#007f87"
 WATER_LINE_COLOR = "#0066cc"
 WATER_LINE_WIDTH = .45  # Millimetres on paper.
 WATER_ADJUSTMENT_COLOR = "#66bbee"
@@ -419,6 +422,26 @@ def render_situation(*, cadastre=DEFAULT_CADASTRE, points=ROOT / "points.txt",
         dict(name='ČOV → dešťová kanalizace',
              grid_points_m=[(-n['Y'], -n['X']) for n in cov_nodes[2:]]),
     ]
+    rainwater = rainwater_layout(HouseInputs(ROOT/'house2.py'))
+
+    def rain_local(point):
+        return model_map_point(*point,house_axes,frame,levels['width_m'],levels['depth_m'])
+
+    rain_corners = [rain_local(p) for p in rainwater['corners_model_m']]
+    rain_polygon = Polygon(rain_corners)
+    if not site.covers(rain_polygon):
+        raise ValueError('The rainwater tank must lie within the site')
+    if rain_polygon.distance(cov_footprint) < 1:
+        raise ValueError('The rainwater tank must leave 1 m clear from the WWTP')
+    rain_routes = [[rain_local(p) for p in route]
+                   for route in rainwater['collection_routes_model_m']]
+    rain_overflow = [rain_local(p) for p in rainwater['overflow_route_model_m']]
+    downstream_junction = next(n for n in cov_nodes if n['id']=='RS1')
+    rain_overflow.append(frame.to_local(-downstream_junction['Y'],-downstream_junction['X']))
+    rainwater.update(corners_local_m=rain_corners,
+                     collection_routes_local_m=rain_routes, overflow_route_local_m=rain_overflow,
+                     overflow_connection='RS1, downstream of WWTP',
+                     cov_clearance_m=rain_polygon.distance(cov_footprint))
     neighbouring_boundaries = {number: site.boundary.intersection(
         cadastral_parcel_area(cadastre, (number,), frame).boundary) for number in SETBACK_PARCELS}
     setbacks = boundary_setbacks(house_polygon, neighbouring_boundaries)
@@ -775,11 +798,39 @@ def render_situation(*, cadastre=DEFAULT_CADASTRE, points=ROOT / "points.txt",
                'fill="#fff3e8" stroke-dasharray="1,.6"><title>'
                'IS01 – domovní ČOV</title></circle>'
                f'<path d="{cross(cov_x,cov_y,.7)}" fill="none" stroke-width=".2"/>'
-               f'<path d="M{cov_x+cov_radius*.7:g},{cov_y-cov_radius*.7:g} '
-               f'L{cov_x+5:g},{cov_y-5:g}H{cov_x+7:g}" fill="none" stroke-width=".25"/>'
+               f'<path d="M{cov_x+cov_radius*.7:g},{cov_y+cov_radius*.7:g} '
+               f'L{cov_x+5:g},{cov_y+5:g}H{cov_x+7:g}" fill="none" stroke-width=".25"/>'
                '</g>')
-    text(cov_x+7.5, cov_y-4.4, "IS01 – ČOV", 2.1, bold=True, css="map-label",
+    text(cov_x+7.5, cov_y+5.6, "IS01 – ČOV", 2.1, bold=True, css="map-label",
          attrs=f'id="cov-label" style="fill:{COV_COLOR}"')
+    svg.append(f'<g id="proposed-rainwater" fill="none" stroke="{RAINWATER_COLOR}" stroke-width=".45">')
+    for i,route in enumerate([*rain_routes,rain_overflow],1):
+        vertices=[paper_local(*p) for p in route]
+        d='M'+' L'.join(f'{x:g},{y:g}' for x,y in vertices)
+        svg.append(f'<path id="rainwater-route-{i}" d="{d}" stroke-dasharray="2,.8"/>')
+        for a,b in zip(vertices,vertices[1:]):
+            length=hypot(b[0]-a[0],b[1]-a[1])
+            if length < 4: continue
+            ux,uy=(b[0]-a[0])/length,(b[1]-a[1])/length
+            cx,cy=(a[0]+b[0])/2,(a[1]+b[1])/2
+            arrow=((cx-.7*ux-.4*uy,cy-.7*uy+.4*ux),
+                   (cx+.7*ux,cy+.7*uy),
+                   (cx-.7*ux+.4*uy,cy-.7*uy-.4*ux))
+            svg.append('<path d="M'+' L'.join(f'{x:g},{y:g}' for x,y in arrow)
+                       +f' Z" fill="{RAINWATER_COLOR}" stroke="none"/>')
+    tank_path='M'+' L'.join(f'{x:g},{y:g}' for x,y in map(lambda p:paper_local(*p),rain_corners))+' Z'
+    svg.append(f'<path id="rainwater-tank" d="{tank_path}" fill="#e2f5f4" fill-opacity=".45" stroke-dasharray="1,.6"/>')
+    rn_x,rn_y=paper_local(*rain_local(rainwater['centre_model_m']))
+    svg.append(f'<circle cx="{rn_x:g}" cy="{rn_y:g}" r="1.5" fill="white" stroke-width=".25"/>')
+    for i,point in enumerate(rainwater['downpipes_model_m'],1):
+        px,py=paper_local(*rain_local(point))
+        svg.append(f'<circle cx="{px:g}" cy="{py:g}" r=".65" fill="white"/>')
+        text(px+1.4,py-1.1,f'SV{i}',1.65,css='map-label',attrs=f'style="fill:{RAINWATER_COLOR}"')
+    px,py=paper_local(*rain_local(rainwater['surface_inlet_model_m']))
+    svg.append(f'<rect x="{px-.7:g}" y="{py-.7:g}" width="1.4" height="1.4" fill="white"/>')
+    svg.append('</g>')
+    text(rn_x,rn_y-3.1,'RN 7 m³',2.1,anchor='middle',bold=True,css='map-label',
+         attrs=f'id="rainwater-label" style="fill:{RAINWATER_COLOR}"')
     svg.append('</g>')
     svg.append(f'<rect x="{map_x}" y="{map_y}" width="{map_w}" height="{map_h}" '
                'fill="none" stroke="#333" stroke-width=".25"/>')
@@ -815,7 +866,7 @@ def render_situation(*, cadastre=DEFAULT_CADASTRE, points=ROOT / "points.txt",
         lines = (label,) if isinstance(label, str) else label
         for i,line in enumerate(lines):
             text(341, legend_y+.7+2.7*i, line, 1.8)
-        legend_y += 3.75+2.7*(len(lines)-1)
+        legend_y += 3.4+2.7*(len(lines)-1)
 
     legend_row("Hranice parcel", stroke="#454545", width=.18)
     legend_row("Stávající budovy", fill="#e5e5e5", width=.25)
@@ -823,6 +874,7 @@ def render_situation(*, cadastre=DEFAULT_CADASTRE, points=ROOT / "points.txt",
     house_area_text = f"{house_polygon.area:.2f}".replace(".", ",")
     legend_row(f"Navržený RD, plocha {house_area_text} m²", fill=HOUSE_FILL, stroke=HOUSE_COLOR, width=.55)
     legend_row("IS01 – domovní ČOV", sample="cov", stroke=COV_COLOR)
+    legend_row("RN – akumulační nádrž 7 m³", fill="#e2f5f4", stroke=RAINWATER_COLOR)
     paved_area_text = f"{paved.area:.2f}".replace(".", ",")
     legend_row(f"Zpevněné plochy, {paved_area_text} m²", fill=STREET_BAND_FILL, stroke=SURVEY_COLOR)
     legend_row("Trávník", fill=LAWN_FILL, stroke=LAWN_COLOR)
@@ -833,6 +885,8 @@ def render_situation(*, cadastre=DEFAULT_CADASTRE, points=ROOT / "points.txt",
     legend_row("Vodovod – stávající vedení", stroke=WATER_LINE_COLOR, width=WATER_LINE_WIDTH, sample_id="water-legend")
     legend_row(SEWER_DESCRIPTION, stroke=SEWER_LINE_COLOR, width=SEWER_LINE_WIDTH, sample="sewer")
     legend_row(PROPOSED_SEWER_DESCRIPTION, stroke=COV_COLOR, width=.5, sample_id="proposed-sewer-legend")
+    legend_row("Dešťová kanalizace – navržená", stroke=RAINWATER_COLOR, width=.45,
+               sample_id="proposed-rainwater-legend",dasharray="2,.8")
     if any(route.get("to_be_adjusted") for route in water_routes):
         legend_row("Vodovod – upravovaná část", stroke=WATER_ADJUSTMENT_COLOR, width=WATER_LINE_WIDTH, sample_id="water-adjustment-legend")
     legend_row("Plynovod – stávající vedení", stroke=GAS_LINE_COLOR, width=GAS_LINE_WIDTH, sample_id="gas-legend")
@@ -854,7 +908,7 @@ def render_situation(*, cadastre=DEFAULT_CADASTRE, points=ROOT / "points.txt",
         text(328, 169+4*i, f"{row['name']}  Y {row['Y']:.3f}   X {row['X']:.3f}", 1.8)
     text(328, 188, "Kóty v metrech. ÚT dle architektonických řezů.", 1.65)
     text(328, 193, "Staveniště RD na pozemcích stavebníka.", 1.65)
-    text(328, 198, "ČOV a přípojka dle IS01; dešťové vody samostatně.", 1.65)
+    text(328, 198, "ČOV dle IS01; RN 7 m³ a dešťové svody dle ZTI.", 1.65)
     text(328, 203, "Požární řešení a odstupy: viz samostatné PBŘ.", 1.65)
     text(328, 208, "Plynová přípojka se nenavrhuje.", 1.65)
     text(328, 213, "Přívody médií dle podmínek správců sítí.", 1.65)
@@ -876,7 +930,8 @@ def render_situation(*, cadastre=DEFAULT_CADASTRE, points=ROOT / "points.txt",
                 "demolition_buildings_local_m": [p.__geo_interface__ for p in demolition],
                 "site_boundary_local_m": site.__geo_interface__,
                 "cov": cov_design,
-                "deferred_design": ["dešťové hospodářství"],
+                "rainwater": rainwater,
+                "deferred_design": ["hydrologické dimenzování a podmínky odtoku srážkových vod"],
                 "external_reports": {"PBŘ": "externí zpracovatel", "PENB": "externí zpracovatel"},
                 "house": {**asdict(HOUSE_PLACEMENT), "survey_corners": house_survey_corners,
                           "area_m2": house_polygon.area,

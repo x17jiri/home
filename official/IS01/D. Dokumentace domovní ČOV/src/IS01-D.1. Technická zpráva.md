@@ -68,7 +68,7 @@ Průměrný průtok 0,00694 l/s není okamžitým průtokem při spláchnutí WC
 
 Na ČOV se přivedou běžné splaškové vody z WC, sprchy, umyvadel, kuchyňského dřezu, myčky a pračky. Odvody kondenzátu mohou být připojeny přes ochranu proti zápachu podle řešení ZTI.
 
-Vody ze střechy, zpevněných ploch, opěrných konstrukcí, drenáží a výkopů se do přítoku ČOV nezavedou. Nádrž srážkové vody o objemu 10 m³ a její bezpečnostní přepad nejsou součástí biologického čištění. Při napojení odtoku ČOV a přepadu srážkové nádrže do společného systému se zabrání zpětnému vzdutí do obou zařízení.
+Vody ze střechy, zpevněných ploch, opěrných konstrukcí, drenáží a výkopů se do přítoku ČOV nezavedou. Nádrž srážkové vody o objemu 7 m³ a její bezpečnostní přepad nejsou součástí biologického čištění. Přepad RN se připojí samostatně do společné šachty RŠ1 na odtoku za ČOV podle C.3; zabrání se zpětnému vzdutí do obou zařízení.
 
 ## 4. Technologické řešení
 

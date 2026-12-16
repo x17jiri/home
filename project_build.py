@@ -37,6 +37,14 @@ REPORT_FORMATS = {
     'D.2.2-04. Věnec pod pozednicí – vodorovný ohyb': ('ring_beam_report', 'CSS', 16),
     'D.2.2-05. Překlady': ('lintel_report', 'CSS', 16),
 }
+REPORT_STYLES = {
+    'D.1.1.1. Technická zpráva': '''
+        body { line-height: 1.35; }
+        h2 { font-size: 13pt; }
+        table { break-inside: avoid; }
+        th, td { padding: 1.3mm 2mm; }
+    ''',
+}
 
 # Include lazy imports used by later drawing stages (notably DGN electricity
 # routes), so a missing package cannot fail only after a lengthy IFC build.
@@ -84,9 +92,11 @@ def report_sources(project):
 
 
 def render_options(source):
-    profile = REPORT_FORMATS.get(Path(source).stem)
+    stem = Path(source).stem
+    profile = REPORT_FORMATS.get(stem)
     if profile is None:
-        return {}
+        css = REPORT_STYLES.get(stem)
+        return dict(extra_css=css) if css else {}
     module, attribute, margin = profile
     return dict(margin=margin, extra_css=getattr(import_module(module), attribute))
 

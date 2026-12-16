@@ -8450,6 +8450,18 @@ if "kanal" in sys.argv or "kanal_schematic" in sys.argv:
     sewer_schematic.render(WORK_DIR / "kanal.svg", pdf=PDF_KANAL)
 
 
+if any(key in sys.argv for key in ("vetrani", "vetrani_basement", "vetrani_ground", "vetrani_upper")):
+    import ventilation_schematic as vzt_schematic
+    ventilation_scheme = vzt_schematic.layout(
+        width=HOUSE_WIDTH, depth=HOUSE_DEPTH, garden_wall_y=GARDEN_ROOMS_WALL_Y,
+        stair_wall_x=STAIRWAY_WALL_X, chimney_center=CHIMNEY_CENTER,
+        chimney_size=CHIMNEY_SIZE, unit_center=basement_recuperation_center,
+        unit_size=RECUPERATION_SIZE,
+        upper_toilet_approach=((upper_technical_left_x+upper_technical_right_x)/2,
+                               upper_toilet_end_back_y+.25),
+    )
+
+
 if "vetrani" in sys.argv or "vetrani_basement" in sys.argv:
     vetrani_basement = add_plumbing_plan(
         "vetrani_basement", basement, BASEMENT_FLOOR_THICKNESS+1.01, basement_room_floors,
@@ -8489,21 +8501,19 @@ if "vetrani" in sys.argv or "vetrani_basement" in sys.argv:
         color="blue", line_width=.25, arrow_end=True, foreground=True,
         name="Garage makeup air through door grille",
     )
+    vzt_schematic.add_basement(vetrani_basement, ventilation_scheme)
+    vzt_schematic.add_legend(vetrani_basement, basement=True)
     vetrani_basement.add_notes([
-        "Rekuperace HERU 100 T EC-y2 v horním levém rohu S.05, na stěně k S.04.",
-        "Servisní prostor před čelem jednotky: 800 mm.",
-        "Spodní hrana jednotky: 800 mm nad hotovou podlahou.",
-        "Normální provoz 240/240 m³/h; ruční boost 300/300 m³/h.",
-        "Sání i výfuk na zahradní straně; rozvody v suterénu tepelně izolovat.",
-        "Suterén a garáž bez vyústek rekuperace; garáž má samostatné větrání.",
+        "HERU 100 T EC-y2 v S.05; spodní hrana +800 mm, servis před čelem 800 mm.",
+        "Schéma rozvodů, nikoli montážní trasy. S1 přívod / S2 odvod do 1.NP a 2.NP; DN200, 240/240 m³/h (boost 300/300).",
+        "Sání a výfuk na zahradní straně, rozteč min. 3 m, sání min. 0,6 m nad terénem. Chladné trasy: izolace min. 50 mm s parotěsným povrchem.",
+        "Suterén a garáž bez vyústek rekuperace. Přesné výšky, prostupy a tlumiče se koordinují při provádění.",
         f"V1: odtah garáže min. {GARAGE_EXTRACT_FLOW_M3H:g} m³/h, pod stropem zadní části východní stěny.",
         f"Trvalý přívod mřížkou dole ve vratech, volná plocha min. {GARAGE_INLET_FREE_AREA_M2*10000:g} cm².",
         f"V1 spínán světlem garáže; doběh {GARAGE_FAN_OVERRUN_MINUTES} min. Napájení FA17, 230 V.",
         "Dveře garáže do S.01 a S.04: samozavírač, obvodové i spodní těsnění, bez větrací mřížky.",
-        "V1 / V2 / V3: Ø125 mm, horní hrana 250 mm pod podhledem; osa od hotové podlahy místnosti.",
-        "V2 / V3: osa 500 mm od vnitřního líce společné stěny S.01–S.02.",
-        "V2 / V3: izolovaný prostup, těsný izolovaný uzávěr, akustická vložka, venkovní kryt a spád ven. Čárkovaně nad rovinou řezu.",
-        "V4 / V5: propojení S.02–S.04 Ø125 mm; V4 cirkulační ventilátor do S.04, V5 vratná mřížka. Bez napojení na rekuperaci.",
+        "V1–V3: Ø125 mm, horní hrana 250 mm pod podhledem. V2/V3: 500 mm od líce stěny S.01–S.02, izolovaný těsný uzávěr, akustická vložka, kryt, spád ven.",
+        "V4/V5: S.02–S.04 Ø125 mm; V4 ventilátor do S.04, V5 vratná mřížka. Samostatná cirkulace pro odvlhčování.",
     ])
     vetrani_basement.render(
         WORK_DIR / "vetrani_basement.svg", pdf=PDF_VETRANI_BASEMENT,
@@ -8512,11 +8522,16 @@ if "vetrani" in sys.argv or "vetrani_basement" in sys.argv:
 
 
 if "vetrani" in sys.argv or "vetrani_ground" in sys.argv:
-    vetrani_ground = add_plumbing_plan("vetrani_ground", ground, 2.25, ground_room_floors)
+    vetrani_ground = add_plumbing_plan(
+        "vetrani_ground", ground, 2.25, ground_room_floors,
+        room_positions={chodba.room_id: (STAIRWAY_WALL_X+1., STAIR_UPPER_END_Y+.45)},
+    )
+    ground_ventilation_terminals = []
     for room in (pokoj1, pokoj2):
         x0, _, x1, garden_y = Polygon(room.outline).bounds
         west_of_center = (x0+x1)/2 < HOUSE_WIDTH/2
         position = (x1-.40 if west_of_center else x0+.40, garden_y-.40)
+        ground_ventilation_terminals.append((room.room_id, position, 40))
         vetrani_ground.add_ventilation_symbol(
             position, "supply", name=f"Supply air {room.room_id}",
         )
@@ -8532,6 +8547,7 @@ if "vetrani" in sys.argv or "vetrani_ground" in sys.argv:
         # Keep the extraction symbol clear of the console behind the door.
         (koupelna, (BATHROOM_LEFT_X+.55, BATHROOM_PARTITION_Y-.40), "extract", "-60", "red", 1),
     ):
+        ground_ventilation_terminals.append((room.room_id, position, 40 if flow == "supply" else -60))
         vetrani_ground.add_ventilation_symbol(
             position, flow, name=f"{flow.title()} air {room.room_id}",
         )
@@ -8540,12 +8556,18 @@ if "vetrani" in sys.argv or "vetrani_ground" in sys.argv:
             color=color, font_size=2.5, alignment="right" if label_side < 0 else "left",
             name=f"{flow.title()} air {room.room_id} flow label",
         )
+    vzt_schematic.add_floor(vetrani_ground, ventilation_scheme, "ground", ground_ventilation_terminals)
     vetrani_ground.add_symbol_legend([
         ("ventilation_extract", "Odvod vzduchu"),
         ("ventilation_supply", "Přívod vzduchu"),
     ], line_width=.20)
+    vzt_schematic.add_legend(vetrani_ground)
     vetrani_ground.add_notes([
         "Rekuperační jednotka je v 1.PP, místnost S.05; viz D.1.2.2-VZT-03.",
+        "Schematické propojení, nikoli montážní trasy. Rozvody a rozdělovače pod stropem; výšky a prostupy při provádění.",
+        "S1 přívod / S2 odvod DN200: z 1.PP 240/240, do 2.NP 120/180 m³/h.",
+        "Prostupy S1/S2 do 2.NP přímo nad prostupy z 1.PP, bez vodorovného odskoku.",
+        "R1-P: 3×Ø90; R1-O: 2×Ø90. K vyústce 40 m³/h 1×Ø90, k 60 m³/h 2×Ø90.",
     ])
     vetrani_ground.render(WORK_DIR / "vetrani_ground.svg", pdf=PDF_VETRANI_GROUND)
 
@@ -8560,9 +8582,6 @@ if "vetrani" in sys.argv or "vetrani_upper" in sys.argv:
             upper_hallway.room_id: (STAIR_LEFT_X+.45, STAIR_UPPER_END_Y+.30),
         },
     )
-    vetrani_upper.add_notes([
-        "Rekuperační jednotka je v 1.PP, místnost S.05; viz D.1.2.2-VZT-03.",
-    ])
     upper_ventilation_terminals = []
     # Two extractions over the kitchen/front-wall area.
     for index, fraction in enumerate((1/3, 2/3), 1):
@@ -8596,10 +8615,21 @@ if "vetrani" in sys.argv or "vetrani_upper" in sys.argv:
             label_position, f"{airflow:+d}", color=color, font_size=2.5,
             alignment=alignment, name=f"{name} flow label",
         )
+    vzt_schematic.add_floor(
+        vetrani_upper, ventilation_scheme, "upper",
+        [(name, position, airflow) for name, position, airflow, _, _ in upper_ventilation_terminals],
+    )
     vetrani_upper.add_symbol_legend([
         ("ventilation_extract", "Odvod vzduchu"),
         ("ventilation_supply", "Přívod vzduchu"),
     ], line_width=.20)
+    vzt_schematic.add_legend(vetrani_upper)
+    vetrani_upper.add_notes([
+        "HERU v S.05; S1 přívod / S2 odvod DN200 přímo nad prostupy v 1.NP, 120/180 m³/h.",
+        "Schematické propojení, nikoli montážní trasy. Rozdělovače v podhledu chodby; větve v instalačním prostoru podkroví.",
+        "R2-P: 3×Ø90; R2-O: 5×Ø90. K vyústce 40 m³/h 1×Ø90, k 60 m³/h 2×Ø90.",
+        "Přesné výšky, prostupy a tlumiče se koordinují při provádění.",
+    ])
     vetrani_upper.render(WORK_DIR / "vetrani_upper.svg", pdf=PDF_VETRANI_UPPER)
 
 
