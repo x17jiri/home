@@ -205,6 +205,64 @@ class CadExportTests(unittest.TestCase):
         self.assertEqual(stats['removed_page_backgrounds'],1)
         self.assertEqual(len(list(root.iter(f'{{{SVG}}}rect'))),2)
 
+    def test_layout_backgrounds_removed_but_borders_and_drawing_masks_remain(self):
+        root,stats=self.convert('''<rect width="100" height="100" fill="white" stroke="black"/>
+            <g class="right-side-panel">
+              <rect class="right-side-panel-background" x="60" width="40" height="80" fill="white"/>
+              <rect class="right-panel-table-outline" x="62" y="2" width="36" height="30" fill="white" stroke="black"/>
+              <rect class="material-legend-swatch" x="64" y="4" width="5" height="5" fill="white"/>
+            </g>
+            <g class="drawing-title-block" transform="translate(60,80)">
+              <rect width="40" height="20" fill="white" stroke="black"/>
+              <g><rect width="2" height="2" fill="white"/></g>
+            </g>
+            <g class="IfcDoor"><rect width="10" height="2" fill="white"/></g>
+            <g class="dimension-overlays"><rect width="4" height="2" fill="white"/></g>
+            <rect class="right-panel-table-outline" width="3" height="3" fill="#eeeeee"/>
+            <rect class="right-panel-table-outline" width="3" height="3" fill="white" fill-opacity=".5"/>''')
+        self.assertEqual(stats['removed_page_backgrounds'],1)
+        self.assertEqual(stats['removed_layout_backgrounds'],3)
+        rects=list(root.iter(f'{{{SVG}}}rect'))
+        self.assertEqual(sum(e.get('fill')=='none' and e.get('stroke')=='black' for e in rects),3)
+        self.assertEqual(sum(e.get('fill')=='white' and e.get('fill-opacity','1')=='1' for e in rects),4)
+        self.assertEqual(sum(e.get('fill')=='#eeeeee' for e in rects),1)
+
+    def test_nested_sheet_background_removed_but_smaller_viewport_mask_kept(self):
+        root,stats=self.convert('''<rect width="100" height="100" fill="white"/>
+            <svg x="0" y="0" width="100" height="100" viewBox="0 0 100 100">
+              <rect width="100" height="100" fill="white"/>
+              <svg x="10" y="10" width="80" height="80" viewBox="0 0 100 100">
+                <rect width="100" height="100" fill="white"/>
+              </svg>
+            </svg>
+            <g class="IfcWall"><rect width="100" height="100" fill="white"/></g>''')
+        self.assertEqual(stats['removed_page_backgrounds'],2)
+        self.assertEqual(len(list(root.iter(f'{{{SVG}}}rect'))),2)
+
+    def test_nested_scaled_sheet_background_removed(self):
+        root,stats=self.convert('''<svg width="100" height="100" viewBox="0 0 200 200">
+              <rect width="200" height="200" fill="white" stroke="black"/>
+            </svg>''')
+        self.assertEqual(stats['removed_page_backgrounds'],1)
+        rect=next(root.iter(f'{{{SVG}}}rect'))
+        self.assertEqual(rect.get('fill'),'none')
+        self.assertEqual(rect.get('stroke'),'black')
+
+    def test_saved_dxf_page_check_distinguishes_full_masks_from_outlines(self):
+        import ezdxf
+        from cad_dxf import page_background_handles
+        d=ezdxf.new();m=d.modelspace()
+        page=m.add_wipeout([(0,0),(100,0),(100,-100),(0,-100)])
+        m.add_wipeout([(10,-10),(20,-10),(20,-20),(10,-20)])
+        m.add_lwpolyline([(0,0),(100,0),(100,-100),(0,-100)],close=True)
+        tint=m.add_hatch(color=7);tint.paths.add_polyline_path([(0,0),(100,0),(100,-100),(0,-100)],is_closed=True)
+        tint.transparency=.5
+        frame=m.add_hatch(color=7)
+        frame.paths.add_polyline_path([(0,0),(100,0),(100,-100),(0,-100)],is_closed=True)
+        frame.paths.add_polyline_path([(1,-1),(99,-1),(99,-99),(1,-99)],is_closed=True)
+        solid=m.add_hatch(color=7);solid.paths.add_polyline_path([(0,0),(100,0),(100,-100),(0,-100)],is_closed=True)
+        self.assertEqual(set(page_background_handles(d,[0,0,100,100])),{page.dxf.handle,solid.dxf.handle})
+
     def test_source_layers_dimensions_and_dash_metadata_survive_preparation(self):
         root,stats=self.convert('''<svg data-scale="1:100" viewBox="0 0 100 100" width="100" height="100">
             <g class="IfcWall"><path d="M0 0H10" stroke="black" fill="none"/></g>

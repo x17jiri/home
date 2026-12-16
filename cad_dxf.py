@@ -14,8 +14,8 @@ import subprocess
 
 import ezdxf
 from ezdxf import bbox, path, transform
-from shapely.geometry import LineString, Polygon
-from shapely.ops import triangulate
+from shapely.geometry import LineString, Polygon, box
+from shapely.ops import triangulate, unary_union
 
 
 def polygons(geometry):
@@ -26,6 +26,29 @@ def polygons(geometry):
     elif hasattr(geometry, "geoms"):
         for part in geometry.geoms:
             yield from polygons(part)
+
+
+def page_background_handles(document, viewbox, scale=1.):
+    """Find actual sheet-sized masking fills, regardless of SVG ancestry."""
+    x,y,width,height=viewbox
+    page=box(x*scale,-(y+height)*scale,(x+width)*scale,-y*scale)
+    tolerance=max(width,height)*scale*1e-8
+    handles=[]
+    for e in document.modelspace().query('WIPEOUT HATCH'):
+        if e.dxftype()=='HATCH':
+            rgb=e.dxf.get('true_color')
+            if (not e.dxf.solid_fill or e.transparency>0 or
+                    not (rgb==0xFFFFFF or (rgb is None and e.dxf.color==7))):continue
+        bounds=bbox.extents([e])
+        if not bounds.has_data:continue
+        if any(abs(a-b)>tolerance for a,b in zip(
+                (bounds.extmin.x,bounds.extmin.y,bounds.extmax.x,bounds.extmax.y),page.bounds)):continue
+        geometry=(Polygon([(p.x,p.y) for p in e.boundary_path_wcs()]) if e.dxftype()=='WIPEOUT'
+                  else unary_union(list(masking_polygons(e))))
+        if (geometry.is_valid and geometry.hausdorff_distance(page)<=tolerance and
+                abs(geometry.area-page.area)<=tolerance*page.length):
+            handles.append(e.dxf.handle)
+    return handles
 
 
 def masking_polygons(entity, tolerance=.015):

@@ -11,6 +11,7 @@ import shutil
 import subprocess
 import sys
 import tempfile
+import xml.etree.ElementTree as ET
 
 
 def issued_drawings(project):
@@ -52,6 +53,11 @@ def publish_one(source,project,work,qcad,signature):
         import ezdxf
         stats=json.loads(output.with_suffix('.export.json').read_text())
         dxf=ezdxf.readfile(output.with_suffix('.cad.dxf'))
+        from cad_dxf import page_background_handles
+        svg_root=ET.parse(source).getroot()
+        viewbox=[float(v) for v in svg_root.get('viewBox','').replace(',',' ').split()]
+        if len(viewbox)==4 and page_background_handles(dxf,viewbox,stats.get('sheet',{}).get('scale') or 1.):
+            raise ValueError('CAD export still contains a sheet-sized background fill')
         audit=dxf.audit()
         if audit.errors:raise ValueError(f'DXF audit has {len(audit.errors)} errors')
         if output.read_bytes()[:6] not in (b'AC1024',b'AC1027',b'AC1032'):

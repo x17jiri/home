@@ -70,8 +70,11 @@ bands become background WIPEOUTs, and material RGB colours are retained.
 SVG fill/stroke opacity is recovered as native entity transparency after
 QCAD import, keeping solid outlines independent of translucent fills.
 Translucent white stays painted white; only opaque white becomes a WIPEOUT.
-The page rectangle is omitted. Both physical entity order and the standard
-redraw table preserve mask placement. Opening views fit their contents.
+Plain white sheet, legend-panel, table and title-block backgrounds are omitted
+from CAD exports; their border strokes remain. Material swatches, symbols,
+opening masks and dimension backgrounds are preserved. Both physical entity
+order and the standard redraw table preserve mask placement. Opening views
+fit their contents.
 
 `drawing-cad.zip` contains the DWG/DXF files, a README and the referenced
 `cad_assets` PNGs with relative paths. Send the ZIP to keep the logo with the

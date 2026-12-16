@@ -629,18 +629,33 @@ def clip_map_groups(root):
 
 
 def remove_page_background(root):
-    """The CAD canvas replaces a plain white rectangle covering the sheet."""
+    """Remove blank sheet/layout fills, retaining borders and drawing masks."""
     viewbox=values(root.get('viewBox'))
-    if len(viewbox)!=4:return 0
-    count=0
-    for e in list(root):
-        if tag(e)!='rect' or e.get('transform'):continue
+    if len(viewbox)!=4:
+        viewbox=[0,0,length(root.get('width',0)),length(root.get('height',0))]
+    counts={'page':0,'layout':0}
+    for e in list(root.iter()):
+        if tag(e)!='rect':continue
         if e.get('fill','').lower() not in ('white','#fff','#ffffff','rgb(255,255,255)'):continue
-        if e.get('stroke','none')!='none':continue
-        bounds=[float(e.get(k,0)) for k in ('x','y','width','height')]
-        if all(abs(a-b)<1e-8 for a,b in zip(bounds,viewbox)):
-            root.remove(e);count+=1
-    return count
+        if opacity(e.get('fill-opacity',1))!=1 or any(
+                opacity(n.get('opacity',1))!=1 for n in [e,*e.iterancestors()]):continue
+        kind=None
+        if e.getparent() is root or e.get('data-cad-background')=='page':
+            transform=np.eye(3)
+            for node in [*reversed(list(e.iterancestors())),e]:
+                transform=transform@matrix(node.get('transform'))
+            geometry=transform_geometry(region(e),transform)
+            page=box(viewbox[0],viewbox[1],viewbox[0]+viewbox[2],viewbox[1]+viewbox[3])
+            if viewbox[2]>0 and viewbox[3]>0 and geometry.hausdorff_distance(page)<1e-8:
+                kind='page'
+        if e.get('data-cad-background')=='layout':kind='layout'
+        if kind is None:continue
+        # A table's rectangle also draws its border. Only discard its fill;
+        # do not change material swatches, symbols or masks inside the model.
+        if e.get('stroke','none')=='none':e.getparent().remove(e)
+        else:e.set('fill','none')
+        counts[kind]+=1
+    return counts
 
 
 def annotate_cad_source(root):
@@ -663,6 +678,14 @@ def annotate_cad_source(root):
     def visit(e,layer='Annotations',scope='model'):
         if not tag(e) or tag(e) in ('defs','style','marker','pattern'):return
         classes=e.get('class','').split()
+        parent=e.getparent()
+        if tag(e)=='rect' and parent is not None and tag(parent)=='svg':
+            # Composed sheets can embed an entire SVG, including its own
+            # paper rectangle. Keep this identity through viewport flattening.
+            e.set('data-cad-background','page')
+        if tag(e)=='rect' and (set(classes)&{'right-side-panel-background','right-panel-table-outline'} or
+                (parent is not None and 'drawing-title-block' in parent.get('class','').split())):
+            e.set('data-cad-background','layout')
         for name,value in paper.items():
             if name in classes:layer,scope=value,'paper';break
         if scope!='paper':
@@ -790,7 +813,9 @@ def prepare(source, output, *, cad_layers=False):
     stats['expanded_markers'],stats['unresolved_source_markers']=expand_markers(root)
     flatten_viewports(root)
     stats['clipping']=clip_map_groups(root)
-    stats['removed_page_backgrounds']=remove_page_background(root)
+    backgrounds=remove_page_background(root)
+    stats['removed_page_backgrounds']=backgrounds['page']
+    stats['removed_layout_backgrounds']=backgrounds['layout']
     for e in list(root.iter()):
         if tag(e) in ('style','defs','metadata','script'):
             if e.getparent() is not None:e.getparent().remove(e)
