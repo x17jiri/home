@@ -6,7 +6,7 @@
 
 Vytápěnou část tvoří 1.NP, obytné podkroví a S.05. Otevřené schodiště propojuje S.05 s chodbami 0.04 a 1.03. Uzavření pod schody skladbou SK7 se neuvažuje. S.01–S.04 jsou mimo vytápěnou obálku; oddělení S.05 tvoří dveře, zateplené stěny a podlaha. Garáž S.03 je propojena s S.04 volným otvorem.
 
-Jde o ustálenou orientační bilanci pro kontrolu zařízení, nikoli normový výpočet ČSN EN 12831-1 ani průkaz PENB. Q = A·U·ΔT; infiltrace Q = 0,34·n·V·ΔT; větrání Q = 0,34·q·(1−η)·ΔT. Tepelné zisky se nezapočítávají.
+Jde o ustálenou orientační bilanci pro kontrolu zařízení, nikoli normový výpočet ČSN EN 12831-1. Q = A·U·ΔT; infiltrace Q = 0,34·n·V·ΔT; větrání Q = 0,34·q·(1−η)·ΔT. Tepelné zisky se nezapočítávají.
 
 | Předpoklad | Hodnota |
 |---|---|
@@ -98,4 +98,4 @@ LG THERMA V HU071MR U44 + HN091MR NK5: tabulkový maximální výkon při A−15
 | Kombinovaný nepříznivý případ | 7.14 |
 | Bez zpětného získávání tepla | 7.56 |
 
-Změny teplot suterénu se týkají jen studené části S.01–S.04. S.05 zůstává vytápěná a zemina pod její podlahou má ve všech případech 0 °C. Kombinovaná varianta mění rekuperaci na 65 %, infiltraci na 0,20 h⁻¹, ΔU na 0,10 a λ izolací o +10 %. Výsledek neprokazuje povrchové teploty a vlhkost v detailech, roční energii ani soulad celé budovy s PENB. Vnitřní dveře S.05 musejí být těsné, včetně prahu. Tepelné mosty a provedení izolací jsou samostatnou stavební kontrolou.
+Změny teplot suterénu se týkají jen studené části S.01–S.04. S.05 zůstává vytápěná a zemina pod její podlahou má ve všech případech 0 °C. Kombinovaná varianta mění rekuperaci na 65 %, infiltraci na 0,20 h⁻¹, ΔU na 0,10 a λ izolací o +10 %. Výsledek neprokazuje povrchové teploty a vlhkost v detailech ani roční spotřebu energie. Vnitřní dveře S.05 musejí být těsné, včetně prahu. Tepelné mosty a provedení izolací jsou samostatnou stavební kontrolou.

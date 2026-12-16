@@ -43,7 +43,6 @@ Rozsah stavby, hranice řešeného území, dopravní přístupy a napojení na 
 | Část dokumentace | Jméno a příjmení | Číslo a obor autorizace / oprávnění |
 |---|---|---|
 | Požárně bezpečnostní řešení – PBŘ | | |
-| Průkaz energetické náročnosti budovy – PENB | | |
 
 **Autorizovaný zeměměřický inženýr**
 
@@ -75,7 +74,7 @@ Rozsah stavby, hranice řešeného území, dopravní přístupy a napojení na 
 | Způsob využití | Rodinný dům |
 | Druh konstrukce | Zděná stavba s keramobetonovými stropy a dřevěným krovem |
 
-Obestavěný prostor tvoří základové konstrukce 40,1 m³, suterén 217,6 m³ a vrchní stavba včetně zastřešení 558,9 m³. Uvedená podlahová plocha zahrnuje také studené místnosti suterénu; není celkovou energeticky vztažnou plochou pro PENB. Vymezení ploch a objemu je shodné s kapitolou B.1 bodem 10.
+Obestavěný prostor tvoří základové konstrukce 40,1 m³, suterén 217,6 m³ a vrchní stavba včetně zastřešení 558,9 m³. Uvedená podlahová plocha zahrnuje také studené místnosti suterénu a odlišuje se od plochy vytápěných prostor. Vymezení ploch a objemu je shodné s kapitolou B.1 bodem 10.
 
 ### Způsob vytápění a přípravy teplé vody
 

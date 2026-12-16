@@ -4,6 +4,14 @@
 # invocation receives individual drawing keys, so it constructs the house once.
 if __name__ == "__main__":
     import sys as _build_sys
+    if _build_sys.argv[1:2] == ["cad"]:
+        import subprocess as _cad_subprocess
+        from pathlib import Path as _CadPath
+        _cad_root = _CadPath(__file__).resolve().parent
+        _cad_python = _cad_root / "build/cad-venv/bin/python"
+        raise SystemExit(_cad_subprocess.call([
+            str(_cad_python) if _cad_python.is_file() else _build_sys.executable,
+            str(_cad_root / "cad_publish.py"), *_build_sys.argv[2:]]))
     from project_build import dispatch as _dispatch_project_build
     if _build_sys.argv[1:2] in (["all"], ["--all"], ["reports"]):
         raise SystemExit(_dispatch_project_build(_build_sys.argv[1:]))

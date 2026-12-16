@@ -14,7 +14,7 @@
 | Katastrální území | Lažánky u Blanska, 679453 |
 | Pozemky řešené stavební dokumentací | 105, 106/1, 103/2 |
 
-Zpráva zachycuje zvolenou sestavu se šesti FCU, topnou vodou se spádem **40/35 °C** a požadavkem **20 °C ve vytápěných prostorech kromě koupelny, 25 °C v koupelně**. Zimní bilanci obsahuje VYT-02, aktualizované ověření zdroje, koncových jednotek a TV VYT-03 a orientační letní zátěž VYT-04. Investorem je zvolena jednofázová sestava LG THERMA V HU071MR U44 + HN091MR NK5, výkonová třída 7 kW při A7/W35; ztráta budovy se výběrem zařízení nemění. Přijata je koncepce vytápění horní chodby od přízemní FCU přirozeným prouděním otevřeným schodištěm a temperování vnitřního WC z okolních místností. Letní návrh počítá s venkovním stíněním všech oken. Hydraulické a regulační řešení, proudové priority a funkční požadavky výplní otvorů a stínění stanovuje příloha VYT-05. Roční energie naváže na PENB. Zásobník Quantum a jeho primární větev jsou specifikovány výkonovými, tlakovými a objemovými požadavky této dokumentace. Akustická kontrola používá běžný režim s katalogovým LWA 60 dB(A); prostorový výpočet pro posouzenou polohu jednotky dává 30,5 dB(A) u levého sousedního RD a 18,7 dB(A) před oknem pravého sousedního RD.
+Zpráva zachycuje zvolenou sestavu se šesti FCU, topnou vodou se spádem **40/35 °C** a požadavkem **20 °C ve vytápěných prostorech kromě koupelny, 25 °C v koupelně**. Zimní bilanci obsahuje VYT-02, aktualizované ověření zdroje, koncových jednotek a TV VYT-03 a orientační letní zátěž VYT-04. Investorem je zvolena jednofázová sestava LG THERMA V HU071MR U44 + HN091MR NK5, výkonová třída 7 kW při A7/W35; ztráta budovy se výběrem zařízení nemění. Přijata je koncepce vytápění horní chodby od přízemní FCU přirozeným prouděním otevřeným schodištěm a temperování vnitřního WC z okolních místností. Letní návrh počítá s venkovním stíněním všech oken. Hydraulické a regulační řešení, proudové priority a funkční požadavky výplní otvorů a stínění stanovuje příloha VYT-05. Zásobník Quantum a jeho primární větev jsou specifikovány výkonovými, tlakovými a objemovými požadavky této dokumentace. Akustická kontrola používá běžný režim s katalogovým LWA 60 dB(A); prostorový výpočet pro posouzenou polohu jednotky dává 30,5 dB(A) u levého sousedního RD a 18,7 dB(A) před oknem pravého sousedního RD.
 
 ## 1. Úvod
 
@@ -301,7 +301,7 @@ Navržené normální nastavení zásobníku TV je **55 °C**, obnovení ohřevu
 
 **Hygienický cyklus: 65 °C jednou za 7 dní, výdrž 30 minut, maximální doba 5 hodin**, výchozí začátek 01:00. Na výstupu TV se osadí směšování proti opaření na 45 °C. Zprovoznění ověří prohřátí spodní části zásobníku, nastavení dolní patrony a čidel; odložený či nedokončený cyklus se nesmí vykázat jako úspěšný. Výchozí provozní termostat patrony musí umožnit dosažení 65 °C, nezávislý bezpečnostní omezovač zůstane aktivní. Při nedokončení se vyhlásí porucha a cyklus se zopakuje v nejbližším volném okně. Ohřev 400 l z 55 na 65 °C představuje **4,65 kWh**, nejméně **1,86 h** při 2,5 kW před výdrží a dalšími ztrátami. Nastavení se provede v regulaci LG, nejde o potvrzení již změřené účinnosti hygienického cyklu.
 
-**Cirkulace TV se nenavrhuje**; krátké větve budou tepelně izolované. Zabezpečení pitné vody a pojistné odvody navazují na část ZTI. Běžný ohřev zajišťuje především TČ; samostatná 2,5kW patrona by denních 12,05 kWh energeticky dodala nejméně za **4,82 h**, což je kontrola zálohy nezávislá na odhadované charakteristice spirály, nikoli garance okamžité dostupnosti a využitelného objemu TV. Roční energie zahrne dohřev i hygienické cykly.
+**Cirkulace TV se nenavrhuje**; krátké větve budou tepelně izolované. Zabezpečení pitné vody a pojistné odvody navazují na část ZTI. Běžný ohřev zajišťuje především TČ; samostatná 2,5kW patrona by denních 12,05 kWh energeticky dodala nejméně za **4,82 h**, což je kontrola zálohy nezávislá na odhadované charakteristice spirály, nikoli garance okamžité dostupnosti a využitelného objemu TV. Spotřeba elektrického dohřevu a hygienických cyklů závisí na skutečném provozu.
 
 Ohřev celých 400 l z 10 na 55 °C představuje přibližně **20,9 kWh**. Při hypoteticky stálém výkonu 7 kW by minimální čas byl asi 3,0 h; skutečný přenos spirálou ke konci klesá a při návrhovém mrazu není k dispozici celý jmenovitý výkon. Studený start není běžný denní odběr.
 
@@ -382,7 +382,6 @@ Pro zásobník TV se použije **LG PHLTA s čidlem PHRSTA0** v dolní jímce H v
 | Průtoky / tlaková cesta | Zdroj 1320 l/h; šest otevřených větví 1320 l/h; kontrolní cesta 53,7 kPa proti dostupným 55 kPa, VYT-05 |
 | Vodní objem | FCU 6,84 l (IVAR 6,32 + Reverso 0,52); Regulus PS50ZC 51 l; horní kontrolní objem uzavřené soustavy 154,5 l; při nabíjení TV aktivní objem nejméně 34 l |
 | TV | 55 °C, odběr 300 l/den při 40 °C, asi 12,05 kWh/den včetně štítkové ztráty; jediná dolní 2,5kW patrona jako pomoc při souběhu vytápění |
-| Roční potřeba tepla a elektřiny | Navazuje na samostatný PENB; zde se roční energie neodhaduje z návrhového výkonu |
 
 ### 12.1. Zimní ověření
 
@@ -412,9 +411,9 @@ Přívody, ochrany a koncepci rozvaděče stanoví část ELE podle definované 
 
 Při zprovoznění se změří průtoky ve všech krajních stavech a režimu TV, vyváží šest větví, odzkouší kondenzát, proudové priority a opětovné povolení bez opakovaného spínání, nastavení čidel a prohřátí zásobníku při hygienickém cyklu. Budoucí zkoušky nejsou vydávány za již provedené.
 
-Roční energie vytápění, chlazení a TV včetně elektrického dokončení a hygienických cyklů bude koordinována se samostatným PENB. PENB se nezaměňuje s podrobným výpočtem návrhové ztráty každé místnosti.
+Uvedené výkonové bilance slouží k dimenzování soustavy; nevyjadřují roční spotřebu energie. Zjednodušené výpočty v přílohách nenahrazují podrobný výpočet návrhové ztráty každé místnosti.
 
 
 ### Koordinace tepelné obálky – 10. 12. 2026
 
-VYT-02 a VYT-03 zahrnují vytápěnou S.05 a odečítají podlahu nad ní z prostupu do studeného suterénu. Při −15 °C venku a +5 °C v S.01–S.04 vychází návrhová zjednodušená ztráta **4,96 kW**, proti tabulkovému výkonu LG A−15/W40 5,83 kW. Nejde o výsledek PENB. Větev S.05 má zachované výchozí seřízení 135 l/h; spád a dostupný výkon při skutečném průtoku řeší VYT-05. Stavební tepelnětechnická kontrola paty stěn je oddělena od výkonové rezervy zdroje.
+VYT-02 a VYT-03 zahrnují vytápěnou S.05 a odečítají podlahu nad ní z prostupu do studeného suterénu. Při −15 °C venku a +5 °C v S.01–S.04 vychází návrhová zjednodušená ztráta **4,96 kW**, proti tabulkovému výkonu LG A−15/W40 5,83 kW. Výsledek platí pro uvedené výpočtové předpoklady. Větev S.05 má zachované výchozí seřízení 135 l/h; spád a dostupný výkon při skutečném průtoku řeší VYT-05. Stavební tepelnětechnická kontrola paty stěn je oddělena od výkonové rezervy zdroje.

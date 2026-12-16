@@ -222,7 +222,6 @@ Navržena jsou kamna **HAAS+SOHN PISA RLU na kusové dřevo** v poloze podle pů
 | Elektro | Samostatný ventilátor V1 z FA17 / L3 s trvalou a spínanou fází; pro HERU přívod 230 V na L2, elektrický dohřev deaktivován, jištění C10 A podle katalogového provedení, servisní odpojování, bezpotenciálové tlačítko boostu, Pressure Control IQC a uzavírací klapky |
 | ZTI | Jednotka bez standardního kondenzátního připojení; případné odvodnění potrubních tras podle jejich konečného řešení |
 | Vytápění a chlazení | Návrhové průtoky, teploty a skutečné zpětné získávání tepla pro výpočty zátěží |
-| PENB | Shodné vstupní průtoky a režimy, účinnost rekuperace, příkony ventilátorů a případné elektrické ohřívače |
 | PBŘ | Vedení rozvodů, prostupy, přestupní otvory a případné vypnutí při požáru podle samostatného požárního řešení |
 
 Pro elektro je určena jednotka s katalogovým příkonem **1,41 kW při napájení 1 × 230 V / 50 Hz**, včetně vestavěného dohřevu 1,2 kW. Jednotka se dodává s vidlicí; přívod bude uzemněný, přístupný pro odpojení a jištěný podle instalačního návodu **C10 A**, s ověřením návazných ochran v části elektro. Elektrický dohřev je pro navržený provoz deaktivován; ventilátory mají katalogový příkon 198 W a proud do 1,6 A. Provozní bilance elektro počítá s tímto nastavením na L2. Příslušenství a pohony klapek se zahrnou do konečné elektrické bilance. Údaj PHI 0,38 Wh/m³ platí pro certifikační podmínky, nikoli automaticky pro projektovaný odpor 150 Pa na každé cestě. Příkon ventilátorů a roční spotřeba se stanoví z konečných pracovních bodů a provozních režimů; elektrický dohřev se v navrženém provozu neuplatňuje. Samotná výměna vzduchu nevyžaduje přívod pitné vody.
@@ -245,6 +244,6 @@ Jednotka HERU 100 T EC-y2 je vybrána; dopracování rozvodů a koordinace osaze
 4. Ověření předběžných průřezů, izolace 50 mm a tlumičů výpočtem tlakových ztrát, kondenzace a hluku. Požadavek na přestup vzduchu je stanoven v kapitole 3.3; konkrétní prvky a dimenze se dopracují v prováděcí dokumentaci s ohledem i na boost.
 5. Koordinace jednotky v S.05 včetně volby levého či pravého provedení, horních přípojek, přechodů, tlumičů, izolací a servisního přístupu. Ověřit přenos hluku do obytných podlaží včetně cesty otevřeným schodištěm. Případné odvodnění potrubních tras řešit podle kondenzačního posouzení.
 6. Koordinace recirkulační digestoře s obecným větráním kuchyně, souběh větrání s kamny, elektro a požární návaznosti.
-7. Koordinované podklady pro PENB a vytápění a doplnění autorizačních údajů příslušných projektantů v identifikační části dokumentace.
+7. Koordinace s částí vytápění a doplnění autorizačních údajů příslušných projektantů v identifikační části dokumentace.
 
 Výkresy a zpráva se po dopracování upraví společně tak, aby obsahovaly stejné průtoky, rozmístění a provozní předpoklady.

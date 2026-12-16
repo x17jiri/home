@@ -81,7 +81,7 @@ Základní obestavěný prostor hlavního objemu domu podle ČSN 73 4055 je **81
 | Vrchní stavba včetně zastřešení | 558,9 |
 | Celkem | **816,6** |
 
-Základy jsou započteny skutečným objemem konstrukcí po odečtení vzájemných průniků, nikoli objemem výkopu. Suterén je vymezen vnějším obrysem 9,06 × 9,31 m včetně perimetrické izolace a fasádního souvrství a výškou 2,58 m od horního líce základové desky po horní líc stropu. Vrchní stavba je počítána v návrhovém obrysu 9,16 × 9,41 m od této úrovně po vnější plochy střešní krytiny. Fasádní souvrství je pro obě části uvažováno souhrnnou návrhovou tloušťkou 10 mm vně tepelné izolace. Volně přesahující střešní římsy a komín nad střechou se nezapočítávají; samostatné venkovní schodiště a opěrné stěny nejsou součástí uvedeného hlavního objemu. Nejde o vytápěný objem ani energeticky vztažnou plochu pro PENB; energetické hodnocení samostatně vymezí obytná podlaží a vytápěnou S.05 odděleně od studených místností S.01–S.04.
+Základy jsou započteny skutečným objemem konstrukcí po odečtení vzájemných průniků, nikoli objemem výkopu. Suterén je vymezen vnějším obrysem 9,06 × 9,31 m včetně perimetrické izolace a fasádního souvrství a výškou 2,58 m od horního líce základové desky po horní líc stropu. Vrchní stavba je počítána v návrhovém obrysu 9,16 × 9,41 m od této úrovně po vnější plochy střešní krytiny. Fasádní souvrství je pro obě části uvažováno souhrnnou návrhovou tloušťkou 10 mm vně tepelné izolace. Volně přesahující střešní římsy a komín nad střechou se nezapočítávají; samostatné venkovní schodiště a opěrné stěny nejsou součástí uvedeného hlavního objemu. Vytápěná obytná podlaží a S.05 jsou v tepelných bilancích odlišeny od studených místností S.01–S.04.
 
 Součet čistých půdorysných ploch místností podle půdorysů: **179,13 m²**, v tomto členění:
 
@@ -284,11 +284,11 @@ Navržen je systémový komín **Schiedel ABSOLUT**. Současné výkresy zachycu
 
 Podlahová skladba 1.NP nad MIAKO má celkovou tloušťku 220 mm, v podkroví 100 mm. Podlahy suterénu mají nad společnou základovou deskou tloušťku 85 mm v S.01/S.02/S.04, 105 mm v S.05 a 75 mm v garáži. Výškový rozdíl 20 mm u vstupů do S.05 je řešen v prahu dveří. Suchá podlaha S.05 je tvořena systémovým prvkem Rigidur E20 nebo rovnocenným, celoplošně podepřeným podlahovou izolací na rovném podkladu. Spojení polodrážek a okraje se provedou podle montážního předpisu systému. Na spodním líci běžných stropů suterénu je navržena omítka tl. 15 mm; podstropní tepelná izolace ani sádrokartonový podhled se zde neuvažují. Podlahové potěry jsou odděleny od svislých konstrukcí obvodovými dilatačními pásky. Finální povrchy obytných podlaží tvoří keramická dlažba a vinyl; stěny hygienických místností budou opatřeny keramickým obkladem.
 
-Uvedené hodnoty λD jsou nejvyšší přípustné deklarované tepelné vodivosti izolací, nikoli výsledné hodnoty U skladeb. Pro PENB se použijí odpovídající návrhové hodnoty se zohledněním podmínek použití, nehomogenních vrstev a tepelných mostů. Ostatní materiálové vlastnosti se převezmou z podkladů výrobce zdiva a dalších výrobků nebo z příslušných návrhových tabulek.
+Uvedené hodnoty λD jsou nejvyšší přípustné deklarované tepelné vodivosti izolací, nikoli výsledné hodnoty U skladeb. Pro tepelnětechnické výpočty se použijí odpovídající návrhové hodnoty se zohledněním podmínek použití, nehomogenních vrstev a tepelných mostů. Ostatní materiálové vlastnosti se převezmou z podkladů výrobce zdiva a dalších výrobků nebo z příslušných návrhových tabulek.
 
 **Obvodový plášť a výplně otvorů**
 
-Obvodové stěny obytných podlaží jsou zatepleny fasádní minerální vatou tl. 200 mm, λD ≤ 0,040 W/(m·K), s armovací vrstvou a finální fasádní omítkou tl. 5 mm v bílé barvě. Vnitřní omítka zdiva je uvažována tl. 5 mm. Obvodové konstrukce suterénu a navazující základové konstrukce jsou z vnější strany opatřeny perimetrickou izolací z extrudovaného polystyrenu tl. 120 mm, λD ≤ 0,040 W/(m·K), v rozsahu vyznačeném v půdorysech a řezech. V suterénu se vnitřní omítka stěn nenavrhuje. Oddělení S.05 od studených místností tvoří na studené straně 100 mm souvislé minerální vaty a 50 mm v CW roštu s 12,5 mm SDK, bez parozábrany na studeném líci. Předstěna je v S.04 na celé stěně k S.05 s návratem po zahradní stěně až k odstupu od komína a v S.02 na celé stěně k S.05. Ocelový rošt zůstane v předsazené 50mm vrstvě; souvislou 100mm izolaci nesmějí přerušovat průběžné ocelové profily. Oboje dveře S.05 budou mít Ud ≤ 1,20 W/(m²·K) včetně rámu a obvodové i spodní těsnění. Tepelnětechnické dopracování paty stěn a návrhové vodivosti perimetrické izolace naváže na energetické hodnocení. Skladby SK5 a SK6 jsou uvedeny ve výkresech **D.1.1.2-04 až D.1.1.2-06**.
+Obvodové stěny obytných podlaží jsou zatepleny fasádní minerální vatou tl. 200 mm, λD ≤ 0,040 W/(m·K), s armovací vrstvou a finální fasádní omítkou tl. 5 mm v bílé barvě. Vnitřní omítka zdiva je uvažována tl. 5 mm. Obvodové konstrukce suterénu a navazující základové konstrukce jsou z vnější strany opatřeny perimetrickou izolací z extrudovaného polystyrenu tl. 120 mm, λD ≤ 0,040 W/(m·K), v rozsahu vyznačeném v půdorysech a řezech. V suterénu se vnitřní omítka stěn nenavrhuje. Oddělení S.05 od studených místností tvoří na studené straně 100 mm souvislé minerální vaty a 50 mm v CW roštu s 12,5 mm SDK, bez parozábrany na studeném líci. Předstěna je v S.04 na celé stěně k S.05 s návratem po zahradní stěně až k odstupu od komína a v S.02 na celé stěně k S.05. Ocelový rošt zůstane v předsazené 50mm vrstvě; souvislou 100mm izolaci nesmějí přerušovat průběžné ocelové profily. Oboje dveře S.05 budou mít Ud ≤ 1,20 W/(m²·K) včetně rámu a obvodové i spodní těsnění. Podrobnosti paty stěn a návrhové vodivosti perimetrické izolace jsou součástí navazujícího tepelnětechnického posouzení detailů. Skladby SK5 a SK6 jsou uvedeny ve výkresech **D.1.1.2-04 až D.1.1.2-06**.
 
 Okna jsou navržena z plastových profilů s izolačním trojsklem. Pro všechna okna uliční fasády se předepisuje **Rw + Ctr ≥ 40 dB za celé zavřené okno včetně rámu**. Dodavatel doloží úplný zápis Rw(C; Ctr) pro skutečné rozměry a způsob otevírání. Připojovací spáry a prostupy musí zachovat akustickou ochranu; běžné větrání obytných prostor zajišťuje mechanická soustava při zavřených oknech. Pro okna je předepsán součinitel prostupu tepla celého okna **Uw ≤ 1,20 W/(m²·K)**; nejde o hodnotu samotného zasklení Ug. Pro předběžné energetické hodnocení se uvažuje Uw = 1,20 W/(m²·K). Solární činitel g a podíl rámu se doloží pro zvolený výrobek; jejich hodnoty tímto požadavkem nejsou určeny. Vstupní dveře budou z plastového profilu, částečně prosklené izolačním trojsklem. Vnitřní dveře a obložkové zárubně budou zvoleny podle požadovaných rozměrů a případných požárních požadavků. Klempířské konstrukce budou z povrchově upraveného pozinkovaného plechu, vnější parapety hliníkové.
 
@@ -324,7 +324,7 @@ V objektu bude systém výměny vzduchu pomocí rekuperace. Větrací jednotka b
 
 3)  **energetické výpočty**
 
-Energetické výpočty jsou součástí průkazu energetické náročnosti budov – PENB.
+Návrhové tepelné bilance pro dimenzování vytápění, přípravy teplé vody a chlazení jsou uvedeny v přílohách VYT-02 až VYT-04. Vycházejí z geometrie, skladeb konstrukcí, návrhových teplot a provozních předpokladů uvedených v těchto přílohách.
 
 ### B.3.5 Zásady požární bezpečnosti
 
@@ -366,7 +366,7 @@ Bez dopadu.
 
 1)  **Zohlednění plnění požadavků na energetickou náročnost, úsporu energie a tepelnou ochranu budov**
 
-Konstrukce jsou navrženy dle platných normových požadavků obsažených v ČSN 73 0540. Podrobnější informace jsou obsaženy v průkazu energetické náročnosti – PENB.
+Tepelná ochrana budovy je řešena zateplením obvodových stěn, střechy a podlah a oddělením vytápěných prostor od studené části suterénu. Skladby a požadované parametry izolací, oken a dveří jsou uvedeny v kapitole B.3.3 a v části D.1.1. Vytápění tepelným čerpadlem a řízené větrání se zpětným získáváním tepla jsou popsány v profesních částech VYT a VZT.
 
 ### B.3.7 Hygienické požadavky na stavbu, požadavky na pracovní a komunální prostředí
 

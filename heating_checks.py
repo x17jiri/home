@@ -468,7 +468,8 @@ def report(r):
         f"dosažený výkon. Při hypotetickém suterénu −15 °C zbývá asi {cases[0]['capacity_kw']['40']-cases[0]['heat_loss']['total_w']/1000:.2f} kW; "
         'nejde o zaručenou horní mez skutečné ztráty. '
         'Změna infiltrace na 0,20 h⁻¹, účinnosti větrání nebo tepelných mostů může rezervu vyčerpat. '
-        'Přesný návrhový stav se koordinuje se stavební částí a energetickým hodnocením.','',
+        'Výsledek platí pro geometrii, skladby a provozní předpoklady uvedené '
+        've stavební části a těchto výpočtech.','',
         '### Orientační bod bivalence pro prostorové vytápění','',
         '| Přívod [°C] | Suterén [°C] | Venkovní bod [°C] |','|---:|---:|---:|']
     for b in r['bivalence']:
@@ -643,8 +644,7 @@ def report(r):
         'Konečné dimenze a měření průtoku ve všech režimech '
         'zůstávají podle technické zprávy; měření při zprovoznění není dopředu provedenou zkouškou.',
         '', 'Funkční hydrauliku, výchozí seřízení, řízení TV, proudové priority a výkonové '
-        'zadání oken/stínění stanovuje VYT-05. Roční potřeba tepla a elektřiny '
-        'naváže na PENB po jeho zpracování.', '', '## Podklady','']
+        'zadání oken/stínění stanovuje VYT-05.', '', '## Podklady','']
     at=lines.index('## 7. Koordinace profesí a požadavky na provedení')
     lines[at:at]=accessory_report(r['accessory_estimates'])
     refs={**r['references'], 'reference_sl1000':'https://www.eurovent-certification.com/en/catalog/program/certificate/participant/model/show/200275046',

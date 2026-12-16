@@ -19,7 +19,7 @@ Použita je aktuální geometrie VYT-02 a návrhová citlivost vodivostí: miner
 | -15 / +0 | 0.59 | 2.47 | 2.03 | 5.09 | 5.83 | 0.74 |
 | -5 / +5 | 0.45 | 1.82 | 1.44 | 3.71 | 7.00 | 3.29 |
 
-Výkony jsou tabulková maxima LG, nikoli tichý režim. Výrobce zahrnuje odmrazování do maximální výkonové tabulky; provozní podmínky ovlivňují dosažený výkon. Při hypotetickém suterénu −15 °C zbývá asi 0.34 kW; nejde o zaručenou horní mez skutečné ztráty. Změna infiltrace na 0,20 h⁻¹, účinnosti větrání nebo tepelných mostů může rezervu vyčerpat. Přesný návrhový stav se koordinuje se stavební částí a energetickým hodnocením.
+Výkony jsou tabulková maxima LG, nikoli tichý režim. Výrobce zahrnuje odmrazování do maximální výkonové tabulky; provozní podmínky ovlivňují dosažený výkon. Při hypotetickém suterénu −15 °C zbývá asi 0.34 kW; nejde o zaručenou horní mez skutečné ztráty. Změna infiltrace na 0,20 h⁻¹, účinnosti větrání nebo tepelných mostů může rezervu vyčerpat. Výsledek platí pro geometrii, skladby a provozní předpoklady uvedené ve stavební části a těchto výpočtech.
 
 ### Orientační bod bivalence pro prostorové vytápění
 
@@ -145,4 +145,4 @@ Hydraulická kontrola VYT-05 používá horní projektovou mez odporu spirály 2
 - Elektro: navrženo 3×32 A. Venkovní LG 230 V na L3: 15,7 A plus 0,6 A rezerva vnitřní elektroniky; samostatný přívod 3×4 mm², C20. Dohřev 230 V na L2: instalováno 6 kW, povoleno 3 kW (SW2 #6 ON / #7 OFF), přívod 3×4 mm², B16. Patrona TV 2,5 kW na L1 přes stykač. Proudové odlehčení nejprve odloží patronu TV, potom přes CN_EXT celý zdroj. Nevypíná se síťové napájení. Podrobnosti jsou v ELE a VYT-05.
 - Všechna uliční okna: Rw + Ctr ≥40 dB za celé okno včetně rámu, doložené pro objednané rozměry a způsob otevírání; běžné větrání mechanické při zavření. Pro pokoj 0.03 odhad vzduchem přenášeného příspěvku TČ a jeho výpočtové předpoklady stanovuje kapitola 4.3.2 hlavní technické zprávy. Konečné dimenze a měření průtoku ve všech režimech zůstávají podle technické zprávy; měření při zprovoznění není dopředu provedenou zkouškou.
 
-Funkční hydrauliku, výchozí seřízení, řízení TV, proudové priority a výkonové zadání oken/stínění stanovuje VYT-05. Roční potřeba tepla a elektřiny naváže na PENB po jeho zpracování.
+Funkční hydrauliku, výchozí seřízení, řízení TV, proudové priority a výkonové zadání oken/stínění stanovuje VYT-05.

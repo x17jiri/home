@@ -317,8 +317,7 @@ def report(r):
         'zapíší do protokolu. Ověří se stav všech FCU otevřených i uzavřených, větev TV, '
         'teploty a hygienický cyklus, funkce kondenzátních pojistek a proudových priorit '
         'včetně návratu po blokování. Ochrany výrobce se nevyřazují. Podrobné délky, '
-        'uložení kabelů a zapojení svorek se provedou podle montážních návodů. '
-        'Roční energetické hodnocení a podíl dohřevu navážou na PENB.']
+        'uložení kabelů a zapojení svorek se provedou podle montážních návodů.']
     return '\n'.join(lines)+'\n'
 
 

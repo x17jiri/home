@@ -1,5 +1,105 @@
 # House drawing helpers
 
+## CAD export
+
+`cad_export.py` creates a separate QCAD-compatible SVG from an issued sheet.
+It resolves CSS and font fallback lists, places text runs at explicit baselines,
+and expands hatch patterns, marker arrows and `use` instances into geometry.
+It retains editable text. It does not change the issued SVG/PDF or run Blender.
+
+```bash
+python cad_export.py 'path/to/src/drawing.svg' build/cad/drawing.svg
+python cad_export.py 'path/to/src/drawing.svg' build/cad/drawing.dwg \
+  --qcad /path/to/qcad-installation-directory
+
+# Publish a DWG next to every issued SVG, without rebuilding the IFC or PDFs:
+python house2.py cad
+python house2.py cad --dry-run
+```
+
+Optional Python dependencies: `pip install -r requirements-cad.txt`.
+Fontconfig (`fc-match`/`fc-list`), Inkscape and QCAD Professional are external
+requirements. Inkscape rasterises the logo to PNG; no Blender/IFC rebuild is
+needed. The licensed QCAD installation is
+`~/sw/qcad-27.1.0-pro-linux-qt6-x86_64`; override it with `--qcad`.
+The CAD Python environment is `build/cad-venv/bin/python`, selected automatically
+by `house2.py cad`. This command refreshes changed drawings after their SVGs
+have been regenerated; `house2.py all` continues to regenerate SVGs and PDFs.
+
+Batch publication selects the 39 standalone sheets with a matching PDF,
+excluding logos and illustrations embedded in reports. Only the complete
+DWG and its referenced `cad_assets` PNGs go into each official `src/` folder.
+Intermediates, logs and verification manifests stay in `build/cad-publication/`.
+Up-to-date outputs are skipped; use `--force` to rebuild or `--retry-failed`
+to retain successful unchanged exports when resolving failures.
+The first licensed batch is checked in `build/cad-publication/verification.json`:
+39 sheets, 401 native dimensions and 57 label backgrounds; three mixed-scale
+sheets retain paper coordinates. Source SVGs are unchanged and all relative
+image assets are included next to the published drawings.
+
+The CAD command writes two drawings when the SVG declares a single scale:
+
+- `drawing.dwg`: the complete sheet in real millimetres (1:1), with native
+  dimensions, tables and title block. The entire sheet is scaled together.
+- `drawing-model.dwg`: the plan in real millimetres (1:1), without the title,
+  legends or title block. Native linear dimensions use the source baselines
+  and labels. They have editable definition points; they are not associated
+  with wall objects. Special labels can retain explicit text overrides.
+
+Use `--no-model` for just the complete sheet (the batch publisher does this),
+or `--model-scale 100` to supply a scale explicitly for a 1:100 drawing.
+Scale comes from SVG metadata or an exact printed scale label. Mixed scales
+and qualified overview-map scales retain paper coordinates and graphical
+dimensions; the manifest records this instead of assigning an incorrect
+global scale. All dimension definition points remain independently editable.
+Highlighted dimension labels retain their background clearing through native
+dimension fill settings and an editable background mask for QCAD. The mask
+can be adjusted separately when moving a label.
+
+Semantic CAD layers are recovered from the original IFC/SVG classes before
+CSS flattening. Dash arrays generally become native CAD linetypes with normal
+linework; QCAD otherwise renders its imported constant-width polyline strokes
+as solid bands. Section-marker strokes use editable blocks of explicit dashes
+and dots to retain the source spacing independently of a viewer's automatic
+linetype scaling by lineweight. SDK hatch diagonals use a fine 0.05 mm stroke
+in the CAD preparation. Wide dashed strokes use the nearest standard CAD
+lineweight. Consecutive siblings with identical semantic metadata share a
+temporary transport layer without changing paint order. Plain
+black paint becomes adaptive foreground colour, opaque white fills/stroke
+bands become background WIPEOUTs, and material RGB colours are retained.
+SVG fill/stroke opacity is recovered as native entity transparency after
+QCAD import, keeping solid outlines independent of translucent fills.
+Translucent white stays painted white; only opaque white becomes a WIPEOUT.
+The page rectangle is omitted. Both physical entity order and the standard
+redraw table preserve mask placement. Opening views fit their contents.
+
+`drawing-cad.zip` contains the DWG/DXF files, a README and the referenced
+`cad_assets` PNGs with relative paths. Send the ZIP to keep the logo with the
+files. DejaVu Sans / DejaVu Sans Condensed should be installed for consistent
+lettering. Material stripe/curved hatching remains editable vector linework,
+rather than native parameterised CAD hatching.
+
+Intermediate `.cad.svg`, `.import.dxf`, `.paper.dxf`, `.cad.dxf` and JSON manifests are
+retained beside the result for inspection. SVG-only preparation resolves
+styles, fonts, hatch graphics and markers; automatic DXF/DWG postprocessing
+adds the CAD layers, linetypes, masks, portable assets and model export.
+Explicit user-space clipping of fill-only hatch patterns is intersected with
+the hatch region before expansion (including holes in roof-tile hatches).
+Map frames are also clipped into vector geometry. Text stays editable when
+wholly visible; labels crossing a frame become clipped glyph outlines.
+Other unsupported masks, clipping and paint servers fail explicitly.
+Dangling marker references already absent from the source SVG are omitted and
+recorded in the export manifest; their ordinary strokes are retained.
+
+The licensed ground-floor complete-sheet sample is `build/cad/ground/ground.dwg`.
+The earlier trial samples are `ground-fixed.dwg`, `ground-fixed-model.dwg`
+and `ground-fixed-cad.zip` under `build/qcad-evaluation/prepared/`. Earlier
+exports and the user-edited `ground2.dwg` are retained. The ground floor,
+B–B section and an electrical plan have been converted and checked. SVG
+preparation was also checked for A–A, C–C and a ceiling plan. Other drawings
+should be checked during their first export.
+`house2.py all` does not start QCAD or generate DWGs.
+
 ## Regenerate published PDFs
 
 ```bash
