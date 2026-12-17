@@ -67,6 +67,8 @@ lineweight. Consecutive siblings with identical semantic metadata share a
 temporary transport layer without changing paint order. Plain
 black paint becomes adaptive foreground colour, opaque white fills/stroke
 bands become background WIPEOUTs, and material RGB colours are retained.
+Dark neutral text (including the maps' `#222` labels) also uses adaptive
+foreground colour; coloured labels and material fills retain their RGB values.
 SVG fill/stroke opacity is recovered as native entity transparency after
 QCAD import, keeping solid outlines independent of translucent fills.
 Translucent white stays painted white; only opaque white becomes a WIPEOUT.
@@ -75,6 +77,8 @@ from CAD exports; their border strokes remain. Material swatches, symbols,
 opening masks and dimension backgrounds are preserved. Both physical entity
 order and the standard redraw table preserve mask placement. Opening views
 fit their contents.
+Stroke-only rounded rectangles use short straight segments (maximum 0.005 mm
+chord error on the sheet) to avoid QCAD filling rotated car roofs incorrectly.
 
 `drawing-cad.zip` contains the DWG/DXF files, a README and the referenced
 `cad_assets` PNGs with relative paths. Send the ZIP to keep the logo with the

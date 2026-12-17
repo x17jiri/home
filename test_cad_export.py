@@ -263,6 +263,41 @@ class CadExportTests(unittest.TestCase):
         solid=m.add_hatch(color=7);solid.paths.add_polyline_path([(0,0),(100,0),(100,-100),(0,-100)],is_closed=True)
         self.assertEqual(set(page_background_handles(d,[0,0,100,100])),{page.dxf.handle,solid.dxf.handle})
 
+    def test_rotated_rounded_outline_keeps_transparent_interior_and_round_corners(self):
+        root,stats=self.convert('''<g transform="rotate(40) scale(.05 .0555555556)">
+            <rect x="-51" y="-24" width="102" height="135" rx="13" fill="none" stroke="#202020" stroke-width="2.4"/>
+            <rect width="20" height="20" rx="2" fill="red" stroke="black"/>
+            </g>''')
+        self.assertEqual(stats['flattened_rounded_outlines'],1)
+        outline=next(root.iter(f'{{{SVG}}}polygon'))
+        self.assertEqual(outline.get('fill'),'none')
+        self.assertEqual(outline.get('stroke'),'#202020')
+        p=Polygon(paths(outline)[0])
+        self.assertTrue(p.is_valid)
+        self.assertEqual(p.bounds,(-51.,-24.,51.,111.))
+        self.assertLess(abs(p.area-(102*135-(4-3.141592653589793)*13**2)),10)
+        self.assertEqual(len(list(root.iter(f'{{{SVG}}}rect'))),1)
+
+    def test_dark_neutral_text_uses_foreground_but_coloured_text_and_materials_keep_rgb(self):
+        import ezdxf
+        from cad_dxf import finish_dxf
+        with tempfile.TemporaryDirectory() as directory:
+            source=Path(directory)/'source.dxf';output=Path(directory)/'output.dxf'
+            d=ezdxf.new();m=d.modelspace()
+            for label,rgb in (('Legend',0x222222),('Note',0x333333),('Height',0xD94B9B),('Equipment',0x007F87)):
+                m.add_text(label,dxfattribs={'true_color':rgb})
+            material=m.add_hatch(dxfattribs={'true_color':0x222222})
+            material.paths.add_polyline_path([(0,0),(2,0),(2,2),(0,2)],is_closed=True)
+            d.saveas(source);stats=finish_dxf(source,output)
+            result=ezdxf.readfile(output);texts={e.dxf.text:e for e in result.modelspace().query('TEXT')}
+            for label in ('Legend','Note'):
+                self.assertEqual(texts[label].dxf.color,7)
+                self.assertIsNone(texts[label].dxf.get('true_color'))
+            self.assertEqual(texts['Height'].dxf.true_color,0xD94B9B)
+            self.assertEqual(texts['Equipment'].dxf.true_color,0x007F87)
+            self.assertEqual(result.modelspace().query('HATCH')[0].dxf.true_color,0x222222)
+            self.assertEqual(stats['foreground_entities'],2)
+
     def test_source_layers_dimensions_and_dash_metadata_survive_preparation(self):
         root,stats=self.convert('''<svg data-scale="1:100" viewBox="0 0 100 100" width="100" height="100">
             <g class="IfcWall"><path d="M0 0H10" stroke="black" fill="none"/></g>

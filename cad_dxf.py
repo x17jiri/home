@@ -28,6 +28,19 @@ def polygons(geometry):
             yield from polygons(part)
 
 
+def set_adaptive_foreground(entity):
+    """Use canvas-aware ink for black paint and dark neutral annotation text."""
+    rgb=entity.dxf.get('true_color')
+    neutral_text=False
+    if rgb is not None and entity.dxftype() in ('TEXT','MTEXT','ATTRIB','ATTDEF'):
+        red,green,blue=(rgb>>16)&255,(rgb>>8)&255,rgb&255
+        neutral_text=red==green==blue and red<=64
+    if rgb!=0 and not neutral_text:return False
+    entity.dxf.discard('true_color')
+    entity.dxf.color=7
+    return True
+
+
 def page_background_handles(document, viewbox, scale=1.):
     """Find actual sheet-sized masking fills, regardless of SVG ancestry."""
     x,y,width,height=viewbox
@@ -251,9 +264,7 @@ def finish_dxf(source, output, *, metadata=None):
                 # Translucent white is painted tint, not an opaque WIPEOUT;
                 # keep it explicitly white on either CAD canvas colour.
                 entity.dxf.true_color=0xFFFFFF
-            if rgb == 0:
-                entity.dxf.discard("true_color")
-                entity.dxf.color = 7
+            if set_adaptive_foreground(entity):
                 stats["foreground_entities"] += 1
             elif rgb is not None:
                 stats["coloured_entities"] += 1

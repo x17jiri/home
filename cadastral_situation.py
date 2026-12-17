@@ -874,7 +874,7 @@ def render_situation(*, cadastre=DEFAULT_CADASTRE, points=ROOT / "points.txt",
     house_area_text = f"{house_polygon.area:.2f}".replace(".", ",")
     legend_row(f"Navržený RD, plocha {house_area_text} m²", fill=HOUSE_FILL, stroke=HOUSE_COLOR, width=.55)
     legend_row("IS01 – domovní ČOV", sample="cov", stroke=COV_COLOR)
-    legend_row("RN – akumulační nádrž 7 m³", fill="#e2f5f4", stroke=RAINWATER_COLOR)
+    legend_row("RN – nádrž na dešťovou vodu 7 m³", fill="#e2f5f4", stroke=RAINWATER_COLOR)
     paved_area_text = f"{paved.area:.2f}".replace(".", ",")
     legend_row(f"Zpevněné plochy, {paved_area_text} m²", fill=STREET_BAND_FILL, stroke=SURVEY_COLOR)
     legend_row("Trávník", fill=LAWN_FILL, stroke=LAWN_COLOR)

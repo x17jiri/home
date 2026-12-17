@@ -669,7 +669,7 @@
 <circle id="cov-legend" cx="333.5" cy="60.6" r="1.5" fill="#fff3e8" stroke="#8b4513" stroke-width=".4" stroke-dasharray="1,.6"/>
 <text x="341" y="61.3" font-size="1.8" text-anchor="start" font-weight="normal" class="" >IS01 – domovní ČOV</text>
 <rect x="329" y="62.5" width="9" height="3" fill="#e2f5f4" stroke="#007f87" stroke-width="0.2"/>
-<text x="341" y="64.7" font-size="1.8" text-anchor="start" font-weight="normal" class="" >RN – akumulační nádrž 7 m³</text>
+<text x="341" y="64.7" font-size="1.8" text-anchor="start" font-weight="normal" class="" >RN – nádrž na dešťovou vodu 7 m³</text>
 <rect x="329" y="65.9" width="9" height="3" fill="#d5edff" stroke="#2989ad" stroke-width="0.2"/>
 <text x="341" y="68.1" font-size="1.8" text-anchor="start" font-weight="normal" class="" >Zpevněné plochy, 91,61 m²</text>
 <rect x="329" y="69.3" width="9" height="3" fill="#dcefd5" stroke="#75a06a" stroke-width="0.2"/>

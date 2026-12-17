@@ -315,6 +315,34 @@ def paths(e):
     return []
 
 
+def flatten_rounded_outlines(root):
+    """Avoid QCAD's filled/spiked rendering of rotated thick rounded rects."""
+    count=0
+    for e in root.iter():
+        if tag(e)!='rect' or e.get('fill','none')!='none' or e.get('stroke','none')=='none':continue
+        x,y,w,h=(float(e.get(k,0)) for k in ('x','y','width','height'))
+        rx=min(float(e.get('rx',e.get('ry',0))),w/2)
+        ry=min(float(e.get('ry',e.get('rx',0))),h/2)
+        if min(rx,ry)<=0:continue
+        transform=np.eye(3)
+        for node in [*reversed(list(e.iterancestors())),e]:transform=transform@matrix(node.get('transform'))
+        scale=np.linalg.svd(transform[:2,:2],compute_uv=False)[0]
+        tolerance=.005/max(scale,1e-12)  # Maximum chord error in sheet units.
+        angle=2*math.acos(max(-1.,1.-min(tolerance/max(rx,ry),1.)))
+        steps=max(4,math.ceil(math.pi/2/angle))
+        points=[]
+        for cx,cy,start in ((x+w-rx,y+ry,-math.pi/2),(x+w-rx,y+h-ry,0),
+                            (x+rx,y+h-ry,math.pi/2),(x+rx,y+ry,math.pi)):
+            for i in range(steps+1):
+                a=start+math.pi/2*i/steps
+                points.append((cx+rx*math.cos(a),cy+ry*math.sin(a)))
+        e.tag=f'{{{SVG}}}polygon'
+        for key in ('x','y','width','height','rx','ry'):e.attrib.pop(key,None)
+        e.set('points',' '.join(f'{a:.12g},{b:.12g}' for a,b in points))
+        count+=1
+    return count
+
+
 def region(e):
     rings=[p for p in paths(e) if len(p)>=3]
     if not rings: return Polygon()
@@ -812,6 +840,7 @@ def prepare(source, output, *, cad_layers=False):
     stats['expanded_patterns'],stats['pattern_paths']=expand_patterns(root)
     stats['expanded_markers'],stats['unresolved_source_markers']=expand_markers(root)
     flatten_viewports(root)
+    stats['flattened_rounded_outlines']=flatten_rounded_outlines(root)
     stats['clipping']=clip_map_groups(root)
     backgrounds=remove_page_background(root)
     stats['removed_page_backgrounds']=backgrounds['page']
