@@ -91,7 +91,7 @@ Zkouška těsnosti kanalizace bude provedena podle ČSN EN 12056-5.
 
 ### 4.3 Zařizovací předměty
 
-V celém objektu jsou uvažovány zařizovací předměty běžného standardu. Keramika bude bílá. Toalety budou kombi. Sprchové zástěny z budou bezpečnostního skla. Baterie budou chromové pákové s keramickou kartuší. Vybrané zařizovací předměty i armatury budou certifikované.
+V objektu jsou dvě umyvadla, dvě WC s nádržkovým splachováním, jedna sprcha, kuchyňský dřez, domácí myčka a pračka. V pokoji 0.03 je příprava pro dočasný kuchyňský dřez, zakončená uzavřenými přívody studené a teplé vody a zaslepeným odpadem DN50. Keramika bude bílá, sprchové zástěny z bezpečnostního skla a baterie pákové s keramickou kartuší. Vybrané zařizovací předměty i armatury budou certifikované. Počty a bilanční předpoklady jsou uvedeny v kapitole 5.
 
 #### 4.3.1 Podmínky pro napojení
 
@@ -100,42 +100,120 @@ V celém objektu jsou uvažovány zařizovací předměty běžného standardu. 
 | umyvadlo | +0,850 | +0,580 (stojánková -; - rohové ventily) | +0,530 |
 | dřez | +0,850 | +0,500 (stojánková -; - rohové ventily) | +0,470 |
 | sprcha | +0,050 | +1,250 | -0,100 |
-| klozet závěsný | +0,400 | +1,000 | +0,230 |
+| WC s nádržkovým splachováním | +0,400 | podle provedení nádržky | podle použité mísy |
 | pračkový / myčkový vývod |  | +0,600 | +0,600 |
 
 ## 5. Bilance
 
-| **Výpočet potřeby pitné vody** |  |  |  |  |  |  |  |
-| --- | --- | --- | --- | --- | --- | --- | --- |
-|  | jednotková spotřeba pitné vody | jednotková spotřeba teplé vody | počet osob / zařízení | celkem pitné | celkem teplé | celkem pitné | celkem teplé |
-|  | l/os.den | l/os.den |  | l/den | l/den | m³/den | m³/den |
-| byty, rodinné domy | 75 | 40 | 4 | 300.00 | 160.00 | 0.30 | 0.16 |
-|  |  |  |  | 0.00 | 0.00 | 0.00 | 0.00 |
-|  |  |  |  | 0.00 | 0.00 | 0.00 | 0.00 |
-|  |  |  |  | 0.00 | 0.00 | 0.00 | 0.00 |
-| denní spotřeba v m³ | 0.30 |  |  |  |  |  | 0.16 |
-| spotřeba tepla pro ohřev TV | kW/den |  |  |  |  |  | 9.21 |
-| denní spotřeba vody |  |  |  | Qᵈ | m³ | 0.46 |  |
-| průměrné hodinové množství odběru pitné vody |  |  |  | Qh | m³ | 0.03 |  |
-| maximální hodinové množství odběru pitné vody |  |  |  | Qh.max | m³ | 0.05 |  |
-| průměrná vteřinová spotřeba vody vycházející z hodinového maxima |  |  |  | Q | l/s | 0.01 |  |
-| měsíční spotřeba vody ve dnech |  |  | 30 | Qm | m³ | 13.80 |  |
-| roční spotřeba vody |  |  | 12 | Qr | m³ | 165.60 |  |
-| **Výpočet množství splaškových vod dle ČSN EN 12056-2** |  |  |  |  |  |  |  |
-|  |  |  | denní potřeba vody | počet hodin | součinitel hodinové nerovnoměrnosti |  | průtok |
-|  |  |  | m³ | h | - |  | m³/h |
-| minimální hodinový průtok |  |  | 0.46 | 24.00 | 0.60 |  | 0.01 |
-| maximální hodinový průtok |  |  | 0.46 | 24.00 | 2.20 |  | 0.04 |
+### 5.1 Zařizovací předměty
 
-| **Výpočtový průtok vody** |  |  |  |  |  |  |  |  |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| armatura | výtokový ven til | umyvadlo | dřez/výlevka | bidet | vana | sprcha | nádržkový splachovač | tlakový spla chovač |
-| jmenovitý výtok | 0.2 | 0.2 | 0.2 | 0.2 | 0.3 | 0.2 | 0.1 | 0.6 |
-| počet |  | 2 | 1 |  | 1 | 1 | 2 |  |
-|  | 0 | 0.08 | 0.04 | 0 | 0.09 | 0.04 | 0.02 | 0 |
-| Qᵈ | ![](<assets/zti-report/media/image2.svg>); l/s |  |  |  | 0.52 |  |  |  |
+| Odběrné místo | Umístění | Počet | Připojení vody |
+| --- | --- | ---: | --- |
+| Umyvadlo | Koupelna 0.05 a WC 1.02 | 2 | SV + TV |
+| Kuchyňský dřez | Kuchyňský kout 1.01 | 1 | SV + TV |
+| Sprcha | Koupelna 0.05 | 1 | SV + TV |
+| WC s nádržkou | Koupelna 0.05 a WC 1.02 | 2 | SV |
+| Domácí pračka | Chodba 1.03 | 1 | SV |
+| Domácí myčka | Kuchyňský kout 1.01 | 1 | SV |
+| Příprava dočasného dřezu | Pokoj 0.03 | 1 | Uzavřené SV + TV |
 
+Příprava v 0.03 je započtena do průtokového zadání jako rezerva pro budoucí připojení. Denní bilance nadále vychází ze čtyř uživatelů; příprava nepředstavuje další byt ani další osoby. Zálivka zahrady využívá oddělený rozvod dešťové vody.
 
-### Koordinace suterénu – 10. 12. 2026
+### 5.2 Denní a roční potřeba pitné vody
+
+Návrhový provoz počítá se **čtyřmi obyvateli** a odběrem **300 l/den vody smíchané na 40 °C**, shodně s částí VYT. Uvažuje se studená voda 10 °C a zásobník TV 55 °C. Zachovává se bilanční předpoklad 300 l/den studené vody, který zahrnuje také vodu přimíchanou k teplé vodě.
+
+```text
+V55 = 300 × (40 − 10) / (55 − 10) = 200 l/den
+V10,směšování = 300 − 200 = 100 l/den
+V10,ostatní = 300 − 100 = 200 l/den
+Vcelkem = 300 + 200 = 500 l/den = 0,500 m³/den
+```
+
+| Veličina | Návrhová hodnota |
+| --- | ---: |
+| Počet obyvatel | 4 |
+| Smíchaná voda při 40 °C | 300 l/den |
+| Odběr TV ze zásobníku při 55 °C | 200 l/den |
+| Studená voda pro směšování | 100 l/den |
+| Ostatní přímý odběr studené vody | 200 l/den |
+| Studená voda mimo zásobník, včetně směšování | 300 l/den |
+| Celkový odběr pitné vody, včetně vody pro ohřev | **500 l/den = 0,500 m³/den** |
+| Celkový odběr na osobu | 125 l/(os.·den) |
+| Průměrný hodinový odběr | 20,83 l/h |
+| Průměrný průtok za 24 hodin | 0,00579 l/s |
+| Roční ekvivalent při 365 dnech | **182,50 m³/rok** |
+| Průměrný měsíční ekvivalent, roční hodnota / 12 | **15,21 m³/měsíc** |
+
+Jde o návrhové předpoklady provozu, nikoli garantovanou skutečnou spotřebu. Smíchaných 300 l/den při 40 °C je již součástí celkových 500 l/den a nepřičítá se znovu. Denní a průměrné průtoky neslouží k dimenzování potrubí; okamžitý výpočtový průtok je uveden v kapitole 5.4.
+
+### 5.3 Teplo pro přípravu TV
+
+Při hustotě vody přibližně 1 kg/l a měrné tepelné kapacitě 4186 J/(kg·K) vychází teplo pro odběr:
+
+```text
+Eodběr = 300 × 4186 × (40 − 10) / 3 600 000 = 10,465 kWh/den
+Ezásobník = 0,066 kW × 24 h = 1,584 kWh/den
+Ecelkem = 10,465 + 1,584 = 12,049 ≈ 12,05 kWh/den
+```
+
+Odběr 200 l/den ze zásobníku při 55 °C představuje stejné teplo jako 300 l/den směsi při 40 °C. Ztráta zásobníku 66 W vychází z jeho energetického štítku. Bilance je shodná s D.1.2.1-VYT-03, nezahrnuje ztráty rozvodu a nepočítá s cirkulací. Uvedené hodnoty jsou **teplo v kWh/den**, nikoli elektrický příkon ani spotřeba elektřiny; elektrickou bilanci a provoz zdroje řeší část VYT.
+
+### 5.4 Výpočtový průtok vnitřního vodovodu
+
+Pro společný přívod před rozdělením SV/TV se použije vztah pro rodinné domy podle ČSN 75 5455, **QD = √Σ(n × QA²)**. Každé odběrné místo se v součtu společného přívodu uvažuje jednou. Jmenovité výtoky jsou návrhové hodnoty; pračka a myčka jsou připojeny na studenou vodu.
+
+| Odběrné místo | n [ks] | QA [l/s] | n × QA² [(l/s)²] |
+| --- | ---: | ---: | ---: |
+| Umyvadlo | 2 | 0,20 | 0,080 |
+| Kuchyňský dřez | 1 | 0,20 | 0,040 |
+| Sprcha | 1 | 0,20 | 0,040 |
+| WC s nádržkou | 2 | 0,10 | 0,020 |
+| Domácí pračka | 1 | 0,20 | 0,040 |
+| Domácí myčka | 1 | 0,10 | 0,010 |
+| Rezerva pro dřez 0.03 | 1 | 0,20 | 0,040 |
+| **Součet** | **9** | | **0,270** |
+
+**QD = √0,270 = 0,520 l/s.** Tato hodnota je průtokovým zadáním pro hlavní vodovod a vodoměrnou sestavu. Rozvodné větve se dimenzují podle skutečně připojených odběrných míst a dostupného tlaku podle ČSN 75 5455 a souboru ČSN EN 806; do denní bilance se tento krátkodobý průtok nepřenásobuje dobou 24 hodin.
+
+### 5.5 Splaškové vody a okamžitý odtok
+
+Pro bilanci domácnosti se uvažuje odtok bytové spotřeby v plném rozsahu, tedy **0,500 m³/den**. Pro gravitační vnitřní kanalizaci se stanoví samostatný okamžitý odtok podle ČSN EN 12056-2, systém I, se součinitelem K = 0,5 pro nepravidelné používání v rodinném domě. Návrhově se předpokládá WC s 6l nádržkou, sprcha bez uzavírací zátky a domácí pračka do 12 kg prádla.
+
+| Zařizovací předmět | Počet | DU jednotlivě [l/s] | Součet DU [l/s] |
+| --- | ---: | ---: | ---: |
+| Umyvadlo | 2 | 0,5 | 1,0 |
+| Kuchyňský dřez | 1 | 0,8 | 0,8 |
+| Sprcha bez zátky | 1 | 0,6 | 0,6 |
+| WC s 6l nádržkou | 2 | 2,0 | 4,0 |
+| Pračka do 12 kg | 1 | 1,5 | 1,5 |
+| Domácí myčka | 1 | 0,8 | 0,8 |
+| Rezerva pro dřez 0.03 | 1 | 0,8 | 0,8 |
+| **Součet** | **9** | | **9,5** |
+
+```text
+K × √ΣDU = 0,5 × √9,5 = 1,54 l/s
+Qww = max(1,54; DUmax) = max(1,54; 2,0) = 2,0 l/s
+Qnávrh = 2,0 + 0,1 = 2,1 l/s
+```
+
+Průtok nesmí být menší než největší jednotlivý výpočtový odtok. Souhrnné návrhové zadání **2,1 l/s** zahrnuje rezervu 0,1 l/s pro technické kondenzáty podle kapitoly 4.2.1. Jde o průtokové zadání, nikoli zaručený souběh nebo denní objem; potrubí se posoudí také podle sklonu, plnění a způsobu větrání podle ČSN EN 12056-2 a ČSN 75 6760. Dešťová voda, zálivka a venkovní odmrazovací voda TČ nejsou součástí splaškové bilance domácnosti.
+
+### 5.6 Kapacitní kontrola ČOV
+
+Samostatná dokumentace IS01 používá pro kontrolu velikosti ČOV zvýšený návrhový odtok **4 × 150 = 600 l/den**. Tento kapacitní předpoklad se ponechává a odlišuje od provozní bilance vnitřního vodovodu 500 l/den.
+
+| Veličina | Hodnota |
+| --- | ---: |
+| Bilanční odtok domácnosti podle ZTI | 0,500 m³/den |
+| Zvýšený odtok pro kontrolu velikosti ČOV | 0,600 m³/den |
+| Průměrný hodinový přítok při kontrolním odtoku | 25 l/h |
+| Orientační zvýšený hodinový přítok při kh = 4,8 | 120 l/h |
+| Jmenovitý denní průtok ČOV velikostní třídy 5 EO | 0,750 m³/den |
+| Hydraulické využití při kontrolním odtoku | 80 % |
+
+Kontrolní odtok 600 l/den pokrývá bilančních 500 l/den. Okamžitý odtok sanitárních předmětů nelze porovnávat s průměrným denním průtokem ČOV; přívodní potrubí a vyrovnání krátkodobých přítoků řeší navazující kanalizace a technologie IS01. Bilance TV se k celkovému přítoku do ČOV znovu nepřičítá. Organické zatížení a kapacitní výpočet IS01 zůstávají beze změny.
+
+### 5.7 Koordinace suterénu
 
 S.05 je vytápěná a oddělená těsnými dveřmi od S.02 a S.04; garáž je s S.04 propojena volným otvorem. Vodoměr a rozvody v S.04 jsou proto nadále v nevytápěné části a vyžadují ochranu před zamrznutím. Kondenzát FCU v S.05 se vede přes nejbližší stěnu do kanalizace v S.04, se spádem, čistitelným napojením a ochranou proti zápachu. Prostupy zachovají souvislost izolace a vzduchotěsnost oddělení S.05.

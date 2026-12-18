@@ -51,7 +51,7 @@ Nádrž je navržena na parcele č. 105. Rozsah zásahů navazujícího vedení 
 | Veličina | Výpočet nebo hodnota |
 |---|---:|
 | Počet obyvatel | 4 osoby |
-| Výchozí denní bilance vnitřního vodovodu podle ZTI | 0,46 m³/den |
+| Výchozí denní bilance vnitřního vodovodu podle ZTI | 0,50 m³/den |
 | Zvýšený odtok pro kontrolu velikosti ČOV | 4 × 150 = **600 l/den = 0,60 m³/den** |
 | Průměrný průtok odpovídající návrhovému dennímu odtoku | 600 / 86 400 = **0,00694 l/s** |
 | Organické zatížení BSK₅ | 4 × 60 = **240 g/den = 0,24 kg/den** |
