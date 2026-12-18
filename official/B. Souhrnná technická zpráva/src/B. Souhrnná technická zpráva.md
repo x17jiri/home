@@ -222,7 +222,7 @@ Na pozemku je v současné době rodinný dům s povolením k demolici.
 
 **Nosný systém a založení**
 
-Rodinný dům je podsklepený, s jedním podzemním podlažím, přízemím a obytným podkrovím. Nosný systém tvoří zděné stěny, železobetonové věnce, keramobetonové stropy MIAKO a dřevěný vaznicový krov s ocelovými podpěrnými nosníky HEB 180.
+Rodinný dům je podsklepený, s jedním podzemním podlažím, přízemím a obytným podkrovím. Nosný systém tvoří zděné stěny, železobetonové věnce, keramobetonové stropy MIAKO a dřevěný vaznicový krov. Pod sloupky vaznic a u schodišťových otvorů jsou stropní ocelové nosníky HEB160; dva samostatné nosníky HEB180 podporují schodišťovou mezipodestu.
 
 Pod obvodovými a vnitřními nosnými stěnami jsou navrženy betonové základové pasy výšky 600 mm. Jejich šířky jsou rozlišeny podle podporované stěny:
 
@@ -244,25 +244,25 @@ Uliční část pasů je výškově snížena o 400 mm. Mezi sníženými pasy a
 | Podlaží a konstrukce | Materiál a návrhová tloušťka |
 |---|---|
 | 1.PP – obvodové a vnitřní nosné stěny | Ztracené bednění vyplněné betonem, 300 mm |
-| 1.NP – obvodové nosné stěny | Vápencopískové zdivo VPC (10-2,0), 240 mm |
+| 1.NP – obvodové nosné stěny | Vápenopískové zdivo VPC (10-2,0), 240 mm |
 | 1.NP – příčná stěna mezi zahradními a uličními místnostmi a stěna mezi pokoji 0.01 a 0.02 | Porfix P2-440 PDK, 300 mm |
 | 1.NP – dvě podélné nosné stěny po stranách koupelny, směrem k pokoji 0.03 a ke schodišti | Porfix P2-440 PDK, 300 mm |
-| 2.NP – obvodové nosné stěny | Vápencopískové zdivo VPC (10-1,8), 240 mm |
+| 2.NP – obvodové nosné stěny | Vápenopískové zdivo VPC (10-1,8), 240 mm |
 | 2.NP – příčná nosná stěna nad příčnou stěnou 1.NP | Porfix P2-440 PDK, 300 mm |
 | 2.NP – nosná stěna mezi kuchyní a schodištěm | Porfix P2-440 PDK, 300 mm |
 | 1.NP a 2.NP – nenosné příčky | Sádrokartonové příčky, celková tloušťka 100 mm |
 
-První řada nosného zdiva 1.NP je provedena z liaporových tvárnic výšky 125 mm na zakládací maltě tl. 20 mm. Nosné stěny a jejich podpory jsou uspořádány v návaznosti na suterénní stěny a základové pasy. Polohy a otvory určují půdorysy **D.1.1.2-01 až D.1.1.2-03**. Pro otvory v nosném zdivu jsou navrženy systémové nosné překlady podle tabulek ve výkresech.
+První řada nosného zdiva 1.NP je provedena z liaporových tvárnic výšky 125 mm na zakládací maltě tl. 20 mm. Nosné stěny a jejich podpory jsou uspořádány v návaznosti na suterénní stěny a základové pasy. Polohy a otvory určují půdorysy **D.1.1.2-01 až D.1.1.2-03**. Hlavní překlady jsou monolitické železobetonové z betonu C25/30 s výztuží B500B: nad garážovými vraty průřez 200 × 460 mm včetně stropního věnce, pod vaznicí nad velkým otvorem 200 × 500 mm a nad dvěma otvory šířky 1675 mm v přízemí 200 × 250 mm. Jejich vyztužení a uložení určuje **D.2.2-05 – Překlady**. Ostatní překlady jsou systémové podle zdiva a zatížení.
 
 **Stropy, věnce a schodiště**
 
-Stropy nad 1.PP a 1.NP tvoří keramobetonová konstrukce MIAKO celkové tloušťky 210 mm. Nosníky, vložky, otvory a uložení jsou určeny výkresy **D.2.3-02 až D.2.3-05**. Na nosných stěnách jsou ve výšce stropů železobetonové věnce výšky 210 mm; věnce pod pozednicemi v podkroví mají výšku 300 mm. Jejich šířka navazuje na podporující zdivo, vyztužení určí stavebně konstrukční část.
+Stropy nad 1.PP a 1.NP tvoří keramobetonová konstrukce MIAKO celkové tloušťky 210 mm. Nosníky, vložky, otvory a uložení jsou určeny výkresy **D.2.3-02 až D.2.3-05**. Na nosných stěnách jsou ve výšce stropů železobetonové věnce výšky 210 mm. Horní věnce v podkroví mají výšku 330 mm; pod pozednicemi na východní a západní stěně mají průřez 320 × 330 mm, vystředěný nad zdivem tl. 240 mm s přesahem 40 mm na každou stranu. Ostatní horní věnce mají šířku podporujícího zdiva. Materiál, vyztužení a kotvení určují **D.2.1 – Technická zpráva** a **D.2.2-04 – Věnec pod pozednicí**.
 
-Pod sloupky vaznic a při hranách schodišťových otvorů jsou navrženy ocelové nosníky **HEB 180 s betonovou výplní mezi pásnicemi pro R 30**, výškově vystředěné ve stropní konstrukci tl. 210 mm. Spodní pásnice zůstává bez spodního betonového krytí; výplň má požárně ochrannou funkci a nezapočítává se jako zvýšení nosnosti spřažením. Podrobnosti výplně a jejího zajištění se provedou podle PBŘ a statického řešení. Podpory schodišťové podesty jsou řešeny samostatně ocelovými nosníky s deskovým protipožárním obkladem podle následujícího odstavce.
+Pod sloupky vaznic a při hranách schodišťových otvorů jsou navrženy ocelové nosníky **HEB160 s betonovou výplní mezi pásnicemi pro R 30**, výškově vystředěné ve stropní konstrukci tl. 210 mm. Spodní pásnice zůstává bez spodního betonového krytí; výplň má požárně ochrannou funkci a nezapočítává se jako zvýšení nosnosti spřažením. Podrobnosti výplně a jejího zajištění se provedou podle PBŘ a statického řešení. Podpory schodišťové podesty jsou řešeny samostatně ocelovými nosníky s deskovým protipožárním obkladem podle následujícího odstavce.
 
 Vnitřní schodiště z 1.NP do podkroví je dvouramenné s mezipodestou, s dřevěnými stupnicemi tl. 60 mm na dvojicích ocelových schodnic IPE120 S235. Schodnice jsou příčně ztuženy a čtyřstranně opláštěny deskami PROMATECT-200 tl. 15 mm s montážní mezerou 5 mm; sedla stupnic jsou chráněna deskami PROMATECT-H tl. 15 mm. Mezipodestu podporují dva příčné nosníky HEB180 z oceli S235, délky 2630 mm, s uložením 200 mm na každé straně do přízemních bočních zdí přes betonové roznášecí bloky. Nosníky jsou ve světlém rozpětí 2230 mm čtyřstranně chráněny deskami PROMATECT-200 tl. 15 mm, včetně horní strany pod dřevěnou podestou. Zahradní okraj chráněného obrysu nosníku je 100 mm od zahradního okraje podesty směrem k ulici. Sloupky pod vaznicemi v podkroví mají průřez 160 × 160 mm. Venkovní vstup do 1.NP je přístupný po dřevěném vstupním schodišti s betonovou podestou a zábradlím podle půdorysu a řezů.
 
-Mezi 1.PP a 1.NP je v S.05 navrženo dvouramenné schodiště se dvěma přímými rameny a dvěma vodorovnými částmi mezipodesty oddělenými jedním výškovým stupněm. Rozdělení je 6 + 1 + 8 výšek po 179,67 mm, nášlap přímých ramen 270 mm. Horní ramena obou schodišť mají šířku stupnic 1000 mm a shodnou polohu; mezi rameny je mezera 50 mm. Dolní rameno má v suterénu šířku 1150 mm, v přízemí 1180 mm. Přízemní dolní rameno je širší díky tenčí obvodové stěně. Dolní suterénní stupně a obě části mezipodesty nese uzavřená dřevěná konstrukce s roznášecími podklady a obkladem PROMATECT-H tl. 15 mm. Horní přímé rameno má dvě chráněné schodnice IPE120 a dřevěné stupnice tl. 60 mm, shodně se schodištěm do podkroví. Původní uzavření otvoru skladbou SK7 se ruší. Stropní HEB180 v S.05 zůstává ve své výšce i půdorysné poloze. Nosné spoje, uložení a přenos zatížení přes podlahovou skladbu řeší část D.2 v návaznosti na PBŘ.
+Mezi 1.PP a 1.NP je v S.05 navrženo dvouramenné schodiště se dvěma přímými rameny a dvěma vodorovnými částmi mezipodesty oddělenými jedním výškovým stupněm. Rozdělení je 6 + 1 + 8 výšek po 179,67 mm, nášlap přímých ramen 270 mm. Horní ramena obou schodišť mají šířku stupnic 1000 mm a shodnou polohu; mezi rameny je mezera 50 mm. Dolní rameno má v suterénu šířku 1150 mm, v přízemí 1180 mm. Přízemní dolní rameno je širší díky tenčí obvodové stěně. Dolní suterénní stupně a obě části mezipodesty nese uzavřená dřevěná konstrukce s roznášecími podklady a obkladem PROMATECT-H tl. 15 mm. Horní přímé rameno má dvě chráněné schodnice IPE120 a dřevěné stupnice tl. 60 mm, shodně se schodištěm do podkroví. Původní uzavření otvoru skladbou SK7 se ruší. Stropní HEB160 v S.05 zůstává ve své výšce i půdorysné poloze. Nosné spoje, uložení a přenos zatížení přes podlahovou skladbu řeší část D.2 v návaznosti na PBŘ.
 
 **Střecha**
 

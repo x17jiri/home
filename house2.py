@@ -7604,7 +7604,7 @@ def add_house_section(cut, name, pdf):
         ("solid-white", "Sádrovláknitý podhled Fermacell"),
         ("solid-white", "PROMATECT-200, obklad 15 mm"),
         ("solid-white", "PROMATECT-H, obklad 15 mm"),
-        ("solid-white", "Nosná zeď - VPC Cihla 240 mm"),
+        ("solid-white", f"Nosná zeď - VPC Cihla {BWT*1000:g} mm (10-2,0)"),
         ("ytong-klasik", f"Nosná zeď - {GARDEN_ROOMS_WALL_MATERIAL}"),
         ("vpc-240-10-18-solid", f"Nosná zeď - {UPPER_EXTERIOR_WALL_MATERIAL}"),
         *[("brick", f"Nosná zeď - VPC Cihla {thickness*1000:g} mm")
@@ -7614,7 +7614,7 @@ def add_house_section(cut, name, pdf):
         *[("ytong-klasik", f"Nosná zeď - Porfix P2-440 PDK {MID_WALL_THICKNESS*1000:g} mm")
           for _ in (0,) if MID_WALL_THICKNESS != GARDEN_ROOMS_WALL_THICKNESS],
         ("drywall-diagonal1", "Sádrokarton"),
-        ("liapor-brick", "Zakládací řada - Ytong Start"),
+        ("liapor-brick", "Zakládací řada - Liapor 125 mm"),
         ("ztracene-bedneni", "Ztracené bednění 300 mm"),
         ("base-plate", "Základová deska"),
         ("earth-section", "Rostlý terén"),
